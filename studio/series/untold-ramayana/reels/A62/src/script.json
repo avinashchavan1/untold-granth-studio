@@ -359,13 +359,63 @@
   "art_shift": 300
  },
  "score": {
-  "engine": "elevenlabs eleven_music_v2_5",
+  "engine": "library",
+  "style": "heroic_strings",
+  "cues": [
+   {
+    "shot": 1,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 2,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 4,
+    "style": "royal_court"
+   },
+   {
+    "shot": 5,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 6,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 7,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 8,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 9,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 10,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 11,
+    "style": "heroic_strings"
+   }
+  ],
   "file": "audio/score.mp3",
-  "duration_s": 139,
-  "gain": 1.9,
-  "duck": 0.72,
-  "prompt": "Tender, sorrowful devotional underscore, instrumental only, built to sit under a spoken Hindi voice. Night rain on a river: soft tanpura drone, a lonely bansuri melody, gentle rain-like santoor; very quiet and still under a recited Sanskrit verse; a tense hush with low strings for a hunt in the dark; a sudden stop, then aching sarangi and legato strings for a dying son; warm swell with harp and soft choir as a soul rises to heaven; grave low horns for a curse; ends in a quiet, grieving resolve.",
-  "take": "take 1: quieter under the verse, rises through the hunt, hush at the reveal, peak at the payoff (take 2 rejected: mostly silent, 52 s under -45 dB)"
+  "gain": 2.3,
+  "duck": 0.6,
+  "take": "0-10 s epic_pulse/epic_pulse_01 · 10-37 s devotional_glow/devotional_glow_01 · 37-46 s royal_court/a18_alt · 46-53 s night_mystery/night_mystery_01 · 53-66 s epic_pulse/epic_pulse_01 · 66-71 s tender_sorrow/tender_sorrow_01 · 71-80 s night_mystery/night_mystery_01 · 80-93 s tender_sorrow/tender_sorrow_01 · 93-109 s devotional_glow/devotional_glow_01 · 109-134 s heroic_strings/a23_main",
+  "previous": {
+   "engine": "elevenlabs eleven_music_v2_5",
+   "file": "audio/score.mp3",
+   "duration_s": 139,
+   "gain": 1.9,
+   "duck": 0.72,
+   "prompt": "Tender, sorrowful devotional underscore, instrumental only, built to sit under a spoken Hindi voice. Night rain on a river: soft tanpura drone, a lonely bansuri melody, gentle rain-like santoor; very quiet and still under a recited Sanskrit verse; a tense hush with low strings for a hunt in the dark; a sudden stop, then aching sarangi and legato strings for a dying son; warm swell with harp and soft choir as a soul rises to heaven; grave low horns for a curse; ends in a quiet, grieving resolve.",
+   "take": "take 1: quieter under the verse, rises through the hunt, hush at the reveal, peak at the payoff (take 2 rejected: mostly silent, 52 s under -45 dB)"
+  }
  },
  "hook_options": [
   {

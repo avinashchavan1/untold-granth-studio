@@ -707,11 +707,129 @@
   "side": "right"
  },
  "score": {
-  "engine": "elevenlabs music_v1 per act (engine/py/gen_score_acts.py)",
-  "file": "audio/score.wav",
-  "per_act": true,
-  "gain": 1.5,
-  "duck": 0.72
+  "engine": "library",
+  "style": "heroic_strings",
+  "cues": [
+   {
+    "shot": 1,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 2,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 4,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 11,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 12,
+    "style": "royal_court"
+   },
+   {
+    "shot": 15,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 18,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 22,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 25,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 27,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 30,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 35,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 36,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 41,
+    "style": "royal_court"
+   },
+   {
+    "shot": 45,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 46,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 47,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 50,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 57,
+    "style": "royal_court"
+   },
+   {
+    "shot": 62,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 69,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 76,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 81,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 84,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 91,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 93,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 97,
+    "style": "heroic_strings"
+   }
+  ],
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6,
+  "take": "0-10 s epic_pulse/epic_pulse_01 · 10-50 s devotional_glow/devotional_glow_02 · 50-112 s night_mystery/night_mystery_02 · 112-119 s epic_pulse/epic_pulse_01 · 119-150 s royal_court/a18_main · 150-168 s night_mystery/night_mystery_02 · 168-200 s devotional_glow/devotional_glow_02 · 200-225 s heroic_strings/a23_alt · 225-244 s epic_pulse/epic_pulse_01 · 244-267 s tender_sorrow/tender_sorrow_01 · 267-316 s devotional_glow/devotional_glow_02 · 316-324 s epic_pulse/epic_pulse_01 · 324-360 s night_mystery/night_mystery_02 · 360-394 s royal_court/a18_main · 394-405 s epic_pulse/epic_pulse_01 · 405-413 s heroic_strings/a23_alt · 413-436 s tender_sorrow/tender_sorrow_01 · 436-498 s night_mystery/night_mystery_01 · 498-541 s royal_court/a18_main · 541-606 s night_mystery/night_mystery_01 · 606-654 s tender_sorrow/tender_sorrow_01 · 654-699 s devotional_glow/devotional_glow_01 · 699-721 s heroic_strings/a23_alt · 721-761 s tender_sorrow/tender_sorrow_01 · 761-776 s heroic_strings/a23_alt · 776-822 s devotional_glow/devotional_glow_01 · 822-839 s heroic_strings/a23_alt",
+  "previous": {
+   "engine": "elevenlabs music_v1 per act (engine/py/gen_score_acts.py)",
+   "file": "audio/score.wav",
+   "per_act": true,
+   "gain": 1.5,
+   "duck": 0.72
+  }
  },
  "avoid": [
   "No verdict on Rama; present Vali's accusation and Rama's answer as the text gives them",
