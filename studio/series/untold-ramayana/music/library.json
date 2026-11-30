@@ -45,7 +45,8 @@
    "note": null,
    "used_by": [
     "A103",
-    "A17"
+    "A17",
+    "A82"
    ]
   },
   {
@@ -56,7 +57,8 @@
    "source": "A34",
    "note": null,
    "used_by": [
-    "A34"
+    "A34",
+    "A18"
    ]
   },
   {
@@ -67,7 +69,8 @@
    "source": "A34",
    "note": null,
    "used_by": [
-    "A38"
+    "A38",
+    "A105"
    ]
   },
   {
@@ -78,9 +81,9 @@
    "source": "A18",
    "note": null,
    "used_by": [
-    "A18",
     "A17",
-    "LF01"
+    "LF01",
+    "A18"
    ]
   },
   {
@@ -92,7 +95,8 @@
    "note": null,
    "used_by": [
     "A38",
-    "A62"
+    "A62",
+    "A82"
    ]
   },
   {
@@ -107,7 +111,10 @@
     "A38",
     "A101",
     "A62",
-    "LF01"
+    "LF01",
+    "A18",
+    "A105",
+    "A82"
    ]
   },
   {
@@ -138,7 +145,8 @@
     "A103",
     "A17",
     "A62",
-    "LF01"
+    "LF01",
+    "A105"
    ]
   },
   {
@@ -164,7 +172,11 @@
    "seconds": 150.0,
    "source": null,
    "note": "composed for the library (150 s)",
-   "used_by": []
+   "used_by": [
+    "A18",
+    "A105",
+    "A82"
+   ]
   },
   {
    "style": "devotional_glow",
@@ -173,7 +185,11 @@
    "seconds": 150.1,
    "source": null,
    "note": "composed for the library (150 s)",
-   "used_by": []
+   "used_by": [
+    "A18",
+    "A105",
+    "A82"
+   ]
   }
  ]
 }

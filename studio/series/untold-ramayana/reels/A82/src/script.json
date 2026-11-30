@@ -387,13 +387,67 @@
   "art_shift": 0
  },
  "score": {
-  "engine": "elevenlabs eleven_music_v2_5",
+  "engine": "library",
+  "style": "heroic_strings",
+  "cues": [
+   {
+    "shot": 1,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 2,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 3,
+    "style": "royal_court"
+   },
+   {
+    "shot": 5,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 6,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 7,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 8,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 10,
+    "style": "royal_court"
+   },
+   {
+    "shot": 12,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 13,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 14,
+    "style": "heroic_strings"
+   }
+  ],
   "file": "audio/score.mp3",
-  "duration_s": 120,
   "gain": 2.3,
   "duck": 0.6,
-  "prompt": "Warm devotional Indian film underscore, instrumental only, built to sit under a spoken voice. Opens with one bright curious hit and a tanpura drone with a bansuri phrase; very quiet and still under a recited Sanskrit verse; a dry, tense passage with low frame drums and sparse sarangi for a land in drought; then a joyful release with rain-like santoor shimmer and soft strings; a stately royal court mood with shehnai colour and gentle dhol; around three quarters through a bright rising lift with strings and choir pads for a reveal; then a warm, peaceful resolve. Sparse mid-range, no vocals, nothing that fights the voice.",
-  "take": "take 1 of the second generation: continuous, lift at 80-110 s under the reveal (first two takes rejected: long silences)"
+  "take": "0-4 s epic_pulse/epic_pulse_01 · 4-21 s devotional_glow/devotional_glow_02 · 21-43 s royal_court/a18_alt · 43-47 s night_mystery/night_mystery_02 · 47-57 s epic_pulse/epic_pulse_01 · 57-64 s devotional_glow/devotional_glow_02 · 64-89 s night_mystery/night_mystery_02 · 89-101 s royal_court/a18_alt · 101-110 s heroic_strings/a104_alt · 110-120 s devotional_glow/devotional_glow_02 · 120-136 s heroic_strings/a104_alt",
+  "previous": {
+   "engine": "elevenlabs eleven_music_v2_5",
+   "file": "audio/score.mp3",
+   "duration_s": 120,
+   "gain": 2.3,
+   "duck": 0.6,
+   "prompt": "Warm devotional Indian film underscore, instrumental only, built to sit under a spoken voice. Opens with one bright curious hit and a tanpura drone with a bansuri phrase; very quiet and still under a recited Sanskrit verse; a dry, tense passage with low frame drums and sparse sarangi for a land in drought; then a joyful release with rain-like santoor shimmer and soft strings; a stately royal court mood with shehnai colour and gentle dhol; around three quarters through a bright rising lift with strings and choir pads for a reveal; then a warm, peaceful resolve. Sparse mid-range, no vocals, nothing that fights the voice.",
+   "take": "take 1 of the second generation: continuous, lift at 80-110 s under the reveal (first two takes rejected: long silences)"
+  }
  },
  "avoid": [
   "calling the Bhagavata or the popular story 'wrong' or 'fake': it is a later, devotional telling",
