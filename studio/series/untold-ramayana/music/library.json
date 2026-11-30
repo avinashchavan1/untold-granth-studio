@@ -8,7 +8,8 @@
    "source": "A23",
    "note": "the reference (owner's favourite), take 2",
    "used_by": [
-    "A23"
+    "A23",
+    "A62"
    ]
   },
   {
@@ -19,7 +20,8 @@
    "source": "A23",
    "note": "A23 take 1, same prompt",
    "used_by": [
-    "A101"
+    "A101",
+    "LF01"
    ]
   },
   {
@@ -77,7 +79,8 @@
    "note": null,
    "used_by": [
     "A18",
-    "A17"
+    "A17",
+    "LF01"
    ]
   },
   {
@@ -88,7 +91,8 @@
    "source": "A18",
    "note": null,
    "used_by": [
-    "A38"
+    "A38",
+    "A62"
    ]
   },
   {
@@ -101,7 +105,9 @@
    "used_by": [
     "A103",
     "A38",
-    "A101"
+    "A101",
+    "A62",
+    "LF01"
    ]
   },
   {
@@ -116,7 +122,9 @@
     "A38",
     "A101",
     "A17",
-    "A102"
+    "A102",
+    "A62",
+    "LF01"
    ]
   },
   {
@@ -128,7 +136,9 @@
    "note": "composed for the library (150 s)",
    "used_by": [
     "A103",
-    "A17"
+    "A17",
+    "A62",
+    "LF01"
    ]
   },
   {
@@ -142,8 +152,28 @@
     "A38",
     "A101",
     "A17",
-    "A102"
+    "A102",
+    "A62",
+    "LF01"
    ]
+  },
+  {
+   "style": "night_mystery",
+   "name": "night_mystery_02",
+   "path": "music/night_mystery/night_mystery_02.mp3",
+   "seconds": 150.0,
+   "source": null,
+   "note": "composed for the library (150 s)",
+   "used_by": []
+  },
+  {
+   "style": "devotional_glow",
+   "name": "devotional_glow_02",
+   "path": "music/devotional_glow/devotional_glow_02.mp3",
+   "seconds": 150.1,
+   "source": null,
+   "note": "composed for the library (150 s)",
+   "used_by": []
   }
  ]
 }

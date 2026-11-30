@@ -707,11 +707,129 @@
   "side": "right"
  },
  "score": {
-  "engine": "elevenlabs music_v1 per act (engine/py/gen_score_acts.py)",
-  "file": "audio/score.wav",
-  "per_act": true,
-  "gain": 1.5,
-  "duck": 0.72
+  "engine": "library",
+  "style": "heroic_strings",
+  "cues": [
+   {
+    "shot": 1,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 2,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 4,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 11,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 12,
+    "style": "royal_court"
+   },
+   {
+    "shot": 15,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 18,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 22,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 25,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 27,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 30,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 35,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 36,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 41,
+    "style": "royal_court"
+   },
+   {
+    "shot": 45,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 46,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 47,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 50,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 57,
+    "style": "royal_court"
+   },
+   {
+    "shot": 62,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 69,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 76,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 81,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 84,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 91,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 93,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 97,
+    "style": "heroic_strings"
+   }
+  ],
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6,
+  "take": "0-10 s epic_pulse/epic_pulse_01 · 10-50 s devotional_glow/devotional_glow_02 · 50-112 s night_mystery/night_mystery_02 · 112-119 s epic_pulse/epic_pulse_01 · 119-150 s royal_court/a18_main · 150-168 s night_mystery/night_mystery_02 · 168-200 s devotional_glow/devotional_glow_02 · 200-225 s heroic_strings/a23_alt · 225-244 s epic_pulse/epic_pulse_01 · 244-267 s tender_sorrow/tender_sorrow_01 · 267-316 s devotional_glow/devotional_glow_02 · 316-324 s epic_pulse/epic_pulse_01 · 324-360 s night_mystery/night_mystery_02 · 360-394 s royal_court/a18_main · 394-405 s epic_pulse/epic_pulse_01 · 405-413 s heroic_strings/a23_alt · 413-436 s tender_sorrow/tender_sorrow_01 · 436-498 s night_mystery/night_mystery_01 · 498-541 s royal_court/a18_main · 541-606 s night_mystery/night_mystery_01 · 606-654 s tender_sorrow/tender_sorrow_01 · 654-699 s devotional_glow/devotional_glow_01 · 699-721 s heroic_strings/a23_alt · 721-761 s tender_sorrow/tender_sorrow_01 · 761-776 s heroic_strings/a23_alt · 776-822 s devotional_glow/devotional_glow_01 · 822-839 s heroic_strings/a23_alt",
+  "previous": {
+   "engine": "elevenlabs music_v1 per act (engine/py/gen_score_acts.py)",
+   "file": "audio/score.wav",
+   "per_act": true,
+   "gain": 1.5,
+   "duck": 0.72
+  }
  },
  "avoid": [
   "No verdict on Rama; present Vali's accusation and Rama's answer as the text gives them",
@@ -742,8 +860,8 @@
    "hi": "किष्किन्धा के जंगल में, पेड़ों के पीछे से, एक बाण चला। और धरती पर गिरे बाली ने, राम से, एक सवाल पूछा।",
    "en": "In the forest of Kishkindha, an arrow flew from behind the trees. And Vali, fallen to the ground, asked Rama a question.",
    "units": [
-    "[serious] किष्किन्धा के जंगल में, पेड़ों के पीछे से, एक बाण चला।",
-    "[thoughtfully] और धरती पर गिरे बाली ने, राम से, एक सवाल पूछा।"
+    "[dramatically] किष्किन्धा के जंगल में, पेड़ों के पीछे से, एक बाण चला।",
+    "[intense] और धरती पर गिरे बाली ने, राम से, एक सवाल पूछा।"
    ],
    "cite": "4.16.25; 4.17.13",
    "card": [
@@ -803,10 +921,10 @@
    "hi": "यानी, जिसका मुख दूसरी ओर था, उसे मारकर, तुम्हें कौन-सा पुण्य मिला? ये सवाल, किसी आलोचक का नहीं। ये वाल्मीकि ने खुद लिखा है, बाली के मुख से। और ठीक उसके बाद, राम का पूरा उत्तर भी। आज, दोनों को, उनके अपने शब्दों में सुनेंगे। फ़ैसला, आपका।",
    "en": "That is: what merit did you gain by striking one whose face was turned away? This question is not a critic's. Valmiki wrote it himself, in Vali's own mouth. And right after it, Rama's full answer. Today we hear both, in their own words. You decide.",
    "units": [
-    "[thoughtfully] यानी, जिसका मुख दूसरी ओर था, उसे मारकर, तुम्हें कौन-सा पुण्य मिला?",
+    "[curious] यानी, जिसका मुख दूसरी ओर था, उसे मारकर, तुम्हें कौन-सा पुण्य मिला?",
     "[serious] ये सवाल, किसी आलोचक का नहीं। ये वाल्मीकि ने खुद लिखा है, बाली के मुख से।",
     "[warmly] और ठीक उसके बाद, राम का पूरा उत्तर भी।",
-    "[thoughtfully] आज, दोनों को, उनके अपने शब्दों में सुनेंगे। फ़ैसला, आपका।"
+    "[storytelling] आज, दोनों को, उनके अपने शब्दों में सुनेंगे। फ़ैसला, आपका।"
    ],
    "cite": "4.17.13; 4.18",
    "unit_gap": 0.4
@@ -819,7 +937,7 @@
    "hi": "पर ये कहानी, उस बाण से नहीं, एक गुफ़ा से शुरू होती है।",
    "en": "But this story begins not with that arrow, but with a cave.",
    "units": [
-    "[softly] पर ये कहानी, उस बाण से नहीं, एक गुफ़ा से शुरू होती है।"
+    "[warmly] पर ये कहानी, उस बाण से नहीं, एक गुफ़ा से शुरू होती है।"
    ],
    "link": true
   },
@@ -831,7 +949,7 @@
    "hi": "सुग्रीव खुद, राम को बताते हैं। बाली, बड़े भाई थे, और वानरों के राजा। सुग्रीव, उनके सेवक की तरह रहते थे।",
    "en": "Sugriva himself tells Rama. Vali was the elder brother, and king of the vanaras. Sugriva lived like his servant.",
    "units": [
-    "[thoughtfully] सुग्रीव खुद, राम को बताते हैं।",
+    "[storytelling] सुग्रीव खुद, राम को बताते हैं।",
     "बाली, बड़े भाई थे, और वानरों के राजा। सुग्रीव, उनके सेवक की तरह रहते थे।"
    ],
    "cite": "4.9.1-4.9.3"
@@ -857,7 +975,7 @@
    "hi": "असुर, एक बड़ी गुफ़ा में घुस गया। बाली ने, सुग्रीव को, अपने चरणों की शपथ दिलाई: यहीं, द्वार पर रुकना।",
    "en": "The demon ran into a great cave. Vali made Sugriva swear by his feet: wait here, at the mouth.",
    "units": [
-    "[thoughtfully] असुर, एक बड़ी गुफ़ा में घुस गया।",
+    "[storytelling] असुर, एक बड़ी गुफ़ा में घुस गया।",
     "बाली ने, सुग्रीव को, अपने चरणों की शपथ दिलाई: यहीं, द्वार पर रुकना।"
    ],
    "cite": "4.9.11-4.9.14"
@@ -870,8 +988,8 @@
    "hi": "और सुग्रीव रुके। पूरे एक साल।",
    "en": "And Sugriva waited. A whole year.",
    "units": [
-    "[softly] और सुग्रीव रुके।",
-    "[thoughtfully] पूरे एक साल।"
+    "[warmly] और सुग्रीव रुके।",
+    "[storytelling] पूरे एक साल।"
    ],
    "cite": "4.9.15",
    "unit_gap": 0.7,
@@ -890,7 +1008,7 @@
    "hi": "फिर, गुफ़ा से, झागदार लाल खून बहकर आया। असुरों की गर्जना सुनाई दी, और बड़े भाई की, चीख़ जैसी आवाज़।",
    "en": "Then foaming red blood flowed out of the cave. He heard demons roaring, and what sounded like his elder brother's cry.",
    "units": [
-    "[serious] फिर, गुफ़ा से, झागदार लाल खून बहकर आया।",
+    "[intense] फिर, गुफ़ा से, झागदार लाल खून बहकर आया।",
     "असुरों की गर्जना सुनाई दी, और बड़े भाई की, चीख़ जैसी आवाज़।"
    ],
    "cite": "4.9.17-4.9.18"
@@ -903,7 +1021,7 @@
    "hi": "सुग्रीव ने समझा, भाई मारे गए। एक पहाड़ जैसी चट्टान से, उन्होंने गुफ़ा का मुँह बंद किया, और लौट आए। मंत्रियों ने, उन्हें राजा बना दिया।",
    "en": "Sugriva believed his brother was dead. He sealed the cave with a mountain-sized rock and came back. The ministers made him king.",
    "units": [
-    "[thoughtfully] सुग्रीव ने समझा, भाई मारे गए।",
+    "[storytelling] सुग्रीव ने समझा, भाई मारे गए।",
     "एक पहाड़ जैसी चट्टान से, उन्होंने गुफ़ा का मुँह बंद किया, और लौट आए। मंत्रियों ने, उन्हें राजा बना दिया।"
    ],
    "cite": "4.9.19-4.9.20"
@@ -916,7 +1034,7 @@
    "hi": "और फिर, जिसे सब मरा हुआ समझ रहे थे, वही भाई, किष्किन्धा लौट आया।",
    "en": "And then the brother everyone thought was dead walked back into Kishkindha.",
    "units": [
-    "[serious] और फिर, जिसे सब मरा हुआ समझ रहे थे,",
+    "[dramatically] और फिर, जिसे सब मरा हुआ समझ रहे थे,",
     "वही भाई, किष्किन्धा लौट आया।"
    ],
    "cite": "4.9.21",
@@ -931,7 +1049,7 @@
    "hi": "सुग्रीव ने, हाथ जोड़कर, राज्य लौटाया। कहा: ये तो आपकी धरोहर थी। आप ही राजा हैं।",
    "en": "Sugriva, with folded hands, gave the kingdom back: \"It was only held in trust. You alone are king.\"",
    "units": [
-    "[thoughtfully] सुग्रीव ने, हाथ जोड़कर, राज्य लौटाया।",
+    "[storytelling] सुग्रीव ने, हाथ जोड़कर, राज्य लौटाया।",
     "कहा: ये तो आपकी धरोहर थी। आप ही राजा हैं।"
    ],
    "cite": "4.10.3-4.10.5"
@@ -957,7 +1075,7 @@
    "hi": "बाली की नज़र में, ये विश्वासघात था। सुग्रीव बताते हैं, बाली ने उन्हें, सिर्फ़ एक वस्त्र में, राज्य से निकाल दिया, और उनकी पत्नी रुमा को, छीन लिया।",
    "en": "To Vali, it was betrayal. Sugriva says Vali drove him out with a single garment, and took his wife Ruma.",
    "units": [
-    "[serious] बाली की नज़र में, ये विश्वासघात था।",
+    "[intense] बाली की नज़र में, ये विश्वासघात था।",
     "सुग्रीव बताते हैं, बाली ने उन्हें, सिर्फ़ एक वस्त्र में, राज्य से निकाल दिया, और उनकी पत्नी रुमा को, छीन लिया।"
    ],
    "cite": "4.10.20-4.10.22"
@@ -970,7 +1088,7 @@
    "hi": "एक चट्टान। दो भाई। दो कहानियाँ।",
    "en": "One rock. Two brothers. Two stories.",
    "units": [
-    "[thoughtfully] एक चट्टान।",
+    "[storytelling] एक चट्टान।",
     "दो भाई।",
     "दो कहानियाँ।"
    ],
@@ -995,7 +1113,7 @@
    "hi": "सुग्रीव, ऋष्यमूक पर्वत पर जा छिपे, जहाँ बाली नहीं आ सकते थे।",
    "en": "Sugriva hid on Mount Rishyamuka, where Vali could not come.",
    "units": [
-    "[softly] सुग्रीव, ऋष्यमूक पर्वत पर जा छिपे, जहाँ बाली नहीं आ सकते थे।"
+    "[warmly] सुग्रीव, ऋष्यमूक पर्वत पर जा छिपे, जहाँ बाली नहीं आ सकते थे।"
    ],
    "cite": "4.10.23"
   },
@@ -1007,7 +1125,7 @@
    "hi": "और वहीं, उनकी भेंट हुई, एक ऐसे राजकुमार से, जो खुद, सब कुछ खो चुका था।",
    "en": "And there he met a prince who had lost everything too.",
    "units": [
-    "[thoughtfully] और वहीं, उनकी भेंट हुई, एक ऐसे राजकुमार से, जो खुद, सब कुछ खो चुका था।"
+    "[storytelling] और वहीं, उनकी भेंट हुई, एक ऐसे राजकुमार से, जो खुद, सब कुछ खो चुका था।"
    ],
    "cite": "4.5.4",
    "link": true
@@ -1058,7 +1176,7 @@
    "hi": "पर सुग्रीव के मन में, एक डर था। कोई भी, बाली के सामने टिक पाएगा, इस पर उन्हें भरोसा नहीं था।",
    "en": "But Sugriva had one fear. He could not believe anyone would stand before Vali.",
    "units": [
-    "[thoughtfully] पर सुग्रीव के मन में, एक डर था।",
+    "[storytelling] पर सुग्रीव के मन में, एक डर था।",
     "[serious] कोई भी, बाली के सामने टिक पाएगा, इस पर उन्हें भरोसा नहीं था।"
    ],
    "cite": "4.12.8-4.12.9",
@@ -1073,7 +1191,7 @@
    "en": "Rama raised his bow and loosed a single arrow. It pierced seven sala trees, the mountain and the earth, and returned to his quiver.",
    "units": [
     "[serious] राम ने धनुष उठाया, और एक ही बाण चलाया।",
-    "वो बाण, साल के सात पेड़ों को भेदकर, पर्वत और धरती को चीरकर, वापस तरकश में लौट आया।"
+    "[excited] वो बाण, साल के सात पेड़ों को भेदकर, पर्वत और धरती को चीरकर, वापस तरकश में लौट आया।"
    ],
    "cite": "4.12.1-4.12.4",
    "card": [
@@ -1107,8 +1225,8 @@
    "hi": "तो पहला युद्ध, आसान होना चाहिए था। पर ऐसा हुआ नहीं।",
    "en": "So the first duel should have been easy. It wasn't.",
    "units": [
-    "[thoughtfully] तो पहला युद्ध, आसान होना चाहिए था।",
-    "[serious] पर ऐसा हुआ नहीं।"
+    "[storytelling] तो पहला युद्ध, आसान होना चाहिए था।",
+    "[dramatically] पर ऐसा हुआ नहीं।"
    ],
    "link": true,
    "unit_gap": 0.6
@@ -1134,9 +1252,9 @@
    "hi": "दोनों भाई, वज्र जैसे मुक्कों से लड़े। राम, धनुष ताने खड़े थे। पर बाण, नहीं चला।",
    "en": "The two brothers fought with fists like thunderbolts. Rama stood with his bow drawn. But the arrow never flew.",
    "units": [
-    "[serious] दोनों भाई, वज्र जैसे मुक्कों से लड़े।",
+    "[intense] दोनों भाई, वज्र जैसे मुक्कों से लड़े।",
     "राम, धनुष ताने खड़े थे।",
-    "[thoughtfully] पर बाण, नहीं चला।"
+    "[dramatically] पर बाण, नहीं चला।"
    ],
    "cite": "4.12.17-4.12.20",
    "unit_gap": 0.5,
@@ -1150,7 +1268,7 @@
    "hi": "सुग्रीव हारे, और खून से लथपथ, ऋष्यमूक की ओर भागे।",
    "en": "Sugriva lost, and fled bleeding to Rishyamuka.",
    "units": [
-    "[softly] सुग्रीव हारे, और खून से लथपथ, ऋष्यमूक की ओर भागे।"
+    "[warmly] सुग्रीव हारे, और खून से लथपथ, ऋष्यमूक की ओर भागे।"
    ],
    "cite": "4.12.21-4.12.22"
   },
@@ -1188,9 +1306,9 @@
    "hi": "वाल्मीकि के शब्द: स्वरेण वर्चसा चैव प्रेक्षितेन च वानर… विक्रमेण च वाक्यैश्च व्यक्तिं वां नोपलक्षये॥ यानी, स्वर, तेज, दृष्टि, पराक्रम, बोली, किसी में भी, तुम दोनों अलग नहीं दिखे।",
    "en": "",
    "units": [
-    "[thoughtfully] वाल्मीकि के शब्द:",
+    "[storytelling] वाल्मीकि के शब्द:",
     "[softly] स्वरेण वर्चसा चैव प्रेक्षितेन च वानर… विक्रमेण च वाक्यैश्च व्यक्तिं वां नोपलक्षये॥",
-    "[thoughtfully] यानी, स्वर, तेज, दृष्टि, पराक्रम, बोली, किसी में भी, तुम दोनों अलग नहीं दिखे।"
+    "[storytelling] यानी, स्वर, तेज, दृष्टि, पराक्रम, बोली, किसी में भी, तुम दोनों अलग नहीं दिखे।"
    ],
    "cite": "4.12.31",
    "unit_gap": 0.42,
@@ -1213,7 +1331,7 @@
    "hi": "और इस पहेली का हल, एक फूल था।",
    "en": "And the answer to this puzzle was a flower.",
    "units": [
-    "[thoughtfully] और इस पहेली का हल, एक फूल था।"
+    "[storytelling] और इस पहेली का हल, एक फूल था।"
    ],
    "link": true
   },
@@ -1238,7 +1356,7 @@
    "hi": "अब, ध्यान दीजिए। बाली के गले में, पहले से एक माला थी। सोने की। जो उनके पिता, इंद्र ने दी थी।",
    "en": "Now notice this. Vali already wore a garland. A golden one, given by his father, Indra.",
    "units": [
-    "[thoughtfully] अब, ध्यान दीजिए।",
+    "[storytelling] अब, ध्यान दीजिए।",
     "बाली के गले में, पहले से एक माला थी। सोने की। जो उनके पिता, इंद्र ने दी थी।"
    ],
    "cite": "4.11.37; 4.17.5",
@@ -1258,7 +1376,7 @@
    "hi": "इस सोने की माला को, याद रखिएगा। कहानी के अंत में, ये फिर लौटेगी।",
    "en": "Remember that golden garland. It comes back at the end of the story.",
    "units": [
-    "[softly] इस सोने की माला को, याद रखिएगा।",
+    "[warmly] इस सोने की माला को, याद रखिएगा।",
     "कहानी के अंत में, ये फिर लौटेगी।"
    ],
    "link": true
@@ -1284,7 +1402,7 @@
    "hi": "पर एक व्यक्ति ने, ख़तरा पहचान लिया। बाली की रानी, तारा।",
    "en": "But one person saw the danger. Vali's queen, Tara.",
    "units": [
-    "[thoughtfully] पर एक व्यक्ति ने, ख़तरा पहचान लिया।",
+    "[storytelling] पर एक व्यक्ति ने, ख़तरा पहचान लिया।",
     "बाली की रानी, तारा।"
    ],
    "cite": "4.15.6",
@@ -1337,7 +1455,7 @@
    "hi": "बाली का उत्तर, इस पूरे प्रसंग की, सबसे भारी पंक्ति है।",
    "en": "Vali's reply is the heaviest line in this whole episode.",
    "units": [
-    "[thoughtfully] बाली का उत्तर, इस पूरे प्रसंग की, सबसे भारी पंक्ति है।"
+    "[storytelling] बाली का उत्तर, इस पूरे प्रसंग की, सबसे भारी पंक्ति है।"
    ],
    "link": true
   },
@@ -1363,7 +1481,7 @@
    "hi": "वाल्मीकि के शब्द: न च कार्यो विषादस्ते राघवं प्रति मत्कृते… धर्मज्ञश्च कृतज्ञश्च कथं पापं करिष्यति॥",
    "en": "",
    "units": [
-    "[thoughtfully] वाल्मीकि के शब्द:",
+    "[storytelling] वाल्मीकि के शब्द:",
     "[softly] न च कार्यो विषादस्ते राघवं प्रति मत्कृते… धर्मज्ञश्च कृतज्ञश्च कथं पापं करिष्यति॥"
    ],
    "cite": "4.16.5",
@@ -1387,7 +1505,7 @@
    "hi": "बाली ने, अपने प्राणों की शपथ देकर, तारा को लौटा दिया। तारा ने, आँसुओं के साथ, उनकी परिक्रमा की, विजय के लिए मंत्र पढ़े, और भीतर चली गईं।",
    "en": "Vali swore Tara back by his own life. In tears, she walked around him, chanted prayers for his victory, and went inside.",
    "units": [
-    "[softly] बाली ने, अपने प्राणों की शपथ देकर, तारा को लौटा दिया।",
+    "[warmly] बाली ने, अपने प्राणों की शपथ देकर, तारा को लौटा दिया।",
     "तारा ने, आँसुओं के साथ, उनकी परिक्रमा की, विजय के लिए मंत्र पढ़े, और भीतर चली गईं।"
    ],
    "cite": "4.16.8-4.16.10"
@@ -1400,7 +1518,7 @@
    "hi": "कुछ ही देर में, उनका ये भरोसा, परखा जाने वाला था।",
    "en": "Within moments, that trust would be tested.",
    "units": [
-    "[thoughtfully] कुछ ही देर में, उनका ये भरोसा, परखा जाने वाला था।"
+    "[storytelling] कुछ ही देर में, उनका ये भरोसा, परखा जाने वाला था।"
    ],
    "link": true
   },
@@ -1425,8 +1543,8 @@
    "hi": "तभी, राम ने, विषधर सर्प जैसा बाण, धनुष पर चढ़ाया, और बाली की छाती में मारा।",
    "en": "Then Rama set an arrow like a venomous serpent to his bow, and struck Vali in the chest.",
    "units": [
-    "[serious] तभी, राम ने, विषधर सर्प जैसा बाण, धनुष पर चढ़ाया,",
-    "और बाली की छाती में मारा।"
+    "[intense] तभी, राम ने, विषधर सर्प जैसा बाण, धनुष पर चढ़ाया,",
+    "[dramatically] और बाली की छाती में मारा।"
    ],
    "cite": "4.16.25",
    "reveal": true
@@ -1439,7 +1557,7 @@
    "hi": "बाली, इंद्र के ध्वज की तरह, धरती पर गिरे।",
    "en": "Vali fell to the earth like Indra's banner.",
    "units": [
-    "[softly] बाली, इंद्र के ध्वज की तरह, धरती पर गिरे।"
+    "[serious] बाली, इंद्र के ध्वज की तरह, धरती पर गिरे।"
    ],
    "cite": "4.16.27; 4.17.2"
   },
@@ -1451,7 +1569,7 @@
    "hi": "पर प्राण, तुरंत नहीं गए। वाल्मीकि कहते हैं: इंद्र की दी हुई सोने की माला ने, उनके प्राण, तेज और शोभा को, थामे रखा।",
    "en": "But his life did not leave at once. Valmiki says the golden garland Indra gave him held on to his life, his strength and his splendour.",
    "units": [
-    "[thoughtfully] पर प्राण, तुरंत नहीं गए।",
+    "[storytelling] पर प्राण, तुरंत नहीं गए।",
     "वाल्मीकि कहते हैं: इंद्र की दी हुई सोने की माला ने, उनके प्राण, तेज और शोभा को, थामे रखा।"
    ],
    "cite": "4.17.4-4.17.5"
@@ -1477,7 +1595,7 @@
    "hi": "राम और लक्ष्मण, पास आए। और बाली, बोले।",
    "en": "Rama and Lakshmana came near. And Vali spoke.",
    "units": [
-    "[thoughtfully] राम और लक्ष्मण, पास आए। और बाली, बोले।"
+    "[storytelling] राम और लक्ष्मण, पास आए। और बाली, बोले।"
    ],
    "cite": "4.17.11-4.17.12"
   },
@@ -1541,7 +1659,7 @@
    "hi": "और अंत में, बाली खुद मानते हैं, कि सुग्रीव को राज्य मिलना, उचित है। पर उन्हें, अधर्म से मारा गया, ये उचित नहीं।",
    "en": "And at the end, Vali himself grants that Sugriva should have the kingdom. But that he was killed by adharma, that is not right.",
    "units": [
-    "[thoughtfully] और अंत में, बाली खुद मानते हैं, कि सुग्रीव को राज्य मिलना, उचित है।",
+    "[storytelling] और अंत में, बाली खुद मानते हैं, कि सुग्रीव को राज्य मिलना, उचित है।",
     "[serious] पर उन्हें, अधर्म से मारा गया, ये उचित नहीं।"
    ],
    "cite": "4.17.43"
@@ -1555,7 +1673,7 @@
    "en": "Now Rama answers. And in Valmiki, his answer is as long as Vali's accusation.",
    "units": [
     "[serious] अब, राम उत्तर देते हैं।",
-    "[thoughtfully] और वाल्मीकि में, ये उत्तर, बाली के आरोप जितना ही लंबा है।"
+    "[storytelling] और वाल्मीकि में, ये उत्तर, बाली के आरोप जितना ही लंबा है।"
    ],
    "cite": "4.17.13-4.17.45; 4.18.4-4.18.39",
    "link": true
@@ -1607,7 +1725,7 @@
    "hi": "वाल्मीकि के शब्द: तदेतत् कारणं पश्य यदर्थं त्वं मया हतः… भ्रातुर्वर्तसि भार्यायां त्यक्त्वा धर्मं सनातनम्॥",
    "en": "",
    "units": [
-    "[thoughtfully] वाल्मीकि के शब्द:",
+    "[storytelling] वाल्मीकि के शब्द:",
     "[softly] तदेतत् कारणं पश्य यदर्थं त्वं मया हतः… भ्रातुर्वर्तसि भार्यायां त्यक्त्वा धर्मं सनातनम्॥"
    ],
    "cite": "4.18.18",
@@ -1644,8 +1762,8 @@
    "hi": "पर एक सवाल, अब भी बाकी है। छिपकर, क्यों?",
    "en": "But one question still remains. Why from hiding?",
    "units": [
-    "[thoughtfully] पर एक सवाल, अब भी बाकी है।",
-    "[serious] छिपकर, क्यों?"
+    "[storytelling] पर एक सवाल, अब भी बाकी है।",
+    "[dramatically] छिपकर, क्यों?"
    ],
    "link": true,
    "unit_gap": 0.6,
@@ -1664,7 +1782,7 @@
    "hi": "इसका उत्तर भी, राम खुद देते हैं। और वाल्मीकि, इसे बिना बदले, लिखते हैं।",
    "en": "Rama answers this too, and Valmiki records it unchanged.",
    "units": [
-    "[thoughtfully] इसका उत्तर भी, राम खुद देते हैं।",
+    "[storytelling] इसका उत्तर भी, राम खुद देते हैं।",
     "और वाल्मीकि, इसे बिना बदले, लिखते हैं।"
    ],
    "cite": "4.18.34-4.18.36"
@@ -1704,7 +1822,7 @@
    "hi": "वाल्मीकि के शब्द: तस्मात्त्वं निहतो युद्धे मया बाणेन वानर… अयुध्यन्प्रतियुध्यन् वा यस्माच्छाखामृगो ह्यसि॥",
    "en": "",
    "units": [
-    "[thoughtfully] वाल्मीकि के शब्द:",
+    "[storytelling] वाल्मीकि के शब्द:",
     "[softly] तस्मात्त्वं निहतो युद्धे मया बाणेन वानर… अयुध्यन्प्रतियुध्यन् वा यस्माच्छाखामृगो ह्यसि॥"
    ],
    "cite": "4.18.36",
@@ -1728,7 +1846,7 @@
    "hi": "ये उत्तर, आज के कानों को, कठिन लग सकता है। हम इसे, न बढ़ाते हैं, न छिपाते हैं। वाल्मीकि ने जैसा लिखा, वैसा ही, आपके सामने है।",
    "en": "This answer may sound hard to today's ears. We neither add to it nor hide it. As Valmiki wrote it, so it is before you.",
    "units": [
-    "[thoughtfully] ये उत्तर, आज के कानों को, कठिन लग सकता है।",
+    "[storytelling] ये उत्तर, आज के कानों को, कठिन लग सकता है।",
     "[serious] हम इसे, न बढ़ाते हैं, न छिपाते हैं। वाल्मीकि ने जैसा लिखा, वैसा ही, आपके सामने है।"
    ]
   },
@@ -1740,7 +1858,7 @@
    "hi": "और फिर, बाली ने, वो किया, जिसकी कोई उम्मीद नहीं करता।",
    "en": "And then Vali did something no one expects.",
    "units": [
-    "[thoughtfully] और फिर, बाली ने, वो किया,",
+    "[storytelling] और फिर, बाली ने, वो किया,",
     "जिसकी कोई उम्मीद नहीं करता।"
    ],
    "link": true
@@ -1753,7 +1871,7 @@
    "hi": "बाली ने, हाथ जोड़ लिए।",
    "en": "Vali folded his hands.",
    "units": [
-    "[softly] बाली ने, हाथ जोड़ लिए।"
+    "[serious] बाली ने, हाथ जोड़ लिए।"
    ],
    "cite": "4.18.40",
    "min": 2.6
@@ -1793,7 +1911,7 @@
    "hi": "तभी, तारा, युद्धभूमि पर पहुँचीं।",
    "en": "Just then, Tara reached the battlefield.",
    "units": [
-    "[softly] तभी, तारा, युद्धभूमि पर पहुँचीं।"
+    "[serious] तभी, तारा, युद्धभूमि पर पहुँचीं।"
    ],
    "cite": "4.19.4",
    "link": true
@@ -1806,7 +1924,7 @@
    "hi": "वानर, डरकर भाग रहे थे। तारा, उल्टी दिशा में दौड़ीं।",
    "en": "The vanaras were fleeing in fear. Tara ran the other way.",
    "units": [
-    "[softly] वानर, डरकर भाग रहे थे।",
+    "[serious] वानर, डरकर भाग रहे थे।",
     "तारा, उल्टी दिशा में दौड़ीं।"
    ],
    "cite": "4.19.5-4.19.20"
@@ -1845,7 +1963,7 @@
    "hi": "अंतिम साँसों में, बाली ने, उस भाई की ओर देखा, जिसे उन्होंने, निकाल दिया था।",
    "en": "With his last breaths, Vali looked at the brother he had driven out.",
    "units": [
-    "[softly] अंतिम साँसों में, बाली ने, उस भाई की ओर देखा,",
+    "[serious] अंतिम साँसों में, बाली ने, उस भाई की ओर देखा,",
     "जिसे उन्होंने, निकाल दिया था।"
    ],
    "cite": "4.22.1",
@@ -1898,9 +2016,9 @@
    "hi": "वाल्मीकि के शब्द: यदेषा साध्विति ब्रूयात् कार्यं तन्मुक्तसंशयम्… न हि तारामतं किं चिदन्यथा परिवर्तते॥ वही तारा, जिनकी सलाह, बाली ने, युद्ध से पहले, ठुकराई थी।",
    "en": "",
    "units": [
-    "[thoughtfully] वाल्मीकि के शब्द:",
+    "[storytelling] वाल्मीकि के शब्द:",
     "[softly] यदेषा साध्विति ब्रूयात् कार्यं तन्मुक्तसंशयम्… न हि तारामतं किं चिदन्यथा परिवर्तते॥",
-    "[thoughtfully] वही तारा, जिनकी सलाह, बाली ने, युद्ध से पहले, ठुकराई थी।"
+    "[storytelling] वही तारा, जिनकी सलाह, बाली ने, युद्ध से पहले, ठुकराई थी।"
    ],
    "cite": "4.22.14; 4.16.1-4.16.8",
    "unit_gap": 0.42,
@@ -1936,8 +2054,8 @@
    "hi": "वही सोने की माला। इंद्र की दी हुई। जिसने अब तक, बाली के प्राण थामे थे। अब, सुग्रीव के गले में।",
    "en": "That same golden garland. Indra's gift. The one that had held Vali's life until now. Now around Sugriva's neck.",
    "units": [
-    "[warmly] वही सोने की माला। इंद्र की दी हुई। जिसने अब तक, बाली के प्राण थामे थे।",
-    "[softly] अब, सुग्रीव के गले में।"
+    "[dramatically] वही सोने की माला। इंद्र की दी हुई। जिसने अब तक, बाली के प्राण थामे थे।",
+    "[warmly] अब, सुग्रीव के गले में।"
    ],
    "cite": "4.17.5; 4.22.18",
    "unit_gap": 0.6,
@@ -1951,7 +2069,7 @@
    "hi": "और सुग्रीव की खुशी, दुःख में बदल गई, जैसे ग्रहण में, चाँद।",
    "en": "And Sugriva's joy turned to grief, like the moon in an eclipse.",
    "units": [
-    "[softly] और सुग्रीव की खुशी, दुःख में बदल गई, जैसे ग्रहण में, चाँद।"
+    "[serious] और सुग्रीव की खुशी, दुःख में बदल गई, जैसे ग्रहण में, चाँद।"
    ],
    "cite": "4.22.17"
   },
@@ -1976,7 +2094,7 @@
    "hi": "और ये कहकर, बाली ने, प्राण त्याग दिए।",
    "en": "And saying this, Vali gave up his life.",
    "units": [
-    "[softly] और ये कहकर, बाली ने, प्राण त्याग दिए।"
+    "[serious] और ये कहकर, बाली ने, प्राण त्याग दिए।"
    ],
    "cite": "4.22.24",
    "min": 3.2
@@ -1989,7 +2107,7 @@
    "hi": "तारा ने, अंगद से कहा: पिता को, प्रणाम करो।",
    "en": "Tara said to Angada: salute your father.",
    "units": [
-    "[softly] तारा ने, अंगद से कहा: पिता को, प्रणाम करो।"
+    "[warmly] तारा ने, अंगद से कहा: पिता को, प्रणाम करो।"
    ],
    "cite": "4.23.23"
   },
@@ -2027,7 +2145,7 @@
    "hi": "पहाड़ी नदी के एकांत तट पर, चिता बनी। अंगद और सुग्रीव ने, बाली को, चिता पर रखा।",
    "en": "A pyre was built on a quiet sandbank of the mountain river. Angada and Sugriva laid Vali upon it.",
    "units": [
-    "[softly] पहाड़ी नदी के एकांत तट पर, चिता बनी।",
+    "[serious] पहाड़ी नदी के एकांत तट पर, चिता बनी।",
     "अंगद और सुग्रीव ने, बाली को, चिता पर रखा।"
    ],
    "cite": "4.24.30; 4.24.40"
@@ -2052,7 +2170,7 @@
    "hi": "सुग्रीव राजा बने, और अंगद, युवराज। पर राम, नगर में नहीं गए। पिता की आज्ञा थी: चौदह वर्ष, किसी नगर में, प्रवेश नहीं।",
    "en": "Sugriva became king, and Angada crown prince. But Rama did not enter the city: by his father's command, he would enter no town for fourteen years.",
    "units": [
-    "[thoughtfully] सुग्रीव राजा बने, और अंगद, युवराज।",
+    "[storytelling] सुग्रीव राजा बने, और अंगद, युवराज।",
     "पर राम, नगर में नहीं गए। पिता की आज्ञा थी: चौदह वर्ष, किसी नगर में, प्रवेश नहीं।"
    ],
    "cite": "4.25.9-4.25.11; 4.25.33-4.25.35"
@@ -2065,7 +2183,7 @@
    "hi": "और वर्षा ऋतु, शुरू हो गई।",
    "en": "And the rains began.",
    "units": [
-    "[softly] और वर्षा ऋतु, शुरू हो गई।"
+    "[warmly] और वर्षा ऋतु, शुरू हो गई।"
    ],
    "cite": "4.25.12",
    "min": 2.6
@@ -2078,7 +2196,7 @@
    "hi": "गोस्वामी तुलसीदास जी की रामचरितमानस में भी, ये प्रसंग है। वहाँ बाली कहते हैं: धर्म हेतु अवतरेहु गोसाई… मारेहु मोहि ब्याध की नाईं॥",
    "en": "",
    "units": [
-    "[thoughtfully] गोस्वामी तुलसीदास जी की रामचरितमानस में भी, ये प्रसंग है। वहाँ बाली कहते हैं:",
+    "[storytelling] गोस्वामी तुलसीदास जी की रामचरितमानस में भी, ये प्रसंग है। वहाँ बाली कहते हैं:",
     "[softly] धर्म हेतु अवतरेहु गोसाई… मारेहु मोहि ब्याध की नाईं॥"
    ],
    "unit_gap": 0.42,
@@ -2100,7 +2218,7 @@
    "hi": "और राम का उत्तर: अनुज बधू भगिनी सुत नारी… सुनु सठ कन्या सम ए चारी॥",
    "en": "",
    "units": [
-    "[thoughtfully] और राम का उत्तर:",
+    "[storytelling] और राम का उत्तर:",
     "[softly] अनुज बधू भगिनी सुत नारी… सुनु सठ कन्या सम ए चारी॥"
    ],
    "unit_gap": 0.42,
@@ -2122,9 +2240,9 @@
    "hi": "मानस में, राम, बाली को जीवन देने की बात भी कहते हैं: अचल करौं तनु राखहु प्राना… और बाली, प्रभु के सामने ही, शरीर छोड़ना चुनते हैं।",
    "en": "",
    "units": [
-    "[thoughtfully] मानस में, राम, बाली को जीवन देने की बात भी कहते हैं:",
+    "[storytelling] मानस में, राम, बाली को जीवन देने की बात भी कहते हैं:",
     "[softly] अचल करौं तनु राखहु प्राना…",
-    "[thoughtfully] और बाली, प्रभु के सामने ही, शरीर छोड़ना चुनते हैं।"
+    "[storytelling] और बाली, प्रभु के सामने ही, शरीर छोड़ना चुनते हैं।"
    ],
    "unit_gap": 0.42,
    "quote": {
@@ -2147,7 +2265,7 @@
    "units": [
     "[warmly] वाल्मीकि में, ऐसा कोई प्रस्ताव नहीं है।",
     "वहाँ बाली, जाते-जाते, सोने की माला, अपने भाई को दे जाते हैं।",
-    "[softly] दोनों कथाएँ, भक्ति से कही गई हैं।"
+    "[warmly] दोनों कथाएँ, भक्ति से कही गई हैं।"
    ],
    "cite": "4.17-4.22; 4.22.16",
    "unit_gap": 0.45
@@ -2160,7 +2278,7 @@
    "hi": "वाल्मीकि ने, बाली का आरोप भी पूरा लिखा, और राम का उत्तर भी। आपको कौन-सा तर्क, सबसे भारी लगता है? कमेंट में, ज़रूर बताइए।",
    "en": "Valmiki wrote down Vali's accusation in full, and Rama's answer too. Which argument weighs most for you? Tell us in the comments.",
    "units": [
-    "[thoughtfully] वाल्मीकि ने, बाली का आरोप भी पूरा लिखा, और राम का उत्तर भी।",
+    "[storytelling] वाल्मीकि ने, बाली का आरोप भी पूरा लिखा, और राम का उत्तर भी।",
     "आपको कौन-सा तर्क, सबसे भारी लगता है? कमेंट में, ज़रूर बताइए।"
    ],
    "cite": "4.17; 4.18"
@@ -2170,10 +2288,10 @@
    "act": 4,
    "beat": "B18",
    "voice": "narrator",
-   "hi": "रामायण की ऐसी और अनसुनी कहानियों के लिए, सब्सक्राइब करें।",
+   "hi": "रामायण की ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
    "en": "",
    "units": [
-    "[warmly] रामायण की ऐसी और अनसुनी कहानियों के लिए, सब्सक्राइब करें।"
+    "[warmly] रामायण की ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
    ],
    "lead": 0.43,
    "tail": 0.9,
