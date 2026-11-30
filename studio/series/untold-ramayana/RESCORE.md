@@ -22,12 +22,12 @@ Prompts: describe the story's moods WITHOUT names, reel ids or dates (the music 
 | 3 | A101 | Dec 2 | next (library, no credits) |
 | 4 | A17 | Dec 3 | next (library, no credits) |
 | 5 | A102 | Dec 4 | next (library, no credits) |
-| 6 | A18 | Dec 14 | has royal_court (Nov 28); redo as heroic_strings |
-| 7 | A62 | not scheduled | next (library, no credits) |
-| 8 | A105 | after A62 (follows) | next (library, no credits) |
+| 6 | A18 | Dec 14 | DONE Nov 30: music plan by shot (library); back in review |
+| 7 | A62 | Dec 5 | DONE Nov 30: music plan by shot (library); back in review |
+| 8 | A105 | after A62 (follows) | DONE Nov 30: music plan by shot (library); back in review |
 | — | A104 | not scheduled | done (heroic_strings, Nov 28) |
-| 9 | A82 | not scheduled | next (library, no credits) |
-| 10 | LF01 | long-form | per act, heroic_strings |
+| 9 | A82 | not scheduled | DONE Nov 30: music plan by shot (library); back in review |
+| 10 | LF01 | long-form | DONE Nov 30: storyteller narrator re-recorded, 27-section music plan, FB/IG 1080p master; in review |
 | new | A38 | not scheduled | heroic_strings from the start |
 
 A/B note: A35 (posted) and A36 keep the old music, A34 and A103 get the new score, so each śloka-format arm has one of each.
