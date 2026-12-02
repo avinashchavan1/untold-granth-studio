@@ -339,12 +339,12 @@
   }
  ],
  "thumbnail": {
-  "frame": "55s",
+  "frame": "84s",
   "hook": "What did she tell Kansa?",
   "stamp": "Harivamsha 48.35",
   "line": "\"I will drink your blood.\"",
   "badge": "Harivamsha · 48.34–35",
-  "art_shift": 0
+  "art_shift": 260
  },
  "score": {
   "engine": "library",
