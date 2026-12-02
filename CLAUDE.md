@@ -116,6 +116,14 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
   It copies only shared paths and refuses to commit if a channel detail (name, handles, ids) would leak. Channel details belong in
   channel.json, calendar.json, studio/series/ and this CLAUDE.md.
 
+## Idea bank: more scriptures (owner, Dec 2 2026)
+- Same channel, new series per scripture (Mahabharata CE + Bhagavad Gita, Puranas: Shiva, Bhagavata, Vishnu; more later). Ideas live in
+  `studio/ideas/<scripture>.json` (rubric: `studio/ideas/README.md`), are scored for virality, and the owner approves them on the
+  Ideas page ("Claude's picks" → Make this). `python3 scripts/idea_bank.py push` after editing the bank; at session start
+  `python3 scripts/idea_bank.py approved` (approved ideas come before the plan order, after the request queue).
+- A bank ref is a lead: read the whole episode in the text before scripting. A new scripture needs its own series folder
+  (series.json, cast, verse source) before its first reel; ask the owner about any MAJOR character's look/voice as usual.
+
 ## Full-length videos (owner, Nov 22 2026)
 - NEW 16:9 full-length videos (~10–12 min), never stitched from old reels; 4–6 reels are DERIVED from each. Plan, method and the
   pilot (Vali's death, Kishkindha): `studio/series/untold-ramayana/LONGFORM.md`. Start it in a fresh session: "long-form pilot: Vali".

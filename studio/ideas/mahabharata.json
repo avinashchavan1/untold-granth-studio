@@ -1,0 +1,307 @@
+{
+ "scripture": "Mahabharata",
+ "source": "BORI Critical Edition (book.chapter.verse); leads to verify in the text",
+ "series": "untold-mahabharata",
+ "ideas": [
+  {
+   "slug": "mbh-andhe-ka-putra",
+   "title": "Draupadi never said 'a blind man's son is blind'",
+   "hook": "Did Draupadi really mock Duryodhana in the Maya palace?",
+   "ref": "Sabha 2.43 (Maya sabha)",
+   "why": "The line everyone blames for the war; read who actually laughed at Duryodhana in the CE.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 1,
+    "fit": 5
+   }
+  },
+  {
+   "slug": "mbh-shakuni-dice-bones",
+   "title": "Shakuni's dice were not made from his father's bones",
+   "hook": "Were Shakuni's dice made from his father's bones?",
+   "ref": "Sabha 2.44-2.58 (the dice game)",
+   "why": "A hugely shared revenge legend (TV serials); the CE game has no such origin. Classic myth-bust.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 3,
+    "proof": 3,
+    "festival": 1,
+    "fit": 5
+   }
+  },
+  {
+   "slug": "mbh-barbarik",
+   "title": "Barbarik is not in the Mahabharata",
+   "hook": "Who was Barbarik, the warrior who watched the whole war?",
+   "ref": "whole CE (absent); Skanda Purana (Kaumarika Khanda) for the popular version",
+   "why": "Khatu Shyam devotion is huge; the story comes from the Skanda Purana. Respectful 'both told with devotion'.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 3,
+    "festival": 2,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-abhimanyu-womb",
+   "title": "Abhimanyu did not learn the chakravyuha in the womb",
+   "hook": "Did Abhimanyu really learn the chakravyuha before birth?",
+   "ref": "Drona 7.34-7.35",
+   "why": "The womb story is everywhere; in the CE Abhimanyu says he knows how to break in, not out.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 1,
+    "fit": 5
+   }
+  },
+  {
+   "slug": "mbh-karna-ear",
+   "title": "Karna was not born from Kunti's ear",
+   "hook": "Was Karna born from Kunti's ear?",
+   "ref": "Adi 1.104; Vana 3.290-3.294",
+   "why": "'Karna' = from his earrings; the ear-birth is later. Big household belief.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 1,
+    "fit": 5
+   }
+  },
+  {
+   "slug": "mbh-draupadi-karna-swayamvara",
+   "title": "Did Draupadi refuse Karna at the swayamvara?",
+   "hook": "Did Draupadi stop Karna with 'I won't marry a charioteer's son'?",
+   "ref": "Adi 1.178-1.179 (check CE vs vulgate 1.187.23)",
+   "why": "One of the most argued scenes. Read whether the refusal line survives in the CE.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 1,
+    "fit": 5
+   }
+  },
+  {
+   "slug": "mbh-draupadi-krishna-sari",
+   "title": "Who saved Draupadi in the dice hall?",
+   "hook": "Did Krishna appear to save Draupadi's sari?",
+   "ref": "Sabha 2.61.40-2.61.41 (+ CE appendix note)",
+   "why": "The most famous rescue in Hindu memory; read exactly what the CE says happened. Handle with care.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 5,
+    "festival": 1,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-ashwatthama-naro-kunjaro",
+   "title": "'Naro va kunjaro va': what Yudhishthira actually said",
+   "hook": "Did Yudhishthira say 'man or elephant'?",
+   "ref": "Drona 7.164",
+   "why": "His only lie; the chariot that touched the ground. The famous phrase vs the CE words.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 5,
+    "festival": 1,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-ashwatthama-alive",
+   "title": "Is Ashwatthama still alive?",
+   "hook": "Krishna's curse: 3,000 years, not forever?",
+   "ref": "Sauptika 10.16",
+   "why": "Viral 'he still wanders' sightings; the CE curse has a number.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 1,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-iravan-kali",
+   "title": "Iravan was not sacrificed to Kali",
+   "hook": "Was Arjuna's son Iravan sacrificed before the war?",
+   "ref": "Bhishma 6.86",
+   "why": "The sacrifice is a Tamil tradition (Koovagam); in the CE Iravan dies fighting on day 8.",
+   "parts": {
+    "surprise": 5,
+    "fame": 3,
+    "emotion": 5,
+    "proof": 3,
+    "festival": 1,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-draupadi-five-husbands",
+   "title": "Why Draupadi had five husbands: Vyasa's answer",
+   "hook": "Why did Draupadi get five husbands?",
+   "ref": "Adi 1.189",
+   "why": "Her past life asked Shiva for a husband five times. Famous question, surprising answer.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 1,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-ekalavya-thumb",
+   "title": "Ekalavya's thumb: what Drona really asked",
+   "hook": "Did Drona ask for Ekalavya's thumb out of jealousy?",
+   "ref": "Adi 1.123",
+   "why": "Emotional injustice story; read the exact words and motive.",
+   "parts": {
+    "surprise": 3,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 1,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-vishwaroop-court",
+   "title": "Arjuna was not the first to see Krishna's cosmic form",
+   "hook": "Who saw Krishna's Vishvarupa before Arjuna?",
+   "ref": "Udyoga 5.129",
+   "why": "Krishna showed it in the Kaurava court during the peace mission. Few know.",
+   "parts": {
+    "surprise": 5,
+    "fame": 4,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 2,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-bhanumati-karna-chess",
+   "title": "Karna, Bhanumati and the broken pearls: not in the Mahabharata",
+   "hook": "Did Karna tear Duryodhana's wife's necklace?",
+   "ref": "whole CE (absent)",
+   "why": "A beloved friendship story; it is a later folk tale.",
+   "parts": {
+    "surprise": 5,
+    "fame": 3,
+    "emotion": 4,
+    "proof": 2,
+    "festival": 1,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-gandhari-blindfold",
+   "title": "Why Gandhari covered her eyes",
+   "hook": "Did Gandhari blindfold herself on her wedding day?",
+   "ref": "Adi 1.103",
+   "why": "Famous devotion; read the CE's one-line reason.",
+   "parts": {
+    "surprise": 3,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 1,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-bhishma-58-nights",
+   "title": "Bhishma waited 58 nights on the bed of arrows",
+   "hook": "How long did Bhishma lie on the arrows?",
+   "ref": "Anushasana 13.153",
+   "why": "Makar Sankranti (Uttarayana) tie-in; the CE gives the count.",
+   "parts": {
+    "surprise": 3,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 4,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-sanjaya-live",
+   "title": "Sanjaya did not narrate the war live",
+   "hook": "Did Sanjaya describe the war as it happened?",
+   "ref": "Bhishma 6.2; 6.13-6.14",
+   "why": "He returns after Bhishma falls (day 10) and tells it from the start. Shocks people.",
+   "parts": {
+    "surprise": 5,
+    "fame": 4,
+    "emotion": 3,
+    "proof": 4,
+    "festival": 1,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-arjuna-forgot-gita",
+   "title": "Arjuna forgot the Gita",
+   "hook": "Did Arjuna forget what Krishna taught him?",
+   "ref": "Ashvamedhika 14.16",
+   "why": "After the war Arjuna asks Krishna to repeat it; Krishna is displeased. Huge surprise.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 2,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-krishna-death",
+   "title": "How Krishna left the world: the hunter Jara",
+   "hook": "Who killed Krishna?",
+   "ref": "Mausala 16.5",
+   "why": "Arrow to the foot, Gandhari's curse fulfilled. Famous ending, few know the verses.",
+   "parts": {
+    "surprise": 3,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 2,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "mbh-yudhishthira-dog",
+   "title": "Yudhishthira's dog was Dharma",
+   "hook": "Why did Yudhishthira refuse heaven without a dog?",
+   "ref": "Mahaprasthanika 17.3",
+   "why": "Loved story; CE detail of the test.",
+   "parts": {
+    "surprise": 3,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 1,
+    "fit": 4
+   }
+  }
+ ]
+}

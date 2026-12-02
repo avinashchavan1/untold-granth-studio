@@ -1,0 +1,247 @@
+{
+ "scripture": "Puranas",
+ "source": "Gita Press texts (Shiva, Bhagavata, Vishnu Purana); no critical edition: cite as 'in the <name> Purana'",
+ "series": "untold-puranas",
+ "ideas": [
+  {
+   "slug": "pur-holika-not-bhagavata",
+   "title": "Holika is not in the Bhagavata Purana",
+   "hook": "Did Holika sit in the fire with Prahlada?",
+   "ref": "Bhagavata 7.5-7.8 (absent); later sources for Holika",
+   "why": "Holi's core story; the Bhagavata's Prahlada survives without Holika. Huge Holi reel.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 5,
+    "fit": 5
+   }
+  },
+  {
+   "slug": "pur-kansa-cousin",
+   "title": "Kansa was Devaki's cousin, not her brother",
+   "hook": "Was Kansa really Devaki's brother?",
+   "ref": "Bhagavata 9.24.21-9.24.23; 10.1",
+   "why": "Household belief; the genealogy says cousin. Janmashtami.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 3,
+    "proof": 4,
+    "festival": 5,
+    "fit": 5
+   }
+  },
+  {
+   "slug": "pur-sudama-name",
+   "title": "Krishna's poor friend is never named 'Sudama' in the Bhagavata",
+   "hook": "Was Krishna's friend called Sudama?",
+   "ref": "Bhagavata 10.80-10.81",
+   "why": "The poha story is beloved; the name comes later. Verify carefully.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 3,
+    "fit": 5
+   }
+  },
+  {
+   "slug": "pur-radha-bhagavata",
+   "title": "Is Radha named in the Bhagavata Purana?",
+   "hook": "Where is Radha in the Bhagavata?",
+   "ref": "Bhagavata 10.30 (the gopi 'anayaradhito'); Brahmavaivarta Purana",
+   "why": "Very high interest; must be devotional and respectful: 'both told with devotion'.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 4,
+    "fit": 3
+   }
+  },
+  {
+   "slug": "pur-ganesha-head",
+   "title": "Whose head did Ganesha get? Two Puranas, two stories",
+   "hook": "Did Shiva behead Ganesha, or did Shani's gaze?",
+   "ref": "Shiva Purana Rudra Samhita, Kumara Khanda 13-18; Brahmavaivarta Ganapati Khanda",
+   "why": "Ganesh Chaturthi; two famous versions side by side.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 5,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "pur-ketaki-brahma-lie",
+   "title": "Brahma's lie and the Ketaki flower",
+   "hook": "Why is the Ketaki flower never offered to Shiva?",
+   "ref": "Shiva Purana Vidyeshvara Samhita 6-8",
+   "why": "Maha Shivratri origin (pillar of fire); very shareable.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 5,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "pur-neelkanth",
+   "title": "Who held Shiva's throat when he drank the poison?",
+   "hook": "Did Parvati stop the poison in Shiva's throat?",
+   "ref": "Bhagavata 8.7; Shiva Purana",
+   "why": "Neelkantha; Shivratri and Sawan.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 5,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "pur-putana-moksha",
+   "title": "Putana reached Krishna's own abode",
+   "hook": "What happened to Putana after Krishna killed her?",
+   "ref": "Bhagavata 10.6.35-10.6.38",
+   "why": "A demoness gets the state of a mother; big surprise.",
+   "parts": {
+    "surprise": 5,
+    "fame": 4,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 3,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "pur-16108-wives",
+   "title": "Krishna's 16,100 wives: who they were",
+   "hook": "Why did Krishna marry 16,100 women?",
+   "ref": "Bhagavata 10.59",
+   "why": "Most-asked question about Krishna; rescued from Narakasura (Diwali/Naraka Chaturdashi).",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 4,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "pur-vamana-bali-sutala",
+   "title": "Bali was not pushed to hell",
+   "hook": "Where did Vamana send King Bali?",
+   "ref": "Bhagavata 8.22-8.23",
+   "why": "Sutala, a realm better than heaven, with Vishnu as gatekeeper. Onam.",
+   "parts": {
+    "surprise": 5,
+    "fame": 4,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 5,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "pur-govardhan-7-days",
+   "title": "Krishna held Govardhan for seven days",
+   "hook": "How long did Krishna lift Govardhan?",
+   "ref": "Bhagavata 10.25",
+   "why": "Govardhan Puja; sharp number, strong image.",
+   "parts": {
+    "surprise": 3,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 5,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "pur-sati-51-pieces",
+   "title": "The 51 pieces of Sati's body: which Purana says it?",
+   "hook": "Where do the Shakti Peethas come from?",
+   "ref": "Shiva Purana Rudra Samhita, Sati Khanda (check); Devi Bhagavata; later lists",
+   "why": "Navratri; the count differs by source. Careful research needed.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 3,
+    "festival": 5,
+    "fit": 3
+   }
+  },
+  {
+   "slug": "pur-markandeya-yama",
+   "title": "Markandeya clung to the linga and Shiva kicked Yama",
+   "hook": "Who saved Markandeya from death?",
+   "ref": "Shiva Purana; Markandeya Purana; Padma Purana (check which)",
+   "why": "Maha Mrityunjaya devotion; strong visual.",
+   "parts": {
+    "surprise": 3,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 3,
+    "festival": 4,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "pur-dhruva-5-years",
+   "title": "Dhruva was five",
+   "hook": "How old was Dhruva when he did tapas?",
+   "ref": "Bhagavata 4.8-4.9",
+   "why": "Child devotion; surprise in the age and the stepmother's words.",
+   "parts": {
+    "surprise": 3,
+    "fame": 4,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 1,
+    "fit": 3
+   }
+  },
+  {
+   "slug": "pur-gajendra",
+   "title": "Gajendra was a king in his past life",
+   "hook": "Who was the elephant Gajendra before?",
+   "ref": "Bhagavata 8.4",
+   "why": "Gajendra Moksha prayer is famous; the past-life twist is not.",
+   "parts": {
+    "surprise": 4,
+    "fame": 4,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 1,
+    "fit": 3
+   }
+  },
+  {
+   "slug": "pur-kama-burnt",
+   "title": "Shiva burnt Kama, then gave him back",
+   "hook": "Did Kamadeva stay ashes forever?",
+   "ref": "Shiva Purana Rudra Samhita, Parvati Khanda 19",
+   "why": "Love story with a twist; Holi links in some regions.",
+   "parts": {
+    "surprise": 4,
+    "fame": 4,
+    "emotion": 4,
+    "proof": 3,
+    "festival": 3,
+    "fit": 3
+   }
+  }
+ ]
+}
