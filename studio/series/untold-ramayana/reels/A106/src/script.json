@@ -1,0 +1,347 @@
+{
+ "reel": "A106",
+ "title": "Rama Said No",
+ "series": "untold-ramayana",
+ "fps": 24,
+ "status": "DRAFT v1 — part 1 of 2 (split from A15, Dec 2 2026); CE 2.23-2.26 read in full",
+ "source": "Valmiki Ramayana, Ayodhya Kanda 2.23-2.26 (Critical Edition; vulgate 2.26-2.29)",
+ "source_card": {
+  "title": [
+   "VALMIKI",
+   "RAMAYANA"
+  ],
+  "sub": "AYODHYA KANDA  ·  CHAPTERS 23–26",
+  "edition": "CRITICAL EDITION"
+ },
+ "claims": [
+  {
+   "claim": "On the coronation day Rama comes home downcast, face lowered with shame; Sita asks what is wrong",
+   "ref": "2.23.5-7",
+   "quote_sa": "प्रविवेशाथ रामस्तु स्ववेश्म सुविभूषितम् । प्रहृष्टजनसंपूर्णं ह्रिया किं चिदवाङ्मुखः ॥",
+   "verified": true
+  },
+  {
+   "claim": "Rama tells Sita: I go to the great forest; you must stay right here",
+   "ref": "2.23.34",
+   "quote_sa": "अहं गमिष्यामि महावनं प्रिये त्वया हि वस्तव्यमिहैव भामिनि ।",
+   "verified": true
+  },
+  {
+   "claim": "Sita became angry out of love itself; a wife alone shares her husband's destiny; she will walk ahead trampling kusha thorns",
+   "ref": "2.24.1; 2.24.3; 2.24.5",
+   "quote_sa": "प्रणयादेव संक्रुद्धा भर्तारमिदमब्रवीत् ॥",
+   "verified": true
+  },
+  {
+   "claim": "Rama still refuses and describes the forest: lions' roars, snakes on the paths, scorpions, thorns",
+   "ref": "2.24.19; 2.25.6-13",
+   "verified": true
+  },
+  {
+   "claim": "Sita: the faults you list are virtues to me; Brahmins in her father's house foretold she would live in a forest; Rama still did not consent",
+   "ref": "2.26.2; 2.26.6; 2.26.20",
+   "verified": true
+  },
+  {
+   "claim": "Sita: if you set out today for the hard forest, I will go ahead of you, trampling the kusha thorns",
+   "ref": "2.24.5",
+   "quote_sa": "यदि त्वं प्रस्थितो दुर्गं वनमद्यैव राघव । अग्रतस्ते गमिष्यामि मृद्नन्ती कुशकण्टकान् ॥",
+   "verified": true
+  },
+  {
+   "claim": "Rama refused three times: stay here (2.23.34), did not wish to take her (2.24.19), did not consent (2.26.20)",
+   "ref": "2.23.34; 2.24.19; 2.26.20",
+   "verified": true
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "voice": "narrator",
+   "hi": "सीता ने वन जाने की ज़िद की, ये सब जानते हैं। पर वाल्मीकि में, श्रीराम ने उन्हें, तीन बार मना किया। क्यों?",
+   "en": "Everyone knows Sita insisted on going to the forest. But in Valmiki, Rama refused her three times. Why?",
+   "units": [
+    "[storytelling] सीता ने वन जाने की ज़िद की, ये सब जानते हैं।",
+    "[dramatically] पर वाल्मीकि में, श्रीराम ने उन्हें, तीन बार मना किया।",
+    "[curious] क्यों?"
+   ],
+   "unit_gap": 0.35,
+   "card": [
+    [
+     "RAMA SAID NO.",
+     "#ffffff"
+    ],
+    [
+     "THREE TIMES.",
+     "#f6c244"
+    ]
+   ],
+   "lead": 0.28,
+   "tail": 0.4,
+   "reveal": true
+  },
+  {
+   "id": 2,
+   "voice": "narrator",
+   "hi": "वाल्मीकि रामायण, अयोध्या कांड, सर्ग चौबीस। यदि त्वं प्रस्थितो दुर्गं वनमद्यैव राघव । अग्रतस्ते गमिष्यामि मृद्नन्ती कुशकण्टकान् ॥ ये है असली कहानी।",
+   "en": "",
+   "units": [
+    "वाल्मीकि रामायण, अयोध्या कांड, सर्ग चौबीस।",
+    "[reverently] [slowly] यदि त्वं प्रस्थितो दुर्गं, वनमद्यैव राघव… अग्रतस्ते गमिष्यामि, मृद्नन्ती कुशकण्टकान्॥",
+    "[serious] ये है असली कहानी।"
+   ],
+   "unit_gap": 0.5,
+   "lead": 0.18,
+   "tail": 0.12,
+   "sloka_unit": 1,
+   "sloka": {
+    "lines": [
+     "यदि त्वं प्रस्थितो दुर्गं वनमद्यैव राघव ।",
+     "अग्रतस्ते गमिष्यामि मृद्नन्ती कुशकण्टकान् ॥"
+    ],
+    "ref": "AYODHYA KANDA 2.24.5",
+    "en": "“Raghava, if you set out today for the hard forest, I will go ahead of you, trampling the kusha thorns.”",
+    "translit": "yadi tvaṃ prasthito durgaṃ vanamadyaiva rāghava, agrataste gamiṣyāmi mṛdnantī kuśakaṇṭakān"
+   },
+   "sloka_takes": {
+    "t1": "[reverently] [slowly]",
+    "t2": "[with deep devotion] [chanting]",
+    "t3": "[solemnly] [expressively]"
+   },
+   "force_take": {
+    "1": 3
+   },
+   "sloka_pick": "take 3 [solemnly] [expressively]: 5.00 st, p95 194 Hz, every word heard ('यदि त्वं', 'मृद्नन्ती'); t1 4.36 st 'यदी तुम'; t2 3.90 st 'यवीत्वम्'"
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "राज्याभिषेक का दिन। पूरा महल सजा है। पर श्रीराम, सिर झुकाए आते हैं, लाज से।",
+   "en": "Coronation day. The whole palace is decorated. But Rama comes in with his head bowed, in shame.",
+   "units": [
+    "[storytelling] राज्याभिषेक का दिन। पूरा महल सजा है।",
+    "[serious] पर श्रीराम, सिर झुकाए आते हैं, लाज से।"
+   ],
+   "unit_gap": 0.35,
+   "cite": "2.23.3-5",
+   "lead": 0.25,
+   "tail": 0.3
+  },
+  {
+   "id": 4,
+   "voice": "sita",
+   "hi": "स्वामी, ये क्या है? आज तो पुष्य नक्षत्र है, फिर आप उदास क्यों?",
+   "en": "\"My lord, what is this? Today is the Pushya star. Why are you so sad?\"",
+   "units": [
+    "स्वामी, ये क्या है?",
+    "आज तो पुष्य नक्षत्र है, फिर आप उदास क्यों?"
+   ],
+   "unit_gap": 0.35,
+   "cite": "2.23.6-8",
+   "lead": 0.25,
+   "tail": 0.3
+  },
+  {
+   "id": 5,
+   "voice": "rama",
+   "hi": "पिताजी, मुझे चौदह वर्ष के लिए वन भेज रहे हैं। मैं महावन जाऊँगा, प्रिये। तुम्हें, यहीं रहना है।",
+   "en": "\"Father is sending me to the forest for fourteen years. I go to the great forest, beloved. You must stay right here.\"",
+   "units": [
+    "पिताजी, मुझे चौदह वर्ष के लिए वन भेज रहे हैं।",
+    "मैं महावन जाऊँगा, प्रिये। तुम्हें, यहीं रहना है।"
+   ],
+   "unit_gap": 0.4,
+   "cite": "2.23.18, 22, 34",
+   "lead": 0.25,
+   "tail": 0.35
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "वाल्मीकि लिखते हैं: सीता को क्रोध आया, पर प्रेम के कारण ही।",
+   "en": "Valmiki writes: Sita grew angry, but out of love itself.",
+   "units": [
+    "[engaged] वाल्मीकि लिखते हैं: सीता को क्रोध आया,",
+    "[warmly] पर प्रेम के कारण ही।"
+   ],
+   "unit_gap": 0.35,
+   "cite": "2.24.1",
+   "lead": 0.25,
+   "tail": 0.3
+  },
+  {
+   "id": 7,
+   "voice": "sita",
+   "hi": "आर्यपुत्र, पति का भाग्य, केवल पत्नी बाँटती है। आप वन जाएँगे, तो मैं आपके आगे चलूँगी, कुश के काँटे कुचलती हुई।",
+   "en": "\"My noble lord, only a wife shares her husband's fate. If you go to the forest, I will walk ahead of you, crushing the kusha thorns.\"",
+   "units": [
+    "आर्यपुत्र, पति का भाग्य, केवल पत्नी बाँटती है।",
+    "आप वन जाएँगे, तो मैं आपके आगे चलूँगी, कुश के काँटे कुचलती हुई।"
+   ],
+   "unit_gap": 0.4,
+   "cite": "2.24.3; 2.24.5",
+   "lead": 0.25,
+   "tail": 0.35
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "पर श्रीराम नहीं माने। उन्होंने वन का डर दिखाया: शेरों की दहाड़, रास्तों पर साँप, बिच्छू, काँटे। क्या सीता डर गईं?",
+   "en": "But Rama did not agree. He described the forest's terrors: roaring lions, snakes on the paths, scorpions, thorns. Was Sita afraid?",
+   "units": [
+    "[serious] पर श्रीराम नहीं माने।",
+    "[intense] उन्होंने वन का डर दिखाया: शेरों की दहाड़, रास्तों पर साँप, बिच्छू, काँटे।",
+    "[curious] क्या सीता डर गईं?"
+   ],
+   "unit_gap": 0.35,
+   "cite": "2.24.19; 2.25.6-13",
+   "lead": 0.25,
+   "tail": 0.35
+  },
+  {
+   "id": 9,
+   "voice": "sita",
+   "hi": "जिन्हें आप दोष कहते हैं, वो मेरे लिए गुण हैं। ब्राह्मणों ने, बचपन में ही कहा था: मुझे वन में रहना होगा।",
+   "en": "\"What you call faults are virtues to me. Brahmins said it when I was a child: I would live in a forest.\"",
+   "units": [
+    "जिन्हें आप दोष कहते हैं, वो मेरे लिए गुण हैं।",
+    "ब्राह्मणों ने, बचपन में ही कहा था: मुझे वन में रहना होगा।"
+   ],
+   "unit_gap": 0.4,
+   "cite": "2.26.2; 2.26.6",
+   "lead": 0.25,
+   "tail": 0.35
+  },
+  {
+   "id": 10,
+   "voice": "narrator",
+   "hi": "फिर भी, श्रीराम ने हाँ नहीं कहा। तीसरी बार। तब सीता ने, ऐसे शब्द कहे, जो आज भी चौंकाते हैं। क्या? अगले भाग में।",
+   "en": "",
+   "units": [
+    "[serious] फिर भी, श्रीराम ने हाँ नहीं कहा। तीसरी बार।",
+    "[engaged] तब सीता ने, ऐसे शब्द कहे, जो आज भी चौंकाते हैं।",
+    "[curious] क्या? अगले भाग में।"
+   ],
+   "unit_gap": 0.4,
+   "cite": "2.26.20",
+   "card": [
+    [
+     "PART 2:",
+     "#ffffff"
+    ],
+    [
+     "HER SHARPEST WORDS.",
+     "#f6c244"
+    ]
+   ],
+   "lead": 0.25,
+   "tail": 0.35
+  },
+  {
+   "id": 11,
+   "voice": "narrator",
+   "hi": "रामायण की ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] रामायण की ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "lead": 0.43,
+   "tail": 0.68,
+   "min": 3.7,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "40s",
+  "hook": "Rama said no. Three times.",
+  "stamp": "Valmiki 2.24–2.26",
+  "line": "\"I will walk ahead of you.\"",
+  "badge": "Valmiki Ramayana · Ayodhya 2.24.5",
+  "art_shift": 0
+ },
+ "score": {
+  "engine": "library",
+  "style": "epic_pulse",
+  "cues": [
+   {
+    "shot": 1,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 2,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 3,
+    "style": "royal_court"
+   },
+   {
+    "shot": 5,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 6,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 8,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 9,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 10,
+    "style": "epic_pulse"
+   }
+  ],
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6,
+  "take": "0-10 s epic_pulse/epic_pulse_01 · 10-26 s devotional_glow/devotional_glow_02 · 26-40 s royal_court/a18_main · 40-48 s tender_sorrow/tender_sorrow_01 · 48-64 s heroic_strings/a104_main · 64-75 s night_mystery/night_mystery_02 · 75-84 s devotional_glow/devotional_glow_02 · 84-101 s epic_pulse/epic_pulse_01",
+  "previous": {
+   "engine": "library",
+   "style": "royal_court",
+   "file": "audio/score.mp3",
+   "gain": 2.3,
+   "duck": 0.6
+  }
+ },
+ "avoid": [
+  "mocking Sita or Rama: Valmiki says she spoke from love AND pride (2.27.2), and praises Rama in the next verse (2.27.4)",
+  "2.27.8 (the 'actor' line) and 2.26.19 / 2.27.18 (poison, ending her life): not used",
+  "calling the Manas version wrong: both told with devotion",
+  "characters calling Rama by bare name (Sita: आर्यपुत्र / स्वामी); only the narrator reading the Sanskrit says 'राम'"
+ ],
+ "verify_note": "CE 2.23-2.27 read in full on enjoylearningsanskrit.com (book-2). Line: 2.27.3; praise: 2.27.4; heaven/hell: 2.27.17; Rama's reply: 2.27.26, 30. Manas Ayodhya doha 64 read verbatim on ramcharit.in. Research: series/untold-ramayana/research/A15_sita_forest.md",
+ "hook_options": [
+  {
+   "hi": "सीता ने वन जाने की ज़िद की, ये सब जानते हैं। पर वाल्मीकि में, श्रीराम ने उन्हें, तीन बार मना किया। क्यों?",
+   "en": "Everyone knows Sita insisted on going to the forest. But in Valmiki, Rama refused her three times. Why?",
+   "card": [
+    [
+     "RAMA SAID NO.",
+     "#ffffff"
+    ],
+    [
+     "THREE TIMES.",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "caption": "On his coronation day Rama came home head bowed and told Sita: I go to the forest for fourteen years; you stay here (Valmiki Ramayana, Critical Edition, Ayodhya 2.23.34). Sita, \"angry out of love itself\" (2.24.1), said: only a wife shares her husband's fate; I will walk ahead of you, trampling the kusha thorns (2.24.3, 5). Rama described lions, snakes, scorpions and thorns (2.25). She answered: the faults you list are virtues to me (2.26.2). And still he said no (2.26.20). What she said next is in part 2.",
+ "youtube_title": "Rama Said No to Sita. Three Times. | Valmiki Ramayana #Shorts",
+ "comment_prompt": "Did you know Rama refused Sita three times? What do you think she said next? 👇 Jai Siya Ram!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Sita",
+  "#Rama",
+  "#Ramayana",
+  "#Valmiki",
+  "#Vanvas",
+  "#Ayodhya",
+  "#JaiSiyaRam"
+ ]
+}
