@@ -1,0 +1,127 @@
+{
+ "scripture": "Bhagavad Gita",
+ "source": "CE Bhishma Parvan 23-40 (cited as Gita chapter.verse); leads to verify",
+ "series": "untold-mahabharata",
+ "ideas": [
+  {
+   "slug": "gita-247-results",
+   "title": "'Don't expect results'? What Gita 2.47 really says",
+   "hook": "Does the Gita say 'don't expect results'?",
+   "ref": "Gita 2.47",
+   "why": "The most quoted verse, often mis-explained. Word-by-word on screen.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 3,
+    "proof": 5,
+    "festival": 2,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "gita-yada-yada",
+   "title": "'Yada yada hi dharmasya': the full promise",
+   "hook": "What exactly does Krishna promise in 4.7-8?",
+   "ref": "Gita 4.7-4.8",
+   "why": "Everyone knows the first line; few know the second half. Janmashtami tie.",
+   "parts": {
+    "surprise": 3,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 4,
+    "fit": 3
+   }
+  },
+  {
+   "slug": "gita-hanuman-flag",
+   "title": "Did Hanuman hear the Gita from Arjuna's flag?",
+   "hook": "Was Hanuman on Arjuna's chariot listening?",
+   "ref": "Gita 1.20 (kapidhvaja); Vana 3.150",
+   "why": "The banner is in the text; 'he heard the Gita' is later. Crossover with our Hanuman audience.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 2,
+    "fit": 5
+   }
+  },
+  {
+   "slug": "gita-first-word-dharma",
+   "title": "The Gita's first word is 'dharma'",
+   "hook": "What is the first word of the Bhagavad Gita?",
+   "ref": "Gita 1.1",
+   "why": "Short, shareable trivia with a verse; good hook.",
+   "parts": {
+    "surprise": 3,
+    "fame": 4,
+    "emotion": 2,
+    "proof": 5,
+    "festival": 2,
+    "fit": 3
+   }
+  },
+  {
+   "slug": "gita-arjuna-not-coward",
+   "title": "Arjuna did not drop his bow out of fear",
+   "hook": "Was Arjuna afraid of the war?",
+   "ref": "Gita 1.28-1.47",
+   "why": "He argues from pity and dharma, with reasons. Surprising for most viewers.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 5,
+    "festival": 1,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "gita-vishwaroop-sanjaya",
+   "title": "Sanjaya also saw the Vishvarupa",
+   "hook": "Was Arjuna the only one who saw the cosmic form?",
+   "ref": "Gita 18.77; 11.47",
+   "why": "Krishna says no one but you; Sanjaya says he remembers it too.",
+   "parts": {
+    "surprise": 4,
+    "fame": 4,
+    "emotion": 3,
+    "proof": 5,
+    "festival": 2,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "gita-atma-clothes",
+   "title": "Old clothes, new body: Gita 2.22",
+   "hook": "What does Krishna say happens at death?",
+   "ref": "Gita 2.20-2.22",
+   "why": "Comfort content; strong emotion, lower surprise.",
+   "parts": {
+    "surprise": 2,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 5,
+    "festival": 1,
+    "fit": 3
+   }
+  },
+  {
+   "slug": "gita-700-verses",
+   "title": "Krishna 574, Arjuna 84: who said how much",
+   "hook": "How many verses did Krishna actually speak?",
+   "ref": "Gita 1.1-18.78 (count by speaker)",
+   "why": "Data reel; quick surprise.",
+   "parts": {
+    "surprise": 4,
+    "fame": 4,
+    "emotion": 2,
+    "proof": 3,
+    "festival": 2,
+    "fit": 3
+   }
+  }
+ ]
+}

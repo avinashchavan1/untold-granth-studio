@@ -1,0 +1,488 @@
+{
+ "reel": "A15",
+ "title": "Sita's Words to Rama",
+ "series": "untold-ramayana",
+ "fps": 24,
+ "status": "DRAFT v2 — part 2 of 2 (follows A106); CE 2.27 read in full; Manas doha 64 read on ramcharit.in",
+ "source": "Valmiki Ramayana, Ayodhya Kanda 2.27 (Critical Edition; vulgate 2.30); part 1 = A106 (2.23-2.26)",
+ "source_card": {
+  "title": [
+   "VALMIKI",
+   "RAMAYANA"
+  ],
+  "sub": "AYODHYA KANDA  ·  CHAPTER 27",
+  "edition": "CRITICAL EDITION"
+ },
+ "claims": [
+  {
+   "claim": "On the coronation day Rama comes home downcast, face lowered with shame; Sita asks what is wrong",
+   "ref": "2.23.5-7",
+   "quote_sa": "प्रविवेशाथ रामस्तु स्ववेश्म सुविभूषितम् । प्रहृष्टजनसंपूर्णं ह्रिया किं चिदवाङ्मुखः ॥",
+   "verified": true
+  },
+  {
+   "claim": "Rama tells Sita: I go to the great forest; you must stay right here",
+   "ref": "2.23.34",
+   "quote_sa": "अहं गमिष्यामि महावनं प्रिये त्वया हि वस्तव्यमिहैव भामिनि ।",
+   "verified": true
+  },
+  {
+   "claim": "Sita became angry out of love itself; a wife alone shares her husband's destiny; she will walk ahead trampling kusha thorns",
+   "ref": "2.24.1; 2.24.3; 2.24.5",
+   "quote_sa": "प्रणयादेव संक्रुद्धा भर्तारमिदमब्रवीत् ॥",
+   "verified": true
+  },
+  {
+   "claim": "Rama still refuses and describes the forest: lions' roars, snakes on the paths, scorpions, thorns",
+   "ref": "2.24.19; 2.25.6-13",
+   "verified": true
+  },
+  {
+   "claim": "Sita: the faults you list are virtues to me; Brahmins in her father's house foretold she would live in a forest; Rama still did not consent",
+   "ref": "2.26.2; 2.26.6; 2.26.20",
+   "verified": true
+  },
+  {
+   "claim": "Valmiki: from love and pride she reproached Raghava",
+   "ref": "2.27.2",
+   "quote_sa": "प्रणयाच्चाभिमानाच्च परिचिक्षेप राघवम् ॥",
+   "verified": true
+  },
+  {
+   "claim": "Sita: what would my father, lord of Mithila, have thought, getting you as son-in-law: a woman in a man's form?",
+   "ref": "2.27.3",
+   "quote_sa": "किं त्वामन्यत वैदेहः पिता मे मिथिलाधिपः । राम जामातरं प्राप्य स्त्रियं पुरुषविग्रहम् ॥",
+   "verified": true
+  },
+  {
+   "claim": "Next verse: people will say that falsely, in ignorance; there is no radiance greater than in Rama, who shines like the sun",
+   "ref": "2.27.4",
+   "quote_sa": "अनृतं बललोको ऽयमज्ञानाद् यद्धि वक्ष्यति । तेजो नास्ति परं रामे तपतीव दिवाकरे ॥",
+   "verified": true
+  },
+  {
+   "claim": "With you is heaven; without you, hell",
+   "ref": "2.27.17",
+   "quote_sa": "यस्त्वया सह स स्वर्गो निरयो यस्त्वया विना ।",
+   "verified": true
+  },
+  {
+   "claim": "She wept loudly, clinging to her husband; Rama embraced her",
+   "ref": "2.27.21; 2.27.24",
+   "verified": true
+  },
+  {
+   "claim": "Rama: without knowing your full intention I did not wish to (take you to) live in the forest, though I am able to protect you; follow me, be my companion in dharma",
+   "ref": "2.27.26; 2.27.30",
+   "quote_sa": "तव सर्वमभिप्रायमविज्ञाय शुभानने । वासं न रोचये ऽरण्ये शक्तिमानपि रक्षणे ॥",
+   "verified": true
+  },
+  {
+   "claim": "Delighted, she gave away her wealth and jewels",
+   "ref": "2.27.31-33",
+   "verified": true
+  },
+  {
+   "claim": "Ramcharitmanas: Sita pleads; doha 64 'without you, heaven is like hell'",
+   "ref": "Ramcharitmanas, Ayodhya Kand, doha 64",
+   "quote_sa": "प्राननाथ करुनायतन सुंदर सुखद सुजान। तुम्ह बिनु रघुकुल कुमुद बिधु सुरपुर नरक समान।।",
+   "verified": true,
+   "sources": [
+    "ramcharit.in/ayodhya-kand"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "voice": "narrator",
+   "hi": "हम सीता को, चुपचाप विनती करते देखते हैं। पर वाल्मीकि की सीता ने, श्रीराम को फटकारा था। किस बात पर?",
+   "en": "We picture Sita pleading quietly. But Valmiki's Sita scolded Rama. Over what?",
+   "units": [
+    "[storytelling] हम सीता को, चुपचाप विनती करते देखते हैं।",
+    "[dramatically] पर वाल्मीकि की सीता ने, श्रीराम को फटकारा था।",
+    "[curious] किस बात पर?"
+   ],
+   "unit_gap": 0.35,
+   "card": [
+    [
+     "DID SITA",
+     "#ffffff"
+    ],
+    [
+     "SCOLD RAMA?",
+     "#f6c244"
+    ]
+   ],
+   "lead": 0.28,
+   "tail": 0.4,
+   "reveal": true
+  },
+  {
+   "id": 2,
+   "voice": "narrator",
+   "hi": "वाल्मीकि रामायण, अयोध्या कांड, सर्ग सत्ताईस। किं त्वामन्यत वैदेहः पिता मे मिथिलाधिपः । राम जामातरं प्राप्य स्त्रियं पुरुषविग्रहम् ॥ ये है असली कहानी।",
+   "en": "",
+   "units": [
+    "वाल्मीकि रामायण, अयोध्या कांड, सर्ग सत्ताईस।",
+    "[reverently] [slowly] किं त्वामन्यत वैदेहः, पिता मे मिथिलाधिपः… राम जामातरं प्राप्य, स्त्रियं पुरुषविग्रहम्॥",
+    "[serious] ये है असली कहानी।"
+   ],
+   "unit_gap": 0.5,
+   "lead": 0.18,
+   "tail": 0.12,
+   "sloka_unit": 1,
+   "sloka": {
+    "lines": [
+     "किं त्वामन्यत वैदेहः पिता मे मिथिलाधिपः ।",
+     "राम जामातरं प्राप्य स्त्रियं पुरुषविग्रहम् ॥"
+    ],
+    "ref": "AYODHYA KANDA 2.27.3",
+    "en": "“Rama, what would my father, Videha's king, lord of Mithila, have thought, getting you as his son-in-law: a woman in a man's form?”",
+    "translit": "kiṃ tvāmanyata vaidehaḥ pitā me mithilādhipaḥ, rāma jāmātaraṃ prāpya striyaṃ puruṣavigraham"
+   },
+   "sloka_takes": {
+    "t1": "[reverently] [slowly]",
+    "t2": "[with deep devotion] [chanting]",
+    "t3": "[solemnly] [expressively]"
+   },
+   "force_take": {
+    "1": 2
+   },
+   "sloka_pick": "take 2 [with deep devotion] [chanting]: 4.53 st, p95 159 Hz, every word heard ('विग्रहं'); t1 3.84 st, 'मिथिला' heard as 'मिखला'; t3 4.71 st but the last word heard as 'विग्राम्'"
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पिछले भाग में: श्रीराम ने सीता से कहा, तुम यहीं रहो। सीता ने, वन के हर डर का जवाब दिया।",
+   "en": "Last time: Rama told Sita to stay behind. Sita answered every fear of the forest.",
+   "units": [
+    "[engaged] पिछले भाग में:",
+    "श्रीराम ने सीता से कहा, तुम यहीं रहो।",
+    "सीता ने, वन के हर डर का जवाब दिया।"
+   ],
+   "unit_gap": 0.35,
+   "cite": "2.23.34; 2.24-2.26",
+   "lead": 0.25,
+   "tail": 0.3
+  },
+  {
+   "id": 4,
+   "voice": "narrator",
+   "hi": "फिर भी, श्रीराम ने हाँ नहीं कहा। और तब, प्रेम और अभिमान से भरी सीता ने, श्रीराम को फटकारा।",
+   "en": "Still Rama did not say yes. And then, full of love and pride, Sita rebuked him.",
+   "units": [
+    "[serious] फिर भी, श्रीराम ने हाँ नहीं कहा।",
+    "[pause] [dramatically] और तब, प्रेम और अभिमान से भरी सीता ने, श्रीराम को फटकारा।"
+   ],
+   "unit_gap": 0.45,
+   "cite": "2.26.20; 2.27.2",
+   "card": [
+    [
+     "FROM LOVE",
+     "#ffffff"
+    ],
+    [
+     "AND PRIDE",
+     "#f6c244"
+    ]
+   ],
+   "lead": 0.25,
+   "tail": 0.35,
+   "reveal": true
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "वाल्मीकि के शब्द: किं त्वामन्यत वैदेहः, राम जामातरं प्राप्य, स्त्रियं पुरुषविग्रहम्। यानी: राम, मिथिला के राजा, मेरे पिता ने, तुम्हें दामाद बनाकर, क्या सोचा होगा? पुरुष के रूप में, एक स्त्री?",
+   "en": "",
+   "units": [
+    "[serious] वाल्मीकि के शब्द:",
+    "[intense] किं त्वामन्यत वैदेहः… राम जामातरं प्राप्य, स्त्रियं पुरुषविग्रहम्।",
+    "[engaged] यानी: राम, मिथिला के राजा, मेरे पिता ने, तुम्हें दामाद बनाकर, क्या सोचा होगा?",
+    "[dramatically] पुरुष के रूप में, एक स्त्री?"
+   ],
+   "unit_gap": 0.4,
+   "cite": "2.27.3",
+   "lead": 0.25,
+   "tail": 0.45,
+   "reveal": true,
+   "quote": {
+    "source": "VALMIKI RAMAYANA",
+    "ref": "AYODHYA KANDA 2.27.3",
+    "lines": [
+     "किं त्वामन्यत वैदेहः पिता मे मिथिलाधिपः ।",
+     "राम जामातरं प्राप्य स्त्रियं पुरुषविग्रहम् ॥"
+    ],
+    "translit": "kiṃ tvāmanyata vaidehaḥ pitā me mithilādhipaḥ, rāma jāmātaraṃ prāpya striyaṃ puruṣavigraham",
+    "en": "“Rama, what would my father, lord of Mithila, have thought, getting you as son-in-law: a woman in a man's form?”"
+   }
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "पर अगली ही साँस में, सीता कहती हैं: लोग ऐसा, अज्ञान से कहेंगे, झूठ। सूर्य जैसे तपते श्रीराम से बड़ा तेज, किसी में नहीं।",
+   "en": "But in the very next breath Sita says: people will say that out of ignorance, falsely. No one has more radiance than Rama, who blazes like the sun.",
+   "units": [
+    "[engaged] पर अगली ही साँस में, सीता कहती हैं:",
+    "[confident] लोग ऐसा, अज्ञान से कहेंगे, झूठ।",
+    "[warmly] सूर्य जैसे तपते श्रीराम से बड़ा तेज, किसी में नहीं।"
+   ],
+   "unit_gap": 0.35,
+   "cite": "2.27.4",
+   "card": [
+    [
+     "A TAUNT,",
+     "#ffffff"
+    ],
+    [
+     "THEN PRAISE",
+     "#f6c244"
+    ]
+   ],
+   "lead": 0.25,
+   "tail": 0.35
+  },
+  {
+   "id": 7,
+   "voice": "sita",
+   "hi": "जहाँ आप हैं, वही स्वर्ग है। आपके बिना, नरक।",
+   "en": "\"Wherever you are is heaven. Without you, hell.\"",
+   "units": [
+    "जहाँ आप हैं, वही स्वर्ग है।",
+    "आपके बिना, नरक।"
+   ],
+   "unit_gap": 0.45,
+   "cite": "2.27.17",
+   "lead": 0.25,
+   "tail": 0.4
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "और सीता, पति से लिपटकर, फूट-फूटकर रो पड़ीं। अब श्रीराम क्या कहेंगे?",
+   "en": "And Sita, clinging to her husband, broke down in tears. What would Rama say now?",
+   "units": [
+    "[serious] और सीता, पति से लिपटकर, फूट-फूटकर रो पड़ीं।",
+    "[curious] अब श्रीराम क्या कहेंगे?"
+   ],
+   "unit_gap": 0.4,
+   "cite": "2.27.21-24",
+   "lead": 0.25,
+   "tail": 0.35
+  },
+  {
+   "id": 9,
+   "voice": "rama",
+   "hi": "देवी, तुम्हारा पूरा मन जाने बिना, मैं तुम्हें वन नहीं ले जाना चाहता था, जबकि तुम्हारी रक्षा, मैं कर सकता हूँ। मेरे पीछे चलो। धर्म में, मेरी सहचरी बनो।",
+   "en": "\"My queen, without knowing your whole heart, I did not wish to take you to the forest, though I can protect you. Follow me. Be my companion in dharma.\"",
+   "units": [
+    "देवी, तुम्हारा पूरा मन जाने बिना, मैं तुम्हें वन नहीं ले जाना चाहता था, जबकि तुम्हारी रक्षा, मैं कर सकता हूँ।",
+    "मेरे पीछे चलो। धर्म में, मेरी सहचरी बनो।"
+   ],
+   "unit_gap": 0.45,
+   "cite": "2.27.26; 2.27.30",
+   "lead": 0.25,
+   "tail": 0.4,
+   "reveal": true
+  },
+  {
+   "id": 10,
+   "voice": "narrator",
+   "hi": "तुलसीदास के रामचरितमानस में, सीता विनती करती हैं: प्राननाथ करुनायतन सुंदर सुखद सुजान। तुम्ह बिनु रघुकुल कुमुद बिधु सुरपुर नरक समान। यानी: आपके बिना, स्वर्ग भी नरक जैसा।",
+   "en": "",
+   "units": [
+    "[warmly] तुलसीदास के रामचरितमानस में, सीता विनती करती हैं:",
+    "[serious] प्राननाथ करुनायतन, सुंदर सुखद सुजान। तुम्ह बिनु रघुकुल कुमुद बिधु, सुरपुर नरक समान।",
+    "[engaged] यानी: आपके बिना, स्वर्ग भी नरक जैसा।"
+   ],
+   "unit_gap": 0.4,
+   "cite": "Ramcharitmanas, Ayodhya Kand, doha 64",
+   "lead": 0.25,
+   "tail": 0.4,
+   "quote": {
+    "source": "RAMCHARITMANAS",
+    "ref": "AYODHYA KAND · DOHA 64 · TULSIDAS",
+    "lines": [
+     "प्राननाथ करुनायतन सुंदर सुखद सुजान।",
+     "तुम्ह बिनु रघुकुल कुमुद बिधु सुरपुर नरक समान॥"
+    ],
+    "translit": "prānanātha karunāyatana sundara sukhada sujāna, tumha binu raghukula kumuda bidhu surapura naraka samāna",
+    "en": "“Lord of my life, home of compassion, beautiful, kind and wise, moon of the Raghu lotus: without you, the city of the gods is like hell.”"
+   }
+  },
+  {
+   "id": 11,
+   "voice": "narrator",
+   "hi": "पर वाल्मीकि की सीता, तर्क से, और तीखे शब्दों से, अपनी बात मनवाती हैं। दोनों, भक्ति से सुनाई जाती हैं।",
+   "en": "",
+   "units": [
+    "[confident] पर वाल्मीकि की सीता, तर्क से, और तीखे शब्दों से, अपनी बात मनवाती हैं।",
+    "[warmly] दोनों, भक्ति से सुनाई जाती हैं।"
+   ],
+   "unit_gap": 0.35,
+   "cite": "2.27.17; Manas doha 64",
+   "card": [
+    [
+     "SHE WON",
+     "#ffffff"
+    ],
+    [
+     "THE ARGUMENT.",
+     "#f6c244"
+    ]
+   ],
+   "lead": 0.25,
+   "tail": 0.4
+  },
+  {
+   "id": 12,
+   "voice": "narrator",
+   "hi": "रामायण की ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] रामायण की ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "lead": 0.43,
+   "tail": 0.68,
+   "min": 3.7,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "84s",
+  "hook": "Did Sita scold Rama?",
+  "stamp": "Valmiki 2.27.3",
+  "line": "\"A woman in a man's form?\"",
+  "badge": "Valmiki Ramayana · Ayodhya 2.27.3",
+  "art_shift": 240
+ },
+ "score": {
+  "engine": "library",
+  "style": "heroic_strings",
+  "cues": [
+   {
+    "shot": 1,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 2,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 3,
+    "style": "royal_court"
+   },
+   {
+    "shot": 4,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 5,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 6,
+    "style": "royal_court"
+   },
+   {
+    "shot": 7,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 9,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 10,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 11,
+    "style": "heroic_strings"
+   }
+  ],
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6,
+  "take": "0-10 s epic_pulse/epic_pulse_01 · 10-27 s devotional_glow/devotional_glow_02 · 27-35 s royal_court/a18_alt · 35-44 s epic_pulse/epic_pulse_01 · 44-63 s night_mystery/night_mystery_02 · 63-75 s royal_court/a18_alt · 75-88 s tender_sorrow/tender_sorrow_01 · 88-100 s heroic_strings/a23_main · 100-117 s devotional_glow/devotional_glow_02 · 117-132 s heroic_strings/a23_main",
+  "previous": {
+   "engine": "library",
+   "style": "tender_sorrow",
+   "file": "audio/score.mp3",
+   "gain": 2.3,
+   "duck": 0.6
+  }
+ },
+ "hook_options": [
+  {
+   "hi": "हम सीता को, चुपचाप विनती करते देखते हैं। पर वाल्मीकि की सीता ने, श्रीराम को फटकारा था। किस बात पर?",
+   "en": "We picture Sita pleading quietly. But Valmiki's Sita scolded Rama. Over what?",
+   "card": [
+    [
+     "SITA",
+     "#ffffff"
+    ],
+    [
+     "SCOLDED RAMA?",
+     "#f6c244"
+    ]
+   ],
+   "score": 76,
+   "why": "strong · weakest: stakes (1 tension marker(s): but)"
+  },
+  {
+   "hi": "सीता ने, श्रीराम से कहा था: मेरे पिता ने, क्या सोचा होगा? उन्हें दामाद मिला, पुरुष के रूप में, एक स्त्री? ये शब्द, वाल्मीकि के हैं। पर सीता ने, ऐसा कहा क्यों?",
+   "en": "Sita told Rama: what would my father have thought? He got a son-in-law who was a woman in a man's form? These are Valmiki's words. But why did Sita say it?",
+   "card": [
+    [
+     "WHY DID SITA",
+     "#ffffff"
+    ],
+    [
+     "SAY THIS TO RAMA?",
+     "#f6c244"
+    ]
+   ],
+   "score": 34,
+   "why": "weak · weakest: length (31 words, 155 chars, ~11.3s spoken (want 5-12 words))"
+  },
+  {
+   "hi": "श्रीराम ने सीता से कहा: तुम यहीं रहोगी। सीता का उत्तर, आज भी चौंकाता है।",
+   "en": "Rama told Sita: you will stay here. Her answer still surprises us.",
+   "card": [
+    [
+     "SITA'S ANSWER",
+     "#ffffff"
+    ],
+    [
+     "TO RAMA",
+     "#f6c244"
+    ]
+   ],
+   "score": 64,
+   "why": "ok · weakest: frontload (payload at word 10, too late)"
+  }
+ ],
+ "avoid": [
+  "mocking Sita or Rama: Valmiki says she spoke from love AND pride (2.27.2), and praises Rama in the next verse (2.27.4)",
+  "2.27.8 (the 'actor' line) and 2.26.19 / 2.27.18 (poison, ending her life): not used",
+  "calling the Manas version wrong: both told with devotion",
+  "characters calling Rama by bare name (Sita: आर्यपुत्र / स्वामी); only the narrator reading the Sanskrit says 'राम'"
+ ],
+ "verify_note": "CE 2.23-2.27 read in full on enjoylearningsanskrit.com (book-2). Line: 2.27.3; praise: 2.27.4; heaven/hell: 2.27.17; Rama's reply: 2.27.26, 30. Manas Ayodhya doha 64 read verbatim on ramcharit.in. Research: series/untold-ramayana/research/A15_sita_forest.md",
+ "caption": "Rama came home on his coronation day and told Sita: I go to the forest for fourteen years; you stay here. In Valmiki's Ramayana (Critical Edition, Ayodhya 2.23–2.27) Sita refuses, answers every danger he lists, and then, \"from love and pride\" (2.27.2), says: \"What would my father, lord of Mithila, have thought, getting you as son-in-law: a woman in a man's form?\" (2.27.3). In the very next verse she says no one has more radiance than Rama. \"With you is heaven, without you hell\" (2.27.17). Rama answers: \"Without knowing your whole heart I did not wish to take you; follow me, be my companion in dharma\" (2.27.26, 30). In Tulsidas's Ramcharitmanas (Ayodhya, doha 64) Sita pleads gently: without you, heaven itself is like hell. Both are told with devotion.",
+ "youtube_title": "Sita's Sharpest Words to Rama | Valmiki Ramayana #Shorts",
+ "comment_prompt": "Did you know Valmiki's Sita argued like this? Which Sita do you picture: Valmiki's or Tulsidas's? 👇 Jai Siya Ram!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Sita",
+  "#Rama",
+  "#Ramayana",
+  "#Valmiki",
+  "#Ramcharitmanas",
+  "#Vanvas",
+  "#JaiSiyaRam"
+ ],
+ "follows": "A106"
+}
