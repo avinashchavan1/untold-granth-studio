@@ -1,6 +1,7 @@
 // ===== Untold Mahabharata: this series' cast (on top of engine/art/rigs.js) =====
 // Major characters' looks are chosen by the owner (series.json → character_looks); options stay here until picked.
 Object.assign(CH, {
+  // owner's picks (Dec 2 2026, M01): devi = devi_a with 8 arms, kansa = kansa_a, devaki/vasudeva = _a (see series.json → character_looks)
   // Kansa (Harivamsha: Ugrasena's son, king of Mathura; a man, not a demon). Options:
   kansa_a: { kind: 'man', god: true, sage: true, skin: '#c8946c', skinSh: '#8a5e52', cloth: '#5a1420', clothSh: '#360a12', sash: '#1a1a22', hair: '#0e0c14' },   // A: crowned king, black beard, dark crimson + black
   kansa_b: { kind: 'man', god: true, skin: '#a8724e', skinSh: '#6a4436', cloth: '#2a1a3a', clothSh: '#160c22', sash: '#c8a040', hair: '#0e0c14' },              // B: clean-shaven, darker, deep purple + gold
@@ -15,6 +16,7 @@ Object.assign(CH, {
   devi_b: { kind: 'woman', skin: '#5a3a3a', skinSh: '#36222a', cloth: '#1a2a7a', clothSh: '#0e1650', border: '#e0a82a', blouse: '#e0a82a', hair: '#07060e' },   // B: deep dusky skin, blue sari, yellow border
   devi_c: { kind: 'woman', skin: '#3a3a6a', skinSh: '#22224a', cloth: '#b4201c', clothSh: '#6e1420', border: '#e0a82a', blouse: '#e0a82a', hair: '#07060e' },   // C: dark skin, red sari (a common Durga colour; less close to the text)
 });
+Object.assign(CH, { devi: CH.devi_a, kansa: CH.kansa_a, devaki: CH.devaki_a, vasudeva: CH.vasudeva_a });
 
 // The goddess: a woman figure with 2 (or 6, Bhagavata's eight arms) extra arms behind her, a gold crown, loose hair glow, and what she holds.
 // opts: { arms: 4|8, t, laugh (0..1), glowA }

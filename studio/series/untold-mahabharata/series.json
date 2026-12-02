@@ -41,7 +41,11 @@
  "major_characters": {
   "rule": "User picks the voice (audition with options) ONLY for major, recurring characters. Minor / one-episode characters: Claude auditions 3-5 openly-licensed candidates, picks the best by fit + pronunciation, locks it, and notes it in cast.json.",
   "locked": [
-   "narrator"
+   "narrator",
+   "devi",
+   "kansa",
+   "devaki",
+   "vasudeva"
   ],
   "ask_user_when_first_needed": [
    "krishna",
@@ -111,7 +115,36 @@
   "protected_names": [],
   "forms": {}
  },
- "character_looks": {},
+ "character_looks": {
+  "devi": {
+   "approved_by": "user",
+   "reel": "M01",
+   "date": "2026-12-02",
+   "rig": "drawDevi(c, 'devi', x, y, s, face, light, { arms: 8 }) in art/chars.js",
+   "look": "Yoganidra / Vindhyavasini: dark blue-black skin, yellow sari with a blue border, gold crown, EIGHT arms (owner's pick, Bhagavata 10.4.9) holding trident, sword, lotus, vessel, discus, conch"
+  },
+  "kansa": {
+   "approved_by": "user",
+   "reel": "M01",
+   "date": "2026-12-02",
+   "rig": "CH.kansa",
+   "look": "a human king (Ugrasena's son): gold crown, black beard, dark crimson + black; never the horned demon look"
+  },
+  "devaki": {
+   "approved_by": "user",
+   "reel": "M01",
+   "date": "2026-12-02",
+   "rig": "CH.devaki",
+   "look": "plain ivory sari with a red border, no jewellery (a prisoner in Kansa's house)"
+  },
+  "vasudeva": {
+   "approved_by": "user",
+   "reel": "M01",
+   "date": "2026-12-02",
+   "rig": "CH.vasudeva",
+   "look": "ivory dhoti, black beard, plain (a prisoner)"
+  }
+ },
  "experiments": {},
  "source_title": "Mahabharata",
  "manuscript_lines": [
@@ -121,7 +154,11 @@
  "plan_file": "PLAN.md",
  "cast_meta": {
   "names": {
-   "narrator": "Narrator (Rudra)"
+   "narrator": "Narrator (Rudra)",
+   "devi": "The Goddess (Yoganidra, Vindhyavasini)",
+   "kansa": "Kansa",
+   "devaki": "Devaki",
+   "vasudeva": "Vasudeva"
   }
  },
  "locations": [],

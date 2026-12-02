@@ -1,85 +1,332 @@
 {
  "reel": "M01",
  "title": "The Girl Kansa Could Not Kill",
- "series": "untold-ramayana",
+ "series": "untold-mahabharata",
  "fps": 24,
- "status": "DRAFT — not verified",
- "source": "Valmiki Ramayana, <Kanda> <sarga range> (Critical Edition)",
+ "status": "DRAFT v1 — Harivamsha 47–48 read in full, 65.46–57 read (GRETIL constituted text); Bhagavata 10.4.8–12 read on vedabase.io",
+ "source": "Harivamsha, chapters 47–48 and 65 (critical edition, ed. P. L. Vaidya; GRETIL constituted text)",
  "source_card": {
   "title": [
-   "VALMIKI",
-   "RAMAYANA"
+   "THE",
+   "HARIVAMSHA"
   ],
-  "sub": "<KANDA> KANDA  ·  CHAPTERS X–Y",
+  "sub": "CHAPTERS 47–48",
   "edition": "CRITICAL EDITION"
  },
  "claims": [
   {
-   "claim": "<one factual claim the reel makes>",
-   "ref": "<kanda.sarga.verse>",
-   "quote_sa": "<Sanskrit of the verse>",
-   "verified": false
+   "claim": "Bhagavata: Kansa seized the newborn by the feet and dashed her at a stone; she slipped up from his hands as the eight-armed goddess and said: what use killing me, fool; your killer is born",
+   "ref": "Bhagavata Purana 10.4.8-12",
+   "quote_sa": "किं मया हतया मन्द जातः खलु तवान्तकृत् । यत्र क्व वा पूर्वशत्रुर्मा हिंसीः कृपणान् वृथा ॥",
+   "verified": true,
+   "sources": [
+    "vedabase.io"
+   ]
+  },
+  {
+   "claim": "Vishnu sends Nidra (his Sleep) to Devaki's house",
+   "ref": "HV 47.26",
+   "verified": true
+  },
+  {
+   "claim": "Vishnu's plan: after the swap you go to Devaki, I to Yashoda; Kansa will seize you by the foot and fling you at a stone; flung, you will reach an eternal place in the sky",
+   "ref": "HV 47.37-38",
+   "verified": true
+  },
+  {
+   "claim": "Yashoda conceived Nidra, born of Vishnu's body",
+   "ref": "HV 48.10",
+   "verified": true
+  },
+  {
+   "claim": "The same night Krishna was born, Yashoda bore the girl; Vasudeva swapped them and himself told Kansa: a girl",
+   "ref": "HV 48.12; 48.19-21",
+   "verified": true
+  },
+  {
+   "claim": "Devaki: seven sons you killed; this is a girl, as good as dead; Kansa was delighted",
+   "ref": "HV 48.25-26",
+   "verified": true
+  },
+  {
+   "claim": "Seized by the foot, whirled and dashed on the stone, she was not crushed and flew to the sky",
+   "ref": "HV 48.28",
+   "verified": true
+  },
+  {
+   "claim": "In blue and yellow garments; in the sky she drank and laughed a great laugh",
+   "ref": "HV 48.30; 48.33",
+   "verified": true
+  },
+  {
+   "claim": "Her words: Kansa, Kansa, since you had me killed, dashed on a stone, at your end, dragged by your enemy, I will tear your body with my hands and drink your warm blood",
+   "ref": "HV 48.34-35",
+   "quote_sa": "कंस कंस विनाशाय यदहं घातिता त्वया । सहसा च समुत्क्षिप्य शिलायां विनिपातिता ॥ तस्मात्तवान्तकालेऽहं कृष्यमाणस्य शत्रुणा । पाटयित्वा करैर्देहमुष्णं पास्यामि शोणितम् ॥",
+   "verified": true
+  },
+  {
+   "claim": "Indra takes her as his sister (Kaushiki); the Vindhya her eternal home; she kills Shumbha and Nishumbha",
+   "ref": "HV 47.47-49; 65.51",
+   "verified": true
   }
  ],
  "shots": [
   {
    "id": 1,
    "voice": "narrator",
-   "hi": "<HOOK QUESTION>?",
-   "en": "<hook in English>",
+   "hi": "जिस बच्ची को कंस ने पत्थर पर पटका, उसने आसमान से, कंस को एक कसम दी। क्या थी वो कसम?",
+   "en": "The baby Kansa dashed on a stone made him a vow from the sky. What was it?",
    "units": [
-    "[curious] <HOOK QUESTION>?"
+    "[dramatically] जिस बच्ची को कंस ने पत्थर पर पटका,",
+    "[intense] उसने आसमान से, कंस को एक कसम दी।",
+    "[curious] क्या थी वो कसम?"
    ],
+   "unit_gap": 0.35,
    "card": [
     [
-     "<BIG>",
-     null
+     "WHAT DID SHE",
+     "#ffffff"
     ],
     [
-     "<WORDS>?",
+     "TELL KANSA?",
      "#f6c244"
     ]
    ],
    "lead": 0.28,
-   "tail": 0.6,
-   "min": 2.6
+   "tail": 0.4,
+   "reveal": true
   },
   {
    "id": 2,
    "voice": "narrator",
-   "hi": "वाल्मीकि रामायण, <कांड>, सर्ग <X> से <Y>। ये है असली कहानी।",
-   "en": "Valmiki Ramayana, <Kanda>, chapters X to Y. Here's the real story.",
+   "hi": "हरिवंश, अध्याय अड़तालीस। तस्मात्तवान्तकालेऽहं कृष्यमाणस्य शत्रुणा । पाटयित्वा करैर्देहमुष्णं पास्यामि शोणितम् ॥ ये है असली कहानी।",
+   "en": "",
    "units": [
-    "वाल्मीकि रामायण, <कांड>, सर्ग <X> से <Y>।",
+    "हरिवंश, अध्याय अड़तालीस।",
+    "[reverently] [slowly] तस्मात्तवान्तकालेऽहं, कृष्यमाणस्य शत्रुणा… पाटयित्वा करैर्देहम्, उष्णं पास्यामि शोणितम्॥",
     "[serious] ये है असली कहानी।"
    ],
-   "unit_gap": 0.28,
+   "unit_gap": 0.5,
    "lead": 0.18,
-   "tail": 0.12
+   "tail": 0.12,
+   "sloka_unit": 1,
+   "sloka": {
+    "lines": [
+     "तस्मात्तवान्तकालेऽहं कृष्यमाणस्य शत्रुणा ।",
+     "पाटयित्वा करैर्देहमुष्णं पास्यामि शोणितम् ॥"
+    ],
+    "ref": "HARIVAMSHA 48.35",
+    "en": "“So at your end, when your enemy drags you, I will tear your body open with my hands and drink your warm blood.”",
+    "translit": "tasmāt tavāntakāle 'haṃ kṛṣyamāṇasya śatruṇā, pāṭayitvā karair dehaṃ uṣṇaṃ pāsyāmi śoṇitam"
+   },
+   "sloka_takes": {
+    "t1": "[reverently] [slowly]",
+    "t2": "[with deep devotion] [chanting]",
+    "t3": "[solemnly] [expressively]"
+   }
   },
   {
    "id": 3,
    "voice": "narrator",
-   "hi": "<STORY BEAT>",
-   "en": "<story beat>",
-   "cite": "<k.s.v>",
-   "card": [
-    [
-     "<LABEL>",
-     null
-    ]
+   "hi": "भागवत में, वो बच्ची, कंस के हाथ से छूटकर कहती है: किं मया हतया मन्द, जातः खलु तवान्तकृत्। मूर्ख, मुझे मारकर क्या मिलेगा? तेरा काल, जन्म ले चुका है।",
+   "en": "",
+   "units": [
+    "[storytelling] भागवत में, वो बच्ची, कंस के हाथ से छूटकर कहती है:",
+    "[serious] किं मया हतया मन्द, जातः खलु तवान्तकृत्।",
+    "[engaged] मूर्ख, मुझे मारकर क्या मिलेगा? तेरा काल, जन्म ले चुका है।"
    ],
-   "lead": 0.18,
-   "tail": 0.12,
-   "units": []
+   "unit_gap": 0.35,
+   "cite": "Bhagavata Purana 10.4.8-12",
+   "lead": 0.25,
+   "tail": 0.4,
+   "quote": {
+    "source": "SRIMAD BHAGAVATAM",
+    "ref": "10.4.12 · A PURANA OF DEVOTION",
+    "lines": [
+     "किं मया हतया मन्द जातः खलु तवान्तकृत् ।",
+     "यत्र क्व वा पूर्वशत्रुर्मा हिंसीः कृपणान् वृथा ॥"
+    ],
+    "translit": "kiṁ mayā hatayā manda jātaḥ khalu tavānta-kṛt, yatra kva vā pūrva-śatrur mā hiṁsīḥ kṛpaṇān vṛthā",
+    "en": "“Fool, what use is killing me? Your killer is already born somewhere. Do not kill the helpless for nothing.”"
+   }
   },
   {
    "id": 4,
    "voice": "narrator",
-   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "hi": "पर महाभारत के परिशिष्ट, हरिवंश में, विष्णु, अपनी निद्रा देवी को भेजते हैं: यशोदा की बेटी बनो। कंस तुम्हें पत्थर पर फेंकेगा, पर तुम, आकाश में जाओगी। क्या ऐसा ही हुआ?",
+   "en": "But in the Harivamsha, the Mahabharata's appendix, Vishnu sends his goddess Nidra: be born as Yashoda's daughter. Kansa will fling you at a stone, but you will rise to the sky. Did it happen so?",
+   "units": [
+    "[engaged] पर महाभारत के परिशिष्ट, हरिवंश में, विष्णु, अपनी निद्रा देवी को भेजते हैं:",
+    "[storytelling] यशोदा की बेटी बनो। कंस तुम्हें पत्थर पर फेंकेगा, पर तुम, आकाश में जाओगी।",
+    "[curious] क्या ऐसा ही हुआ?"
+   ],
+   "unit_gap": 0.35,
+   "lead": 0.25,
+   "tail": 0.35,
+   "cite": "HV 47.26; 47.33-38",
+   "card": [
+    [
+     "NIDRA:",
+     "#ffffff"
+    ],
+    [
+     "VISHNU'S SLEEP",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "उसी रात, कृष्ण और वो बेटी जन्मे। वसुदेव ने बच्चे बदले, और खुद कंस को बताया: बेटी हुई है।",
+   "en": "That night Krishna and the girl were born. Vasudeva swapped them and himself told Kansa: a girl is born.",
+   "units": [
+    "[storytelling] उसी रात, कृष्ण और वो बेटी जन्मे।",
+    "वसुदेव ने बच्चे बदले, और खुद कंस को बताया: बेटी हुई है।"
+   ],
+   "unit_gap": 0.4,
+   "lead": 0.25,
+   "tail": 0.35,
+   "cite": "HV 48.12; 48.19-21"
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "देवकी बोलीं: सात बेटे तुमने मारे, ये तो बेटी है। पर उसने छोड़ा नहीं।",
+   "en": "Devaki said: you killed seven sons; this is only a girl. Kansa was pleased, but he did not spare her.",
+   "units": [
+    "[serious] देवकी बोलीं: सात बेटे तुमने मारे, ये तो बेटी है।",
+    "[engaged] कंस खुश हुआ, [pause] पर उसने छोड़ा नहीं।"
+   ],
+   "unit_gap": 0.4,
+   "lead": 0.25,
+   "tail": 0.35,
+   "cite": "HV 48.25-26"
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "hi": "बच्ची को पैर से पकड़कर, पत्थर पर पटका गया। पर वो कुचली नहीं गई। वो आकाश में उड़ गई।",
+   "en": "The baby was seized by the foot and dashed on the stone. But she was not crushed. She flew into the sky.",
+   "units": [
+    "[intense] बच्ची को पैर से पकड़कर, पत्थर पर पटका गया।",
+    "[pause] [dramatically] पर वो कुचली नहीं गई।",
+    "[excited] वो आकाश में उड़ गई।"
+   ],
+   "unit_gap": 0.4,
+   "lead": 0.25,
+   "tail": 0.35,
+   "cite": "HV 48.28",
+   "reveal": true
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "आकाश में, नीले-पीले वस्त्रों में, वो देवी हँसी, और क्रोध में, कंस से बोली:",
+   "en": "In the sky, in blue and yellow, the goddess laughed, and in anger spoke to Kansa:",
+   "units": [
+    "[storytelling] आकाश में, नीले-पीले वस्त्रों में, वो देवी हँसी,",
+    "[serious] और क्रोध में, कंस से बोली:"
+   ],
+   "unit_gap": 0.35,
+   "lead": 0.25,
+   "tail": 0.3,
+   "cite": "HV 48.30; 48.33"
+  },
+  {
+   "id": 9,
+   "voice": "narrator",
+   "hi": "कंस कंस विनाशाय, यदहं घातिता त्वया। तेरे अंत में, जब शत्रु तुझे घसीटेगा, मैं तेरा गर्म खून पियूँगी।",
    "en": "",
    "units": [
-    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+    "[intense] कंस कंस विनाशाय, यदहं घातिता त्वया।",
+    "[dramatically] तेरे अंत में, जब शत्रु तुझे घसीटेगा, मैं तेरा गर्म खून पियूँगी।"
+   ],
+   "unit_gap": 0.4,
+   "lead": 0.25,
+   "tail": 0.45,
+   "cite": "HV 48.34-35",
+   "reveal": true,
+   "quote": {
+    "source": "THE HARIVAMSHA",
+    "ref": "48.34 · CRITICAL EDITION",
+    "lines": [
+     "कंस कंस विनाशाय यदहं घातिता त्वया ।",
+     "सहसा च समुत्क्षिप्य शिलायां विनिपातिता ॥"
+    ],
+    "translit": "kaṃsa kaṃsa vināśāya yad ahaṃ ghātitā tvayā, sahasā ca samutkṣipya śilāyāṃ vinipātitā",
+    "en": "“Kansa, Kansa: to your own ruin you had me killed, snatched up and dashed against a stone.”"
+   }
+  },
+  {
+   "id": 10,
+   "voice": "narrator",
+   "hi": "वो कौन थी? विष्णु की निद्रा। इंद्र की बहन, कौशिकी। विंध्य पर्वत पर, उन्होंने शुंभ और निशुंभ का वध किया।",
+   "en": "Who was she? Vishnu's Nidra. Indra's sister, Kaushiki. On the Vindhya mountain she slew Shumbha and Nishumbha.",
+   "units": [
+    "[curious] वो कौन थी?",
+    "[confident] विष्णु की निद्रा। इंद्र की बहन, कौशिकी।",
+    "[excited] विंध्य पर्वत पर, उन्होंने शुंभ और निशुंभ का वध किया।"
+   ],
+   "unit_gap": 0.35,
+   "lead": 0.25,
+   "tail": 0.4,
+   "cite": "HV 48.10; 47.47-49; 65.51",
+   "card": [
+    [
+     "VINDHYAVASINI:",
+     "#ffffff"
+    ],
+    [
+     "SHE OF THE VINDHYA",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "id": 11,
+   "voice": "narrator",
+   "hi": "आज भी, विंध्याचल में, माँ विंध्यवासिनी पूजी जाती हैं।",
+   "en": "To this day Maa Vindhyavasini is worshipped at Vindhyachal.",
+   "units": [
+    "[warmly] आज भी, विंध्याचल में, माँ विंध्यवासिनी पूजी जाती हैं।"
+   ],
+   "unit_gap": 0.35,
+   "lead": 0.25,
+   "tail": 0.35
+  },
+  {
+   "id": 12,
+   "voice": "narrator",
+   "hi": "भागवत में, एक चेतावनी। हरिवंश में, एक कसम। दोनों, भक्ति से सुनाई जाती हैं।",
+   "en": "",
+   "units": [
+    "[engaged] भागवत में, एक चेतावनी।",
+    "[intense] हरिवंश में, एक कसम।",
+    "[warmly] दोनों, भक्ति से सुनाई जाती हैं।"
+   ],
+   "unit_gap": 0.4,
+   "cite": "Bhagavata 10.4.12; HV 48.34-35",
+   "card": [
+    [
+     "A WARNING.",
+     "#ffffff"
+    ],
+    [
+     "AND A VOW.",
+     "#f6c244"
+    ]
+   ],
+   "lead": 0.25,
+   "tail": 0.4
+  },
+  {
+   "id": 13,
+   "voice": "narrator",
+   "hi": "महाभारत और हरिवंश की, ऐसी अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] महाभारत और हरिवंश की, ऐसी अनसुनी कहानियों के लिए, फ़ॉलो करें।"
    ],
    "lead": 0.43,
    "tail": 0.68,
@@ -88,17 +335,121 @@
   }
  ],
  "thumbnail": {
-  "frame": "",
-  "hook": "",
-  "stamp": "Not in Valmiki",
-  "line": "",
-  "badge": "Valmiki Ramayana · <Kanda> <sarga range>"
+  "frame": "55s",
+  "hook": "What did she tell Kansa?",
+  "stamp": "Harivamsha 48.35",
+  "line": "\"I will drink your blood.\"",
+  "badge": "Harivamsha · 48.34–35",
+  "art_shift": 0
  },
  "score": {
-  "engine": "elevenlabs eleven_music_v2_5",
+  "engine": "library",
+  "style": "night_mystery",
   "file": "audio/score.mp3",
-  "duration_s": 75,
-  "gain": 1.4,
-  "prompt": "<genre, mood arc (hook hit → tension → reveal lift → warm resolve), instruments, tempo; instrumental, sits under narration>"
- }
+  "gain": 2.3,
+  "duck": 0.6,
+  "cues": [
+   {
+    "shot": 1,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 2,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 3,
+    "style": "royal_court"
+   },
+   {
+    "shot": 4,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 5,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 7,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 8,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 10,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 12,
+    "style": "heroic_strings"
+   }
+  ]
+ },
+ "hook_options": [
+  {
+   "hi": "कंस ने जिस बच्ची को पत्थर पर पटका, उसने आसमान से, कंस को एक भयानक कसम दी। कौन थी वो? और कसम क्या थी?",
+   "en": "The baby Kansa dashed on a stone gave him a terrible vow from the sky. Who was she, and what was the vow?",
+   "card": [
+    [
+     "WHAT DID SHE",
+     "#ffffff"
+    ],
+    [
+     "TELL KANSA?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "जिस बच्ची को कंस मार न सका, वो आज विंध्याचल में पूजी जाती है। हरिवंश बताता है, क्यों।",
+   "en": "The baby Kansa could not kill is worshipped on the Vindhya today. The Harivamsha tells why.",
+   "card": [
+    [
+     "THE GIRL KANSA",
+     "#ffffff"
+    ],
+    [
+     "COULD NOT KILL",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "भागवत में वो बच्ची चेतावनी देती है। हरिवंश में, वो कसम खाती है। कौन सी?",
+   "en": "In the Bhagavata the girl warns Kansa. In the Harivamsha she makes a vow. Which?",
+   "card": [
+    [
+     "A WARNING",
+     "#ffffff"
+    ],
+    [
+     "OR A VOW?",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "avoid": [
+  "calling the Bhagavata version wrong: both told with devotion",
+  "stating the number of arms in narration (owner's look has 8, the Harivamsha says 4)",
+  "naming who physically dashed her (48.28 'a man'; 48.34 'you had me killed'): 'she was dashed, on Kansa's order'",
+  "meat offerings / animal sacrifice (47.51, 65.52)",
+  "gore on screen: the vow is heard and shown on the quote card, no blood drawn"
+ ],
+ "verify_note": "Harivamsha (critical ed., GRETIL constituted text) ch. 47–48 read in full, 65.46–57 read; star passages not used. Bhagavata 10.4.8–12 on vedabase.io. Research: series/untold-mahabharata/research/M01_vindhyavasini.md",
+ "caption": "Most of us know this moment from the Srimad Bhagavatam: Kansa dashes Devaki's newborn daughter at a stone, she slips from his hands as the goddess and warns him: \"Fool, what use is killing me? Your killer is already born\" (10.4.12). The Harivamsha, the Mahabharata's appendix, tells it differently. Vishnu sends Nidra, his own Sleep, to be born as Yashoda's daughter (47.26–38). Dashed on the stone, she is not crushed and flies to the sky, laughs aloud, and vows: \"At your end, when your enemy drags you, I will tear your body with my hands and drink your warm blood\" (48.34–35). Indra takes her as his sister, Kaushiki; the Vindhya becomes her home, where she slays Shumbha and Nishumbha (47.47–49; 65.51). Maa Vindhyavasini. Both tellings are told with devotion.",
+ "youtube_title": "The Girl Kansa Could Not Kill: Her Vow in the Harivamsha #Shorts",
+ "comment_prompt": "Had you heard her vow before? Jai Maa Vindhyavasini 🙏 Tell us where you first heard this story 👇",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Krishna",
+  "#Kansa",
+  "#Vindhyavasini",
+  "#Harivamsha",
+  "#Mahabharata",
+  "#Yogamaya",
+  "#JaiMataDi"
+ ]
 }
