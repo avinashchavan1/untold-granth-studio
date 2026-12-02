@@ -1,0 +1,112 @@
+{
+ "scripture": "Harivamsha",
+ "source": "Harivamsha (Mahabharata appendix; BORI critical edition numbering where possible); leads to verify",
+ "series": "untold-mahabharata",
+ "ideas": [
+  {
+   "slug": "hv-no-radha",
+   "title": "The earliest Krishna story has no Radha",
+   "hook": "Is Radha in the oldest account of Krishna's childhood?",
+   "ref": "Harivamsha 2.20 (the hallisaka dance; check whole Vraja section)",
+   "why": "Very high interest; respectful framing: later poets and saints gave us Radha, both told with devotion.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 3,
+    "festival": 4,
+    "fit": 3
+   }
+  },
+  {
+   "slug": "hv-yogamaya-vindhyavasini",
+   "title": "The baby girl Kansa tried to kill became a goddess",
+   "hook": "What happened to the girl Kansa threw against the stone?",
+   "ref": "Harivamsha 2.2-2.4 (Ekanamsha / Vindhyavasini)",
+   "why": "She rises to the sky and becomes the goddess of the Vindhyas. Janmashtami + Navratri.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 5,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "hv-jarasandha-18",
+   "title": "Jarasandha attacked Mathura again and again: why Krishna left",
+   "hook": "Why did Krishna leave Mathura and build Dwarka?",
+   "ref": "Harivamsha 2.35-2.56 (check count)",
+   "why": "'Ranchhod' story: a famous name with a reason most don't know.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 3,
+    "festival": 2,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "hv-balarama-transfer",
+   "title": "Balarama was moved from Devaki's womb to Rohini's",
+   "hook": "How was Balarama born to Rohini?",
+   "ref": "Harivamsha 2.2-2.4",
+   "why": "The Goddess transfers the seventh child; striking and little known.",
+   "parts": {
+    "surprise": 4,
+    "fame": 4,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 4,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "hv-indra-yajna",
+   "title": "Krishna stopped the worship of Indra",
+   "hook": "Why did Krishna tell Vraja to stop Indra's festival?",
+   "ref": "Harivamsha 2.15-2.19",
+   "why": "Govardhan's earliest telling; compare with the Bhagavata. Govardhan Puja.",
+   "parts": {
+    "surprise": 3,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 5,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "hv-usha-aniruddha",
+   "title": "Krishna fought Shiva for his grandson's love",
+   "hook": "Why did Krishna and Shiva fight at Banasura's city?",
+   "ref": "Harivamsha 2.116-2.127",
+   "why": "Usha dreams of Aniruddha; the battle of Hari and Hara. Huge surprise.",
+   "parts": {
+    "surprise": 5,
+    "fame": 4,
+    "emotion": 5,
+    "proof": 3,
+    "festival": 2,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "hv-pradyumna-shambara",
+   "title": "Krishna's son was stolen as a baby",
+   "hook": "Who kidnapped Pradyumna, and who raised him?",
+   "ref": "Harivamsha 2.99-2.104",
+   "why": "Thrown into the sea, swallowed by a fish, raised by Mayavati (Rati). Wild and true to the text.",
+   "parts": {
+    "surprise": 5,
+    "fame": 4,
+    "emotion": 5,
+    "proof": 3,
+    "festival": 1,
+    "fit": 3
+   }
+  }
+ ]
+}
