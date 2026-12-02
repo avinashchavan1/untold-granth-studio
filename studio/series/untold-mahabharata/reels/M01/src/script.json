@@ -123,7 +123,11 @@
     "t1": "[reverently] [slowly]",
     "t2": "[with deep devotion] [chanting]",
     "t3": "[solemnly] [expressively]"
-   }
+   },
+   "force_take": {
+    "1": 2
+   },
+   "sloka_pick": "take 2 [with deep devotion] [chanting]: 3.99 st, p95 154 Hz, every word heard; t1 3.82 st; t3 3.93 st"
   },
   {
    "id": 3,
@@ -344,10 +348,7 @@
  },
  "score": {
   "engine": "library",
-  "style": "night_mystery",
-  "file": "audio/score.mp3",
-  "gain": 2.3,
-  "duck": 0.6,
+  "style": "heroic_strings",
   "cues": [
    {
     "shot": 1,
@@ -385,7 +386,18 @@
     "shot": 12,
     "style": "heroic_strings"
    }
-  ]
+  ],
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6,
+  "take": "0-9 s epic_pulse/epic_pulse_01 · 9-25 s devotional_glow/devotional_glow_02 · 25-39 s royal_court/a18_main · 39-54 s night_mystery/night_mystery_02 · 54-71 s tender_sorrow/tender_sorrow_01 · 71-80 s epic_pulse/epic_pulse_01 · 80-98 s heroic_strings/a23_alt · 98-113 s devotional_glow/devotional_glow_02 · 113-128 s heroic_strings/a23_alt",
+  "previous": {
+   "engine": "library",
+   "style": "night_mystery",
+   "file": "audio/score.mp3",
+   "gain": 2.3,
+   "duck": 0.6
+  }
  },
  "hook_options": [
   {

@@ -48,3 +48,10 @@ function heldItem(c, kind, x, y, s) {
 function drawBaby(c, x, y, s, skin = '#d9ae90', cloth = '#efe2c4') {
   dab(c, x, y, s * 0.11, s * 0.05, -0.2, cloth); dab(c, x - s * 0.09, y - s * 0.02, s * 0.035, s * 0.033, 0, skin); dab(c, x - s * 0.1, y - s * 0.035, s * 0.02, s * 0.012, 0, '#1a1418', 0.8);
 }
+
+// end card for this series (engine endCard calls it): Vasudeva and Devaki with the goddess between them
+function seriesEndFigures(c, t, L) {
+  drawFigure(c, CH.vasudeva, P({ eye: blink(t, 1), smile: 0.6, gaze: [0.5, 0] }), { x: 262, y: 1404, s: 590, face: 1 }, L);
+  drawFigure(c, CH.devaki, P({ handN: 'namaste', handF: 'none', aN: [0.115, 0.1], aF: [0.115, 0.1], eye: blink(t, 4), smile: 0.7, gaze: [-0.5, 0] }), { x: 830, y: 1402, s: 540, face: -1 }, L);
+  drawDevi(c, 'devi', 545, 1412, 600, 1, L, { t, arms: 8, glowA: 0.18 });
+}
