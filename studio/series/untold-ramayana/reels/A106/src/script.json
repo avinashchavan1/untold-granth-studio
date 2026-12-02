@@ -252,12 +252,12 @@
   }
  ],
  "thumbnail": {
-  "frame": "40s",
+  "frame": "56s",
   "hook": "Rama said no. Three times.",
   "stamp": "Valmiki 2.24–2.26",
   "line": "\"I will walk ahead of you.\"",
   "badge": "Valmiki Ramayana · Ayodhya 2.24.5",
-  "art_shift": 0
+  "art_shift": 240
  },
  "score": {
   "engine": "library",

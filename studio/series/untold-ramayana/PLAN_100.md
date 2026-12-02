@@ -49,7 +49,8 @@
 | A38 | Hanuman forgot his own powers | R | Kishkindha · 66; Uttara · 36 | ●● Jambavan | ★★★ Famous; Uttara layer. The sages' curse ⚠ Uttara |
 | A35 | Why Rama shot Vali from hiding: his own answer | D | Kishkindha · 17–18 | ●●● Vali | ★★★ The most-debated question in the epic; present both sides. ⚠ sensitive; present both sides from the text |
 | A22 | Why Ravana never forced Sita: the curse | R | Yuddha · 13; Uttara · 26 | ●●● | ★★ Replaces "never touched her" ⚠ Uttara layer |
-| A15 | "Did my father marry me to a woman in a man's form?" | D | Ayodhya · 30 | ●● | ★★ Sita insists on going to the forest; strong line ⚠ handle tone |
+| A106 | Rama said no. Three times. (part 1 of 2) | M | Ayodhya · CE 23-26 (vulgate 26-29) | ●● Rama, Sita, palace, forest | ★★ coronation day, head bowed (2.23.5); "stay here" (2.23.34); angry "out of love itself" (2.24.1); "I will walk ahead of you, trampling the kusha" (2.24.5); lions, snakes, scorpions (2.25); "your faults are virtues to me" (2.26.2); still no (2.26.20). Part 2 = A15 |
+| A15 | "Did Sita scold Rama?" (part 2 of 2) | D | Ayodhya · CE 27 (vulgate 30) | ●● Rama, Sita, palace | ★★ follows A106 (post the next day). "From love and pride" (2.27.2); "a woman in a man's form?" (2.27.3); next verse: no radiance greater than Rama's (2.27.4); "with you heaven, without you hell" (2.27.17); Rama: "without knowing your whole heart… be my companion in dharma" (2.27.26, 30); Manas doha 64. Split from one ~190 s script (Dec 2 2026). Research: research/A15_sita_forest.md |
 | A13 | Kaikeyi never held the chariot axle with her finger | M | Ayodhya · 9 | ●● Kaikeyi | ★★ Valmiki: she saved Dasharatha in Shambara's war; the finger is folk ⚠ |
 | A24 | Sita's answer before the fire | D | Yuddha · 116 | ●● | ★★ Her own defence, rarely quoted ⚠ sensitive |
 | A09 | Why Sita refused to escape with Hanuman | D | Sundara · 37 | ●● | ★★ Her reasons, in her words |
