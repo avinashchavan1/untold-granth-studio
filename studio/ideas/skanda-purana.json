@@ -1,0 +1,112 @@
+{
+ "scripture": "Skanda Purana",
+ "source": "Skanda Purana (Gita Press / Motilal Banarsidass translation; khanda, section, chapter); leads to verify",
+ "series": "untold-puranas",
+ "ideas": [
+  {
+   "slug": "sk-barbarik-khatu",
+   "title": "Barbarik's story: where it really comes from",
+   "hook": "Who was Barbarik, and why is he worshipped as Khatu Shyam?",
+   "ref": "Skanda Purana, Maheshvara Khanda, Kaumarika Khanda 59-66",
+   "why": "Huge devotion (Khatu Shyam); not in the Mahabharata. Pair with the Mahabharata absence idea.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 3,
+    "festival": 4,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "sk-satyanarayan",
+   "title": "The Satyanarayan Katha comes from the Skanda Purana",
+   "hook": "Where does the Satyanarayan Katha come from?",
+   "ref": "Skanda Purana, Reva Khanda (Satyanarayana Vrata Katha; check chapters)",
+   "why": "Read in millions of homes; few know its source or the story inside. Purnima tie.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 3,
+    "proof": 3,
+    "festival": 4,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "sk-jagannath-idols",
+   "title": "Why Jagannath's idols are unfinished",
+   "hook": "Why do Jagannath, Balabhadra and Subhadra have no hands?",
+   "ref": "Skanda Purana, Vaishnava Khanda, Purushottama Kshetra Mahatmya (Indradyumna; check)",
+   "why": "King Indradyumna opened the door too early: Rath Yatra's most famous story. Verify which version the Skanda gives.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 3,
+    "festival": 5,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "sk-kartikeya-taraka",
+   "title": "Why Shiva's son had to be born: Tarakasura's boon",
+   "hook": "Why could only Shiva's son kill Tarakasura?",
+   "ref": "Skanda Purana, Maheshvara Khanda, Kaumarika Khanda (Taraka)",
+   "why": "Skanda Shashti / Murugan audience in the South; boon-loophole story.",
+   "parts": {
+    "surprise": 4,
+    "fame": 4,
+    "emotion": 4,
+    "proof": 3,
+    "festival": 4,
+    "fit": 4
+   }
+  },
+  {
+   "slug": "sk-setu-rameshwaram",
+   "title": "Rameshwaram in the Skanda Purana: Rama worships Shiva",
+   "hook": "Did Rama install a Shiva linga before Lanka?",
+   "ref": "Skanda Purana, Brahma Khanda, Setu Mahatmya",
+   "why": "Crossover with our Ramayana audience; compare with Valmiki (which has no linga at the setu).",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 4,
+    "fit": 5
+   }
+  },
+  {
+   "slug": "sk-arunachala",
+   "title": "Shiva as a column of fire at Arunachala",
+   "hook": "Why is a giant lamp lit on Tiruvannamalai hill?",
+   "ref": "Skanda Purana, Maheshvara Khanda, Arunachala Mahatmya",
+   "why": "Karthigai Deepam; ties to the Brahma-Vishnu fire pillar story.",
+   "parts": {
+    "surprise": 4,
+    "fame": 4,
+    "emotion": 4,
+    "proof": 3,
+    "festival": 5,
+    "fit": 3
+   }
+  },
+  {
+   "slug": "sk-manikarnika",
+   "title": "Why Kashi is never destroyed",
+   "hook": "Why is Kashi said to stand even when the world ends?",
+   "ref": "Skanda Purana, Kashi Khanda (Manikarnika)",
+   "why": "Varanasi devotion; Shiva's trident holds the city. Dev Deepawali.",
+   "parts": {
+    "surprise": 3,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 3,
+    "festival": 4,
+    "fit": 3
+   }
+  }
+ ]
+}

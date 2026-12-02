@@ -117,7 +117,7 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
   channel.json, calendar.json, studio/series/ and this CLAUDE.md.
 
 ## Idea bank: more scriptures (owner, Dec 2 2026)
-- Same channel, new series per scripture (Mahabharata CE + Bhagavad Gita, Puranas: Shiva, Bhagavata, Vishnu; more later). Ideas live in
+- Same channel, new series per scripture (Mahabharata CE + Bhagavad Gita + Harivamsha; Puranas: Shiva, Bhagavata, Vishnu, Skanda + Devi Mahatmya; owner approved Dec 2 2026). Ideas live in
   `studio/ideas/<scripture>.json` (rubric: `studio/ideas/README.md`), are scored for virality, and the owner approves them on the
   Ideas page ("Claude's picks" → Make this). `python3 scripts/idea_bank.py push` after editing the bank; at session start
   `python3 scripts/idea_bank.py approved` (approved ideas come before the plan order, after the request queue).
