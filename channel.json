@@ -64,5 +64,6 @@
    "red": "#c81e1e",
    "ink": "#07061a"
   }
- }
+ },
+  "ideas": {"auto_approve": true, "note": "owner, Dec 2 2026: every bank idea is approved up front; make them highest score first"}
 }
