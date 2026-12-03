@@ -489,7 +489,6 @@
   "#Vanvas",
   "#JaiSiyaRam"
  ],
- "follows": "A106",
  "short": {
   "drop": [
    2,
@@ -528,6 +527,7 @@
    "style": "epic_pulse",
    "track": "epic_pulse_01",
    "from_s": 0.0
-  }
+  },
+  "note": "The 40 s short tells the whole A106 + A15 story; A106 (full 1:41 part 1) is no longer needed for posting"
  }
 }
