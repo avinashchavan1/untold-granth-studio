@@ -352,10 +352,15 @@
  "thumbnail": {
   "frame": "84s",
   "hook": "Did Sita scold Rama?",
-  "stamp": "Valmiki 2.27.3",
+  "stamp": "She did",
   "line": "\"A woman in a man's form?\"",
   "badge": "Valmiki Ramayana · Ayodhya 2.27.3",
-  "art_shift": 240
+  "art_shift": 420,
+  "zoom": 1.35,
+  "focus": [
+   560,
+   1120
+  ]
  },
  "score": {
   "engine": "library",

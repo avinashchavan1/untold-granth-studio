@@ -353,10 +353,15 @@
  "thumbnail": {
   "frame": "119s",
   "hook": "Shravan Kumar?",
-  "stamp": "Not in Valmiki",
+  "stamp": "No name",
   "line": "Only \"the sage's son\"",
   "badge": "Valmiki Ramayana · Ayodhya 2.57–58",
-  "art_shift": 300
+  "art_shift": 430,
+  "zoom": 1.3,
+  "focus": [
+   540,
+   1150
+  ]
  },
  "score": {
   "engine": "library",

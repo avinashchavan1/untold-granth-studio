@@ -320,10 +320,15 @@
  "thumbnail": {
   "frame": "96s",
   "hook": "Who cursed Dasharatha?",
-  "stamp": "Valmiki 2.58",
+  "stamp": "That same night",
   "line": "The same midnight",
   "badge": "Valmiki Ramayana · Ayodhya 2.58",
-  "art_shift": 0
+  "art_shift": 360,
+  "zoom": 1.15,
+  "focus": [
+   600,
+   1150
+  ]
  },
  "score": {
   "engine": "library",

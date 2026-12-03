@@ -103,7 +103,7 @@ const SHOTS = {
   9(ctx, u, p, sh, t, post) { const st = sentenceStarts(sh, 2); quoteCard(ctx, u, sh, t, post, TL.short ? Object.assign({}, QHV, { ref: '48.35 · CRITICAL EDITION', lines: SLOKA.lines, translit: "tasmāt tavāntakāle 'haṃ kṛṣyamāṇasya śatruṇā, pāṭayitvā karair dehaṃ uṣṇaṃ pāsyāmi śoṇitam", en: SLOKA.en, enAt: 0.4 }) : Object.assign({ enAt: st[1] - 0.2 }, QHV)); },   // SHORT40: the vow verse itself (48.35)
   // 10 — who was she: Vishnu's Nidra, Indra's sister Kaushiki, on the Vindhya where she slew Shumbha and Nishumbha (48.10; 47.47–49; 65.51)
   10(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 3), bg = BG.dawn, cam = { z: lerp(1.04, 1.12, p), y: 120 }, on = ease(u, st[1] - 0.3, st[1] + 1.0);
+    const st = sentenceStarts(sh, 3), bg = BG.dawn, cam = { z: lerp(1.04, 1.12, p), y: 120 }, on = TL.short ? ease(u, 0, 0.6) : ease(u, st[1] - 0.3, st[1] + 1.0);
     drawLayer(ctx, cam, bg.sky); drawLayer(ctx, cam, bg.far); drawLayer(ctx, cam, bg.mid);
     withCam(ctx, cam, 0.6, c => { if (on > 0) { c.save(); c.globalAlpha = on; glow(c, DAWN_PEAK[0] + 30, DAWN_PEAK[1] - 300, 320, '#ffe0a0', 0.4); devi(c, DAWN_PEAK[0] + 30, DAWN_PEAK[1] - 20, 420, t, { light: L_DAWNM }); c.restore(); } });
     drawLayer(ctx, cam, bg.fg); dim(ctx, 0.12);

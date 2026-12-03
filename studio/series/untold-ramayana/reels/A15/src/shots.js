@@ -53,7 +53,7 @@ const SHOTS = {
       sita(c, { aN: [0.2, 0.06], handN: st[2] < u ? 'palm' : 'relaxed', aF: [0.08, 0.1], brow: -0.2, eye: blink(t, 3), smile: 0.15, gaze: [-0.5, 0] }, 720, SS, -1, MEMORY);
     });
     ctx.fillStyle = rgba('#c89a5a', 0.18); ctx.fillRect(0, 0, W, H); dim(ctx, 0.2);
-    post.ui = c => label(c, 'PART 1', 440, ease(u, 0.2, 0.6), C_GOLD, 96);
+    post.ui = c => label(c, TL.short ? 'STAY HERE' : 'PART 1', 440, ease(u, 0.2, 0.6), C_GOLD, 96);
   },
   4(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), cam = { z: lerp(1.25, 1.45, p), x: 40, y: 260 }, rise = ease(u, st[1], st[1] + 1.2);

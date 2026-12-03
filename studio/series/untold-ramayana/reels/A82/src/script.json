@@ -384,7 +384,12 @@
   "stamp": "Not in Valmiki",
   "line": "\"Your daughter,\" said Dasharatha.",
   "badge": "Valmiki Ramayana · Bala 1.10.19",
-  "art_shift": 0
+  "art_shift": 300,
+  "zoom": 1.3,
+  "focus": [
+   540,
+   1150
+  ]
  },
  "score": {
   "engine": "library",
