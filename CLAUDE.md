@@ -154,6 +154,12 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
 - A bank ref is a lead: read the whole episode in the text before scripting. A new scripture needs its own series folder
   (series.json, cast, verse source) before its first reel; ask the owner about any MAJOR character's look/voice as usual.
 
+## English version (owner, Dec 3 2026: "Okay" to the plan)
+- Hindi stays the main channel. NOT separate English posts on the same accounts (duplicates split reach). Once SHORT40 is locked:
+  pilot an ENGLISH AUDIO TRACK on YouTube (one video, a second language track) for 3 shorts; ask the owner to pick the English
+  narrator first (audition 3 ElevenLabs voices); compare reach with Hindi-only shorts. Instagram has no multi-audio: an English
+  account only later, once the Hindi channel is stronger. Check whether the YouTube API can add the track; if not, Studio by hand.
+
 ## Full-length videos (owner, Nov 22 2026)
 - NEW 16:9 full-length videos (~10–12 min), never stitched from old reels; 4–6 reels are DERIVED from each. Plan, method and the
   pilot (Vali's death, Kishkindha): `studio/series/untold-ramayana/LONGFORM.md`. Start it in a fresh session: "long-form pilot: Vali".
