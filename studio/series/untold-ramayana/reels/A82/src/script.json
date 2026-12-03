@@ -1,9 +1,9 @@
 {
  "reel": "A82",
- "title": "Who Was Shanta?",
+ "title": "Did Shri Rama Have a Sister?",
  "series": "untold-ramayana",
  "fps": 24,
- "status": "DRAFT v1 — whole CE searched for Shanta (only Bala 1.8-10, 1.17); Bhagavata 9.23.7-8 read on vedabase.io; review before posting",
+ "status": "SHORT40 v2 (owner, Dec 3 2026): fresh 40 s script; full version in script_full.json",
  "source": "Valmiki Ramayana, Bala Kanda 1.8-10 and 1.17 (Critical Edition; vulgate 1.9-11, 1.18)",
  "source_card": {
   "title": [
@@ -88,299 +88,120 @@
   {
    "id": 1,
    "voice": "narrator",
-   "hi": "क्या श्रीराम की, एक बहन थीं, शांता?",
-   "en": "Did Rama have a sister named Shanta?",
+   "hi": "क्या श्रीराम की, एक बड़ी बहन थीं, शांता?",
+   "en": "Did Shri Rama have an elder sister, Shanta?",
    "units": [
-    "[serious] [intense] क्या श्रीराम की, एक बहन थीं, शांता?"
+    "[dramatically] क्या श्रीराम की, एक बड़ी बहन थीं, शांता?"
    ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
    "card": [
     [
-     "DID RAMA HAVE",
-     null
+     "DID SHRI RAMA",
+     "#ffffff"
     ],
     [
-     "A SISTER?",
+     "HAVE A SISTER?",
      "#f6c244"
     ]
    ],
-   "lead": 0.28,
-   "tail": 0.6,
-   "min": 3.0
+   "reveal": true
   },
   {
    "id": 2,
    "voice": "narrator",
-   "hi": "वाल्मीकि रामायण, बाल कांड, सर्ग दस। शान्ता तव सुता राजन् सह भर्त्रा विशाम्पते । मदीयं नगरं यातु कार्यं हि महदुद्यतम् ॥ ये है असली कहानी।",
-   "en": "",
+   "hi": "श्रीमद्भागवत कहता है: राजा दशरथ ने, अपनी बेटी शांता, अपने मित्र, अंग के राजा को, दे दी।",
+   "en": "The Srimad Bhagavatam says: King Dasharatha gave his daughter Shanta to his friend, the king of Anga.",
    "units": [
-    "वाल्मीकि रामायण, बाल कांड, सर्ग दस।",
-    "[reverently] [slowly] शान्ता तव सुता राजन्, सह भर्त्रा विशाम्पते… मदीयं नगरं यातु, कार्यं हि महदुद्यतम्॥",
-    "[serious] ये है असली कहानी।"
+    "[storytelling] श्रीमद्भागवत कहता है: राजा दशरथ ने, अपनी बेटी शांता,",
+    "अपने मित्र, अंग के राजा को, दे दी।"
    ],
-   "unit_gap": 0.5,
-   "lead": 0.18,
+   "unit_gap": 0.08,
+   "lead": 0.1,
    "tail": 0.12,
-   "sloka_unit": 1,
-   "sloka": {
-    "lines": [
-     "शान्ता तव सुता राजन् सह भर्त्रा विशाम्पते ।",
-     "मदीयं नगरं यातु कार्यं हि महदुद्यतम् ॥"
-    ],
-    "ref": "BALA KANDA 1.10.19",
-    "en": "“O king, lord of the people, let your daughter Shanta come to my city with her husband, for a great task is at hand.”",
-    "translit": "śāntā tava sutā rājan saha bhartrā viśāmpate, madīyaṃ nagaraṃ yātu kāryaṃ hi mahadudyatam"
-   },
-   "sloka_takes": {
-    "t1": "[reverently] [slowly]",
-    "t2": "[with deep devotion] [chanting]",
-    "t3": "[solemnly] [expressively]"
-   },
-   "force_take": {
-    "1": 2
-   },
-   "sloka_pick": "take 2 [with deep devotion] [chanting]: 3.82 st, p95 165 Hz, 'तव सुता' heard clearly; t1 4.52 st but 'सुता' heard as 'सुपा'; t3 p95 208 Hz"
+   "cite": "Bhagavata Purana 9.23.7-8",
+   "quote": {
+    "source": "SRIMAD BHAGAVATAM",
+    "ref": "9.23.7-8"
+   }
   },
   {
    "id": 3,
    "voice": "narrator",
-   "hi": "एक प्रसिद्ध कथा कहती है: शांता, राजा दशरथ की बेटी थीं, श्रीराम की बड़ी बहन।",
-   "en": "A famous story says: Shanta was King Dasharatha's daughter, Rama's elder sister.",
+   "hi": "पर वाल्मीकि रामायण में, शांता, अंग के राजा लोमपाद की ही बेटी हैं।",
+   "en": "But in the Valmiki Ramayana, Shanta is the daughter of Lomapada, the king of Anga himself.",
    "units": [
-    "[warmly] एक प्रसिद्ध कथा कहती है:",
-    "शांता, राजा दशरथ की बेटी थीं, श्रीराम की बड़ी बहन।"
+    "[engaged] पर वाल्मीकि रामायण में, शांता, अंग के राजा लोमपाद की ही बेटी हैं।"
    ],
-   "unit_gap": 0.35,
-   "cite": "Later tellings",
-   "card": [
-    [
-     "A FAMOUS STORY",
-     null
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.3
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "1.8.16; 1.10.3"
   },
   {
    "id": 4,
    "voice": "narrator",
-   "hi": "श्रीमद्भागवत कहता है: रोमपाद इति ख्यातस्तस्मै दशरथः सखा, शान्तां स्वकन्यां प्रायच्छत्। यानी, दशरथ ने, अपनी कन्या शांता, मित्र रोमपाद को दे दी।",
-   "en": "",
+   "hi": "सूखे के समय, उनका विवाह, ऋषि ऋष्यशृंग से हुआ।",
+   "en": "In a time of drought, she was married to the sage Rishyashringa.",
    "units": [
-    "[warmly] श्रीमद्भागवत कहता है:",
-    "[serious] रोमपाद इति ख्यातस्तस्मै दशरथः सखा… शान्तां स्वकन्यां प्रायच्छत्।",
-    "यानी, दशरथ ने, अपनी कन्या शांता, मित्र रोमपाद को दे दी।"
+    "[storytelling] सूखे के समय, उनका विवाह, ऋषि ऋष्यशृंग से हुआ।"
    ],
-   "unit_gap": 0.35,
-   "cite": "Bhagavata Purana 9.23.7-8",
-   "tail": 0.4,
-   "lead": 0.25,
-   "quote": {
-    "source": "SRIMAD BHAGAVATAM",
-    "ref": "9.23.7–8 · A PURANA OF DEVOTION",
-    "lines": [
-     "रोमपाद इति ख्यातस्तस्मै दशरथः सखा ।",
-     "शान्तां स्वकन्यां प्रायच्छत्"
-    ],
-    "translit": "romapāda iti khyātas tasmai daśarathaḥ sakhā, śāntāṃ sva-kanyāṃ prāyacchat",
-    "en": "“To Romapada, his friend Dasharatha gave his own daughter, Shanta.”"
-   }
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "1.8.11-16; 1.9.28-32"
   },
   {
    "id": 5,
    "voice": "narrator",
-   "hi": "पर वाल्मीकि की कथा, कुछ और है।",
-   "en": "But Valmiki tells it differently.",
+   "hi": "और खुद राजा दशरथ, लोमपाद से कहते हैं: शान्ता तव सुता, यानी, आपकी बेटी शांता।",
+   "en": "And King Dasharatha himself says to Lomapada: \"Shanta tava suta\", your daughter Shanta.",
    "units": [
-    "[curious] पर वाल्मीकि की कथा, कुछ और है।"
+    "[dramatically] और खुद राजा दशरथ, लोमपाद से कहते हैं: शान्ता तव सुता,",
+    "[intense] यानी, आपकी बेटी शांता।"
    ],
-   "cite": "—",
-   "lead": 0.25,
-   "tail": 0.3
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "1.10.19",
+   "reveal": true,
+   "quote": {
+    "source": "VALMIKI RAMAYANA",
+    "ref": "BALA 1.10.19"
+   }
   },
   {
    "id": 6,
    "voice": "narrator",
-   "hi": "अंग देश में, राजा लोमपाद के समय, भयंकर सूखा पड़ा। ब्राह्मणों ने कहा: ऋष्यशृंग मुनि को लाइए, और उन्हें कन्या शांता ब्याह दीजिए।",
-   "en": "In Anga, under King Lomapada, a terrible drought fell. The Brahmins said: bring the sage Rishyashringa, and give him the maiden Shanta in marriage.",
+   "hi": "वाल्मीकि में, शांता, श्रीराम की बहन नहीं। बहन की कथा, बाद में आई।",
+   "en": "In Valmiki, Shanta is not Shri Rama's sister. The sister story came later.",
    "units": [
-    "[serious] अंग देश में, राजा लोमपाद के समय, भयंकर सूखा पड़ा।",
-    "[engaged] ब्राह्मणों ने कहा: ऋष्यशृंग मुनि को लाइए, और उन्हें कन्या शांता ब्याह दीजिए।"
+    "[warmly] वाल्मीकि में, शांता, श्रीराम की बहन नहीं। बहन की कथा, बाद में आई।"
    ],
-   "unit_gap": 0.35,
-   "cite": "1.8.11-16",
-   "card": [
-    [
-     "ANGA",
-     null
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.3
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "1.8-10; Bhagavata 9.23.7-8"
   },
   {
    "id": 7,
    "voice": "narrator",
-   "hi": "मुनि आए, वर्षा हुई, और अंग के राजा ने, शांता का विवाह उनसे कर दिया।",
-   "en": "The sage came, the rain fell, and the king of Anga gave Shanta to him in marriage.",
-   "units": [
-    "[warmly] मुनि आए, वर्षा हुई, और अंग के राजा ने, शांता का विवाह उनसे कर दिया।"
-   ],
-   "unit_gap": 0.35,
-   "cite": "1.9.28-32",
-   "lead": 0.25,
-   "tail": 0.3
-  },
-  {
-   "id": 8,
-   "voice": "narrator",
-   "hi": "अयोध्या में, सुमंत्र दशरथ को, एक पुरानी भविष्यवाणी सुनाते हैं: अङ्गराजेन सख्यं च तस्य राज्ञो भविष्यति, कन्या चास्य महाभागा शान्ता नाम भविष्यति। यानी, अंग के राजा की, एक बेटी होगी, शांता।",
+   "hi": "ऐसी और कहानियों के लिए, फ़ॉलो करें।",
    "en": "",
    "units": [
-    "[engaged] अयोध्या में, सुमंत्र दशरथ को, एक पुरानी भविष्यवाणी सुनाते हैं:",
-    "[serious] अङ्गराजेन सख्यं च तस्य राज्ञो भविष्यति… कन्या चास्य महाभागा शान्ता नाम भविष्यति।",
-    "यानी, अंग के राजा की, एक बेटी होगी, शांता।"
+    "[warmly] ऐसी और कहानियों के लिए, फ़ॉलो करें।"
    ],
-   "unit_gap": 0.35,
-   "cite": "1.8.4-6; 1.10.3",
-   "tail": 0.4,
-   "lead": 0.25,
-   "quote": {
-    "source": "VALMIKI RAMAYANA",
-    "ref": "BALA KANDA 1.10.3 · CRITICAL EDITION",
-    "lines": [
-     "अङ्गराजेन सख्यं च तस्य राज्ञो भविष्यति ।",
-     "कन्या चास्य महाभागा शान्ता नाम भविष्यति ॥"
-    ],
-    "translit": "aṅgarājena sakhyaṃ ca tasya rājño bhaviṣyati, kanyā cāsya mahābhāgā śāntā nāma bhaviṣyati",
-    "en": "“That king will be a friend of the king of Anga; and he, the king of Anga, will have a fortunate daughter named Shanta.”"
-   }
-  },
-  {
-   "id": 9,
-   "voice": "narrator",
-   "hi": "उसी में, दशरथ लोमपाद से कहते हैं: मैं निःसंतान हूँ। शांता के पति, मेरा यज्ञ करवाएँ।",
-   "en": "In that same prophecy, Dasharatha tells Lomapada: I am childless. Let Shanta's husband perform my sacrifice.",
-   "units": [
-    "[serious] उसी में, दशरथ लोमपाद से कहते हैं: मैं निःसंतान हूँ, शांता के पति, मेरा यज्ञ करवाएँ।"
-   ],
-   "unit_gap": 0.35,
-   "cite": "1.10.5",
-   "card": [
-    [
-     "“I AM CHILDLESS”",
-     null
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.3
-  },
-  {
-   "id": 10,
-   "voice": "narrator",
-   "hi": "दशरथ अंग जाते हैं, और लोमपाद से कहते हैं:",
-   "en": "Dasharatha goes to Anga and says to Lomapada:",
-   "units": [
-    "[engaged] दशरथ अंग जाते हैं, और लोमपाद से कहते हैं:"
-   ],
-   "cite": "1.10.13-18",
-   "lead": 0.25,
-   "tail": 0.2
-  },
-  {
-   "id": 11,
-   "voice": "dasharatha",
-   "hi": "राजन्, आपकी पुत्री शांता, अपने पति के साथ, मेरे नगर चलें। एक बड़ा कार्य करना है।",
-   "en": "\"O king, let your daughter Shanta come to my city with her husband. A great task is at hand.\"",
-   "units": [
-    "राजन्, आपकी पुत्री शांता, अपने पति के साथ, मेरे नगर चलें।",
-    "एक बड़ा कार्य करना है।"
-   ],
-   "unit_gap": 0.35,
-   "cite": "1.10.19",
-   "lead": 0.25,
-   "tail": 0.35
-  },
-  {
-   "id": 12,
-   "voice": "narrator",
-   "reveal": true,
-   "hi": "सुना आपने? तव सुता, आपकी पुत्री। दशरथ स्वयं, शांता को, लोमपाद की बेटी कहते हैं।",
-   "en": "",
-   "units": [
-    "[serious] [intense] सुना आपने? तव सुता, आपकी पुत्री।",
-    "[serious] [intense] दशरथ स्वयं, शांता को, लोमपाद की बेटी कहते हैं।"
-   ],
-   "unit_gap": 0.35,
-   "cite": "1.10.19",
-   "card": [
-    [
-     "“YOUR DAUGHTER”",
-     null
-    ],
-    [
-     "SAYS DASHARATHA",
-     "#f6c244"
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.4
-  },
-  {
-   "id": 13,
-   "voice": "narrator",
-   "hi": "अयोध्या में, शांता का प्रेम से स्वागत होता है। यज्ञ के बाद, वो पति के साथ लौटती हैं, और श्रीराम का जन्म होता है।",
-   "en": "Ayodhya welcomes Shanta with love. After the sacrifice she leaves with her husband, and Rama is born.",
-   "units": [
-    "[warmly] अयोध्या में, शांता का प्रेम से स्वागत होता है।",
-    "यज्ञ के बाद, वो पति के साथ लौटती हैं, और श्रीराम का जन्म होता है।"
-   ],
-   "unit_gap": 0.35,
-   "cite": "1.10.28-29; 1.17.5-6",
-   "lead": 0.25,
-   "tail": 0.35
-  },
-  {
-   "id": 14,
-   "voice": "narrator",
-   "hi": "वाल्मीकि में, शांता अंग के राजा की बेटी हैं, ऋष्यशृंग की पत्नी। बहन की कथा, बाद में आई। दोनों, भक्ति से सुनाई जाती हैं।",
-   "en": "",
-   "units": [
-    "[serious] वाल्मीकि में, शांता अंग के राजा की बेटी हैं, ऋष्यशृंग की पत्नी।",
-    "बहन की कथा, बाद में आई।",
-    "[warmly] दोनों, भक्ति से सुनाई जाती हैं।"
-   ],
-   "unit_gap": 0.35,
-   "cite": "1.9.31; 1.10.3; 1.10.19",
-   "card": [
-    [
-     "LOMAPADA'S DAUGHTER.",
-     null
-    ],
-    [
-     "IN VALMIKI.",
-     "#f6c244"
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.4
-  },
-  {
-   "id": 15,
-   "voice": "narrator",
-   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
-   "en": "",
-   "units": [
-    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-   ],
-   "lead": 0.43,
-   "tail": 0.68,
-   "min": 3.7,
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
    "cta": true
   }
  ],
  "thumbnail": {
-  "frame": "96s",
-  "hook": "Did Rama have a sister?",
+  "frame": "1s",
+  "hook": "Did Shri Rama have a sister?",
   "stamp": "Not in Valmiki",
   "line": "\"Your daughter,\" said Dasharatha.",
   "badge": "Valmiki Ramayana · Bala 1.10.19",
@@ -463,7 +284,7 @@
  ],
  "verify_note": "Whole CE searched: Shanta named only in 1.8.16, 1.8.21, 1.9.31-32, 1.10.3, 1.10.5, 1.10.19, 1.17.5. 1.10.3 'कन्या चास्य' = the Anga king's daughter; 1.10.19 Dasharatha: 'शान्ता तव सुता' (your daughter). 1.10.5 (inside Sanatkumara's prophecy told by Sumantra) Dasharatha: 'अनपत्यो ऽस्मि' I am childless. Popular: Bhagavata 9.23.7-8 (vedabase.io): Dasharatha gave his own daughter Shanta to Romapada. Research: series/untold-ramayana/research/A82_shanta.md",
  "caption": "Many of us heard that Rama had an elder sister, Shanta, given by King Dasharatha to his friend, the king of Anga. The Srimad Bhagavatam tells it that way. In Valmiki's Ramayana (Critical Edition), Shanta is the daughter of Lomapada, king of Anga, and the wife of the sage Rishyashringa. The prophecy says the king of Anga \"will have a daughter named Shanta\", and Dasharatha himself says to Lomapada: \"Let YOUR daughter Shanta come to my city with her husband.\" Both tellings are told with devotion.",
- "youtube_title": "Did Rama Have a Sister? Who Was Shanta | Valmiki Ramayana #Shorts",
+ "youtube_title": "Did Shri Rama Have a Sister? Who Was Shanta | Valmiki Ramayana #Shorts",
  "comment_prompt": "Had you heard Shanta was Rama's sister? Tell us where you first heard it 👇 Jai Shri Ram!",
  "hashtags": [
   "#UntoldGranth",
@@ -476,29 +297,17 @@
   "#JaiShriRam"
  ],
  "short": {
-  "drop": [
-   2,
-   4,
-   6,
-   7,
-   8,
-   9,
-   10,
-   13
-  ],
-  "units": {
-   "14": [
-    0
-   ]
-  },
-  "en": {
-   "14": "In Valmiki, Shanta is the daughter of the king of Anga, and the wife of Rishyashringa.",
-   "12": "Did you hear? \"Your daughter.\" Dasharatha himself calls Shanta Lomapada's daughter."
-  },
+  "drop": [],
+  "units": {},
+  "en": {},
   "tight": true,
   "cta_over_art": true,
   "music": "epic_pulse",
-  "format": "SHORT40 (owner, Dec 3 2026)",
+  "backdrop": {
+   "2": 103,
+   "5": 112
+  },
+  "format": "SHORT40 v2: written for 40 s",
   "score": {
    "style": "epic_pulse",
    "track": "epic_pulse_01",
