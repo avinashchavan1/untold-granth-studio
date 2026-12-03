@@ -479,5 +479,37 @@
   "#UntoldRamayana",
   "#JaiSiyaRam"
  ],
- "post_on": "2026-12-14"
+ "post_on": "2026-12-14",
+ "short": {
+  "drop": [
+   2,
+   6,
+   7,
+   8,
+   10,
+   11
+  ],
+  "units": {
+   "3": [
+    0
+   ],
+   "9": [
+    0
+   ],
+   "12": [
+    0,
+    1
+   ]
+  },
+  "en": {
+   "3": "In the Ramcharitmanas there is a gathering of kings, and Sita places the garland on Rama.",
+   "9": "Before thousands, Rama lifted the bow as if in play.",
+   "12": "No swayamvara, no garland. Just a father's word and a broken bow.",
+   "4": "But in Valmiki, that day there was no gathering of kings, and no garland."
+  },
+  "tight": true,
+  "cta_over_art": true,
+  "music": "epic_pulse",
+  "format": "SHORT40 (owner, Dec 3 2026)"
+ }
 }

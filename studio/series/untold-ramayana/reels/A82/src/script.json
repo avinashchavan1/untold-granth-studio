@@ -469,5 +469,30 @@
   "#Rishyashringa",
   "#Bhagavatam",
   "#JaiShriRam"
- ]
+ ],
+ "short": {
+  "drop": [
+   2,
+   4,
+   6,
+   7,
+   8,
+   9,
+   10,
+   13
+  ],
+  "units": {
+   "14": [
+    0
+   ]
+  },
+  "en": {
+   "14": "In Valmiki, Shanta is the daughter of the king of Anga, and the wife of Rishyashringa.",
+   "12": "Did you hear? \"Your daughter.\" Dasharatha himself calls Shanta Lomapada's daughter."
+  },
+  "tight": true,
+  "cta_over_art": true,
+  "music": "epic_pulse",
+  "format": "SHORT40 (owner, Dec 3 2026)"
+ }
 }

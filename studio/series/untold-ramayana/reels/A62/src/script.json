@@ -485,5 +485,39 @@
   "#Ayodhya",
   "#Ramcharitmanas",
   "#JaiShriRam"
- ]
+ ],
+ "short": {
+  "drop": [
+   2,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   12
+  ],
+  "units": {
+   "3": [
+    1
+   ],
+   "8": [
+    1,
+    2
+   ],
+   "11": [
+    0,
+    2
+   ]
+  },
+  "en": {
+   "3": "A son carries his blind parents on a pilgrimage, in a kanwad.",
+   "8": "No pilgrimage, no kanwad. He came alone, at night, to fetch water from the river.",
+   "11": "In Valmiki, that son has no name. The name Shravan came from later tellings."
+  },
+  "tight": true,
+  "cta_over_art": true,
+  "music": "epic_pulse",
+  "format": "SHORT40 (owner, Dec 3 2026)"
+ }
 }

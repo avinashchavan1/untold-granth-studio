@@ -52,6 +52,7 @@ for s in tl["shots"]:
         e["speech"] = round(speech, 3); e["audioLen"] = round(speech, 3); e["sent"] = [0.0]
         e["en"] = spec.get("en", {}).get(str(s["id"]), s.get("en", ""))
         e["dur"] = round(np.ceil((lead + speech + max(0.25, tail)) * FPS_) / FPS_, 4)
+    if str(s["id"]) in spec.get("en", {}): e["en"] = spec["en"][str(s["id"])]   # SHORT40: captions for shots that had none (muted viewers)
     e["start"] = round(t, 4); e["vStart"] = round(t + lead, 4); e["aStart"] = round(t + lead, 4)
     shots.append(e); t += e["dur"]
 out = dict(tl, shots=shots, total=round(t, 4), short=True, cta_over_art=bool(spec.get("cta_over_art")))
