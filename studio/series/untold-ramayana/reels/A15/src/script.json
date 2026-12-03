@@ -90,6 +90,11 @@
    "sources": [
     "ramcharit.in/ayodhya-kand"
    ]
+  },
+  {
+   "claim": "Sita: you can protect even another person in the forest, how much more me",
+   "ref": "2.24.11",
+   "verified": true
   }
  ],
  "shots": [
@@ -169,6 +174,20 @@
     "translit": "kiṃ tvāmanyata vaidehaḥ pitā me mithilādhipaḥ, rāma jāmātaraṃ prāpya striyaṃ puruṣavigraham",
     "en": "“What would my father, lord of Mithila, have thought, getting you as son-in-law: a woman in a man's form?”"
    }
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "units": [
+    "[engaged] यानी: आप तो वन में भी, मेरी रक्षा कर सकते हैं, फिर मुझे क्यों छोड़ें?",
+    "[warmly] और तुरंत बोलीं: आपसे बड़ा तेज, किसी में नहीं।"
+   ],
+   "en": "Meaning: you can protect me even in the forest, so why leave me behind? And at once she said: no one has greater radiance than you.",
+   "cite": "2.24.11; 2.27.4",
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "hi": "यानी: आप तो वन में भी, मेरी रक्षा कर सकते हैं, फिर मुझे क्यों छोड़ें? और तुरंत बोलीं: आपसे बड़ा तेज, किसी में नहीं।"
   },
   {
    "id": 5,
@@ -275,7 +294,7 @@
   "characters calling Rama by bare name (Sita: आर्यपुत्र / स्वामी); only the narrator reading the Sanskrit says 'राम'"
  ],
  "verify_note": "CE 2.23-2.27 read in full on enjoylearningsanskrit.com (book-2). Line: 2.27.3; praise: 2.27.4; heaven/hell: 2.27.17; Rama's reply: 2.27.26, 30. Manas Ayodhya doha 64 read verbatim on ramcharit.in. Research: series/untold-ramayana/research/A15_sita_forest.md",
- "caption": "In the Valmiki Ramayana (Critical Edition, Ayodhya 2.23–2.27), Shri Rama is exiled on his coronation day and asks Mata Sita to stay in Ayodhya (2.23.34). She refuses, he lists the forest's dangers (2.25), and still says no (2.26.20). Then, \"from love and pride\" (2.27.2), she says: \"What would my father, lord of Mithila, have thought, getting you as son-in-law: a woman in a man's form?\" (2.27.3). Shri Rama agrees: \"Follow me; be my companion in dharma\" (2.27.30). In Tulsidas's Ramcharitmanas (Ayodhya, doha 64) Mata Sita pleads gently. Both are told with devotion.",
+ "caption": "In the Valmiki Ramayana (Critical Edition, Ayodhya 2.23–2.27), Shri Rama is exiled on his coronation day and asks Mata Sita to stay in Ayodhya (2.23.34). She refuses, he lists the forest's dangers (2.25), and still says no (2.26.20). Then, \"from love and pride\" (2.27.2), she says: \"What would my father, lord of Mithila, have thought, getting you as son-in-law: a woman in a man's form?\" (2.27.3): you can protect me even in the forest (2.24.11), and in the next breath, no one has greater radiance than you (2.27.4). Shri Rama agrees: \"Follow me; be my companion in dharma\" (2.27.30). In Tulsidas's Ramcharitmanas (Ayodhya, doha 64) Mata Sita pleads gently. Both are told with devotion.",
  "youtube_title": "Did Mata Sita Scold Shri Rama? | Valmiki Ramayana #Shorts",
  "comment_prompt": "Did you know Valmiki's Sita argued like this? Which Sita do you picture: Valmiki's or Tulsidas's? 👇 Jai Siya Ram!",
  "hashtags": [
