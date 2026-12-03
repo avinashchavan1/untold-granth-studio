@@ -13,6 +13,15 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
 5. Make a reel with the **make-reel** skill (`.claude/skills/make-reel/SKILL.md`): it has every step and command.
 
 ## Non-negotiable rules (the owner's, learned the hard way)
+- **SHORT40 FORMAT (owner, Dec 3 2026): the next 5–10 new reels are strictly ≤ 40 s, crisp, one clear story, the best hook.**
+  This overrides, for these reels, the opening śloka, "length follows the information" and the spoken quote cards:
+  no source line, no chanted verse, no end card. The proof stays ON SCREEN as an overlay band (Devanagari line + ref, e.g.
+  "Harivamsha 48.35"), the narrator says only its meaning in Hindi. Shape (~90–110 Hindi words): 0–3 s hook claim with the card
+  on screen from frame 1; 3–8 s what people believe; 8–28 s what the text says, in 2–3 quick beats, verse band on the key beat;
+  28–36 s the twist/payoff; last 2–3 s one-line CTA over the art. Visual change every 2–3 s. Citations in full stay in the caption
+  and the pinned comment (accuracy rule unchanged). Data behind it (YouTube retention, Dec 3): viewers drop at 5–10 s exactly
+  where the source line + śloka start (A89 103%→64%, A03 100%→57%); A35 (no opening verse) kept 90% at 10 s. Compare SHORT40 reels
+  on the Dashboard after 48 h: avg % viewed, % still watching at 0:05 / 0:15, views, shares. Every other rule still applies.
 - **Accuracy first.** Every claim cites CE kanda.sarga.verse, read in the text itself (enjoylearningsanskrit.com
   book-N/chapter-M is the CE source we use). Absence claims ("not in Valmiki") need the whole episode read. When unsure, drop the claim.
   Name later sources with respect (Tulsidas's Ramcharitmanas, Hanuman Chalisa): "both are told with devotion", never mockery.
