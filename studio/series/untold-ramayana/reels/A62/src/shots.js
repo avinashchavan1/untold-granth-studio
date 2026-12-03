@@ -1,4 +1,4 @@
-// ===== Reel A62 — "The Young Ascetic Had No Name" (part 1 of 2; A105 follows) — 13 shots (CE Ayodhya 2.57; 2.58 for the name) =====
+// ===== Reel A62 (SHORT40 v2, owner Dec 3 2026): A62 + A105 as one clear 40 s short; full versions: shots_full.js, A105 =====
 // Popular: "Shravan Kumar" carries his blind parents in a kavad on pilgrimage. CE: Dasharatha tells the story himself, at midnight, to Kausalya (2.57.3);
 // then crown prince, unmarried Kausalya, the rains (2.57.10); a night hunt on the Sarayu, a sound like a pot filling, an arrow at the sound (2.57.14-17);
 // "how could a weapon fall on an ascetic like me?" (2.57.18); alone at night for water (2.57.19); his words (2.57.23, 29, 31); never named
@@ -45,16 +45,20 @@ const night = (ctx, cam, t, mid, r = 0) => { wideRiver(ctx, BG.river, cam, t, nu
 function prince(c, x, y, s, face, aim) { fig(c, 'dasharatha', aim ? { bow: 'B', aN: [0.26, -0.02], aF: [0.24, 0.02], eye: 0.8, gaze: [0.5, 0] } : { bow: 'B', eye: 0.8 }, x, y, s, face, SIL); glow(c, x, y - s * 0.8, s * 0.5, '#8aa0ff', 0.06); }
 function ascetic(c, x, y, s, face, pose, light = L_MOON) { fig(c, 'muniputra', pose, x, y, s, face, light); }
 
+function vimana(c, x, y, s, t, a) { c.save(); c.globalAlpha = a; glow(c, x, y, s * 2.2, '#fff0c0', 0.35); glow(c, x, y, s * 0.9, '#ffffff', 0.3);
+  blob(c, [[x - s, y], [x + s, y], [x + s * 0.7, y + s * 0.3], [x - s * 0.7, y + s * 0.3]], '#e6b450', 1, 0.2);
+  blob(c, [[x - s * 0.5, y], [x - s * 0.3, y - s * 0.7], [x, y - s], [x + s * 0.3, y - s * 0.7], [x + s * 0.5, y]], '#f5d27a', 1, 0.2); c.restore(); }
+const ashram = (ctx, cam, t, mid) => { hermitage(ctx, BG.ash, cam, t, mid, 0.4); drawLayer(ctx, cam, BG.ash.fg); };
+
+
+const CURSE = { source: "VALMIKI RAMAYANA", ref: "AYODHYA 2.58.46", lines: ["पुत्रव्यसनजं दुःखं यदेतन्मम साम्प्रतम् ।", "एवं त्वं पुत्रशोकेन राजन् कालं करिष्यसि ॥"], band: "एवं त्वं पुत्रशोकेन राजन् कालं करिष्यसि", translit: "putravyasanajaṃ duḥkhaṃ yadetanmama sāmpratam, evaṃ tvaṃ putraśokena rājan kālaṃ kariṣyasi", en: "“As I now grieve the loss of my son, so you too, O King, will die of grief for a son.”" };
 const SHOTS = {
-  // 1 — hook: a night river, an empty clay pot bobbing where a young man fell (the name Valmiki never gives)
   1(ctx, u, p, sh, t, post) {
     const cam = { z: lerp(1.12, 1.2, p), x: 0, y: 120 };
     night(ctx, cam, t, c => { ripples(c, 600, RB - 40, t); pot(c, 600, RB - 60 + Math.sin(t * 2) * 6, 130, 0.6 + Math.sin(t * 1.3) * 0.08, 0); });
-    dim(ctx, 0.25); post.ui = c => cards(c, sh, u, [0.15, sentenceStarts(sh, 1)[0] + 0.4], 470, 124, 104);
+    dim(ctx, 0.25); post.ui = c => cards(c, sh, u, TL.short ? [-0.4, -0.4] : [0.15, sentenceStarts(sh, 1)[0] + 0.4], 470, 124, 104);
   },
-  2(ctx, u, p, sh, t, post) { slokaSource(ctx, u, p, sh, t, post, SLOKA); },
-  // 3 — the story we know (memory gold): a son carrying his blind parents in a kavad
-  3(ctx, u, p, sh, t, post) {
+  2(ctx, u, p, sh, t, post) {
     const cam = { z: lerp(1.1, 1.16, p), x: 0, y: 160 }, bg = BG.ash, x = lerp(300, 720, ease(u, 0, sh.dur));
     hermitage(ctx, bg, cam, t, c => {
       const wp = walkPose(u * 2.4, 0.25, { eye: blink(t, 4), smile: 0.2, aN: [0.42, -0.34], aF: [0.42, -0.34] });
@@ -67,22 +71,12 @@ const SHOTS = {
     drawLayer(ctx, cam, bg.fg); ctx.fillStyle = rgba('#c89a5a', 0.16); ctx.fillRect(0, 0, W, H); dim(ctx, 0.15);
     post.ui = c => label(c, 'THE STORY WE KNOW', 400, ease(u, 0.2, 0.6), C_GOLD, 80);
   },
-  // 4 — but in Valmiki, Dasharatha tells it himself, at midnight, to Kausalya (2.57.3)
+  3(ctx, u, p, sh, t, post) {
+    const st = sentenceStarts(sh, 3), cam = { z: lerp(1.15, 1.22, p), x: 0, y: 170 };
+    night(ctx, cam, t, c => { ascetic(c, 560, RB + 20, 620, 1, { eye: blink(t, 4), smile: 0.15, gaze: [0.5, 0.2], aN: [0.2, 0.18], aF: [0.05, 0.12] }); pot(c, 700, RB - 330, 130, 0, 1); });
+    dim(ctx, 0.3); post.ui = c => cards(c, sh, u, [st[1], st[1] + 1.4], 250, 120, 100);
+  },
   4(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.15, 1.22, p), x: 0, y: 180 };
-    palace(ctx, BG.pal, cam, t, c => fig(c, 'dasharatha', { sit: 1, eye: 0.55, head: 0.1, gaze: [0.3, 0.4], brow: 0.6, smile: -0.25 }, 470, PF, 660, 1, L_LAMP));
-    drawLayer(ctx, cam, BG.pal.fg); dim(ctx, 0.3);
-    post.ui = c => { label(c, 'AYODHYA', 400, ease(u, 0.2, 0.6)); sub(c, 'MIDNIGHT · 2.57.3', 480, ease(u, 0.4, 0.8)); };
-  },
-  // 5 — Dasharatha: "My queen, you were not even married then, and I was the crown prince. It was the rainy season." (2.57.10)
-  5(ctx, u, p, sh, t, post) {
-    const m = mouthEnv(sh, u), cam = { z: lerp(1.35, 1.42, p), x: -60, y: 300 };
-    palace(ctx, BG.pal, cam, t, c => { const dp = P({ sit: 1, eye: blink(t, 4) * 0.8, head: 0.05, gaze: [0.5, 0.1], brow: 0.5, smile: -0.1, mouth: m * 0.8, aN: [0.2, 0.08], handN: 'palm' }); dp.head += Math.sin(u * 9) * 0.01 * (m > 0.1 ? 1 : 0); drawFigure(c, CH.dasharatha, dp, { x: 460, y: PF, s: 680, face: 1 }, L_LAMP); });
-    drawLayer(ctx, cam, BG.pal.fg); dim(ctx, 0.2);
-    if (u > sh.dur * 0.7) rain(ctx, t, ease(u, sh.dur * 0.7, sh.dur));
-  },
-  // 6 — night, rain, the Sarayu: a sound like a pot filling; he thinks it's an elephant and shoots at the sound (2.57.14-17)
-  6(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 3), cam = { z: lerp(1.1, 1.22, p), x: lerp(0, -60, p), y: 140 }, fire = st[2] + 1.6;
     night(ctx, cam, t, c => {
       if (u > st[1] - 0.2) ripples(c, 900, RB - 60, t, ease(u, st[1] - 0.2, st[1] + 0.5));
@@ -92,47 +86,18 @@ const SHOTS = {
     dim(ctx, 0.2); post.ui = c => { if (u < st[1]) { label(c, 'THE SARAYU', 400, ease(u, 0.2, 0.6)); sub(c, 'A NIGHT IN THE RAINS', 480, ease(u, 0.4, 0.8)); } if (u > st[1] && u < st[2]) sub(c, '· A SOUND IN THE WATER ·', 420, ease(u, st[1], st[1] + 0.4), '#cfe2ff'); };
     post.flash = 0.2 * ease(u, fire + 0.3, fire + 0.4) * (1 - ease(u, fire + 0.4, fire + 0.9)); post.flashCol = '#ffffff';
   },
-  // 7 — a human cry: "Ah! How could a weapon fall on an ascetic like me?" (2.57.18)
-  7(ctx, u, p, sh, t, post) {
-    const m = mouthEnv(sh, u), cam = { z: lerp(1.3, 1.38, p), x: -80, y: 260 }, fall = ease(u, 0.2, sh.dur * 0.9);
-    night(ctx, cam, t, c => {
-      c.save(); c.translate(600, RB + 20); c.rotate(0.16 * fall); c.translate(-600, -RB - 20);
-      ascetic(c, 600, RB + 20, 600, -1, { eye: 0.6, brow: 0.9, smile: -0.6, mouth: Math.max(m, 0.2), head: 0.12 * fall, aN: [0.14, 0.24], aF: [0.16, 0.22], gaze: [0, -0.3] });
-      stroke(c, 560, RB - 330, 690, RB - 400, 5, '#e8d0a0', 1); glow(c, 580, RB - 330, 60, '#ff6040', 0.25 * fall); c.restore();
-      pot(c, 820, RB - 30, 120, 1.2, 0.4); ripples(c, 820, RB - 20, t);
-    }, 0.6);
-    dim(ctx, 0.2);
-  },
-  // 8 — REVEAL: no pilgrimage, no kavad — he came alone, at night, to fetch water (2.57.19, 2.57.35)
-  8(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 3), cam = { z: lerp(1.15, 1.22, p), x: 0, y: 170 };
-    night(ctx, cam, t, c => { ascetic(c, 560, RB + 20, 620, 1, { eye: blink(t, 4), smile: 0.15, gaze: [0.5, 0.2], aN: [0.2, 0.18], aF: [0.05, 0.12] }); pot(c, 700, RB - 330, 130, 0, 1); });
-    dim(ctx, 0.3); post.ui = c => cards(c, sh, u, [st[1], st[1] + 1.4], 250, 120, 100);
-  },
-  // 9 — "O King, what wrong did I do you? I only came for water… my blind mother and father… thirsty, waiting for me" (2.57.23, 29, 31)
-  9(ctx, u, p, sh, t, post) {
-    const m = mouthEnv(sh, u), cam = { z: lerp(1.25, 1.32, p), x: 0, y: 240 };
-    night(ctx, cam, t, c => {
-      lying(c, CH.muniputra, 1050, RB + 10, 540, { eye: 0.4, brow: 0.7, smile: -0.3, mouth: m * 0.8, gaze: [-0.3, 0] }, L_MOON);
-      stroke(c, 760, RB - 110, 800, RB - 220, 5, '#e8d0a0', 1);
-      fig(c, 'dasharatha', { sit: 1, eye: 0.6, head: 0.15, gaze: [0.5, 0.4], aN: [0.25, 0.25], aF: [0.25, 0.3] }, 240, RB + 30, 560, 1, SIL);
-    });
-    dim(ctx, 0.2);
-  },
-  // 10 — Tulsidas gives no name either: "तापस अंध साप सुधि आई। कौसल्यहि सब कथा सुनाई॥" (quote card; the narrator reads it)
-  10(ctx, u, p, sh, t, post) { const st = sentenceStarts(sh, 3), qa = Math.max(0, st[1] - 0.4); quoteCard(ctx, u - qa, sh, t, post, Object.assign({ enAt: st[2] - qa }, MANAS)); if (u < qa) { ctx.fillStyle = rgba('#05061a', 1 - u / Math.max(0.01, qa)); ctx.fillRect(0, 0, W, H); } },
-  // 11 — the payoff: no name in Valmiki, only "the ascetic", "the sage's son"; the name Shravan came later; both told with devotion
-  11(ctx, u, p, sh, t, post) {
+  // 5 — the blind father's curse (2.58.46) as a verse band over A105's curse scene (backdrop 109)
+  5(ctx, u, p, sh, t, post) { quoteCard(ctx, u, sh, t, post, Object.assign({ enAt: 0.4 }, CURSE)); },
+  6(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 4), cam = { z: lerp(1.12, 1.2, p), x: 0, y: 170 };
     night(ctx, cam, t, c => { glow(c, 560, RB - 600, 520, '#c8d8ff', 0.18); ascetic(c, 560, RB + 20, 660, 1, { eye: blink(t, 4), smile: 0.3, gaze: [0.2, 0], handN: 'namaste', handF: 'none', aN: [0.115, 0.1], aF: [0.115, 0.1] }); });
     dim(ctx, 0.3); post.ui = c => cards(c, sh, u, [st[0] + 0.6, st[1]], 250, 116, 92);
   },
-  // 12 — tease part 2: the path to the ashram; two blind parents wait by a lamp
-  12(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.1, 1.18, p), x: 0, y: 160 }, bg = BG.ash;
-    hermitage(ctx, bg, cam, t, c => { fig(c, 'andhamuni', { sit: 1, eye: 0.02, head: 0.1, gaze: [0.4, -0.2] }, 470, RB + 10, 520, 1, L_LAMP); fig(c, 'andhamata', { sit: 1, eye: 0.02, head: 0.12 }, 690, RB + 10, 470, -1, L_LAMP); flame(c, 580, RB - 70, 22, t, 2); glow(c, 580, RB - 80, 260, '#ffb860', 0.25); }, 0.4);
-    drawLayer(ctx, cam, bg.fg); dim(ctx, 0.3);
-    post.ui = c => cards(c, sh, u, [sentenceStarts(sh, 2)[1] + 1.0, sentenceStarts(sh, 2)[1] + 1.6], 440, 124, 100);
+  7(ctx, u, p, sh, t, post) { endCard(ctx, u, p, sh, t, post); },
+  109(ctx, u, p, sh, t, post) {
+    const cam = { z: lerp(1.3, 1.4, p), x: 120, y: 280 };
+    ashram(ctx, cam, t, c => { fig(c, 'andhamuni', { sit: 1, eye: 0.02, head: 0.05, brow: 1, smile: -0.6, mouth: 0.25 * Math.abs(Math.sin(u * 7)), gaze: [0.5, 0], aN: [0.3, -0.12], handN: 'palm' }, 360, RB + 10, 560, 1, { rim: '#ff9a60', rimA: 0.9, dir: 1, tint: '#3a0a14', tintA: 0.3 });
+      fig(c, 'dasharatha', { sit: 1, eye: 0.5, head: 0.25, handN: 'namaste', handF: 'none', aN: [0.115, 0.1], aF: [0.115, 0.1] }, 860, RB + 30, 540, -1, SIL); });
+    ctx.fillStyle = rgba('#5a0a14', 0.18); ctx.fillRect(0, 0, W, H); dim(ctx, 0.15);
   },
-  13(ctx, u, p, sh, t, post) { endCard(ctx, u, p, sh, t, post); },
 };
