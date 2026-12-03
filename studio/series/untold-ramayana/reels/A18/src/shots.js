@@ -86,4 +86,17 @@ const SHOTS = {
     mithila(ctx, BG.mit, { z: 1.1, y: 60 }, t, c => garlandScene(c, t, ease(u, 0.3, qa)));
     memoryTint(ctx); post.ui = c => sub(c, 'RAMCHARITMANAS · GOSWAMI TULSIDAS', 380, ease(u, 0.1, 0.5), C_GOLD);
   },
+  105(ctx, u, p, sh, t, post) {
+    const st = sentenceStarts(sh, 2), brk = ease(u, 0.0, 0.8), hit = ease(u, 0.05, 0.15) * (1 - ease(u, 0.15, 1.2)), fall = ease(u, st[1] - 0.3, st[1] + 0.6);
+    post.flash = 0.7 * hit; post.flashCol = '#fff4d0';
+    const shake = (1 - ease(u, 0.2, 2.0)) * 14, cam = { z: 1.12, x: Math.sin(t * 60) * shake, y: 120 + Math.cos(t * 53) * shake };
+    mithila(ctx, BG.mit, cam, t, c => {
+      for (let i = 0; i < 18; i++) { const x = 40 + i * 60, y = F - 40 - (i % 3) * 18; c.save(); c.translate(x, y); c.rotate(fall * (i % 2 ? 1.3 : -1.3)); dab(c, 0, 0, 20, 26, 0, '#3a2418', 0.8); dab(c, 0, -34, 13, 13, 0, '#5a3a28', 0.9); c.restore(); }
+      drawFigure(c, CH.vishva, P({ eye: 1, smile: 0.2, gaze: [0.5, 0] }), { x: 120, y: F + 140, s: 540, face: 1 }, L_DAY);
+      drawFigure(c, CH.janaka, P({ eye: 1, browUp: 1, smile: 0.4, gaze: [0.5, 0] }), { x: 920, y: F + 140, s: 560, face: -1 }, L_DAY);
+      drawFigure(c, CH.lak, P({ eye: blink(t, 4), smile: 0.4, gaze: [0.5, 0] }), { x: 300, y: F + 200, s: 580, face: 1 }, L_DAY);
+      ramaWithBow(c, 560, F + 220, 660, t, 1, 0, brk, L_DAY);
+    });
+    post.ui = c => label(c, 'IT BROKE IN THE MIDDLE', 400, ease(u, 0.6, 1.0) * (1 - ease(u, st[1] - 0.3, st[1])), C_GOLD, 84);
+  },
 };

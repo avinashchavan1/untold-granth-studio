@@ -192,10 +192,10 @@
   {
    "id": 3,
    "voice": "narrator",
-   "hi": "पर वाल्मीकि रामायण में, उस दिन, न राजाओं की सभा थी, न वरमाला।",
-   "en": "But in the Valmiki Ramayana, that day there was no gathering of kings, and no garland.",
+   "hi": "पर वाल्मीकि रामायण में, ऐसी कोई सभा नहीं थी।",
+   "en": "But in the Valmiki Ramayana, there was no such gathering.",
    "units": [
-    "[engaged] पर वाल्मीकि रामायण में, उस दिन, न राजाओं की सभा थी, न वरमाला।"
+    "[engaged] पर वाल्मीकि रामायण में, ऐसी कोई सभा नहीं थी।"
    ],
    "unit_gap": 0.08,
    "lead": 0.1,
@@ -365,8 +365,14 @@
   "cta_over_art": true,
   "music": "epic_pulse",
   "backdrop": {
-   "2": 103
+   "2": 1,
+   "5": 105
   },
-  "format": "SHORT40 v2: written for 40 s"
+  "format": "SHORT40 v2: written for 40 s",
+  "score": {
+   "style": "epic_pulse",
+   "track": "epic_pulse_01",
+   "from_s": 0.0
+  }
  }
 }
