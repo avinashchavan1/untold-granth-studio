@@ -22,6 +22,14 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
   and the pinned comment (accuracy rule unchanged). Data behind it (YouTube retention, Dec 3): viewers drop at 5–10 s exactly
   where the source line + śloka start (A89 103%→64%, A03 100%→57%); A35 (no opening verse) kept 90% at 10 s. Compare SHORT40 reels
   on the Dashboard after 48 h: avg % viewed, % still watching at 0:05 / 0:15, views, shares. Every other rule still applies.
+  **The owner approved all 9 SHORT40 improvements (Dec 3 2026), built into the engine for short cuts (`timeline_short.json`):**
+  1 loop: the last half-second dissolves into the hook's opening art (the spoken FOLLOW/SUBSCRIBE stays, per the endings rule);
+  new scripts also write the last story line so it leads back into the hook. 2 a camera beat every 2.4 s on the art (`shortCam`).
+  3 one library track (`short.music`, `music_lib.py short`). 4 big 2–4-word captions (`chunkSub`). 5 covers: question + a 3-word
+  stamp, faces large (`thumbnail.zoom` + `focus` + `art_shift`), faces clear of text. 6 pinned first comment carries every verse ref.
+  7 topics: bust a belief everyone holds about a famous figure (idea bank "fit"). 8 re-cut unposted reels with `make_reel.py short`
+  (script.json `short`: drop / units / en / tight / cta_over_art / music); upload with `masters.py <ID> --short`. 9 Dashboard
+  "SHORT40 test" (`series.json → experiments.short40`).
 - **Accuracy first.** Every claim cites CE kanda.sarga.verse, read in the text itself (enjoylearningsanskrit.com
   book-N/chapter-M is the CE source we use). Absence claims ("not in Valmiki") need the whole episode read. When unsure, drop the claim.
   Name later sources with respect (Tulsidas's Ramcharitmanas, Hanuman Chalisa): "both are told with devotion", never mockery.

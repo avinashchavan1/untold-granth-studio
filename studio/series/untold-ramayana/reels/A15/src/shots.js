@@ -42,7 +42,7 @@ const SHOTS = {
     });
     ctx.fillStyle = rgba('#c89a5a', 0.16 * (1 - turn)); ctx.fillRect(0, 0, W, H); dim(ctx, 0.3);
     post.flash = 0.25 * ease(u, st[1], st[1] + 0.2) * (1 - ease(u, st[1] + 0.2, st[1] + 0.8)); post.flashCol = '#fff0c0';
-    post.ui = c => cards(c, sh, u, [0.15, st[1]], 440, 124, 108);
+    post.ui = c => cards(c, sh, u, TL.short ? [0.0, 0.0] : [0.15, st[1]], 440, 124, 108);   // SHORT40: whole hook card from frame 1
   },
   2(ctx, u, p, sh, t, post) { slokaSource(ctx, u, p, sh, t, post, SLOKA); },
   // 3 — last time: Rama told her to stay; she answered every fear of the forest (A106; 2.23.34; 2.24-2.26). Memory gold
@@ -53,7 +53,7 @@ const SHOTS = {
       sita(c, { aN: [0.2, 0.06], handN: st[2] < u ? 'palm' : 'relaxed', aF: [0.08, 0.1], brow: -0.2, eye: blink(t, 3), smile: 0.15, gaze: [-0.5, 0] }, 720, SS, -1, MEMORY);
     });
     ctx.fillStyle = rgba('#c89a5a', 0.18); ctx.fillRect(0, 0, W, H); dim(ctx, 0.2);
-    post.ui = c => label(c, 'PART 1', 440, ease(u, 0.2, 0.6), C_GOLD, 96);
+    post.ui = c => label(c, TL.short ? 'STAY HERE' : 'PART 1', 440, ease(u, 0.2, 0.6), C_GOLD, 96);
   },
   4(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), cam = { z: lerp(1.25, 1.45, p), x: 40, y: 260 }, rise = ease(u, st[1], st[1] + 1.2);
@@ -66,7 +66,7 @@ const SHOTS = {
     post.flash = 0.3 * ease(u, st[1] + 0.5, st[1] + 0.7) * (1 - ease(u, st[1] + 0.7, st[1] + 1.3)); post.flashCol = '#ffd0a0';
     post.ui = c => { cards(c, sh, u, [st[1] + 0.6, st[1] + 1.4], 440, 124, 108); sub(c, 'AYODHYA 2.27.2', 700, ease(u, st[1] + 1.6, st[1] + 2.0)); };
   },
-  5(ctx, u, p, sh, t, post) { const st = sentenceStarts(sh, 4); quoteCard(ctx, u, sh, t, post, Object.assign({ enAt: st[2] }, VAL)); },
+  5(ctx, u, p, sh, t, post) { const st = sentenceStarts(sh, 4); quoteCard(ctx, u, sh, t, post, Object.assign({ enAt: TL.short ? 0.4 : st[2] }, VAL)); },
   6(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 3), m = mouthEnv(sh, u), cam = { z: lerp(1.25, 1.32, p), x: 0, y: 240 }, sun = ease(u, st[2] - 0.2, st[2] + 1.2);
     pal(ctx, cam, t, c => {

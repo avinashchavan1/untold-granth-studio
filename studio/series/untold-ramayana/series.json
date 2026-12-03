@@ -250,6 +250,26 @@
     "A34",
     "A103"
    ]
+  },
+  "short40": {
+   "started": "2026-12-03",
+   "owner": "approved (Dec 3 2026: next 5-10 reels strictly <= 40 s; improvements 1-9)",
+   "question": "Do ≤ 40 s shorts (no opening śloka, verse as an on-screen band, big captions, one track, loop) keep viewers better than our full-length reels?",
+   "test_reels": {
+    "M01": "short40",
+    "A15": "short40",
+    "A82": "short40",
+    "A18": "short40",
+    "A62": "short40",
+    "A105": "short40",
+    "A53": "full",
+    "A02": "full",
+    "A01": "full",
+    "A89": "full",
+    "A03": "full",
+    "A35": "full"
+   },
+   "compare": "at 48 h on the Dashboard: avg % viewed, watching at 0:05 / 0:15, views, shares"
   }
  },
  "source_title": "Valmiki Ramayana",

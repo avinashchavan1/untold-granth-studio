@@ -352,10 +352,15 @@
  "thumbnail": {
   "frame": "84s",
   "hook": "Did Sita scold Rama?",
-  "stamp": "Valmiki 2.27.3",
+  "stamp": "She did",
   "line": "\"A woman in a man's form?\"",
   "badge": "Valmiki Ramayana · Ayodhya 2.27.3",
-  "art_shift": 240
+  "art_shift": 420,
+  "zoom": 1.35,
+  "focus": [
+   560,
+   1120
+  ]
  },
  "score": {
   "engine": "library",
@@ -484,5 +489,40 @@
   "#Vanvas",
   "#JaiSiyaRam"
  ],
- "follows": "A106"
+ "follows": "A106",
+ "short": {
+  "drop": [
+   2,
+   6,
+   7,
+   8,
+   10,
+   11
+  ],
+  "units": {
+   "3": [
+    1
+   ],
+   "4": [
+    1
+   ],
+   "5": [
+    2,
+    3
+   ],
+   "9": [
+    1
+   ]
+  },
+  "en": {
+   "3": "Rama told Sita: stay right here.",
+   "4": "And then, full of love and pride, Sita rebuked Rama.",
+   "5": "\"Rama, what would my father, lord of Mithila, have thought, getting you as son-in-law? A woman in a man's form?\"",
+   "9": "\"Follow me. Be my companion in dharma.\""
+  },
+  "tight": true,
+  "cta_over_art": true,
+  "music": "epic_pulse",
+  "format": "SHORT40 (owner, Dec 3 2026): A106 + A15 in one short"
+ }
 }

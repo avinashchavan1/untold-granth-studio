@@ -320,10 +320,15 @@
  "thumbnail": {
   "frame": "96s",
   "hook": "Who cursed Dasharatha?",
-  "stamp": "Valmiki 2.58",
+  "stamp": "That same night",
   "line": "The same midnight",
   "badge": "Valmiki Ramayana · Ayodhya 2.58",
-  "art_shift": 0
+  "art_shift": 360,
+  "zoom": 1.15,
+  "focus": [
+   600,
+   1150
+  ]
  },
  "score": {
   "engine": "library",
@@ -445,5 +450,32 @@
   "#Curse",
   "#JaiShriRam"
  ],
- "follows": "A62"
+ "follows": "A62",
+ "short": {
+  "drop": [
+   2,
+   3,
+   4,
+   5,
+   7,
+   8
+  ],
+  "units": {
+   "9": [
+    1
+   ],
+   "10": [
+    1,
+    2
+   ]
+  },
+  "en": {
+   "9": "The blind father's curse: as I grieve for my son today, so you too will die of grief for a son.",
+   "10": "And on the night Dasharatha told this story, at that very midnight, the curse came true. Crying 'O Raghava', he gave up his life."
+  },
+  "tight": true,
+  "cta_over_art": true,
+  "music": "epic_pulse",
+  "format": "SHORT40 (owner, Dec 3 2026)"
+ }
 }
