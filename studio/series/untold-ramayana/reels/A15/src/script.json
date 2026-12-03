@@ -523,6 +523,11 @@
   "tight": true,
   "cta_over_art": true,
   "music": "epic_pulse",
-  "format": "SHORT40 (owner, Dec 3 2026): A106 + A15 in one short"
+  "format": "SHORT40 (owner, Dec 3 2026): A106 + A15 in one short",
+  "score": {
+   "style": "epic_pulse",
+   "track": "epic_pulse_01",
+   "from_s": 0.0
+  }
  }
 }
