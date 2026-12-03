@@ -424,5 +424,31 @@
  },
  "score_style_notes": {
   "epic_pulse": "Owner's reference (Nov 28 2026): a 30 s instrumental reel track, 123 BPM, bass- and drum-heavy, loud and even (-14.6 LUFS, LRA 4), D minor. Use for hooks, battles, chases, climaxes 'whenever needed'. Never use the reference itself (copyright)."
+ },
+ "narrator_honorifics": {
+  "_note": "owner, Dec 3 2026: the narrator never says a deity's bare name; prefixes that already show respect are fine",
+  "map": {
+   "सीता": "माता सीता",
+   "राम": "श्रीराम",
+   "लक्ष्मण": "लक्ष्मण जी",
+   "हनुमान": "हनुमान जी",
+   "कृष्ण": "श्रीकृष्ण",
+   "शिव": "भगवान शिव",
+   "विष्णु": "भगवान विष्णु",
+   "दुर्गा": "माँ दुर्गा",
+   "पार्वती": "माता पार्वती"
+  },
+  "ok_before": [
+   "माता",
+   "श्री",
+   "भगवान",
+   "प्रभु",
+   "माँ",
+   "मां",
+   "देवी"
+  ],
+  "ok_after": [
+   "जी"
+  ]
  }
 }

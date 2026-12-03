@@ -503,6 +503,9 @@
    "style": "epic_pulse",
    "track": "epic_pulse_01",
    "from_s": 0.0
+  },
+  "backdrop": {
+   "9": 8
   }
  }
 }

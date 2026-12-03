@@ -30,6 +30,14 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
   7 topics: bust a belief everyone holds about a famous figure (idea bank "fit"). 8 re-cut unposted reels with `make_reel.py short`
   (script.json `short`: drop / units / en / tight / cta_over_art / music); upload with `masters.py <ID> --short`. 9 Dashboard
   "SHORT40 test" (`series.json → experiments.short40`).
+- **CLARITY THUMB RULE (owner, Dec 3 2026: "the script should be easy to understand and clear"), every script, every reel:**
+  a first-time viewer must understand the story from ONE listen, with no prior knowledge. Before recording, check the script:
+  (1) who is who: name each person with the respectful form the first time (माता सीता, श्रीराम) and say what they are to each other;
+  (2) context before the twist: what happened, why, then the surprise; never jump between moments without "then / so / because";
+  (3) one idea per sentence, simple everyday Hindi, no stacked clauses; the English caption says the same thing plainly;
+  (4) every beat answers the question the last one raised; the payoff answers the hook in plain words;
+  (5) never build a reel by stitching fragments of an old recording: a short is WRITTEN as a short (fresh 40 s script, recorded new);
+  (6) read it aloud start to finish as a stranger would hear it; if any line needs the previous video to make sense, rewrite it.
 - **Accuracy first.** Every claim cites CE kanda.sarga.verse, read in the text itself (enjoylearningsanskrit.com
   book-N/chapter-M is the CE source we use). Absence claims ("not in Valmiki") need the whole episode read. When unsure, drop the claim.
   Name later sources with respect (Tulsidas's Ramcharitmanas, Hanuman Chalisa): "both are told with devotion", never mockery.
@@ -55,9 +63,13 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
   (`locked` + `ask_user_when_first_needed`, e.g. Ravana, Mandodari, Vibhishana, Sugriva, Jambavan...). Show stills/audio
   options with AskUserQuestion BEFORE rendering. Locked looks: `series.json → character_looks` (baby Hanuman = style 'g':
   a little human boy, small monkey ears + tail). Minor characters: Claude chooses, then says which was picked.
+- **Respect for the divine (owner, Dec 3 2026: "dont tell sita, tell mata sita ... you have to respect gods"):** the NARRATOR never says
+  a deity's bare name: माता सीता, श्रीराम, लक्ष्मण जी, हनुमान जी, श्रीकृष्ण, भगवान शिव, भगवान विष्णु, माँ दुर्गा / माता पार्वती (map:
+  `series.json → narrator_honorifics`; `make_reel.py check` fails on a bare name). Sanskrit verses and quoted lines stay as written.
+  English captions and cards follow the same respect (Mata Sita, Shri Rama, Lord Krishna, Hanuman ji...).
 - **Address rule:** characters don't call Rama by the bare name "राम" unless they are elders, gurus, sages or adversaries
   (`series.json → address.plain_name_ok`). Hanuman: "प्रभु / प्रभु श्रीराम" and "माता सीता"; Lakshmana: "भैया / आर्य / भ्राता श्रीराम";
-  Sita: "आर्यपुत्र / स्वामी"; others in `address.forms`. `make_reel.py check` flags violations. The narrator may say "राम".
+  Sita: "आर्यपुत्र / स्वामी"; others in `address.forms`. `make_reel.py check` flags violations. (The narrator says श्रीराम: see the respect rule.)
 - **Keep viewers to the end (owner, Nov 22 2026): every script and every recording must hold attention.** Open with the question in the
   first seconds and promise its answer; end every shot/beat on an open question the next one answers; reveal surprises in steps,
   never all at once; vary rhythm (short lines, a [pause] before each reveal, a character's own voice or a quote card every 20-30 s in
