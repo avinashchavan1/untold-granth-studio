@@ -11,7 +11,8 @@ function renderFrame(n, q) {
   const t = n / FPS; let i = TL.shots.findIndex(s => t < s.start + s.dur - 1e-6); if (i < 0) i = TL.shots.length - 1;
   const sh = TL.shots[i], u = t - sh.start, p = clamp(u / sh.dur), post = { sat: 1, flash: 0 };
   sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.globalAlpha = 1; sctx.globalCompositeOperation = 'source-over'; sctx.fillStyle = '#05060f'; sctx.fillRect(0, 0, W, H);
-  SHOTS[sh.id](sctx, u, p, sh, t, post);
+  if (TL.short && sh.cta && TL.cta_over_art && i > 0) ctaOverArt(sctx, u, p, sh, t, post, TL.shots[i - 1]);   // SHORT40: no end card
+  else SHOTS[sh.id](sctx, u, p, sh, t, post);
   sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.globalAlpha = 1;
   // gouache finish: rough painted edges (boiling on threes), brush drag, paper grain, vignette
   const k = Math.floor(n / 3) % 3;

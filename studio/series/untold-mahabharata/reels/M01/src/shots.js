@@ -40,11 +40,11 @@ const SHOTS = {
     nightSky(ctx, t, 0.55 * rise);
     if (rise > 0) { ctx.save(); ctx.globalAlpha = rise; rays(ctx, 720, 620, 520, t, rise); devi(ctx, 720, 1000, 560, t, { laugh: 0.3, face: -1 }); ctx.restore(); }
     dim(ctx, 0.2);
-    post.ui = c => cards(c, sh, u, [0.15, st[2]], 300, 120, 104);
+    post.ui = c => cards(c, sh, u, TL.short ? [0.0, 0.0] : [0.15, st[2]], 300, 120, 104);   // SHORT40: the whole hook card from frame 1
   },
   2(ctx, u, p, sh, t, post) { slokaSource(ctx, u, p, sh, t, post, SLOKA); },
   // 3 — the Bhagavata's telling on a quote card
-  3(ctx, u, p, sh, t, post) { const st = sentenceStarts(sh, 3); quoteCard(ctx, u, sh, t, post, Object.assign({ enAt: st[2] }, QBH)); },
+  3(ctx, u, p, sh, t, post) { const st = sentenceStarts(sh, 3); quoteCard(ctx, u, sh, t, post, Object.assign({ enAt: TL.short ? 0.4 : st[2] }, QBH)); },
   // 4 — Harivamsha: Vishnu sends Nidra (47.26–38): a star of light descends through the night toward a lamp-lit house
   4(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 3), bg = BG.door, cam = { z: lerp(1.02, 1.1, p), y: 20 }, fall = ease(u, st[1] - 0.5, sh.dur - 0.8);
@@ -100,7 +100,7 @@ const SHOTS = {
     post.ui = c => sub(c, 'HARIVAMSHA 48.30 · 48.33', 330, ease(u, 0.4, 0.8), C_GOLD);
   },
   // 9 — her vow on the quote card (48.34; 48.35 read by the narrator)
-  9(ctx, u, p, sh, t, post) { const st = sentenceStarts(sh, 2); quoteCard(ctx, u, sh, t, post, Object.assign({ enAt: st[1] - 0.2 }, QHV)); },
+  9(ctx, u, p, sh, t, post) { const st = sentenceStarts(sh, 2); quoteCard(ctx, u, sh, t, post, TL.short ? Object.assign({}, QHV, { ref: '48.35 · CRITICAL EDITION', lines: SLOKA.lines, translit: "tasmāt tavāntakāle 'haṃ kṛṣyamāṇasya śatruṇā, pāṭayitvā karair dehaṃ uṣṇaṃ pāsyāmi śoṇitam", en: SLOKA.en, enAt: 0.4 }) : Object.assign({ enAt: st[1] - 0.2 }, QHV)); },   // SHORT40: the vow verse itself (48.35)
   // 10 — who was she: Vishnu's Nidra, Indra's sister Kaushiki, on the Vindhya where she slew Shumbha and Nishumbha (48.10; 47.47–49; 65.51)
   10(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 3), bg = BG.dawn, cam = { z: lerp(1.04, 1.12, p), y: 120 }, on = ease(u, st[1] - 0.3, st[1] + 1.0);

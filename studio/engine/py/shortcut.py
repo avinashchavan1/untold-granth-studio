@@ -4,7 +4,9 @@
 script.json:
   "short": {"drop": [5, 7, 9],                 shots left out entirely
             "units": {"6": [1], "8": [0]},     for these shots keep only these narration units (0-based)
-            "en": {"6": "…", "8": "…"}}        English subtitle for a trimmed shot (must match what is still said)
+            "en": {"6": "…", "8": "…"},        English subtitle for a trimmed shot (must match what is still said)
+            "tight": true,                     SHORT40: shorter lead/tail on every shot
+            "cta_over_art": true}              SHORT40: the CTA line plays over the last story shot (no end card)
 
 Writes src/timeline_short.json and audio/proc/sXX_short.wav (+ sXXy_short.wav for the YouTube call to action).
 No new voice is generated: it re-times the picked takes."""
@@ -40,6 +42,8 @@ shots, t = [], 0.0
 for s in tl["shots"]:
     if s["id"] in drop: continue
     e = dict(s); lead = s["vStart"] - s["start"]; tail = s["dur"] - lead - s["speech"]
+    if spec.get("tight"):                     # SHORT40: shorter breaths between shots (audio placement follows lead)
+        lead = min(lead, 0.12); tail = min(tail, 0.18); e["dur"] = round(np.ceil((lead + s["speech"] + tail) * FPS_) / FPS_, 4)
     if s["id"] in keep_units and s.get("audio"):
         e["audio"], speech, bounds = trim(s, "audio", f"s{s['id']:02d}_short.wav")
         if s.get("audio_youtube"): e["audio_youtube"], _, _ = trim(s, "audio_youtube", f"s{s['id']:02d}y_short.wav")
@@ -50,7 +54,7 @@ for s in tl["shots"]:
         e["dur"] = round(np.ceil((lead + speech + max(0.25, tail)) * FPS_) / FPS_, 4)
     e["start"] = round(t, 4); e["vStart"] = round(t + lead, 4); e["aStart"] = round(t + lead, 4)
     shots.append(e); t += e["dur"]
-out = dict(tl, shots=shots, total=round(t, 4), short=True)
+out = dict(tl, shots=shots, total=round(t, 4), short=True, cta_over_art=bool(spec.get("cta_over_art")))
 json.dump(out, open(os.path.join(ROOT, "src", "timeline_short.json"), "w"), ensure_ascii=False, indent=1)
 print(f"short cut: {len(shots)} of {len(tl['shots'])} shots, {t:.1f}s (full {tl['total']:.1f}s) -> src/timeline_short.json")
 for e in shots: print(f"  s{e['id']:02d} {e['start']:6.2f} +{e['dur']:5.2f}  {(e.get('en') or '')[:70]}")

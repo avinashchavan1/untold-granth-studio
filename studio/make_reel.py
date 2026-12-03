@@ -256,6 +256,9 @@ def short(reel):
     """Short cut: re-time the picked takes (shortcut.py), build both short mixes, render lossless (end-card third per platform),
     encode Instagram 1080p + YouTube 4K short masters with the same settings as the full masters."""
     run(["python3", os.path.join(PY, "shortcut.py")], reel)
+    _sp = json.load(open(os.path.join(reel, "src", "script.json"), encoding="utf-8")).get("short") or {}
+    if _sp.get("music"):   # SHORT40: one library track for the whole short (short.music = a style, e.g. "epic_pulse")
+        subprocess.run(["python3", os.path.join(os.path.dirname(HERE), "scripts", "music_lib.py"), "short", os.path.basename(os.path.abspath(reel)), _sp["music"]], check=True)
     for var in ("", "youtube"):
         env = dict(os.environ, REEL=os.path.abspath(reel), SHORT="1", VARIANT=var); print(f"$ SHORT=1 VARIANT={var} build_audio.py", flush=True)
         subprocess.run(["python3", os.path.join(PY, "build_audio.py")], env=env, check=True)
