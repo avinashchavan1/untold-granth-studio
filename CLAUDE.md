@@ -13,7 +13,8 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
 5. Make a reel with the **make-reel** skill (`.claude/skills/make-reel/SKILL.md`): it has every step and command.
 
 ## Non-negotiable rules (the owner's, learned the hard way)
-- **SHORT40 FORMAT (owner, Dec 3 2026): the next 5–10 new reels are strictly ≤ 40 s, crisp, one clear story, the best hook.**
+- **SHORT40 FORMAT (owner, Dec 3 2026): the next 5–10 new reels are ≤ 40 s, crisp, one clear story, the best hook; up to 45–50 s is fine
+  when the extra seconds make the story clearer (owner, Dec 3: e.g. a line explaining what a quoted verse MEANS).**
   This overrides, for these reels, the opening śloka, "length follows the information" and the spoken quote cards:
   no source line, no chanted verse, no end card. The proof stays ON SCREEN as an overlay band (Devanagari line + ref, e.g.
   "Harivamsha 48.35"), the narrator says only its meaning in Hindi. Shape (~90–110 Hindi words): 0–3 s hook claim with the card
@@ -37,7 +38,8 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
   (3) one idea per sentence, simple everyday Hindi, no stacked clauses; the English caption says the same thing plainly;
   (4) every beat answers the question the last one raised; the payoff answers the hook in plain words;
   (5) never build a reel by stitching fragments of an old recording: a short is WRITTEN as a short (fresh 40 s script, recorded new);
-  (6) read it aloud start to finish as a stranger would hear it; if any line needs the previous video to make sense, rewrite it.
+  (6) read it aloud start to finish as a stranger would hear it; if any line needs the previous video to make sense, rewrite it;
+  (7) after any quoted verse or striking line, say in plain words what it MEANS (owner: "what did Mata Sita mean?").
 - **Accuracy first.** Every claim cites CE kanda.sarga.verse, read in the text itself (enjoylearningsanskrit.com
   book-N/chapter-M is the CE source we use). Absence claims ("not in Valmiki") need the whole episode read. When unsure, drop the claim.
   Name later sources with respect (Tulsidas's Ramcharitmanas, Hanuman Chalisa): "both are told with devotion", never mockery.
@@ -153,6 +155,12 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
   `python3 scripts/idea_bank.py approved` (approved ideas come before the plan order, after the request queue).
 - A bank ref is a lead: read the whole episode in the text before scripting. A new scripture needs its own series folder
   (series.json, cast, verse source) before its first reel; ask the owner about any MAJOR character's look/voice as usual.
+
+## English version (owner, Dec 3 2026: "Okay" to the plan)
+- Hindi stays the main channel. NOT separate English posts on the same accounts (duplicates split reach). Once SHORT40 is locked:
+  pilot an ENGLISH AUDIO TRACK on YouTube (one video, a second language track) for 3 shorts; ask the owner to pick the English
+  narrator first (audition 3 ElevenLabs voices); compare reach with Hindi-only shorts. Instagram has no multi-audio: an English
+  account only later, once the Hindi channel is stronger. Check whether the YouTube API can add the track; if not, Studio by hand.
 
 ## Full-length videos (owner, Nov 22 2026)
 - NEW 16:9 full-length videos (~10–12 min), never stitched from old reels; 4–6 reels are DERIVED from each. Plan, method and the

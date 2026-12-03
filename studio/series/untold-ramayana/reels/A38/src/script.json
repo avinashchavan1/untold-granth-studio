@@ -1,9 +1,9 @@
 {
  "reel": "A38",
- "title": "Why Didn't Hanuman Defeat Vali?",
+ "title": "Why Didn't Hanuman Ji Defeat Vali?",
  "series": "untold-ramayana",
  "fps": 24,
- "status": "DRAFT v1: Uttara 7.35-36 and Kishkindha 4.65-66 read; Manas lines checked; voices wait for the ElevenLabs top-up",
+ "status": "SHORT40 v2 (owner, Dec 3 2026): fresh 40 s script; full version in script_full.json",
  "source": "Valmiki Ramayana, Uttara Kanda 7.35-36 and Kishkindha Kanda 4.65-66 (Critical Edition)",
  "source_card": {
   "title": [
@@ -89,244 +89,115 @@
   {
    "id": 1,
    "voice": "narrator",
-   "hi": "हनुमान जी इतने बलवान थे, तो सुग्रीव को बाली से क्यों नहीं बचाया? ये सवाल, खुद श्रीराम ने पूछा था।",
-   "en": "Hanuman was so mighty, so why didn't he save Sugriva from Vali? Rama himself asked this.",
+   "hi": "हनुमान जी इतने बलवान थे, तो उन्होंने, सुग्रीव को बाली से क्यों नहीं बचाया?",
+   "en": "Hanuman ji was so mighty. So why didn't he save Sugriva from Vali?",
    "units": [
-    "[intense] हनुमान जी इतने बलवान थे, तो सुग्रीव को बाली से क्यों नहीं बचाया?",
-    "[curious] ये सवाल, खुद श्रीराम ने पूछा था।"
+    "[dramatically] हनुमान जी इतने बलवान थे,",
+    "[curious] तो उन्होंने, सुग्रीव को बाली से क्यों नहीं बचाया?"
    ],
-   "unit_gap": 0.4,
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
    "card": [
     [
-     "WHY NOT VALI?",
-     null
+     "WHY DIDN'T HANUMAN JI",
+     "#ffffff"
     ],
     [
-     "RAMA ASKED.",
+     "FIGHT VALI?",
      "#f6c244"
     ]
    ],
-   "lead": 0.28,
-   "tail": 0.5,
-   "min": 5.0,
    "reveal": true
   },
   {
    "id": 2,
    "voice": "narrator",
-   "hi": "वाल्मीकि रामायण, उत्तर कांड, सर्ग छत्तीस। बाधसे यत् समाश्रित्य बलमस्मान्प्लवंगम। तद्दीर्घकालं वेत्तासि नास्माकं शापमोहितः॥ ये है असली कहानी।",
-   "en": "",
+   "hi": "ये सवाल, खुद श्रीराम ने, अगस्त्य मुनि से पूछा था।",
+   "en": "Shri Rama himself asked the sage Agastya this question.",
    "units": [
-    "वाल्मीकि रामायण, उत्तर कांड, सर्ग छत्तीस।",
-    "[reverently] [slowly] बाधसे यत् समाश्रित्य, बलमस्मान्प्लवंगम… तद्दीर्घकालं वेत्तासि, नास्माकं शापमोहितः॥",
-    "[serious] ये है असली कहानी।"
+    "[engaged] ये सवाल, खुद श्रीराम ने, अगस्त्य मुनि से पूछा था।"
    ],
-   "unit_gap": 0.5,
-   "lead": 0.18,
+   "unit_gap": 0.08,
+   "lead": 0.1,
    "tail": 0.12,
-   "sloka_unit": 1,
-   "sloka": {
-    "lines": [
-     "बाधसे यत् समाश्रित्य बलमस्मान्प्लवंगम ।",
-     "तद्दीर्घकालं वेत्तासि नास्माकं शापमोहितः ॥"
-    ],
-    "ref": "UTTARA KANDA 7.36.33",
-    "en": "“O monkey, the strength you lean on to harass us, you will not know it for a long time, bewildered by our curse.”",
-    "translit": "bādhase yat samāśritya balamasmānplavaṃgama, taddīrghakālaṃ vettāsi nāsmākaṃ śāpamohitaḥ"
-   },
-   "sloka_takes": {
-    "t1": "[reverently] [slowly]",
-    "t2": "[with deep devotion] [chanting]",
-    "t3": "[solemnly] [expressively]"
-   }
+   "cite": "7.35.11"
   },
   {
    "id": 3,
    "voice": "narrator",
-   "hi": "तुलसीदास जी लिखते हैं, जामवंत ने कहा: कहइ रीछपति सुनु हनुमाना… का चुप साधि रहेहु बलवाना।",
-   "en": "",
+   "hi": "मुनि ने बताया: बचपन में, हनुमान जी, ऋषियों के आश्रमों में, बहुत शरारत करते थे।",
+   "en": "The sage said: as a child, Hanuman ji made a lot of mischief in the sages' hermitages.",
    "units": [
-    "[warmly] तुलसीदास जी लिखते हैं, जामवंत ने कहा:",
-    "[serious] कहइ रीछपति सुनु हनुमाना… का चुप साधि रहेहु बलवाना।"
+    "[storytelling] मुनि ने बताया: बचपन में, हनुमान जी, ऋषियों के आश्रमों में, बहुत शरारत करते थे।"
    ],
-   "unit_gap": 0.45,
-   "cite": "Ramcharitmanas, Kishkindha Kand (after doha 29)",
-   "lead": 0.25,
-   "tail": 0.4,
-   "quote": {
-    "source": "RAMCHARITMANAS",
-    "ref": "TULSIDAS · KISHKINDHA KAND · AFTER DOHA 29",
-    "lines": [
-     "कहइ रीछपति सुनु हनुमाना।",
-     "का चुप साधि रहेहु बलवाना।।"
-    ],
-    "translit": "kahai rīchhapati sunu hanumānā, kā chup sādhi rahehu balavānā",
-    "en": "“Said the king of bears: listen, Hanuman, O mighty one, why do you sit silent?”"
-   }
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "7.36.27-31"
   },
   {
    "id": 4,
-   "voice": "jambavan",
-   "hi": "हे वानरश्रेष्ठ, बल, बुद्धि, तेज और साहस, सबमें तुम सबसे आगे हो। फिर तुम खुद को क्यों नहीं पहचानते?",
-   "en": "\"O best of monkeys, in strength, wisdom, brilliance and courage you surpass all. Why do you not know yourself?\"",
+   "voice": "narrator",
+   "hi": "तब ऋषियों ने श्राप दिया: तुम अपना बल, बहुत समय तक, भूले रहोगे।",
+   "en": "Then the sages cursed him: you will forget your own strength, for a long time.",
    "units": [
-    "हे वानरश्रेष्ठ, बल, बुद्धि, तेज और साहस, सबमें तुम सबसे आगे हो।",
-    "फिर तुम खुद को क्यों नहीं पहचानते?"
+    "[dramatically] तब ऋषियों ने श्राप दिया: तुम अपना बल, बहुत समय तक, भूले रहोगे।"
    ],
-   "unit_gap": 0.4,
-   "cite": "4.65.7",
-   "lead": 0.25,
-   "tail": 0.4
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "7.36.32-34",
+   "reveal": true,
+   "quote": {
+    "source": "VALMIKI RAMAYANA",
+    "ref": "UTTARA 7.36.33"
+   }
   },
   {
    "id": 5,
    "voice": "narrator",
-   "hi": "ये सुनकर, हनुमान जी का शरीर बढ़ने लगा। पर वो अपना बल भूले क्यों थे? जवाब, उत्तर कांड में है।",
-   "en": "Hearing this, Hanuman began to grow. But why had he forgotten his strength? The answer is in the Uttara Kanda.",
+   "hi": "इसीलिए, जब बाली सुग्रीव को सता रहा था, हनुमान जी को, अपना ही बल याद नहीं था।",
+   "en": "That is why, when Vali was hounding Sugriva, Hanuman ji did not remember his own strength.",
    "units": [
-    "[engaged] ये सुनकर, हनुमान जी का शरीर बढ़ने लगा।",
-    "[curious] पर वो अपना बल भूले क्यों थे?",
-    "[storytelling] जवाब, उत्तर कांड में है।"
+    "[serious] इसीलिए, जब बाली सुग्रीव को सता रहा था, हनुमान जी को, अपना ही बल याद नहीं था।"
    ],
-   "unit_gap": 0.4,
-   "cite": "4.66.1",
-   "lead": 0.25,
-   "tail": 0.3
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "7.36.39-40"
   },
   {
    "id": 6,
-   "voice": "rama",
-   "hi": "मुनिवर, जब बाली और सुग्रीव में बैर हुआ, तब हनुमान ने, सुग्रीव के लिए, बाली को एक बेल की तरह क्यों नहीं जला दिया?",
-   "en": "\"Great sage, when the feud between Vali and Sugriva arose, why did Hanuman not burn Vali down like a creeper, for Sugriva's sake?\"",
+   "voice": "narrator",
+   "hi": "फिर समुद्र तट पर, जामवंत जी ने याद दिलाया, और हनुमान जी, बढ़ने लगे।",
+   "en": "Later, on the seashore, Jambavan ji reminded him, and Hanuman ji began to grow.",
    "units": [
-    "मुनिवर, जब बाली और सुग्रीव में बैर हुआ,",
-    "तब हनुमान ने, सुग्रीव के लिए, बाली को एक बेल की तरह क्यों नहीं जला दिया?"
+    "[warmly] फिर समुद्र तट पर, जामवंत जी ने याद दिलाया, और हनुमान जी, बढ़ने लगे।"
    ],
-   "unit_gap": 0.3,
-   "cite": "7.35.11",
-   "lead": 0.25,
-   "tail": 0.4
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "4.65.7; 4.66.1"
   },
   {
    "id": 7,
    "voice": "narrator",
-   "hi": "अगस्त्य मुनि बताते हैं: देवताओं के वरदानों से भरा वो बालक, निडर होकर, ऋषियों के आश्रमों में शरारत करता था।",
-   "en": "Agastya tells Rama: full of the gods' boons, the fearless child made mischief in the sages' hermitages.",
-   "units": [
-    "[storytelling] अगस्त्य मुनि बताते हैं: देवताओं के वरदानों से भरा वो बालक,",
-    "[engaged] निडर होकर, ऋषियों के आश्रमों में शरारत करता था।"
-   ],
-   "unit_gap": 0.35,
-   "cite": "7.36.27-31",
-   "lead": 0.25,
-   "tail": 0.3
-  },
-  {
-   "id": 8,
-   "voice": "agastya",
-   "hi": "तब भृगु और अंगिरा वंश के महर्षियों ने उसे श्राप दिया: जिस बल के भरोसे तुम हमें सताते हो, उसे तुम, बहुत समय तक, जान नहीं पाओगे।",
-   "en": "\"Then the great sages of the Bhrigu and Angiras lines cursed him: the strength you lean on to harass us, you will not know it for a long time.\"",
-   "units": [
-    "तब भृगु और अंगिरा वंश के महर्षियों ने उसे श्राप दिया:",
-    "जिस बल के भरोसे तुम हमें सताते हो, उसे तुम, बहुत समय तक, जान नहीं पाओगे।"
-   ],
-   "unit_gap": 0.4,
-   "cite": "7.36.32-34",
-   "card": [
-    [
-     "THE SAGES'",
-     null
-    ],
-    [
-     "CURSE.",
-     "#f6c244"
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.4,
-   "reveal": true
-  },
-  {
-   "id": 9,
-   "voice": "narrator",
-   "hi": "इसीलिए, जब बाली, सुग्रीव को सता रहा था, तब हनुमान जी को, अपना ही बल पता नहीं था।",
+   "hi": "ऐसी और कहानियों के लिए, फ़ॉलो करें।",
    "en": "",
    "units": [
-    "[serious] इसीलिए, जब बाली, सुग्रीव को सता रहा था,",
-    "[dramatically] तब हनुमान जी को, अपना ही बल पता नहीं था।"
+    "[warmly] ऐसी और कहानियों के लिए, फ़ॉलो करें।"
    ],
-   "unit_gap": 0.4,
-   "cite": "7.36.39-40",
-   "card": [
-    [
-     "HE DIDN'T KNOW",
-     null
-    ],
-    [
-     "HIS OWN STRENGTH.",
-     "#f6c244"
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.35,
-   "reveal": true
-  },
-  {
-   "id": 10,
-   "voice": "narrator",
-   "hi": "और एक अनसुनी बात: हनुमान जी ने, सूर्य की ओर मुँह करके, उलटे चलते हुए, व्याकरण सीखा था।",
-   "en": "",
-   "units": [
-    "[curious] और एक अनसुनी बात:",
-    "[engaged] हनुमान जी ने, सूर्य की ओर मुँह करके, उलटे चलते हुए, व्याकरण सीखा था।"
-   ],
-   "unit_gap": 0.35,
-   "cite": "7.36.42",
-   "card": [
-    [
-     "GRAMMAR",
-     null
-    ],
-    [
-     "FROM THE SUN.",
-     "#f6c244"
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.35
-  },
-  {
-   "id": 11,
-   "voice": "narrator",
-   "hi": "तुलसीदास में, जामवंत याद दिलाते हैं। वाल्मीकि, कारण भी बताते हैं: ऋषियों का श्राप। दोनों कथाएँ, भक्ति से सुनाई जाती हैं।",
-   "en": "",
-   "units": [
-    "[serious] तुलसीदास में, जामवंत याद दिलाते हैं।",
-    "[engaged] वाल्मीकि, कारण भी बताते हैं: ऋषियों का श्राप।",
-    "[warmly] दोनों कथाएँ, भक्ति से सुनाई जाती हैं।"
-   ],
-   "unit_gap": 0.35,
-   "cite": "7.36.32-40; 4.65",
-   "lead": 0.25,
-   "tail": 0.35
-  },
-  {
-   "id": 12,
-   "voice": "narrator",
-   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
-   "en": "",
-   "units": [
-    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-   ],
-   "lead": 0.43,
-   "tail": 0.68,
-   "min": 3.7,
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
    "cta": true
   }
  ],
  "thumbnail": {
-  "frame": "51s",
-  "hook": "Why didn't Hanuman stop Vali?",
+  "frame": "1s",
+  "hook": "Why didn't Hanuman ji fight Vali?",
   "stamp": "Valmiki 7.36",
   "line": "The sages' curse",
   "badge": "Valmiki Ramayana · Uttara 7.35–36",
@@ -391,50 +262,6 @@
    "prompt": "Hanuman's hidden strength: a hush on the seashore under the recited verse, a warm rising theme as Jambavan speaks and Hanuman grows, a gentle playful passage for the child in the sages' hermitages, a darker hush for the curse, then the soaring strings return for the reveal and resolve warmly."
   }
  },
- "hook_options": [
-  {
-   "hi": "हनुमान जी इतने बलवान थे, तो सुग्रीव को बाली से क्यों नहीं बचाया? ये सवाल, खुद श्रीराम ने पूछा था।",
-   "en": "Hanuman was so mighty, so why didn't he save Sugriva from Vali? Rama himself asked this.",
-   "card": [
-    [
-     "WHY NOT VALI?",
-     null
-    ],
-    [
-     "RAMA ASKED.",
-     "#f6c244"
-    ]
-   ]
-  },
-  {
-   "hi": "हनुमान जी अपना बल क्यों भूले थे? वाल्मीकि इसका कारण बताते हैं: एक श्राप।",
-   "en": "Why had Hanuman forgotten his strength? Valmiki gives the reason: a curse.",
-   "card": [
-    [
-     "WHY DID HE",
-     null
-    ],
-    [
-     "FORGET?",
-     "#f6c244"
-    ]
-   ]
-  },
-  {
-   "hi": "श्रीराम ने पूछा: हनुमान ने बाली को क्यों नहीं हराया? जवाब, एक बचपन का श्राप था।",
-   "en": "Rama asked: why didn't Hanuman defeat Vali? The answer was a childhood curse.",
-   "card": [
-    [
-     "A CHILDHOOD",
-     null
-    ],
-    [
-     "CURSE.",
-     "#f6c244"
-    ]
-   ]
-  }
- ],
  "avoid": [
   "'until someone reminds him' as Valmiki's words (7.36.33 says 'for a long time')",
   "mocking the Manas; both told with devotion",
@@ -442,7 +269,7 @@
  ],
  "verify_note": "Uttara 7.35.1-15 and 7.36 (46 verses), Kishkindha 4.65-66 read (research/A38/). Page English mislabels the subject in 7.35.11 (says Rama; etena = Hanuman) and 7.36.39 (says Sugriva; eṣa = Hanuman). Manas: ramcharit.in, after doha 29. Notes: research/A38_hanuman_forgot.md",
  "caption": "Hanuman was so mighty, so why didn't he save Sugriva from Vali? In Valmiki's Ramayana (Critical Edition), Rama himself asks this of the sage Agastya (Uttara 7.35.11). Agastya's answer: as a fearless child, full of the gods' boons, Hanuman troubled the sages' hermitages, and the sages of the Bhrigu and Angiras lines cursed him: \"the strength you lean on, you will not know it for a long time\" (7.36.33). That is why he didn't act when Vali hounded Sugriva (7.36.39-40). In the Ramcharitmanas, Jambavan reminds him: \"का चुप साधि रहेहु बलवाना\". Both tellings are told with devotion.",
- "youtube_title": "Why Didn't Hanuman Defeat Vali? Rama Asked This Himself | Valmiki Ramayana #Shorts",
+ "youtube_title": "Why Didn't Hanuman Ji Save Sugriva From Vali? | Valmiki Ramayana #Shorts",
  "comment_prompt": "Did you know Rama himself asked why Hanuman didn't stop Vali? 👇 Jai Shri Ram! Jai Hanuman!",
  "hashtags": [
   "#UntoldGranth",
@@ -453,5 +280,22 @@
   "#Valmiki",
   "#Ramcharitmanas",
   "#JaiHanuman"
- ]
+ ],
+ "short": {
+  "drop": [],
+  "units": {},
+  "en": {},
+  "tight": true,
+  "cta_over_art": true,
+  "music": "epic_pulse",
+  "backdrop": {
+   "4": 108
+  },
+  "format": "SHORT40 v2: written for 40 s",
+  "score": {
+   "style": "epic_pulse",
+   "track": "epic_pulse_01",
+   "from_s": 0.0
+  }
+ }
 }

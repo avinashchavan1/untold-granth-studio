@@ -87,4 +87,14 @@ const SHOTS = {
     post.flash = 0.3 * ease(u, st[1] + 0.5, st[1] + 0.7) * (1 - ease(u, st[1] + 0.7, st[1] + 1.3)); post.flashCol = '#ffd0a0';
     post.ui = c => { cards(c, sh, u, [st[1] + 0.6, st[1] + 1.4], 440, 124, 108); sub(c, 'AYODHYA 2.27.2', 700, ease(u, st[1] + 1.6, st[1] + 2.0)); };
   },
+  7(ctx, u, p, sh, t, post) {
+    const st = sentenceStarts(sh, 3), m = mouthEnv(sh, u), cam = { z: lerp(1.25, 1.32, p), x: 0, y: 240 }, sun = ease(u, st[2] - 0.2, st[2] + 1.2);
+    pal(ctx, cam, t, c => {
+      if (sun > 0) { sunDisc(c, 380, PF - 760, 120, t, sun); glow(c, 380, PF - 420, 520, '#ffd890', 0.3 * sun); }
+      rama(c, { brow: lerp(0.4, 0, sun), eye: blink(t, 4), smile: lerp(0, 0.15, sun), gaze: [0.5, 0] }, 380, RS, 1, sun > 0.5 ? L_WARM15 : L_LAMP15);
+      sita(c, { aN: [0.2, 0.06], handN: 'palm', aF: [0.08, 0.1], brow: lerp(-0.3, 0.2, sun), eye: blink(t, 3), smile: lerp(0, 0.4, sun), gaze: [-0.5, -0.05] }, 700);
+    });
+    dim(ctx, 0.2);
+    post.ui = c => { cards(c, sh, u, [st[1], st[2]], 430, 124, 104); sub(c, 'AYODHYA 2.27.4', 690, ease(u, st[2] + 0.5, st[2] + 0.9)); };
+  },
 };

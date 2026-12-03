@@ -1,9 +1,9 @@
 {
  "reel": "A62",
- "title": "The Young Ascetic Had No Name",
+ "title": "Shravan Kumar? Not in Valmiki",
  "series": "untold-ramayana",
  "fps": 24,
- "status": "DRAFT v1 (part 1 of 2; A105 follows): CE 2.57-58 read in full; Manas line checked; voices wait for the ElevenLabs quota (resets 21 Dec 2026)",
+ "status": "SHORT40 v2 (owner, Dec 3 2026): fresh 40 s script of A62 + A105; full versions in script_full.json and A105",
  "source": "Valmiki Ramayana, Ayodhya Kanda 2.57-58 (Critical Edition; vulgate 2.63-64)",
  "source_card": {
   "title": [
@@ -84,274 +84,153 @@
    "sources": [
     "ramcharit.in/ayodhya-kand (verbatim)"
    ]
+  },
+  {
+   "claim": "The blind father: 'Son, why are you late? Bring the water quickly'; 'you are the eyes of the blind'",
+   "ref": "2.58.5; 2.58.8",
+   "quote_sa": "किं चिरायसि मे पुत्र पानीयं क्षिप्रमानय ॥",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "Sage: had you not told me yourself your head would have split in a hundred thousand pieces; because it was unknowing, you live",
+   "ref": "2.58.19; 2.58.21",
+   "quote_sa": "यद्येतदशुभं कर्म न स्म मे कथयेः स्वयम् । फलेन्मूर्धा स्म ते राजन् सद्यः शतसहस्रधा ॥",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "After the water offering the son appears in divine form, says he won a great state by serving them, and rises to heaven in a vimana",
+   "ref": "2.58.39-42",
+   "quote_sa": "स्थानमस्मि महत् प्राप्तो भवतोः परिचारणात् ॥ … आरुरोह दिवं क्षिप्रं मुनिपुत्रो जितेन्द्रियः ॥",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "The curse: you too will die of grief for a son",
+   "ref": "2.58.46",
+   "quote_sa": "पुत्रव्यसनजं दुःखं यदेतन्मम साम्प्रतम् । एवं त्वं पुत्रशोकेन राजन् कालं करिष्यसि ॥",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "That night, after midnight, Dasharatha dies crying 'O Raghava'",
+   "ref": "2.58.56-57",
+   "quote_sa": "हा राघव महाबाहो … गते ऽर्धरात्रे … जहौ प्राणमुदारदर्शनः ॥",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
   }
  ],
  "shots": [
   {
    "id": 1,
    "voice": "narrator",
-   "hi": "दशरथ के बाण से मरे उस बेटे का, वाल्मीकि ने कोई नाम ही नहीं लिखा। तो श्रवण कुमार का नाम, आया कहाँ से, आज यही देखते हैं।",
-   "en": "Valmiki never wrote a name for the son Dasharatha's arrow killed. So where did the name Shravan Kumar come from? Let's see.",
+   "hi": "क्या श्रवण कुमार का नाम, वाल्मीकि रामायण में है?",
+   "en": "Is the name Shravan Kumar in the Valmiki Ramayana?",
    "units": [
-    "[serious] दशरथ के बाण से मरे उस बेटे का, वाल्मीकि ने कोई नाम ही नहीं लिखा।",
-    "[engaged] तो श्रवण कुमार का नाम, आया कहाँ से, आज यही देखते हैं।"
+    "[dramatically] क्या श्रवण कुमार का नाम, वाल्मीकि रामायण में है?"
    ],
-   "unit_gap": 0.4,
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
    "card": [
     [
-     "NO NAME",
-     null
+     "SHRAVAN",
+     "#ffffff"
     ],
     [
-     "IN VALMIKI.",
+     "KUMAR?",
      "#f6c244"
     ]
    ],
-   "lead": 0.28,
-   "tail": 0.5,
-   "min": 5.0,
    "reveal": true
   },
   {
    "id": 2,
    "voice": "narrator",
-   "hi": "वाल्मीकि रामायण, अयोध्या कांड, सर्ग सत्तावन। एकेन खलु बाणेन मर्मण्यभिहते मयि। द्वावन्धौ निहतौ वृद्धौ माता जनयिता च मे॥ ये है असली कहानी।",
-   "en": "",
+   "hi": "हम सुनते आए हैं: दशरथ के बाण से मरा श्रवण कुमार, अंधे माता-पिता को, कांवड़ में, तीर्थ पर ले जा रहा था।",
+   "en": "We have heard: Shravan Kumar, killed by Dasharatha's arrow, was carrying his blind parents on a pilgrimage, in a kanwad.",
    "units": [
-    "वाल्मीकि रामायण, अयोध्या कांड, सर्ग सत्तावन।",
-    "[reverently] [slowly] एकेन खलु बाणेन, मर्मण्यभिहते मयि… द्वावन्धौ निहतौ वृद्धौ, माता जनयिता च मे॥",
-    "[serious] ये है असली कहानी।"
+    "[storytelling] हम सुनते आए हैं: दशरथ के बाण से मरा श्रवण कुमार,",
+    "अंधे माता-पिता को, कांवड़ में, तीर्थ पर ले जा रहा था।"
    ],
-   "unit_gap": 0.5,
-   "lead": 0.18,
+   "unit_gap": 0.08,
+   "lead": 0.1,
    "tail": 0.12,
-   "sloka_unit": 1,
-   "sloka": {
-    "lines": [
-     "एकेन खलु बाणेन मर्मण्यभिहते मयि ।",
-     "द्वावन्धौ निहतौ वृद्धौ माता जनयिता च मे ॥"
-    ],
-    "ref": "AYODHYA KANDA 2.57.30",
-    "en": "“With one arrow, struck in my vital spot, two are killed with me: my blind, aged mother and father.”",
-    "translit": "ekena khalu bāṇena marmaṇyabhihate mayi, dvāvandhau nihatau vṛddhau mātā janayitā ca me"
-   },
-   "sloka_takes": {
-    "t1": "[reverently] [slowly]",
-    "t2": "[with deep devotion] [chanting]",
-    "t3": "[solemnly] [expressively]"
-   },
-   "force_take": {
-    "1": 1
-   },
-   "sloka_pick": "take 1 [reverently] [slowly]: 3.78 st, p95 151 Hz, all words heard; t2 p95 167 Hz, t3 p95 196 Hz (over the shouting guard)"
+   "cite": "later tellings"
   },
   {
    "id": 3,
    "voice": "narrator",
-   "hi": "हम सुनते आए हैं: एक बेटा, अपने अंधे माता-पिता को, कांवड़ में बिठाकर, तीर्थ यात्रा पर ले जा रहा था।",
-   "en": "We grew up hearing: a son was carrying his blind parents in a kavad, on a pilgrimage.",
+   "hi": "पर वाल्मीकि में, न तीर्थ, न कांवड़। वो अकेला, रात में, सरयू से पानी भरने आया था।",
+   "en": "But in Valmiki, there is no pilgrimage and no kanwad. He came alone, at night, to fetch water from the Sarayu.",
    "units": [
-    "[warmly] हम सुनते आए हैं:",
-    "एक बेटा, अपने अंधे माता-पिता को, कांवड़ में बिठाकर, तीर्थ यात्रा पर ले जा रहा था।"
+    "[engaged] पर वाल्मीकि में, न तीर्थ, न कांवड़।",
+    "वो अकेला, रात में, सरयू से पानी भरने आया था।"
    ],
-   "unit_gap": 0.35,
-   "cite": "Later tellings",
-   "card": [
-    [
-     "THE STORY WE KNOW",
-     null
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.3
-  },
-  {
-   "id": 4,
-   "voice": "narrator",
-   "hi": "पर वाल्मीकि में, ये कहानी, खुद राजा दशरथ सुनाते हैं। श्रीराम के वनवास के बाद, आधी रात को, कौसल्या से।",
-   "en": "But in Valmiki, King Dasharatha tells this story himself, at midnight, to Kausalya, after Rama has left for the forest.",
-   "units": [
-    "[engaged] पर वाल्मीकि में, ये कहानी, खुद राजा दशरथ सुनाते हैं।",
-    "श्रीराम के वनवास के बाद, आधी रात को, कौसल्या से।"
-   ],
-   "unit_gap": 0.35,
-   "cite": "2.57.3",
-   "lead": 0.25,
-   "tail": 0.3
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "2.57.19; 2.57.35"
   },
   {
    "id": 5,
-   "voice": "dasharatha",
-   "hi": "देवी, तब तुम्हारा विवाह भी नहीं हुआ था, और मैं युवराज था। वर्षा ऋतु थी।",
-   "en": "\"My queen, you were not even married then, and I was the crown prince. It was the rainy season.\"",
+   "voice": "narrator",
+   "hi": "फिर उसके अंधे पिता ने, दशरथ को श्राप दिया: तुम भी, पुत्र के शोक में, प्राण त्यागोगे।",
+   "en": "Then his blind father cursed Dasharatha: you too will die of grief for a son.",
    "units": [
-    "देवी, तब तुम्हारा विवाह भी नहीं हुआ था, और मैं युवराज था।",
-    "वर्षा ऋतु थी।"
+    "[dramatically] फिर उसके अंधे पिता ने, दशरथ को श्राप दिया: तुम भी, पुत्र के शोक में, प्राण त्यागोगे।"
    ],
-   "unit_gap": 0.35,
-   "cite": "2.57.10",
-   "lead": 0.25,
-   "tail": 0.3
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "2.58.46",
+   "reveal": true,
+   "quote": {
+    "source": "VALMIKI RAMAYANA",
+    "ref": "AYODHYA 2.58.46"
+   }
   },
   {
    "id": 6,
    "voice": "narrator",
-   "hi": "रात के अंधेरे में, सरयू के किनारे, युवराज शिकार के लिए निकले। पानी में आवाज़ आई, जैसे घड़ा भर रहा हो। उन्हें लगा, हाथी है। और आवाज़ पर, बाण चला दिया।",
-   "en": "In the dark, on the bank of the Sarayu, the prince went out to hunt. A sound came from the water, like a pot being filled. He thought it was an elephant, and shot at the sound.",
+   "hi": "वाल्मीकि में, उस बेटे का नाम ही नहीं है। श्रवण नाम, बाद में आया।",
+   "en": "In Valmiki, the son has no name at all. The name Shravan came later.",
    "units": [
-    "[serious] रात के अंधेरे में, सरयू के किनारे, युवराज शिकार के लिए निकले।",
-    "पानी में आवाज़ आई, जैसे घड़ा भर रहा हो।",
-    "उन्हें लगा, हाथी है। और आवाज़ पर, बाण चला दिया।"
+    "[warmly] वाल्मीकि में, उस बेटे का नाम ही नहीं है। श्रवण नाम, बाद में आया।"
    ],
-   "unit_gap": 0.35,
-   "cite": "2.57.14-17; 2.58.13",
-   "lead": 0.25,
-   "tail": 0.25
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "2.57-58 (whole episode)"
   },
   {
    "id": 7,
-   "voice": "muniputra",
-   "hi": "हाय! मुझ जैसे तपस्वी पर, शस्त्र कैसे गिरा?",
-   "en": "\"Ah! How could a weapon fall on an ascetic like me?\"",
-   "units": [
-    "हाय! मुझ जैसे तपस्वी पर, शस्त्र कैसे गिरा?"
-   ],
-   "cite": "2.57.18",
-   "lead": 0.2,
-   "tail": 0.5,
-   "min": 3.4
-  },
-  {
-   "id": 8,
    "voice": "narrator",
-   "hi": "पहला सच: कोई तीर्थ यात्रा नहीं थी, कोई कांवड़ नहीं। वो अकेला, रात में, नदी पर पानी भरने आया था।",
+   "hi": "ऐसी और कहानियों के लिए, फ़ॉलो करें।",
    "en": "",
    "units": [
-    "[engaged] पहला सच:",
-    "कोई तीर्थ यात्रा नहीं थी, कोई कांवड़ नहीं।",
-    "वो अकेला, रात में, नदी पर पानी भरने आया था।"
+    "[warmly] ऐसी और कहानियों के लिए, फ़ॉलो करें।"
    ],
-   "unit_gap": 0.35,
-   "cite": "2.57.19; 2.57.35",
-   "card": [
-    [
-     "NO PILGRIMAGE.",
-     null
-    ],
-    [
-     "NO KAVAD.",
-     "#f6c244"
-    ]
-   ],
-   "lead": 0.25,
+   "unit_gap": 0.08,
+   "lead": 0.1,
    "tail": 0.3,
-   "reveal": true
-  },
-  {
-   "id": 9,
-   "voice": "muniputra",
-   "hi": "राजन्, मैंने आपका क्या बिगाड़ा था? मैं तो पानी लेने आया था। मुझे अपनी मृत्यु का दुख नहीं, अपने अंधे माता-पिता का है। वो प्यासे, मेरी राह देख रहे होंगे।",
-   "en": "\"O King, what wrong did I do you? I only came for water. I don't grieve for my own death, but for my blind mother and father. Thirsty, they must be waiting for me.\"",
-   "units": [
-    "राजन्, मैंने आपका क्या बिगाड़ा था? मैं तो पानी लेने आया था।",
-    "मुझे अपनी मृत्यु का दुख नहीं… अपने अंधे माता-पिता का है।",
-    "वो प्यासे, मेरी राह देख रहे होंगे।"
-   ],
-   "unit_gap": 0.35,
-   "cite": "2.57.23; 2.57.29; 2.57.31",
-   "lead": 0.25,
-   "tail": 0.3
-  },
-  {
-   "id": 10,
-   "voice": "narrator",
-   "hi": "गोस्वामी तुलसीदास भी, कोई नाम नहीं देते। बस लिखते हैं: तापस अंध साप सुधि आई। कौसल्यहि सब कथा सुनाई। यानी, अंधे तपस्वी का श्राप याद आया, और कौसल्या को सारी कथा सुनाई।",
-   "en": "",
-   "units": [
-    "[warmly] गोस्वामी तुलसीदास भी, कोई नाम नहीं देते। बस लिखते हैं:",
-    "[serious] तापस अंध साप सुधि आई… कौसल्यहि सब कथा सुनाई।",
-    "यानी, अंधे तपस्वी का श्राप याद आया, और कौसल्या को सारी कथा सुनाई।"
-   ],
-   "unit_gap": 0.45,
-   "cite": "Ramcharitmanas, Ayodhya Kand (before doha 155)",
-   "lead": 0.25,
-   "tail": 0.4,
-   "quote": {
-    "source": "RAMCHARITMANAS · AYODHYA KAND · BEFORE DOHA 155",
-    "lines": [
-     "तापस अंध साप सुधि आई।",
-     "कौसल्यहि सब कथा सुनाई॥"
-    ],
-    "translit": "tāpas andh sāp sudhi āī, kausalyahi sab kathā sunāī",
-    "en": "“He remembered the blind ascetic's curse, and told Kausalya the whole story.”"
-   }
-  },
-  {
-   "id": 11,
-   "voice": "narrator",
-   "hi": "वाल्मीकि में, उस बेटे का कोई नाम नहीं। वो बस, तापस है, मुनिपुत्र है। श्रवण नाम, बाद की कथाओं से आया। दोनों, भक्ति से सुनाई जाती हैं।",
-   "en": "",
-   "units": [
-    "[serious] वाल्मीकि में, उस बेटे का कोई नाम नहीं।",
-    "वो बस, तापस है, मुनिपुत्र है।",
-    "श्रवण नाम, बाद की कथाओं से आया।",
-    "[warmly] दोनों, भक्ति से सुनाई जाती हैं।"
-   ],
-   "unit_gap": 0.35,
-   "cite": "2.57.27; 2.58.40-42",
-   "card": [
-    [
-     "NO NAME.",
-     null
-    ],
-    [
-     "ONLY \"THE SAGE'S SON\".",
-     "#f6c244"
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.35,
-   "reveal": true
-  },
-  {
-   "id": 12,
-   "voice": "narrator",
-   "hi": "पर अंधे पिता ने, दशरथ से क्या कहा? और वो श्राप, कैसे सच हुआ? अगले भाग में।",
-   "en": "",
-   "units": [
-    "[engaged] पर अंधे पिता ने, दशरथ से क्या कहा?",
-    "और वो श्राप, कैसे सच हुआ? अगले भाग में।"
-   ],
-   "unit_gap": 0.4,
-   "card": [
-    [
-     "PART 2:",
-     null
-    ],
-    [
-     "THE CURSE.",
-     "#f6c244"
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.35
-  },
-  {
-   "id": 13,
-   "voice": "narrator",
-   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
-   "en": "",
-   "units": [
-    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-   ],
-   "lead": 0.43,
-   "tail": 0.68,
-   "min": 3.7,
+   "min": 2.6,
    "cta": true
   }
  ],
  "thumbnail": {
-  "frame": "119s",
+  "frame": "1s",
   "hook": "Shravan Kumar?",
   "stamp": "No name",
   "line": "Only \"the sage's son\"",
@@ -422,54 +301,6 @@
    "take": "take 1: quieter under the verse, rises through the hunt, hush at the reveal, peak at the payoff (take 2 rejected: mostly silent, 52 s under -45 dB)"
   }
  },
- "hook_options": [
-  {
-   "hi": "दशरथ के बाण से मरे उस बेटे का, वाल्मीकि ने कोई नाम ही नहीं लिखा। तो श्रवण कुमार का नाम, आया कहाँ से, आज यही देखते हैं।",
-   "en": "Valmiki never wrote a name for the son Dasharatha's arrow killed. So where did the name Shravan Kumar come from? Let's see.",
-   "card": [
-    [
-     "NO NAME",
-     null
-    ],
-    [
-     "IN VALMIKI.",
-     "#f6c244"
-    ]
-   ]
-  },
-  {
-   "hi": "श्रवण कुमार। ये नाम, हर घर में जाना जाता है। पर वाल्मीकि रामायण में, ये नाम है ही नहीं।",
-   "en": "Shravan Kumar. Every home knows the name. But in Valmiki's Ramayana, it isn't there at all.",
-   "card": [
-    [
-     "SHRAVAN KUMAR?",
-     null
-    ],
-    [
-     "NO NAME IN VALMIKI.",
-     "#f6c244"
-    ]
-   ],
-   "score": 49,
-   "why": "weak · weakest: address (third person, nobody in the room)"
-  },
-  {
-   "hi": "दशरथ के बाण से मरा वो बेटा, कांवड़ लेकर तीर्थ पर नहीं जा रहा था।",
-   "en": "The son Dasharatha's arrow killed was not carrying a kavad on a pilgrimage.",
-   "card": [
-    [
-     "NO KAVAD.",
-     null
-    ],
-    [
-     "NO PILGRIMAGE.",
-     "#f6c244"
-    ]
-   ],
-   "score": 57,
-   "why": "ok · weakest: address (third person, nobody in the room)"
-  }
- ],
  "avoid": [
   "calling the Shravan Kumar story wrong or fake: both are told with devotion",
   "naming a specific later text as the source of the name 'Shravan' (not checked)",
@@ -478,8 +309,8 @@
   "'sixth night' (only in a translation; the Sanskrit says midnight)"
  ],
  "verify_note": "CE 2.57-58 read in full (enjoylearningsanskrit book-2 ch 57-58, saved in research/A62/). No personal name anywhere: तापस 2.57.27/2.58.14, तपस्विन् 2.57.18, मुनिपुत्र 2.58.40/42. Parents in their ashram (2.57.35, 2.58.2-4). Manas: ramcharit.in/ayodhya-kand, chaupai before doha 155, 'तापस अंध साप सुधि आई। कौसल्यहि सब कथा सुनाई।।'. Notes: research/A62_young_ascetic.md",
- "caption": "We all know the story of Shravan Kumar, the son who carried his blind parents on a pilgrimage. In Valmiki's Ramayana (Critical Edition, Ayodhya 2.57-58), King Dasharatha tells the story himself to Kausalya, at midnight, on the night he dies. The young man is never named: Valmiki calls him only \"the ascetic\" and \"the sage's son\". There is no pilgrimage and no kavad: he came alone to the Sarayu at night to fetch water for his blind parents. He asked Dasharatha to pull out the arrow and tell his father, and after death he rose to heaven in divine form. Tulsidas too writes only \"तापस अंध साप सुधि आई\". Both tellings are told with devotion.",
- "youtube_title": "Shravan Kumar Is Not Named in Valmiki | The Young Ascetic Dasharatha Killed #Shorts",
+ "caption": "We have all heard of Shravan Kumar, who carried his blind parents on a pilgrimage in a kanwad. In the Valmiki Ramayana (Critical Edition, Ayodhya 2.57–58) the young man came alone, at night, to fetch water from the Sarayu (2.57.19, 2.57.35); Prince Dasharatha heard the sound, took it for an elephant and shot (2.57.14–17). His blind father cursed Dasharatha: \"you too will die of grief for a son\" (2.58.46). Valmiki never gives the son a name, only 'the ascetic', 'the sage's son'. The name Shravan came from later tellings; both are told with devotion.",
+ "youtube_title": "Shravan Kumar? Not in Valmiki Ramayana #Shorts",
  "comment_prompt": "Did you know the boy is never named in Valmiki? Where did you first hear 'Shravan Kumar'? 👇 Jai Shri Ram!",
  "hashtags": [
   "#UntoldGranth",
@@ -492,37 +323,20 @@
   "#JaiShriRam"
  ],
  "short": {
-  "drop": [
-   2,
-   4,
-   5,
-   6,
-   7,
-   9,
-   10,
-   12
-  ],
-  "units": {
-   "3": [
-    1
-   ],
-   "8": [
-    1,
-    2
-   ],
-   "11": [
-    0,
-    2
-   ]
-  },
-  "en": {
-   "3": "A son carries his blind parents on a pilgrimage, in a kanwad.",
-   "8": "No pilgrimage, no kanwad. He came alone, at night, to fetch water from the river.",
-   "11": "In Valmiki, that son has no name. The name Shravan came from later tellings."
-  },
+  "drop": [],
+  "units": {},
+  "en": {},
   "tight": true,
   "cta_over_art": true,
   "music": "epic_pulse",
-  "format": "SHORT40 (owner, Dec 3 2026)"
+  "backdrop": {
+   "5": 109
+  },
+  "format": "SHORT40 v2: written for 40 s",
+  "score": {
+   "style": "epic_pulse",
+   "track": "epic_pulse_01",
+   "from_s": 0.0
+  }
  }
 }

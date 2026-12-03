@@ -158,7 +158,7 @@
    "id": 4,
    "voice": "narrator",
    "hi": "पर महाभारत के परिशिष्ट, हरिवंश में, विष्णु, अपनी निद्रा देवी को भेजते हैं: यशोदा की बेटी बनो। कंस तुम्हें पत्थर पर फेंकेगा, पर तुम, आकाश में जाओगी। क्या ऐसा ही हुआ?",
-   "en": "But in the Harivamsha, the Mahabharata's appendix, Vishnu sends his goddess Nidra: be born as Yashoda's daughter. Kansa will fling you at a stone, but you will rise to the sky. Did it happen so?",
+   "en": "But in the Harivamsha, the Mahabharata's appendix, Lord Vishnu sends his goddess Nidra: be born as Yashoda's daughter. Kansa will fling you at a stone, but you will rise to the sky. Did it happen so?",
    "units": [
     "[engaged] पर महाभारत के परिशिष्ट, हरिवंश में, विष्णु, अपनी निद्रा देवी को भेजते हैं:",
     "[storytelling] यशोदा की बेटी बनो। कंस तुम्हें पत्थर पर फेंकेगा, पर तुम, आकाश में जाओगी।",
@@ -183,7 +183,7 @@
    "id": 5,
    "voice": "narrator",
    "hi": "उसी रात, कृष्ण और वो बेटी जन्मे। वसुदेव ने बच्चे बदले, और खुद कंस को बताया: बेटी हुई है।",
-   "en": "That night Krishna and the girl were born. Vasudeva swapped them and himself told Kansa: a girl is born.",
+   "en": "That night Shri Krishna and the girl were born. Vasudeva swapped them and himself told Kansa: a girl is born.",
    "units": [
     "[storytelling] उसी रात, कृष्ण और वो बेटी जन्मे।",
     "वसुदेव ने बच्चे बदले, और खुद कंस को बताया: बेटी हुई है।"
@@ -265,11 +265,11 @@
   {
    "id": 10,
    "voice": "narrator",
-   "hi": "वो कौन थी? विष्णु की निद्रा। इंद्र की बहन, कौशिकी। विंध्य पर्वत पर, उन्होंने शुंभ और निशुंभ का वध किया।",
-   "en": "Who was she? Vishnu's Nidra. Indra's sister, Kaushiki. On the Vindhya mountain she slew Shumbha and Nishumbha.",
+   "hi": "वो कौन थी? भगवान विष्णु की निद्रा। इंद्र की बहन, कौशिकी। विंध्य पर्वत पर, उन्होंने शुंभ और निशुंभ का वध किया।",
+   "en": "Who was she? Lord Vishnu's Nidra. Indra's sister, Kaushiki. On the Vindhya mountain she slew Shumbha and Nishumbha.",
    "units": [
     "[curious] वो कौन थी?",
-    "[confident] विष्णु की निद्रा। इंद्र की बहन, कौशिकी।",
+    "[confident] भगवान विष्णु की निद्रा। इंद्र की बहन, कौशिकी।",
     "[excited] विंध्य पर्वत पर, उन्होंने शुंभ और निशुंभ का वध किया।"
    ],
    "unit_gap": 0.35,
@@ -493,7 +493,7 @@
   "en": {
    "3": "Fool, what use is killing me? Your killer is already born.",
    "9": "At your end, when your enemy drags you, I will drink your warm blood.",
-   "10": "Vishnu's Nidra. Indra's sister, Kaushiki."
+   "10": "Lord Vishnu's Nidra. Indra's sister, Kaushiki."
   },
   "tight": true,
   "cta_over_art": true,
