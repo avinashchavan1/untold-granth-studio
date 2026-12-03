@@ -3,7 +3,7 @@
  "title": "Did Urmila Sleep for 14 Years?",
  "series": "untold-ramayana",
  "fps": 24,
- "status": "DRAFT v2 (part 1 of 2; A102 follows) — whole CE searched for Urmila; Bala 1.70-72 read; review before posting",
+ "status": "SHORT40 v2 (owner, Dec 3 2026): fresh 40 s script of A17 + A102; full versions in script_full.json and A102",
  "source": "Valmiki Ramayana, Bala Kanda 1.70-76, with a whole-text search (Critical Edition)",
  "source_card": {
   "title": [
@@ -55,114 +55,85 @@
    "sources": [
     "absence in the CE (above); the reel names no specific later text"
    ]
+  },
+  {
+   "claim": "First night, on the Tamasa: Rama and Sita slept; Lakshmana stayed awake all night with the charioteer Sumantra, speaking of Rama's virtues",
+   "ref": "2.41.12-14",
+   "quote_sa": "जाग्रतो ह्येव तां रात्रिं सौमित्रेरुदितो रविः । सूतस्य तमसातीरे रामस्य ब्रुवतो गुणान् ॥",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "Lakshmana: how can I sleep, or live, or enjoy, while Rama lies on the ground with Sita?",
+   "ref": "2.45.9",
+   "quote_sa": "कथं दाशरथौ भूमौ शयाने सह सीतया । शक्या निद्रा मया लब्धुं जीवितं वा सुखानि वा ॥",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "By the Yamuna (after Bharadvaja's ashram), at night's end Rama gently woke Lakshmana, who had been sleeping beside him; Lakshmana shook off sleep and the road's fatigue",
+   "ref": "2.49.15; 2.50.1-3",
+   "quote_sa": "अथ रात्र्यां व्यतीतायामवसुप्तमनन्तरम् । प्रबोधयामास शनैर्लक्ष्मणं रघुनन्दनः ॥ … स सुप्तः समये भ्रात्रा लक्ष्मणः प्रतिबोधितः । जहौ निद्रां च तन्द्रीं च प्रसक्तं च पथि श्रमम् ॥",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
   }
  ],
  "shots": [
   {
    "id": 1,
    "voice": "narrator",
-   "hi": "क्या उर्मिला सच में, चौदह साल सोती रहीं?",
+   "hi": "क्या उर्मिला, सच में चौदह साल सोती रहीं?",
    "en": "Did Urmila really sleep for fourteen years?",
    "units": [
-    "[serious] [intense] क्या उर्मिला सच में, चौदह साल सोती रहीं?"
+    "[dramatically] क्या उर्मिला, सच में चौदह साल सोती रहीं?"
    ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
    "card": [
     [
      "DID URMILA SLEEP",
-     null
+     "#ffffff"
     ],
     [
      "FOR 14 YEARS?",
      "#f6c244"
     ]
    ],
-   "lead": 0.28,
-   "tail": 0.6,
-   "min": 3.0
+   "reveal": true
   },
   {
    "id": 2,
    "voice": "narrator",
-   "hi": "वाल्मीकि रामायण, बाल कांड, सर्ग बहत्तर। लक्ष्मणागच्छ भद्रं ते ऊर्मिलामुद्यतां मया । प्रतीच्छ पाणिं गृह्णीष्व मा भूत् कालस्य पर्ययः ॥ ये है असली कहानी।",
-   "en": "",
+   "hi": "प्रसिद्ध कथा है: लक्ष्मण जी की नींद, चौदह साल, उर्मिला ने ले ली।",
+   "en": "A famous story says: for fourteen years, Urmila took Lakshmana ji's sleep.",
    "units": [
-    "वाल्मीकि रामायण, बाल कांड, सर्ग बहत्तर।",
-    "[reverently] [slowly] लक्ष्मणागच्छ भद्रं ते, ऊर्मिलामुद्यतां मया… प्रतीच्छ पाणिं गृह्णीष्व, मा भूत् कालस्य पर्ययः॥",
-    "[serious] ये है असली कहानी।"
+    "[storytelling] प्रसिद्ध कथा है: लक्ष्मण जी की नींद, चौदह साल, उर्मिला ने ले ली।"
    ],
-   "unit_gap": 0.5,
-   "lead": 0.18,
+   "unit_gap": 0.08,
+   "lead": 0.1,
    "tail": 0.12,
-   "sloka_unit": 1,
-   "sloka": {
-    "lines": [
-     "लक्ष्मणागच्छ भद्रं ते ऊर्मिलामुद्यतां मया ।",
-     "प्रतीच्छ पाणिं गृह्णीष्व मा भूत् कालस्य पर्ययः ॥"
-    ],
-    "ref": "BALA KANDA 1.72.18",
-    "en": "“Lakshmana, come! May good fortune be yours. Accept Urmila, whom I offer. Take her hand; let there be no delay.”",
-    "translit": "lakṣmaṇāgaccha bhadraṃ te ūrmilāmudyatāṃ mayā, pratīccha pāṇiṃ gṛhṇīṣva mā bhūt kālasya paryayaḥ"
-   },
-   "sloka_takes": {
-    "t1": "[reverently] [slowly]",
-    "t2": "[with deep devotion] [chanting]",
-    "t3": "[solemnly] [expressively]"
-   },
-   "force_take": {
-    "1": 2
-   },
-   "sloka_pick": "take 2 [with deep devotion] [chanting]: 4.73 st, p95 164 Hz, all words heard; t3 5.33 st but p95 192 Hz (shouting guard); t1 ASR failed"
+   "cite": "later tellings"
   },
   {
    "id": 3,
    "voice": "narrator",
-   "hi": "एक प्रसिद्ध कथा कहती है: वनवास की पहली रात, निद्रा देवी लक्ष्मण के पास आईं। लक्ष्मण ने कहा, चौदह साल मुझे भैया की रक्षा करनी है। तब उनकी नींद, उर्मिला ने ले ली, और वो चौदह साल सोती रहीं।",
-   "en": "A famous story says: on the first night of exile, Nidra Devi, the goddess of sleep, came to Lakshmana. He said: for fourteen years I must guard my brother. So Urmila took his sleep, and slept for fourteen years.",
+   "hi": "पर वाल्मीकि रामायण में, ये कथा नहीं है। उर्मिला का नाम, बस उनके विवाह में आता है।",
+   "en": "But this story is not in the Valmiki Ramayana. Urmila is named only at her wedding.",
    "units": [
-    "[warmly] एक प्रसिद्ध कथा कहती है:",
-    "वनवास की पहली रात, निद्रा देवी, लक्ष्मण के पास आईं।",
-    "लक्ष्मण ने कहा, चौदह साल, मुझे भैया की रक्षा करनी है।",
-    "[storytelling] तब उनकी नींद, उर्मिला ने ले ली, और वो चौदह साल सोती रहीं।"
+    "[engaged] पर वाल्मीकि रामायण में, ये कथा नहीं है।",
+    "उर्मिला का नाम, बस उनके विवाह में आता है।"
    ],
-   "unit_gap": 0.4,
-   "cite": "Later folk tellings",
-   "card": [
-    [
-     "A LATER TELLING",
-     null
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.35
-  },
-  {
-   "id": 4,
-   "voice": "narrator",
-   "hi": "ये कथा, उर्मिला के त्याग को, बड़े प्रेम से याद करती है। पर वाल्मीकि क्या कहते हैं?",
-   "en": "This story remembers Urmila's sacrifice with great love. But what does Valmiki say?",
-   "units": [
-    "[warmly] ये कथा, उर्मिला के त्याग को, बड़े प्रेम से याद करती है।",
-    "[curious] पर वाल्मीकि, क्या कहते हैं?"
-   ],
-   "unit_gap": 0.4,
-   "cite": "—",
-   "lead": 0.25,
-   "tail": 0.3
-  },
-  {
-   "id": 5,
-   "voice": "narrator",
-   "hi": "वाल्मीकि में उर्मिला का नाम आता है, उनके विवाह में। राजा जनक कहते हैं: सीतां रामाय भद्रं ते, ऊर्मिलां लक्ष्मणाय च। यानी, सीता राम को, और उर्मिला, लक्ष्मण को।",
-   "en": "",
-   "units": [
-    "[warmly] वाल्मीकि में उर्मिला का नाम आता है, उनके विवाह में। राजा जनक कहते हैं:",
-    "[serious] सीतां रामाय भद्रं ते… ऊर्मिलां लक्ष्मणाय च।",
-    "यानी, सीता राम को, और उर्मिला, लक्ष्मण को।"
-   ],
-   "unit_gap": 0.45,
-   "cite": "1.70.21",
-   "tail": 0.4,
-   "lead": 0.25,
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "1.70.21-22; 1.72.18; whole text searched",
    "quote": {
     "source": "VALMIKI RAMAYANA",
     "ref": "BALA KANDA 1.70.21 · CRITICAL EDITION",
@@ -175,70 +146,73 @@
    }
   },
   {
+   "id": 4,
+   "voice": "narrator",
+   "hi": "हाँ, पहली रातों में, लक्ष्मण जी जागते रहे।",
+   "en": "Yes, on the first nights, Lakshmana ji stayed awake.",
+   "units": [
+    "[serious] हाँ, पहली रातों में, लक्ष्मण जी जागते रहे।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "2.41.12-14; 2.45.9"
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "पर कुछ दिन बाद, यमुना के तट पर, रात बीतने पर, श्रीराम ने, सोए हुए लक्ष्मण जी को, धीरे से जगाया।",
+   "en": "But a few days later, by the Yamuna, when the night was over, Shri Rama gently woke Lakshmana ji, who had been asleep.",
+   "units": [
+    "[dramatically] पर कुछ दिन बाद, यमुना के तट पर, रात बीतने पर,",
+    "श्रीराम ने, सोए हुए लक्ष्मण जी को, धीरे से जगाया।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "2.49.15; 2.50.1-3",
+   "reveal": true,
+   "quote": {
+    "source": "VALMIKI RAMAYANA",
+    "ref": "AYODHYA KANDA 2.50.1 · CRITICAL EDITION",
+    "lines": [
+     "अथ रात्र्यां व्यतीतायामवसुप्तमनन्तरम् ।",
+     "प्रबोधयामास शनैर्लक्ष्मणं रघुनन्दनः ॥"
+    ],
+    "translit": "atha rātryāṃ vyatītāyāmavasuptamanantaram, prabodhayāmāsa śanairlakṣmaṇaṃ raghunandanaḥ",
+    "en": "“Then, as the night passed, Rama, the joy of the Raghus, gently woke Lakshmana, who had been sleeping beside him.”"
+   }
+  },
+  {
    "id": 6,
    "voice": "narrator",
-   "hi": "फिर एक बार, वन में, जब सीता अपने विवाह की बात बताती हैं। पूरी रामायण में, बस इतना ही। न निद्रा देवी, न चौदह साल की नींद।",
-   "en": "Then once more, in the forest, when Sita tells of her wedding. In the whole Ramayana, that's all. No Nidra Devi. No fourteen-year sleep.",
+   "hi": "लक्ष्मण जी जागे भी, और सोए भी। उर्मिला की कथा, बाद की है।",
+   "en": "Lakshmana ji kept watch, and he slept too. Urmila's story came later.",
    "units": [
-    "[engaged] फिर एक बार, वन में, जब सीता अपने विवाह की बात बताती हैं।",
-    "[serious] पूरी रामायण में, बस इतना ही।",
-    "न निद्रा देवी, न चौदह साल की नींद।"
+    "[warmly] लक्ष्मण जी जागे भी, और सोए भी। उर्मिला की कथा, बाद की है।"
    ],
-   "unit_gap": 0.4,
-   "cite": "2.110.51; whole text",
-   "card": [
-    [
-     "NO NIDRA DEVI.",
-     null
-    ],
-    [
-     "NO 14-YEAR SLEEP.",
-     "#f6c244"
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.4
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "2.50.1-3; whole text searched"
   },
   {
    "id": 7,
    "voice": "narrator",
-   "hi": "अब बात, लक्ष्मण की रातों की। क्या वो सच में, कभी नहीं सोए। ये, अगले भाग में।",
-   "en": "Now, Lakshmana's nights. Did he really never sleep? That's in part 2.",
-   "units": [
-    "[storytelling] अब बात, लक्ष्मण की रातों की। क्या वो सच में, कभी नहीं सोए।",
-    "[warmly] ये, अगले भाग में।"
-   ],
-   "unit_gap": 0.4,
-   "cite": "see A102",
-   "card": [
-    [
-     "PART 2:",
-     null
-    ],
-    [
-     "LAKSHMANA'S NIGHTS",
-     "#f6c244"
-    ]
-   ],
-   "lead": 0.25,
-   "tail": 0.4
-  },
-  {
-   "id": 8,
-   "voice": "narrator",
-   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "hi": "ऐसी और कहानियों के लिए, फ़ॉलो करें।",
    "en": "",
    "units": [
-    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+    "[warmly] ऐसी और कहानियों के लिए, फ़ॉलो करें।"
    ],
-   "lead": 0.43,
-   "tail": 0.68,
-   "min": 3.7,
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
    "cta": true
   }
  ],
  "thumbnail": {
-  "frame": "2s",
+  "frame": "1s",
   "hook": "Did Urmila sleep for 14 years?",
   "stamp": "Not in Valmiki",
   "line": "Named at her wedding. No 14-year sleep.",
@@ -297,8 +271,8 @@
   "showing Nidra Devi as a figure: the goddess appears only as a soft moon-glow in the 'later telling' shot"
  ],
  "verify_note": "Whole CE searched (Bala 76, Ayodhya 111, Aranya 71, Kishkindha 66, Sundara 66, Yuddha 116, Uttara 100 sargas): ऊर्मिला only at 1.70.21-22, 1.71.3, 1.72.18, 1.76.9 and 2.110.51 (1.32.12 is another Urmila, a gandharvi's mother). No Nidra Devi, no 14-year sleep. Nights: 1 Tamasa 2.41.12-14 (Lakshmana awake all night with Sumantra); 2 Shringaverapura 2.44.25-26, 2.45.2-3 (Guha offers the bed), 2.45.9 (Lakshmana's reply); 3 under a tree past the Ganga 2.47.1-3 (Rama: we two must keep awake); 4 Bharadvaja 2.48-49.1; 5 by the Yamuna 2.49.15; morning 2.50.1-3 Rama gently wakes the sleeping Lakshmana. Research: series/untold-ramayana/research/A17_urmila_sleep.md",
- "caption": "Part 1 of 2. A much-loved story says Urmila slept for fourteen years so that Lakshmana could stay awake and guard his brother. In Valmiki's Ramayana (Critical Edition), Urmila is named at her wedding: Janaka gives \"Sita to Rama, Urmila to Lakshmana\" and tells Lakshmana, \"Come, take Urmila's hand.\" She is named once more, when Sita tells Anasuya of her marriage. There is no Nidra Devi and no 14-year sleep anywhere in the text. The story is told with love for Urmila's sacrifice. Part 2: what Valmiki says about Lakshmana's nights.",
- "youtube_title": "Did Urmila Really Sleep for 14 Years? What Valmiki Says | Part 1 #Shorts",
+ "caption": "A beloved story says the goddess of sleep came to Lakshmana ji in the exile, and Urmila took his sleep for fourteen years. In the Valmiki Ramayana (Critical Edition) Urmila is named only at her wedding (Bala 1.70–72) and once by Mata Sita (2.110.51); there is no goddess of sleep. On the first nights Lakshmana ji stayed awake (2.41.12–14; 2.45.9: \"how could I sleep while my brother lies on the ground?\"), but by the Yamuna, when the night was over, Shri Rama gently woke him (2.50.1). He kept watch, and he slept too. Urmila's sleep is a later, loving telling; both are told with devotion.",
+ "youtube_title": "Did Urmila Sleep for 14 Years? | Valmiki Ramayana #Shorts",
  "comment_prompt": "Did you grow up hearing Urmila slept for 14 years? 👇 Part 2: Lakshmana's nights. Jai Shri Ram!",
  "hashtags": [
   "#UntoldGranth",
@@ -309,5 +283,22 @@
   "#Sita",
   "#Janaka",
   "#JaiShriRam"
- ]
+ ],
+ "short": {
+  "drop": [],
+  "units": {},
+  "en": {},
+  "tight": true,
+  "cta_over_art": true,
+  "music": "epic_pulse",
+  "backdrop": {
+   "3": 101
+  },
+  "format": "SHORT40 v2: written for 40 s",
+  "score": {
+   "style": "epic_pulse",
+   "track": "epic_pulse_01",
+   "from_s": 0.0
+  }
+ }
 }
