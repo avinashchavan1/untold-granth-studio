@@ -1105,5 +1105,6 @@
  "frame": "tall",
  "reel": "A82",
  "short": true,
- "cta_over_art": true
+ "cta_over_art": true,
+ "backdrop": {}
 }
