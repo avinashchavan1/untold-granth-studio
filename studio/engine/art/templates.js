@@ -174,10 +174,11 @@ function ctaButton(c, u, at = 0.9, y = 1560) {
 function ctaOverArt(ctx, u, p, sh, t, post, prev) {
   if (prev && SHOTS[prev.id]) { SHOTS[prev.id](ctx, prev.dur - 0.05, 0.999, prev, t, post); }
   ctx.fillStyle = rgba('#05061a', 0.25 * ease(u, 0, 0.4)); ctx.fillRect(0, 0, W, H);
-  const lp = ease(u, sh.dur - 0.55, sh.dur - 0.05);   // loop: the last half-second dissolves into the hook's opening art, so a replay is seamless
+  const lp = ease(u, sh.dur - 1.05, sh.dur - 0.05);   // loop: a full second of dissolve into the opening frame   // loop: the last half-second dissolves into the hook's opening art, so a replay is seamless
+  let hookUi = null;
   if (lp > 0 && TL.shots[0] && SHOTS[TL.shots[0].id]) { if (!ctaOverArt.buf) ctaOverArt.buf = mk(W, H); const b = ctaOverArt.buf.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.globalAlpha = 1; b.fillStyle = '#05060f'; b.fillRect(0, 0, W, H);
-    SHOTS[TL.shots[0].id](b, 0.02, 0, TL.shots[0], t, {}); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = lp; ctx.drawImage(ctaOverArt.buf, 0, 0); ctx.restore(); }
-  const prevUi = post.ui; post.ui = c => { if (prevUi && u < 0.3) prevUi(c); if (lp < 0.4) { ctaButton(c, u, 0.15, 1180); const handles = CTA.handles_line || SERIES.handles_line; if (handles) [].concat(handles).forEach((l, i) => text(c, l, 540, 1300 + i * 44, { size: 30, font: 'Montserrat', weight: 700, color: C_IVORY, ls: 2, alpha: ease(u, 0.4, 0.8) * (1 - lp / 0.4), stroke: 5 })); } };
+    const fp = {}; SHOTS[TL.shots[0].id](b, 0.0, 0, TL.shots[0], t, fp); hookUi = fp.ui; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = lp; ctx.drawImage(ctaOverArt.buf, 0, 0); ctx.restore(); }
+  const prevUi = post.ui; post.ui = c => { if (prevUi && u < 0.3) prevUi(c); if (hookUi && lp > 0) { window.UI_ALPHA = lp; try { hookUi(c); } finally { window.UI_ALPHA = 1; } } if (lp < 0.4) { ctaButton(c, u, 0.15, 1180); const handles = CTA.handles_line || SERIES.handles_line; if (handles) [].concat(handles).forEach((l, i) => text(c, l, 540, 1300 + i * 44, { size: 30, font: 'Montserrat', weight: 700, color: C_IVORY, ls: 2, alpha: ease(u, 0.4, 0.8) * (1 - lp / 0.4), stroke: 5 })); } };
 }
 
 // SHORT40 verse band (owner, Dec 3 2026: "too many verses on screen ... video full of characters"): the previous story shot keeps

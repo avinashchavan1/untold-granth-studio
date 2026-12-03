@@ -42,7 +42,7 @@ const SHOTS = {
     });
     ctx.fillStyle = rgba('#c89a5a', 0.16 * (1 - turn)); ctx.fillRect(0, 0, W, H); dim(ctx, 0.3);
     post.flash = 0.25 * ease(u, st[1], st[1] + 0.2) * (1 - ease(u, st[1] + 0.2, st[1] + 0.8)); post.flashCol = '#fff0c0';
-    post.ui = c => cards(c, sh, u, TL.short ? [0.0, 0.0] : [0.15, st[1]], 440, 124, 108);   // SHORT40: whole hook card from frame 1
+    post.ui = c => cards(c, sh, u, TL.short ? [-0.4, -0.4] : [0.15, st[1]], 440, 124, 108);   // SHORT40: whole hook card from frame 1
   },
   2(ctx, u, p, sh, t, post) { slokaSource(ctx, u, p, sh, t, post, SLOKA); },
   // 3 — last time: Rama told her to stay; she answered every fear of the forest (A106; 2.23.34; 2.24-2.26). Memory gold

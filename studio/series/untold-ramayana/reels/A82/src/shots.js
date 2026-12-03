@@ -43,7 +43,7 @@ const SHOTS = {
     const cam = { z: lerp(1.25, 1.32, p), x: 0, y: 220 };
     court(ctx, BG.court, cam, t, c => { fig(c, 'dasharatha', { smile: 0.35, gaze: [0.5, 0], eye: blink(t, 4) }, 420, F + 130, 680, 1, MEMORY); fig(c, 'shanta', { handN: 'namaste', handF: 'none', aN: [0.115, 0.1], aF: [0.115, 0.1], smile: 0.3, eye: blink(t, 3), gaze: [-0.4, 0] }, 720, F + 120, 560, -1, MEMORY); });
     ctx.fillStyle = rgba('#c89a5a', 0.16); ctx.fillRect(0, 0, W, H); dim(ctx, 0.3);
-    post.ui = c => (sh.card || []).forEach(([s, col], i) => { const q = ease(u, 0.15 + i * 0.25, 0.55 + i * 0.25); if (q > 0) textFit(c, s, 540, 460 + i * 124 + (1 - q) * 22, { size: 108, weight: 900, color: col || C_IVORY, ls: 6, alpha: q, stroke: 10, shadow: 34 }); });
+    post.ui = c => (sh.card || []).forEach(([s, col], i) => { const q = TL.short ? 1 : ease(u, 0.15 + i * 0.25, 0.55 + i * 0.25); if (q > 0) textFit(c, s, 540, 460 + i * 124 + (1 - q) * 22, { size: 108, weight: 900, color: col || C_IVORY, ls: 6, alpha: q, stroke: 10, shadow: 34 }); });
   },
   2(ctx, u, p, sh, t, post) { slokaSource(ctx, u, p, sh, t, post, SLOKA); },
   // 3 — the famous story (memory gold): Dasharatha's daughter, Rama's elder sister

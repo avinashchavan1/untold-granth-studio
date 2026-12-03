@@ -40,7 +40,7 @@ const SHOTS = {
     nightSky(ctx, t, 0.55 * rise);
     if (rise > 0) { ctx.save(); ctx.globalAlpha = rise; rays(ctx, 720, 620, 520, t, rise); devi(ctx, 720, 1000, 560, t, { laugh: 0.3, face: -1 }); ctx.restore(); }
     dim(ctx, 0.2);
-    post.ui = c => cards(c, sh, u, TL.short ? [0.0, 0.0] : [0.15, st[2]], 300, 120, 104);   // SHORT40: the whole hook card from frame 1
+    post.ui = c => cards(c, sh, u, TL.short ? [-0.4, -0.4] : [0.15, st[2]], 300, 120, 104);   // SHORT40: the whole hook card from frame 1
   },
   2(ctx, u, p, sh, t, post) { slokaSource(ctx, u, p, sh, t, post, SLOKA); },
   // 3 — the Bhagavata's telling on a quote card
