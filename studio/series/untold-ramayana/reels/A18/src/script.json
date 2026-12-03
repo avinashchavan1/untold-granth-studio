@@ -1,9 +1,9 @@
 {
  "reel": "A18",
- "title": "No Swayamvara at the Bow",
+ "title": "Did Mata Sita Have a Swayamvara?",
  "series": "untold-ramayana",
  "fps": 24,
- "status": "DRAFT v1 — CE Bala 1.65-66, 1.72, 1.73-75 read; Ramcharitmanas Bal Kand (doha 249-268) read; review before posting",
+ "status": "SHORT40 v2 (owner, Dec 3 2026): fresh 40 s script; full version in script_full.json",
  "source": "Valmiki Ramayana, Bala Kanda 1(65-66, 72-75) (Critical Edition; vulgate 1.66-67, 73-76)",
  "source_card": {
   "title": [
@@ -145,73 +145,37 @@
   {
    "id": 1,
    "voice": "narrator",
-   "hi": "क्या सीता जी का, स्वयंवर हुआ था?",
-   "en": "Was there really a swayamvara for Sita?",
+   "hi": "क्या माता सीता का, सच में स्वयंवर हुआ था?",
+   "en": "Did Mata Sita really have a swayamvara?",
    "units": [
-    "[engaged] क्या सीता जी का, स्वयंवर हुआ था?"
+    "[dramatically] क्या माता सीता का, सच में स्वयंवर हुआ था?"
    ],
-   "lead": 0.28,
-   "tail": 0.6,
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
    "card": [
     [
-     "SITA'S",
-     null
+     "DID MATA SITA HAVE",
+     "#ffffff"
     ],
     [
-     "SWAYAMVARA?",
+     "A SWAYAMVARA?",
      "#f6c244"
     ]
    ],
-   "min": 2.8
+   "reveal": true
   },
   {
    "id": 2,
    "voice": "narrator",
-   "hi": "वाल्मीकि रामायण, बाल कांड, सर्ग बहत्तर। इयं सीता मम सुता सहधर्मचरी तव । प्रतीच्छ चैनां भद्रं ते पाणिं गृह्णीष्व पाणिना ॥ ये है असली कहानी।",
-   "en": "",
+   "hi": "मानस में, माता सीता, राजाओं की सभा में, श्रीराम को जयमाला पहनाती हैं।",
+   "en": "In the Ramcharitmanas, before a gathering of kings, Mata Sita places the victory garland on Shri Rama.",
    "units": [
-    "वाल्मीकि रामायण, बाल कांड, सर्ग बहत्तर।",
-    "[reverently] [slowly] इयं सीता मम सुता सहधर्मचरी तव… प्रतीच्छ चैनां भद्रं ते पाणिं गृह्णीष्व पाणिना॥",
-    "[serious] ये है असली कहानी।"
+    "[storytelling] मानस में, माता सीता, राजाओं की सभा में, श्रीराम को जयमाला पहनाती हैं।"
    ],
-   "lead": 0.18,
+   "unit_gap": 0.08,
+   "lead": 0.1,
    "tail": 0.12,
-   "unit_gap": 0.5,
-   "sloka_unit": 1,
-   "sloka": {
-    "lines": [
-     "इयं सीता मम सुता सहधर्मचरी तव ।",
-     "प्रतीच्छ चैनां भद्रं ते पाणिं गृह्णीष्व पाणिना ॥"
-    ],
-    "ref": "BALA KANDA 1.72.17",
-    "en": "“This is Sita, my daughter, your companion in dharma. Accept her; may you be blessed. Take her hand in your hand.”",
-    "translit": "iyaṃ sītā mama sutā sahadharmacarī tava, pratīccha caināṃ bhadraṃ te pāṇiṃ gṛhṇīṣva pāṇinā"
-   },
-   "no_cut": [
-    0
-   ],
-   "sloka_takes": {
-    "t1": "[reverently] [slowly]",
-    "t2": "[with deep devotion] [chanting]",
-    "t3": "[solemnly] [expressively]"
-   },
-   "force_take": {
-    "1": 1
-   },
-   "sloka_pick": "take 1 [reverently] [slowly]: words intact, 4.24 st movement, p95 150 Hz (take 3 moved more but peaked 202 Hz)"
-  },
-  {
-   "id": 3,
-   "voice": "narrator",
-   "hi": "रामचरितमानस में, राजाओं की सभा है, और सीता जी वरमाला पहनाती हैं: गावहिं छबि अवलोकि सहेली, सियँ जयमाल राम उर मेली।",
-   "en": "",
-   "units": [
-    "[warmly] रामचरितमानस में, राजाओं की सभा है, और सीता जी वरमाला पहनाती हैं:",
-    "[serious] गावहिं छबि अवलोकि सहेली… सियँ जयमाल राम उर मेली।"
-   ],
-   "lead": 0.25,
-   "tail": 0.5,
-   "unit_gap": 0.45,
    "cite": "Ramcharitmanas, Bal Kand (before doha 264)",
    "quote": {
     "source": "RAMCHARITMANAS",
@@ -221,101 +185,51 @@
      "सियँ जयमाल राम उर मेली॥"
     ],
     "translit": "Gāvahiṃ chabi avaloki sahelī, siyaṃ jayamāla rāma ura melī",
-    "en": "“Seeing the beauty, her friends sing; Sita places the victory garland on Rama's chest.”"
+    "en": "“Seeing the beauty, her friends sing; Sita places the victory garland on Rama's chest.”",
+    "band": "सियँ जयमाल राम उर मेली"
    }
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर वाल्मीकि रामायण में, उस दिन, न राजाओं की सभा थी, न वरमाला।",
+   "en": "But in the Valmiki Ramayana, that day there was no gathering of kings, and no garland.",
+   "units": [
+    "[engaged] पर वाल्मीकि रामायण में, उस दिन, न राजाओं की सभा थी, न वरमाला।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "1.66.2; 1.65-72"
   },
   {
    "id": 4,
    "voice": "narrator",
-   "hi": "पर वाल्मीकि में, उस दिन, न राजाओं की सभा थी, न वरमाला।",
-   "en": "",
+   "hi": "राजा जनक का बस एक प्रण था: जो भगवान शिव का ये धनुष चढ़ाएगा, उसी से, माता सीता का विवाह होगा।",
+   "en": "King Janaka had only one vow: whoever strings this bow of Lord Shiva will marry Mata Sita.",
    "units": [
-    "[serious] पर वाल्मीकि में, उस दिन, न राजाओं की सभा थी, न वरमाला।"
+    "[storytelling] राजा जनक का बस एक प्रण था:",
+    "जो भगवान शिव का ये धनुष चढ़ाएगा, उसी से, माता सीता का विवाह होगा।"
    ],
-   "lead": 0.25,
-   "tail": 0.4,
-   "card": [
-    [
-     "NO ASSEMBLY.",
-     null
-    ],
-    [
-     "NO GARLAND.",
-     "#f6c244"
-    ]
-   ],
-   "cite": "1.65-66"
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "1.65.15; 1.65.27"
   },
   {
    "id": 5,
-   "voice": "janaka",
-   "hi": "मेरी पुत्री, वीर्यशुल्का है। अगर राम इस धनुष पर प्रत्यंचा चढ़ा दें, तो सीता, मैं उन्हें दूँगा।",
-   "en": "\"My daughter's bride-price is valour. If Rama strings this bow, I will give Sita to him.\"",
-   "units": [
-    "मेरी पुत्री, वीर्यशुल्का है।",
-    "अगर राम इस धनुष पर प्रत्यंचा चढ़ा दें… तो सीता, मैं उन्हें दूँगा।"
-   ],
-   "unit_gap": 0.4,
-   "cite": "1.65.15, 27",
-   "lead": 0.25,
-   "tail": 0.3
-  },
-  {
-   "id": 6,
    "voice": "narrator",
-   "hi": "राजा आए थे, पहले। पर धनुष उठाना तो दूर, पकड़ भी न सके। गुस्से में, उन्होंने मिथिला को, एक साल तक घेरे रखा।",
-   "en": "Kings had come before. They couldn't even grasp the bow, let alone lift it. In anger, they besieged Mithila for a whole year.",
+   "hi": "श्रीराम ने, खेल-खेल में धनुष उठाया, खींचा, और धनुष, बीच से टूट गया।",
+   "en": "Shri Rama lifted the bow as if in play, drew it, and the bow broke in the middle.",
    "units": [
-    "[serious] राजा आए थे, पहले।",
-    "पर धनुष उठाना तो दूर, पकड़ भी न सके।",
-    "[engaged] गुस्से में, उन्होंने मिथिला को, एक साल तक घेरे रखा।"
+    "[dramatically] श्रीराम ने, खेल-खेल में धनुष उठाया,",
+    "[excited] खींचा, और धनुष, बीच से टूट गया।"
    ],
-   "lead": 0.25,
-   "tail": 0.3,
-   "unit_gap": 0.38,
-   "cite": "1.65.16-23"
-  },
-  {
-   "id": 7,
-   "voice": "narrator",
-   "hi": "राम तो, विश्वामित्र के साथ, बस धनुष देखने आए थे।",
-   "en": "Rama had only come with Vishvamitra to see the bow.",
-   "units": [
-    "[warmly] राम तो, विश्वामित्र के साथ, बस धनुष देखने आए थे।"
-   ],
-   "lead": 0.25,
-   "tail": 0.3,
-   "cite": "1.65.5-6; 1.66.12"
-  },
-  {
-   "id": 8,
-   "voice": "rama",
-   "hi": "मैं इस धनुष को छूकर देखता हूँ। इसे उठाने का, और खींचने का, प्रयास भी करूँगा।",
-   "en": "\"I will touch this bow. I will also try to lift it, and to draw it.\"",
-   "units": [
-    "मैं इस धनुष को, छूकर देखता हूँ।",
-    "इसे उठाने का… और खींचने का, प्रयास भी करूँगा।"
-   ],
-   "unit_gap": 0.4,
-   "cite": "1.66.14",
-   "lead": 0.25,
-   "tail": 0.3
-  },
-  {
-   "id": 9,
-   "voice": "narrator",
-   "hi": "हज़ारों लोगों के सामने, राम ने खेल-खेल में धनुष उठाया। और वाल्मीकि कहते हैं: आरोपयित्वा मौर्वीं च पूरयामास वीर्यवान् । तद्बभञ्ज धनुर्मध्ये नरश्रेष्ठो महायशाः ॥ यानी, प्रत्यंचा चढ़ाकर, पूरा खींचा, और धनुष, बीच से तोड़ दिया।",
-   "en": "",
-   "units": [
-    "[serious] हज़ारों लोगों के सामने, राम ने खेल-खेल में धनुष उठाया।",
-    "[serious] और वाल्मीकि कहते हैं:",
-    "[storytelling] आरोपयित्वा मौर्वीं च पूरयामास वीर्यवान्, तद्बभञ्ज धनुर्मध्ये नरश्रेष्ठो महायशाः।",
-    "यानी, प्रत्यंचा चढ़ाकर, पूरा खींचा, और धनुष, बीच से तोड़ दिया।"
-   ],
-   "lead": 0.25,
-   "tail": 0.4,
-   "unit_gap": 0.42,
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
    "cite": "1.66.15-17",
+   "reveal": true,
    "quote": {
     "source": "VALMIKI RAMAYANA",
     "ref": "BALA KANDA 1.66.17 · CRITICAL EDITION",
@@ -324,83 +238,41 @@
      "तद्बभञ्ज धनुर्मध्ये नरश्रेष्ठो महायशाः ॥"
     ],
     "translit": "āropayitvā maurvīṃ ca pūrayāmāsa vīryavān, tad babhañja dhanur madhye naraśreṣṭho mahāyaśāḥ",
-    "en": "“Having strung it, the mighty one drew it full, and that best of men broke the bow in the middle.”"
+    "en": "“Having strung it, the mighty one drew it full, and that best of men broke the bow in the middle.”",
+    "band": "तद्बभञ्ज धनुर्मध्ये नरश्रेष्ठो महायशाः"
    }
   },
   {
-   "id": 10,
+   "id": 6,
    "voice": "narrator",
-   "hi": "बिजली जैसी गड़गड़ाहट। धरती काँप उठी। मुनि, राजा, और दोनों भाइयों के सिवा, सब गिर पड़े।",
-   "en": "A crash like thunder. The earth shook. Everyone fell, except the sage, the king and the two brothers.",
+   "hi": "न स्वयंवर, न वरमाला। बस एक पिता का प्रण, और एक टूटा धनुष।",
+   "en": "No swayamvara, no garland. Just a father's vow, and a broken bow.",
    "units": [
-    "[serious] बिजली जैसी गड़गड़ाहट। धरती काँप उठी।",
-    "मुनि, राजा, और दोनों भाइयों के सिवा, सब गिर पड़े।"
+    "[warmly] न स्वयंवर, न वरमाला। बस एक पिता का प्रण, और एक टूटा धनुष।"
    ],
-   "lead": 0.25,
-   "tail": 0.3,
-   "unit_gap": 0.38,
-   "cite": "1.66.18-19"
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "1.65-72"
   },
   {
-   "id": 11,
+   "id": 7,
    "voice": "narrator",
-   "hi": "और परशुराम? वो धनुष टूटने पर नहीं आए। वो मिले, विवाह के बाद, अयोध्या लौटते हुए, रास्ते में।",
-   "en": "And Parashurama? He didn't come when the bow broke. He met them after the wedding, on the road back to Ayodhya.",
-   "units": [
-    "[engaged] और परशुराम? वो धनुष टूटने पर नहीं आए।",
-    "[engaged] वो मिले, विवाह के बाद, अयोध्या लौटते हुए, रास्ते में।"
-   ],
-   "lead": 0.25,
-   "tail": 0.3,
-   "unit_gap": 0.38,
-   "cite": "1.73.7-22"
-  },
-  {
-   "id": 12,
-   "voice": "narrator",
-   "hi": "न स्वयंवर, न वरमाला। बस एक पिता का वचन, और एक टूटा धनुष। दोनों कथाएँ, भक्ति से भरी हैं।",
+   "hi": "ऐसी और कहानियों के लिए, फ़ॉलो करें।",
    "en": "",
    "units": [
-    "[serious] न स्वयंवर, न वरमाला।",
-    "बस एक पिता का वचन, और एक टूटा धनुष।",
-    "[warmly] दोनों कथाएँ, भक्ति से भरी हैं।"
+    "[warmly] ऐसी और कहानियों के लिए, फ़ॉलो करें।"
    ],
-   "lead": 0.25,
-   "tail": 0.35,
-   "unit_gap": 0.38,
-   "card": [
-    [
-     "NO SWAYAMVARA.",
-     null
-    ],
-    [
-     "A FATHER'S VOW.",
-     "#f6c244"
-    ],
-    [
-     "A BROKEN BOW.",
-     "#f6c244"
-    ]
-   ],
-   "cite": "1.65.15, 27; 1.66.17"
-  },
-  {
-   "id": 13,
-   "voice": "narrator",
-   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
-   "en": "",
-   "units": [
-    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-   ],
-   "lead": 0.43,
-   "tail": 0.68,
-   "min": 3.7,
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
    "cta": true
   }
  ],
  "thumbnail": {
-  "frame": "95s",
-  "hook": "Was there a swayamvara for Sita?",
+  "frame": "1s",
+  "hook": "Did Mata Sita have a swayamvara?",
   "stamp": "No swayamvara",
   "line": "A father's vow. A broken bow.",
   "badge": "Valmiki Ramayana · Bala 1.65–66",
@@ -472,7 +344,7 @@
  ],
  "verify_note": "CE 1.65.5-6: the princes wish to SEE the bow. 1.65.15, 17: Sita is vīryaśulkā (valour her bride-price). 1.65.16-20: kings came earlier, couldn't grasp or lift the bow. 1.65.21-25: they besieged Mithila a full year; gods gave Janaka an army; they fled. 1.65.27: if Rama strings it, I give Sita. 1.66.12-14: Vishvamitra 'look at the bow'; Rama 'I will touch it, try to lift or draw it'. 1.66.15-17: takes it playfully, thousands of men watching, strings it, draws it full, breaks it in the middle. 1.66.18-19: thunder, earthquake; all fall except sage, king, two Raghavas. No garland in 1.65-72 except on the bow (1.66.2). 1.72.17: the kanyadaan verse. 1.73.1-22: after the wedding, on the road to Ayodhya, Parashurama appears; 1.74-75 the challenge. Manas Bal Kand: 'भूप सहस दस एकहि बारा' (before 251); 'सियँ जयमाल राम उर मेली' (before 264); 'तेहिं अवसर सुनि सिवधनु भंगा। आयउ भृगुकुल कमल पतंगा' (before 268).",
  "caption": "On Vivah Panchami we remember the wedding of Rama and Sita. Many of us picture a grand swayamvara: kings gathered, the bow, Sita with the varmala, and Parashurama storming in. That is how Goswami Tulsidas tells it in the Ramcharitmanas. In Valmiki's Ramayana, Janaka had declared Sita 'vīryaśulkā': her bride-price is valour. Kings had come earlier, couldn't even lift the bow, and besieged Mithila for a year. Rama came with Vishvamitra only to see the bow, lifted it as if in play, and broke it in the middle. Parashurama meets them later, on the road home after the wedding. Both are told with devotion. Happy Vivah Panchami.",
- "youtube_title": "Was There a Swayamvara for Sita? | Valmiki Ramayana | Vivah Panchami #Shorts",
+ "youtube_title": "Did Mata Sita Have a Swayamvara? | Valmiki Ramayana #Shorts",
  "comment_prompt": "Which scene did you grow up with: the swayamvara or the visit? 👇 Jai Siya Ram!",
  "hashtags": [
   "#UntoldGranth",
@@ -486,35 +358,15 @@
  ],
  "post_on": "2026-12-14",
  "short": {
-  "drop": [
-   2,
-   6,
-   7,
-   8,
-   10,
-   11
-  ],
-  "units": {
-   "3": [
-    0
-   ],
-   "9": [
-    0
-   ],
-   "12": [
-    0,
-    1
-   ]
-  },
-  "en": {
-   "3": "In the Ramcharitmanas there is a gathering of kings, and Sita places the garland on Rama.",
-   "9": "Before thousands, Rama lifted the bow as if in play.",
-   "12": "No swayamvara, no garland. Just a father's word and a broken bow.",
-   "4": "But in Valmiki, that day there was no gathering of kings, and no garland."
-  },
+  "drop": [],
+  "units": {},
+  "en": {},
   "tight": true,
   "cta_over_art": true,
   "music": "epic_pulse",
-  "format": "SHORT40 (owner, Dec 3 2026)"
+  "backdrop": {
+   "2": 103
+  },
+  "format": "SHORT40 v2: written for 40 s"
  }
 }
