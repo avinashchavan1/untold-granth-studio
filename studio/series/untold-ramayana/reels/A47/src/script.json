@@ -1,0 +1,328 @@
+{
+ "reel": "A47",
+ "title": "Hanuman Ji's Worst Fear in Burning Lanka",
+ "series": "untold-ramayana",
+ "fps": 24,
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40 s",
+ "post_on": "2026-12-12",
+ "source": "Valmiki Ramayana, Sundara Kanda 53 (Critical Edition; vulgate 5.55)",
+ "source_card": {
+  "title": [
+   "VALMIKI",
+   "RAMAYANA"
+  ],
+  "sub": "SUNDARA KANDA · CHAPTER 53",
+  "edition": "CRITICAL EDITION"
+ },
+ "claims": [
+  {
+   "claim": "Seeing Lanka burn, a great fear and self-reproach rose in Hanuman",
+   "ref": "5.53.1-2",
+   "quote_sa": "तस्याभूत् सुमहांस्त्रासः कुत्सा चात्मन्यजायत",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "He thought: if Lanka burned, surely the noble Janaki burned too; I have ruined my master's mission",
+   "ref": "5.53.4-7",
+   "quote_sa": "यदि दग्धा त्वियं लङ्का नूनमार्यापि जानकी",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "He thought of giving up his life there",
+   "ref": "5.53.8-9",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "He blamed his own anger",
+   "ref": "5.53.3, 11-12, 16",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "The fire that does not burn my tail: how will it burn the noble lady?",
+   "ref": "5.53.22",
+   "quote_sa": "न मे दहति लाङ्गूलं कथमार्यां प्रधक्ष्यति",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "The Charanas: Lanka has burned, yet Janaki was not burned, a wonder",
+   "ref": "5.53.24-26",
+   "quote_sa": "जानकी न च दग्धेति विस्मयो ऽद्भुत एव नः",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "He saw her again with his own eyes before leaving",
+   "ref": "5.53.28",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "voice": "narrator",
+   "hi": "लंका जलाकर, हनुमान जी काँप उठे: कहीं माता सीता भी तो नहीं जल गईं?",
+   "en": "After burning Lanka, Hanuman ji trembled: had Mata Sita burned too?",
+   "units": [
+    "[dramatically] लंका जलाकर, हनुमान जी काँप उठे:",
+    "[intense] कहीं माता सीता भी तो नहीं जल गईं?"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.15,
+   "card": [
+    [
+     "HANUMAN JI'S",
+     "#ffffff"
+    ],
+    [
+     "WORST FEAR",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true
+  },
+  {
+   "id": 2,
+   "voice": "narrator",
+   "hi": "हम लंका दहन को, हनुमान जी की सबसे बड़ी जीत मानते हैं।",
+   "en": "We think of Lanka's burning as Hanuman ji's greatest victory.",
+   "units": [
+    "[storytelling] हम लंका दहन को, हनुमान जी की सबसे बड़ी जीत मानते हैं।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर वाल्मीकि लिखते हैं: जलती लंका देखकर, हनुमान जी डर गए।",
+   "en": "But Valmiki writes: seeing Lanka in flames, Hanuman ji was afraid.",
+   "units": [
+    "[engaged] पर वाल्मीकि लिखते हैं: जलती लंका देखकर, हनुमान जी डर गए।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "5.53.1-2",
+   "quote": {
+    "source": "VALMIKI RAMAYANA",
+    "ref": "SUNDARA 5.53.2 · CRITICAL EDITION",
+    "lines": [
+     "तस्याभूत् सुमहांस्त्रासः कुत्सा चात्मन्यजायत ।",
+     "लङ्कां प्रदहता कर्म किंस्वित् कृतमिदं मया ॥"
+    ],
+    "translit": "tasyābhūt sumahāṃs trāsaḥ kutsā cātmany ajāyata, laṅkāṃ pradahatā karma kiṃsvit kṛtam idaṃ mayā",
+    "en": "“A great fear rose in him, and he blamed himself: what have I done, burning Lanka?”",
+    "band": "तस्याभूत् सुमहांस्त्रासः कुत्सा चात्मन्यजायत"
+   }
+  },
+  {
+   "id": 4,
+   "voice": "narrator",
+   "hi": "सोचा: लंका जल गई, तो माता सीता भी जल गई होंगी। गुस्से में, मैंने प्रभु का काम बिगाड़ दिया।",
+   "en": "He thought: if Lanka burned, Mata Sita must have burned too. In my anger, I ruined my Lord's mission.",
+   "units": [
+    "[serious] सोचा: लंका जल गई, तो माता सीता भी जल गई होंगी।",
+    "[intense] गुस्से में, मैंने प्रभु का काम बिगाड़ दिया।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "5.53.4-7, 11-12",
+   "quote": {
+    "source": "VALMIKI RAMAYANA",
+    "ref": "SUNDARA 5.53.4 · CRITICAL EDITION",
+    "lines": [
+     "यदि दग्धा त्वियं लङ्का नूनमार्यापि जानकी ।",
+     "दग्धा तेन मया भर्तुर्हतं कार्यमजानता ॥"
+    ],
+    "translit": "yadi dagdhā tv iyaṃ laṅkā nūnam āryāpi jānakī, dagdhā tena mayā bhartur hataṃ kāryam ajānatā",
+    "en": "“If Lanka is burnt, surely the noble Janaki is burnt too; unknowing, I have ruined my master's mission.”",
+    "band": "यदि दग्धा त्वियं लङ्का नूनमार्यापि जानकी"
+   }
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "इतना दुख हुआ, कि वे वहीं प्राण त्यागने की सोचने लगे।",
+   "en": "His grief was so deep that he thought of giving up his life right there.",
+   "units": [
+    "[serious] इतना दुख हुआ, कि वे वहीं प्राण त्यागने की सोचने लगे।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.15,
+   "cite": "5.53.8-9"
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "तभी उन्हें ध्यान आया: जिस आग ने मेरी पूँछ नहीं जलाई, वो माता सीता को कैसे जलाएगी?",
+   "en": "Then it struck him: the fire that did not burn my tail, how could it burn Mata Sita?",
+   "units": [
+    "[curious] तभी उन्हें ध्यान आया:",
+    "[excited] जिस आग ने मेरी पूँछ नहीं जलाई, वो माता सीता को कैसे जलाएगी?"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "5.53.17-23",
+   "reveal": true,
+   "quote": {
+    "source": "VALMIKI RAMAYANA",
+    "ref": "SUNDARA 5.53.22 · CRITICAL EDITION",
+    "lines": [
+     "यद्वा दहनकर्मायं सर्वत्र प्रभुरव्ययः ।",
+     "न मे दहति लाङ्गूलं कथमार्यां प्रधक्ष्यति ॥"
+    ],
+    "translit": "yad vā dahanakarmāyaṃ sarvatra prabhur avyayaḥ, na me dahati lāṅgūlaṃ katham āryāṃ pradhakṣyati",
+    "en": "“If this fire does not burn my tail, how will it burn the noble lady?”",
+    "band": "न मे दहति लाङ्गूलं कथमार्यां प्रधक्ष्यति"
+   }
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "hi": "फिर भी, उन्होंने लौटकर, माता सीता को अपनी आँखों से देखा। वे सुरक्षित थीं। तब जाकर, हनुमान जी को चैन आया।",
+   "en": "Still, he went back and saw Mata Sita with his own eyes. She was safe. Only then did Hanuman ji find peace.",
+   "units": [
+    "[warmly] फिर भी, उन्होंने लौटकर, माता सीता को अपनी आँखों से देखा।",
+    "[excited] वे सुरक्षित थीं।",
+    "[warmly] तब जाकर, हनुमान जी को चैन आया।"
+   ],
+   "unit_gap": 0.1,
+   "lead": 0.1,
+   "tail": 0.15,
+   "cite": "5.53.24-28",
+   "reveal": true
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "लंका जलाकर, हनुमान जी काँप उठे: कहीं माता सीता भी तो नहीं जल गईं?",
+   "en": "After burning Lanka, Hanuman ji trembled: had Mata Sita burned too?",
+   "card": [
+    [
+     "HANUMAN JI'S",
+     "#ffffff"
+    ],
+    [
+     "WORST FEAR",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "लंका दहन के बाद, हनुमान जी रो पड़े थे।",
+   "en": "After burning Lanka, Hanuman ji broke down.",
+   "card": [
+    [
+     "AFTER THE FIRE",
+     "#ffffff"
+    ],
+    [
+     "HE DESPAIRED",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "लंका जलाकर, हनुमान जी को अपनी जीत पर पछतावा हुआ।",
+   "en": "After burning Lanka, Hanuman ji regretted his victory.",
+   "card": [
+    [
+     "HE REGRETTED",
+     "#ffffff"
+    ],
+    [
+     "THE FIRE?",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "thumbnail": {
+  "frame": "1s",
+  "hook": "Had Mata Sita burned too?",
+  "stamp": "His worst fear",
+  "line": "Lanka burned. Then the panic.",
+  "badge": "Valmiki Ramayana · Sundara 5.53",
+  "zoom": 1.3,
+  "focus": [
+   540,
+   1150
+  ],
+  "art_shift": 200
+ },
+ "score": {
+  "engine": "library",
+  "style": "night_mystery",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "saying Hanuman 'cried' or 'wept': the text says fear, self-reproach and thinking of giving up life (5.53.2, 8-9)",
+  "dwelling on self-harm: one line, then the turn; never shown",
+  "the Ramcharitmanas has no such scene in our check: we don't claim anything about it",
+  "any disrespect to Hanuman ji: his fear is love for Mata Sita and loyalty to Shri Rama"
+ ],
+ "verify_note": "CE 5.53 (vulgate 5.55) read whole: 1-2 fear and self-reproach; 3 'blessed are those who restrain anger'; 4-7 'if Lanka burned, Janaki burned; I ruined my master's mission'; 8-9 thinks of giving up life; 10-16 how can I face Sugriva and the two princes; blames anger; 17-23 good omens; 'fire does not burn fire'; 22 'it did not burn my tail, how will it burn the noble lady'; 23 her tapas and truth could burn fire; 24-26 the Charanas: Lanka burned, Janaki not burned, a wonder; 27 delighted; 28 sees her again with his own eyes, then decides to return.",
+ "caption": "We remember Lanka's burning as Hanuman ji's great victory. Valmiki shows the moment after. Seeing the city in flames, 'a great fear rose in him, and he blamed himself: what have I done?' (Sundara Kanda 5.53.2). If all Lanka burned, surely Mata Sita burned too; in anger, he thought, he had ruined Shri Rama's mission (5.53.4-7). He even thought of giving up his life (5.53.8-9). Then it struck him: the fire that did not burn his own tail, how could it burn Mata Sita? (5.53.22). The Charanas said it too: Lanka burned, Janaki did not (5.53.26). Still, he went back and saw her with his own eyes before leaving (5.53.28). His fear was love.\n\nSources: Valmiki Ramayana, Sundara Kanda 53 (Critical Edition; vulgate 5.55).",
+ "youtube_title": "Hanuman Ji's Worst Fear After Burning Lanka | Valmiki Ramayana #Shorts",
+ "comment_prompt": "Did you know this moment after Lanka Dahan? 👇 Jai Hanuman!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Hanuman",
+  "#JaiHanuman",
+  "#LankaDahan",
+  "#SitaRam",
+  "#Ramayana",
+  "#Valmiki",
+  "#SundaraKanda"
+ ],
+ "short": {
+  "drop": [],
+  "units": {},
+  "en": {},
+  "tight": true,
+  "cta_over_art": true,
+  "music": "night_mystery",
+  "format": "SHORT40: written for 40 s"
+ }
+}
