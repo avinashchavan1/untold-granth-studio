@@ -343,6 +343,11 @@
   "tight": true,
   "cta_over_art": true,
   "music": "devotional_glow",
-  "format": "SHORT40: written for 40 s"
+  "format": "SHORT40: written for 40 s",
+  "score": {
+   "style": "devotional_glow",
+   "track": "devotional_glow_02",
+   "from_s": 3.0
+  }
  }
 }
