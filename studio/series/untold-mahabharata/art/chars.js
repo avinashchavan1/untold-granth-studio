@@ -18,6 +18,14 @@ Object.assign(CH, {
 });
 Object.assign(CH, { devi: CH.devi_a, kansa: CH.kansa_a, devaki: CH.devaki_a, vasudeva: CH.vasudeva_a });
 
+// M02 minor cast (Claude's pick; Harivamsha 27.25-28): the Kukura kings of Mathura
+Object.assign(CH, {
+  ahuka: { kind: 'man', god: true, sage: true, skin: '#d0a07e', skinSh: '#946e62', cloth: '#1e3a6a', clothSh: '#10223e', sash: '#e6b450', hair: '#ece6dc' },      // Ahuka: the elder king, white hair and beard, deep blue + gold
+  devaka: { kind: 'man', god: true, sage: true, skin: '#cc9c78', skinSh: '#8e6a5e', cloth: '#2a6a4a', clothSh: '#163e2a', sash: '#e6b450', hair: '#6a625e' },     // Devaka: Devaki's father, greying beard, green + gold
+  ugrasena: { kind: 'man', god: true, sage: true, skin: '#c8946c', skinSh: '#8a5e52', cloth: '#7a4a1a', clothSh: '#4a2a0e', sash: '#e6b450', hair: '#6a625e' },   // Ugrasena: Kansa's father, greying beard, bronze + gold
+});
+
+
 // The goddess: a woman figure with 2 (or 6, Bhagavata's eight arms) extra arms behind her, a gold crown, loose hair glow, and what she holds.
 // opts: { arms: 4|8, t, laugh (0..1), glowA }
 function drawDevi(c, key, x, y, s, face, light, opts = {}) {
