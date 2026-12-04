@@ -700,7 +700,7 @@
  "thumbnail": {
   "hook": "WHY FROM HIDING?",
   "stamp": "VALMIKI'S OWN WORDS",
-  "line": "Vali's question. Rama's answer.",
+  "line": "Vali's question. Shri Rama's answer.",
   "badge": "KISHKINDHA 4.17-18",
   "frame": "40s",
   "wide": true,
@@ -822,7 +822,7 @@
   "file": "audio/score.mp3",
   "gain": 2.3,
   "duck": 0.6,
-  "take": "0-10 s epic_pulse/epic_pulse_01 · 10-49 s devotional_glow/devotional_glow_02 · 49-111 s night_mystery/night_mystery_02 · 111-118 s epic_pulse/epic_pulse_01 · 118-149 s royal_court/a18_main · 149-166 s night_mystery/night_mystery_02 · 166-198 s devotional_glow/devotional_glow_02 · 198-222 s heroic_strings/a23_alt · 222-241 s epic_pulse/epic_pulse_01 · 241-264 s tender_sorrow/tender_sorrow_01 · 264-312 s devotional_glow/devotional_glow_02 · 312-321 s epic_pulse/epic_pulse_01 · 321-356 s night_mystery/night_mystery_02 · 356-389 s royal_court/a18_main · 389-400 s epic_pulse/epic_pulse_01 · 400-408 s heroic_strings/a23_alt · 408-432 s tender_sorrow/tender_sorrow_01 · 432-492 s night_mystery/night_mystery_01 · 492-536 s royal_court/a18_main · 536-598 s night_mystery/night_mystery_01 · 598-647 s tender_sorrow/tender_sorrow_01 · 647-691 s devotional_glow/devotional_glow_01 · 691-714 s heroic_strings/a23_alt · 714-754 s tender_sorrow/tender_sorrow_01 · 754-768 s heroic_strings/a23_alt · 768-813 s devotional_glow/devotional_glow_01 · 813-830 s heroic_strings/a23_alt",
+  "take": "0-10 s epic_pulse/epic_pulse_01 · 10-49 s devotional_glow/devotional_glow_01 · 49-111 s night_mystery/night_mystery_01 · 111-118 s epic_pulse/epic_pulse_01 · 118-149 s royal_court/a18_main · 149-167 s night_mystery/night_mystery_01 · 167-199 s devotional_glow/devotional_glow_01 · 199-224 s heroic_strings/a23_alt · 224-243 s epic_pulse/epic_pulse_01 · 243-266 s tender_sorrow/tender_sorrow_01 · 266-313 s devotional_glow/devotional_glow_01 · 313-322 s epic_pulse/epic_pulse_01 · 322-357 s night_mystery/night_mystery_01 · 357-391 s royal_court/a18_main · 391-402 s epic_pulse/epic_pulse_01 · 402-410 s heroic_strings/a23_alt · 410-433 s tender_sorrow/tender_sorrow_01 · 433-494 s night_mystery/night_mystery_02 · 494-538 s royal_court/a18_main · 538-601 s night_mystery/night_mystery_02 · 601-649 s tender_sorrow/tender_sorrow_01 · 649-693 s devotional_glow/devotional_glow_02 · 693-717 s heroic_strings/a23_alt · 717-756 s tender_sorrow/tender_sorrow_01 · 756-771 s heroic_strings/a23_alt · 771-816 s devotional_glow/devotional_glow_02 · 816-833 s heroic_strings/a23_alt",
   "previous": {
    "engine": "elevenlabs music_v1 per act (engine/py/gen_score_acts.py)",
    "file": "audio/score.wav",
@@ -837,9 +837,9 @@
   "Tulsidas named with respect: both told with devotion"
  ],
  "verify_note": "Every line cites CE Kishkindha; character lines are close Hindi renderings of the cited verses. Vali's line 'what merit...' is 4.17.13; Rama's hunting answer is 4.18.34-36.",
- "caption": "Vali was shot from behind the trees, and as he lay dying he asked Rama: \"What merit did you gain by striking one whose face was turned away?\" (Valmiki Ramayana 4.17.13). Valmiki records his full accusation, and Rama's full answer (4.18). Two brothers, one cave, two garlands, and Tara, whose judgement \"never fails\" (4.22.14). Every line cited from the Critical Edition, with Tulsidas's telling beside it. Which argument weighs most for you?",
- "youtube_title": "Why Did Rama Shoot Vali From Hiding? Vali's Question & Rama's Answer (Valmiki Ramayana)",
- "comment_prompt": "Vali's accusation or Rama's answer: which weighs more for you?",
+ "caption": "Vali was shot from behind the trees, and as he lay dying he asked Shri Rama: \"What merit did you gain by striking one whose face was turned away?\" (Valmiki Ramayana 4.17.13). Valmiki records his full accusation, and Shri Rama's full answer (4.18). Two brothers, one cave, two garlands, and Tara, whose judgement \"never fails\" (4.22.14). Every line cited from the Critical Edition, with Tulsidas's telling beside it. Which argument weighs most for you?",
+ "youtube_title": "Why Did Shri Rama Shoot Vali From Hiding? Vali's Question & Shri Rama's Answer (Valmiki Ramayana)",
+ "comment_prompt": "Vali's accusation or Shri Rama's answer: which weighs more for you?",
  "hashtags": [
   "#Ramayana",
   "#ValmikiRamayana",
@@ -857,11 +857,11 @@
    "act": 0,
    "beat": "B00",
    "voice": "narrator",
-   "hi": "किष्किन्धा के जंगल में, पेड़ों के पीछे से, एक बाण चला। और धरती पर गिरे बाली ने, राम से, एक सवाल पूछा।",
-   "en": "In the forest of Kishkindha, an arrow flew from behind the trees. And Vali, fallen to the ground, asked Rama a question.",
+   "hi": "किष्किन्धा के जंगल में, पेड़ों के पीछे से, एक बाण चला। और धरती पर गिरे बाली ने, श्रीराम से, एक सवाल पूछा।",
+   "en": "In the forest of Kishkindha, an arrow flew from behind the trees. And Vali, fallen to the ground, asked Shri Rama a question.",
    "units": [
     "[dramatically] किष्किन्धा के जंगल में, पेड़ों के पीछे से, एक बाण चला।",
-    "[intense] और धरती पर गिरे बाली ने, राम से, एक सवाल पूछा।"
+    "[intense] और धरती पर गिरे बाली ने, श्रीराम से, एक सवाल पूछा।"
    ],
    "cite": "4.16.25; 4.17.13",
    "card": [
@@ -918,12 +918,12 @@
    "act": 0,
    "beat": "B00",
    "voice": "narrator",
-   "hi": "यानी, जिसका मुख दूसरी ओर था, उसे मारकर, तुम्हें कौन-सा पुण्य मिला? ये सवाल, किसी आलोचक का नहीं। ये वाल्मीकि ने खुद लिखा है, बाली के मुख से। और ठीक उसके बाद, राम का पूरा उत्तर भी। आज, दोनों को, उनके अपने शब्दों में सुनेंगे। फ़ैसला, आपका।",
-   "en": "That is: what merit did you gain by striking one whose face was turned away? This question is not a critic's. Valmiki wrote it himself, in Vali's own mouth. And right after it, Rama's full answer. Today we hear both, in their own words. You decide.",
+   "hi": "यानी, जिसका मुख दूसरी ओर था, उसे मारकर, तुम्हें कौन-सा पुण्य मिला? ये सवाल, किसी आलोचक का नहीं। ये वाल्मीकि ने खुद लिखा है, बाली के मुख से। और ठीक उसके बाद, श्रीराम का पूरा उत्तर भी। आज, दोनों को, उनके अपने शब्दों में सुनेंगे। फ़ैसला, आपका।",
+   "en": "That is: what merit did you gain by striking one whose face was turned away? This question is not a critic's. Valmiki wrote it himself, in Vali's own mouth. And right after it, Shri Rama's full answer. Today we hear both, in their own words. You decide.",
    "units": [
     "[curious] यानी, जिसका मुख दूसरी ओर था, उसे मारकर, तुम्हें कौन-सा पुण्य मिला?",
     "[serious] ये सवाल, किसी आलोचक का नहीं। ये वाल्मीकि ने खुद लिखा है, बाली के मुख से।",
-    "[warmly] और ठीक उसके बाद, राम का पूरा उत्तर भी।",
+    "[warmly] और ठीक उसके बाद, श्रीराम का पूरा उत्तर भी।",
     "[storytelling] आज, दोनों को, उनके अपने शब्दों में सुनेंगे। फ़ैसला, आपका।"
    ],
    "cite": "4.17.13; 4.18",
@@ -946,10 +946,10 @@
    "act": 1,
    "beat": "B01",
    "voice": "narrator",
-   "hi": "सुग्रीव खुद, राम को बताते हैं। बाली, बड़े भाई थे, और वानरों के राजा। सुग्रीव, उनके सेवक की तरह रहते थे।",
-   "en": "Sugriva himself tells Rama. Vali was the elder brother, and king of the vanaras. Sugriva lived like his servant.",
+   "hi": "सुग्रीव खुद, श्रीराम को बताते हैं। बाली, बड़े भाई थे, और वानरों के राजा। सुग्रीव, उनके सेवक की तरह रहते थे।",
+   "en": "Sugriva himself tells Shri Rama. Vali was the elder brother, and king of the vanaras. Sugriva lived like his servant.",
    "units": [
-    "[storytelling] सुग्रीव खुद, राम को बताते हैं।",
+    "[storytelling] सुग्रीव खुद, श्रीराम को बताते हैं।",
     "बाली, बड़े भाई थे, और वानरों के राजा। सुग्रीव, उनके सेवक की तरह रहते थे।"
    ],
    "cite": "4.9.1-4.9.3"
@@ -1135,10 +1135,10 @@
    "act": 1,
    "beat": "B03",
    "voice": "narrator",
-   "hi": "हनुमान, राम और लक्ष्मण को, सुग्रीव के पास लाए। सुग्रीव ने हाथ बढ़ाया।",
-   "en": "Hanuman brought Rama and Lakshmana to Sugriva. Sugriva held out his hand.",
+   "hi": "हनुमान जी, श्रीराम और लक्ष्मण जी को, सुग्रीव के पास लाए। सुग्रीव ने हाथ बढ़ाया।",
+   "en": "Hanuman ji brought Shri Rama and Lakshmana ji to Sugriva. Sugriva held out his hand.",
    "units": [
-    "[warmly] हनुमान, राम और लक्ष्मण को, सुग्रीव के पास लाए।",
+    "[warmly] हनुमान जी, श्रीराम और लक्ष्मण जी को, सुग्रीव के पास लाए।",
     "सुग्रीव ने हाथ बढ़ाया।"
    ],
    "cite": "4.5.1-4.5.12"
@@ -1160,11 +1160,11 @@
    "act": 1,
    "beat": "B03",
    "voice": "narrator",
-   "hi": "हनुमान ने, दो लकड़ियाँ रगड़कर, अग्नि जलाई। राम और सुग्रीव ने, उस अग्नि की परिक्रमा की। मित्रता, अग्नि को साक्षी मानकर।",
-   "en": "Hanuman kindled a fire from two sticks. Rama and Sugriva walked around it: a friendship with fire as witness.",
+   "hi": "हनुमान जी ने, दो लकड़ियाँ रगड़कर, अग्नि जलाई। श्रीराम और सुग्रीव ने, उस अग्नि की परिक्रमा की। मित्रता, अग्नि को साक्षी मानकर।",
+   "en": "Hanuman ji kindled a fire from two sticks. Shri Rama and Sugriva walked around it: a friendship with fire as witness.",
    "units": [
-    "[warmly] हनुमान ने, दो लकड़ियाँ रगड़कर, अग्नि जलाई।",
-    "राम और सुग्रीव ने, उस अग्नि की परिक्रमा की। मित्रता, अग्नि को साक्षी मानकर।"
+    "[warmly] हनुमान जी ने, दो लकड़ियाँ रगड़कर, अग्नि जलाई।",
+    "श्रीराम और सुग्रीव ने, उस अग्नि की परिक्रमा की। मित्रता, अग्नि को साक्षी मानकर।"
    ],
    "cite": "4.5.14-4.5.16"
   },
@@ -1187,10 +1187,10 @@
    "act": 1,
    "beat": "B04",
    "voice": "narrator",
-   "hi": "राम ने धनुष उठाया, और एक ही बाण चलाया। वो बाण, साल के सात पेड़ों को भेदकर, पर्वत और धरती को चीरकर, वापस तरकश में लौट आया।",
-   "en": "Rama raised his bow and loosed a single arrow. It pierced seven sala trees, the mountain and the earth, and returned to his quiver.",
+   "hi": "श्रीराम ने धनुष उठाया, और एक ही बाण चलाया। वो बाण, साल के सात पेड़ों को भेदकर, पर्वत और धरती को चीरकर, वापस तरकश में लौट आया।",
+   "en": "Shri Rama raised his bow and loosed a single arrow. It pierced seven sala trees, the mountain and the earth, and returned to his quiver.",
    "units": [
-    "[serious] राम ने धनुष उठाया, और एक ही बाण चलाया।",
+    "[serious] श्रीराम ने धनुष उठाया, और एक ही बाण चलाया।",
     "[excited] वो बाण, साल के सात पेड़ों को भेदकर, पर्वत और धरती को चीरकर, वापस तरकश में लौट आया।"
    ],
    "cite": "4.12.1-4.12.4",
@@ -1249,11 +1249,11 @@
    "act": 2,
    "beat": "B05",
    "voice": "narrator",
-   "hi": "दोनों भाई, वज्र जैसे मुक्कों से लड़े। राम, धनुष ताने खड़े थे। पर बाण, नहीं चला।",
-   "en": "The two brothers fought with fists like thunderbolts. Rama stood with his bow drawn. But the arrow never flew.",
+   "hi": "दोनों भाई, वज्र जैसे मुक्कों से लड़े। श्रीराम, धनुष ताने खड़े थे। पर बाण, नहीं चला।",
+   "en": "The two brothers fought with fists like thunderbolts. Shri Rama stood with his bow drawn. But the arrow never flew.",
    "units": [
     "[intense] दोनों भाई, वज्र जैसे मुक्कों से लड़े।",
-    "राम, धनुष ताने खड़े थे।",
+    "श्रीराम, धनुष ताने खड़े थे।",
     "[dramatically] पर बाण, नहीं चला।"
    ],
    "cite": "4.12.17-4.12.20",
@@ -1340,11 +1340,11 @@
    "act": 2,
    "beat": "B06",
    "voice": "narrator",
-   "hi": "राम ने कहा: लक्ष्मण, ये फूलों वाली गजपुष्पी बेल उखाड़ो, और सुग्रीव के गले में डाल दो। लक्ष्मण ने, वैसा ही किया।",
-   "en": "Rama said: \"Lakshmana, uproot this flowering gajapushpi creeper and put it around Sugriva's neck.\" Lakshmana did.",
+   "hi": "श्रीराम ने लक्ष्मण जी से कहा: ये फूलों वाली गजपुष्पी बेल उखाड़ो, और सुग्रीव के गले में डाल दो। लक्ष्मण जी ने, वैसा ही किया।",
+   "en": "Shri Rama told Lakshmana ji: \"Uproot this flowering gajapushpi creeper and put it around Sugriva's neck.\" Lakshmana ji did.",
    "units": [
-    "[warmly] राम ने कहा: लक्ष्मण, ये फूलों वाली गजपुष्पी बेल उखाड़ो, और सुग्रीव के गले में डाल दो।",
-    "लक्ष्मण ने, वैसा ही किया।"
+    "[warmly] श्रीराम ने लक्ष्मण जी से कहा: ये फूलों वाली गजपुष्पी बेल उखाड़ो, और सुग्रीव के गले में डाल दो।",
+    "लक्ष्मण जी ने, वैसा ही किया।"
    ],
    "cite": "4.12.34-4.12.37"
   },
@@ -1540,10 +1540,10 @@
    "act": 2,
    "beat": "B09",
    "voice": "narrator",
-   "hi": "तभी, राम ने, विषधर सर्प जैसा बाण, धनुष पर चढ़ाया, और बाली की छाती में मारा।",
-   "en": "Then Rama set an arrow like a venomous serpent to his bow, and struck Vali in the chest.",
+   "hi": "तभी, श्रीराम ने, विषधर सर्प जैसा बाण, धनुष पर चढ़ाया, और बाली की छाती में मारा।",
+   "en": "Then Shri Rama set an arrow like a venomous serpent to his bow, and struck Vali in the chest.",
    "units": [
-    "[intense] तभी, राम ने, विषधर सर्प जैसा बाण, धनुष पर चढ़ाया,",
+    "[intense] तभी, श्रीराम ने, विषधर सर्प जैसा बाण, धनुष पर चढ़ाया,",
     "[dramatically] और बाली की छाती में मारा।"
    ],
    "cite": "4.16.25",
@@ -1592,10 +1592,10 @@
    "act": 3,
    "beat": "B10",
    "voice": "narrator",
-   "hi": "राम और लक्ष्मण, पास आए। और बाली, बोले।",
-   "en": "Rama and Lakshmana came near. And Vali spoke.",
+   "hi": "श्रीराम और लक्ष्मण जी, पास आए। और बाली, बोले।",
+   "en": "Shri Rama and Lakshmana ji came near. And Vali spoke.",
    "units": [
-    "[storytelling] राम और लक्ष्मण, पास आए। और बाली, बोले।"
+    "[storytelling] श्रीराम और लक्ष्मण जी, पास आए। और बाली, बोले।"
    ],
    "cite": "4.17.11-4.17.12"
   },
@@ -1669,10 +1669,10 @@
    "act": 3,
    "beat": "B10",
    "voice": "narrator",
-   "hi": "अब, राम उत्तर देते हैं। और वाल्मीकि में, ये उत्तर, बाली के आरोप जितना ही लंबा है।",
-   "en": "Now Rama answers. And in Valmiki, his answer is as long as Vali's accusation.",
+   "hi": "अब, श्रीराम उत्तर देते हैं। और वाल्मीकि में, ये उत्तर, बाली के आरोप जितना ही लंबा है।",
+   "en": "Now Shri Rama answers. And in Valmiki, his answer is as long as Vali's accusation.",
    "units": [
-    "[serious] अब, राम उत्तर देते हैं।",
+    "[serious] अब, श्रीराम उत्तर देते हैं।",
     "[storytelling] और वाल्मीकि में, ये उत्तर, बाली के आरोप जितना ही लंबा है।"
    ],
    "cite": "4.17.13-4.17.45; 4.18.4-4.18.39",
@@ -1779,10 +1779,10 @@
    "act": 3,
    "beat": "B12",
    "voice": "narrator",
-   "hi": "इसका उत्तर भी, राम खुद देते हैं। और वाल्मीकि, इसे बिना बदले, लिखते हैं।",
-   "en": "Rama answers this too, and Valmiki records it unchanged.",
+   "hi": "इसका उत्तर भी, श्रीराम खुद देते हैं। और वाल्मीकि, इसे बिना बदले, लिखते हैं।",
+   "en": "Shri Rama answers this too, and Valmiki records it unchanged.",
    "units": [
-    "[storytelling] इसका उत्तर भी, राम खुद देते हैं।",
+    "[storytelling] इसका उत्तर भी, श्रीराम खुद देते हैं।",
     "और वाल्मीकि, इसे बिना बदले, लिखते हैं।"
    ],
    "cite": "4.18.34-4.18.36"
@@ -2155,10 +2155,10 @@
    "act": 4,
    "beat": "B17",
    "voice": "narrator",
-   "hi": "और राम, सुग्रीव के दुःख में दुखी होकर, अंतिम संस्कार करवाते रहे।",
-   "en": "And Rama, sharing Sugriva's grief, saw the last rites through.",
+   "hi": "और श्रीराम, सुग्रीव के दुःख में दुखी होकर, अंतिम संस्कार करवाते रहे।",
+   "en": "And Shri Rama, sharing Sugriva's grief, saw the last rites through.",
    "units": [
-    "[warmly] और राम, सुग्रीव के दुःख में दुखी होकर, अंतिम संस्कार करवाते रहे।"
+    "[warmly] और श्रीराम, सुग्रीव के दुःख में दुखी होकर, अंतिम संस्कार करवाते रहे।"
    ],
    "cite": "4.24.44"
   },
@@ -2167,11 +2167,11 @@
    "act": 4,
    "beat": "B17",
    "voice": "narrator",
-   "hi": "सुग्रीव राजा बने, और अंगद, युवराज। पर राम, नगर में नहीं गए। पिता की आज्ञा थी: चौदह वर्ष, किसी नगर में, प्रवेश नहीं।",
-   "en": "Sugriva became king, and Angada crown prince. But Rama did not enter the city: by his father's command, he would enter no town for fourteen years.",
+   "hi": "सुग्रीव राजा बने, और अंगद, युवराज। पर श्रीराम, नगर में नहीं गए। पिता की आज्ञा थी: चौदह वर्ष, किसी नगर में, प्रवेश नहीं।",
+   "en": "Sugriva became king, and Angada crown prince. But Shri Rama did not enter the city: by his father's command, he would enter no town for fourteen years.",
    "units": [
     "[storytelling] सुग्रीव राजा बने, और अंगद, युवराज।",
-    "पर राम, नगर में नहीं गए। पिता की आज्ञा थी: चौदह वर्ष, किसी नगर में, प्रवेश नहीं।"
+    "पर श्रीराम, नगर में नहीं गए। पिता की आज्ञा थी: चौदह वर्ष, किसी नगर में, प्रवेश नहीं।"
    ],
    "cite": "4.25.9-4.25.11; 4.25.33-4.25.35"
   },
@@ -2215,10 +2215,10 @@
    "act": 4,
    "beat": "B18",
    "voice": "narrator",
-   "hi": "और राम का उत्तर: अनुज बधू भगिनी सुत नारी… सुनु सठ कन्या सम ए चारी॥",
+   "hi": "और श्रीराम का उत्तर: अनुज बधू भगिनी सुत नारी… सुनु सठ कन्या सम ए चारी॥",
    "en": "",
    "units": [
-    "[storytelling] और राम का उत्तर:",
+    "[storytelling] और श्रीराम का उत्तर:",
     "[softly] अनुज बधू भगिनी सुत नारी… सुनु सठ कन्या सम ए चारी॥"
    ],
    "unit_gap": 0.42,
@@ -2237,10 +2237,10 @@
    "act": 4,
    "beat": "B18",
    "voice": "narrator",
-   "hi": "मानस में, राम, बाली को जीवन देने की बात भी कहते हैं: अचल करौं तनु राखहु प्राना… और बाली, प्रभु के सामने ही, शरीर छोड़ना चुनते हैं।",
+   "hi": "मानस में, श्रीराम, बाली को जीवन देने की बात भी कहते हैं: अचल करौं तनु राखहु प्राना… और बाली, प्रभु के सामने ही, शरीर छोड़ना चुनते हैं।",
    "en": "",
    "units": [
-    "[storytelling] मानस में, राम, बाली को जीवन देने की बात भी कहते हैं:",
+    "[storytelling] मानस में, श्रीराम, बाली को जीवन देने की बात भी कहते हैं:",
     "[softly] अचल करौं तनु राखहु प्राना…",
     "[storytelling] और बाली, प्रभु के सामने ही, शरीर छोड़ना चुनते हैं।"
    ],
@@ -2275,10 +2275,10 @@
    "act": 4,
    "beat": "B18",
    "voice": "narrator",
-   "hi": "वाल्मीकि ने, बाली का आरोप भी पूरा लिखा, और राम का उत्तर भी। आपको कौन-सा तर्क, सबसे भारी लगता है? कमेंट में, ज़रूर बताइए।",
-   "en": "Valmiki wrote down Vali's accusation in full, and Rama's answer too. Which argument weighs most for you? Tell us in the comments.",
+   "hi": "वाल्मीकि ने, बाली का आरोप भी पूरा लिखा, और श्रीराम का उत्तर भी। आपको कौन-सा तर्क, सबसे भारी लगता है? कमेंट में, ज़रूर बताइए।",
+   "en": "Valmiki wrote down Vali's accusation in full, and Shri Rama's answer too. Which argument weighs most for you? Tell us in the comments.",
    "units": [
-    "[storytelling] वाल्मीकि ने, बाली का आरोप भी पूरा लिखा, और राम का उत्तर भी।",
+    "[storytelling] वाल्मीकि ने, बाली का आरोप भी पूरा लिखा, और श्रीराम का उत्तर भी।",
     "आपको कौन-सा तर्क, सबसे भारी लगता है? कमेंट में, ज़रूर बताइए।"
    ],
    "cite": "4.17; 4.18"
