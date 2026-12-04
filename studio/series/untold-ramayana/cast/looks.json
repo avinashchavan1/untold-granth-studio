@@ -43,7 +43,8 @@
   "portrait": "untold-ramayana/cast/guha.jpg",
   "appears_in": [
    "A06",
-   "A102"
+   "A102",
+   "A17"
   ],
   "posted_in": [],
   "look_chosen": "claude",
@@ -60,6 +61,7 @@
   "portrait": "untold-ramayana/cast/hanuman.jpg",
   "appears_in": [
    "A07",
+   "A08",
    "A101",
    "A103",
    "A104",
@@ -67,6 +69,8 @@
    "A34",
    "A35",
    "A36",
+   "A38",
+   "A47",
    "LF01"
   ],
   "posted_in": [],
@@ -83,6 +87,7 @@
  "hanuman_child": {
   "portrait": "untold-ramayana/cast/hanuman_child.jpg",
   "appears_in": [
+   "A38",
    "A89"
   ],
   "posted_in": [],
@@ -199,12 +204,15 @@
    "A102",
    "A103",
    "A104",
+   "A106",
+   "A15",
    "A17",
    "A18",
    "A23",
    "A34",
    "A35",
    "A36",
+   "A38",
    "A53",
    "A92",
    "LF01"
@@ -264,15 +272,26 @@
   "appears_in": [
    "A01",
    "A06",
+   "A08",
    "A102",
+   "A106",
+   "A15",
    "A17",
-   "A18"
+   "A18",
+   "A47"
   ],
   "posted_in": [
    "A01"
   ],
   "look_chosen": "seen",
-  "note": null
+  "note": null,
+  "voice_sample": "untold-ramayana/cast/voice_sita.mp3",
+  "voice_line": {
+   "reel": "A106",
+   "shot": 4,
+   "hi": "स्वामी, ये क्या है? आज तो पुष्य नक्षत्र है, फिर आप उदास क्यों?",
+   "en": "\"My lord, what is this? Today is the Pushya star. Why are you so sad?\""
+  }
  },
  "vanara": {
   "portrait": "untold-ramayana/cast/vanara.jpg",
@@ -318,10 +337,10 @@
  "narrator": {
   "voice_sample": "untold-ramayana/cast/voice_narrator.mp3",
   "voice_line": {
-   "reel": "A101",
+   "reel": "A08",
    "shot": 1,
-   "hi": "लक्ष्मण पर वो शक्ति, किसने चलाई थी?",
-   "en": "Who really struck Lakshmana with that spear?"
+   "hi": "हनुमान जी, ब्राह्मणों जैसी शुद्ध संस्कृत बोल सकते थे। फिर भी, माता सीता से वैसे नहीं बोले। क्यों?",
+   "en": "Hanuman ji could speak pure Sanskrit like a Brahmin. Yet he didn't speak that way to Mata Sita. Why?"
   },
   "appears_in": [
    "A01",
@@ -330,17 +349,22 @@
    "A04",
    "A06",
    "A07",
+   "A08",
    "A101",
    "A102",
    "A103",
    "A104",
    "A105",
+   "A106",
+   "A15",
    "A17",
    "A18",
    "A23",
    "A34",
    "A35",
    "A36",
+   "A38",
+   "A47",
    "A53",
    "A62",
    "A82",
@@ -361,19 +385,6 @@
    "A23"
   ]
  },
- "dasharatha": {
-  "voice_sample": "untold-ramayana/cast/voice_dasharatha.mp3",
-  "voice_line": {
-   "reel": "A62",
-   "shot": 5,
-   "hi": "देवी, तब तुम्हारा विवाह भी नहीं हुआ था, और मैं युवराज था। वर्षा ऋतु थी।",
-   "en": "\"My queen, you were not even married then, and I was the crown prince. It was the rainy season.\""
-  },
-  "appears_in": [
-   "A62",
-   "A82"
-  ]
- },
  "vali": {
   "voice_sample": "untold-ramayana/cast/voice_vali.mp3",
   "voice_line": {
@@ -384,7 +395,6 @@
   },
   "appears_in": [
    "A103",
-   "A104",
    "A35",
    "A36",
    "LF01"
@@ -426,18 +436,6 @@
   },
   "appears_in": [
    "LF01"
-  ]
- },
- "muniputra": {
-  "voice_sample": "untold-ramayana/cast/voice_muniputra.mp3",
-  "voice_line": {
-   "reel": "A62",
-   "shot": 7,
-   "hi": "हाय! मुझ जैसे तपस्वी पर, शस्त्र कैसे गिरा?",
-   "en": "\"Ah! How could a weapon fall on an ascetic like me?\""
-  },
-  "appears_in": [
-   "A62"
   ]
  },
  "andhamuni": {

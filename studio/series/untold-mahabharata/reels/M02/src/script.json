@@ -1,0 +1,336 @@
+{
+ "reel": "M02",
+ "title": "Kansa Was Not Mata Devaki's Own Brother",
+ "series": "untold-mahabharata",
+ "fps": 24,
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40 s",
+ "post_on": "2026-12-09",
+ "source": "Harivamsha (Critical Edition) 27.25-28; Srimad Bhagavatam 9.24.21-24, 10.1.30, 10.1.34",
+ "source_card": {
+  "title": [
+   "THE",
+   "HARIVAMSHA"
+  ],
+  "sub": "CHAPTER 27 · THE YADU FAMILY TREE",
+  "edition": "CRITICAL EDITION"
+ },
+ "claims": [
+  {
+   "claim": "Ahuka had two sons, Devaka and Ugrasena",
+   "ref": "HV 27.25",
+   "quote_sa": "आहुकस्य तु काश्यायां द्वौ पुत्रौ संबभूवतुः । देवकश्चोग्रसेनश्च देवगर्भसमावुभौ ॥",
+   "verified": true,
+   "sources": [
+    "GRETIL Harivamsha CE"
+   ]
+  },
+  {
+   "claim": "Devaka's seven daughters, Devaki among them, were given to Vasudeva",
+   "ref": "HV 27.26-27",
+   "verified": true,
+   "sources": [
+    "GRETIL Harivamsha CE"
+   ]
+  },
+  {
+   "claim": "Kansa was the eldest of Ugrasena's nine sons",
+   "ref": "HV 27.28",
+   "quote_sa": "नवोग्रसेनस्य सुतास्तेषां कंसस्तु पूर्वजः",
+   "verified": true,
+   "sources": [
+    "GRETIL Harivamsha CE"
+   ]
+  },
+  {
+   "claim": "The Bhagavata gives the same tree: Ahuka -> Devaka and Ugrasena; Devaki is Devaka's daughter; Kansa Ugrasena's son",
+   "ref": "Bhagavata 9.24.21-24",
+   "verified": true,
+   "sources": [
+    "vedabase.io"
+   ]
+  },
+  {
+   "claim": "On the wedding day Kansa drove the chariot to please his sister",
+   "ref": "Bhagavata 10.1.30",
+   "quote_sa": "उग्रसेनसुतः कंसः स्वसुः प्रियचिकीर्षया",
+   "verified": true,
+   "sources": [
+    "vedabase.io"
+   ]
+  },
+  {
+   "claim": "A voice from the sky: her eighth child will kill you",
+   "ref": "Bhagavata 10.1.34",
+   "quote_sa": "अस्यास्त्वामष्टमो गर्भो हन्ता यां वहसेऽबुध",
+   "verified": true,
+   "sources": [
+    "vedabase.io"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "voice": "narrator",
+   "hi": "कंस, माता देवकी का सगा भाई नहीं था।",
+   "en": "Kansa was not Mata Devaki's own brother.",
+   "units": [
+    "[dramatically] कंस, माता देवकी का सगा भाई नहीं था।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.15,
+   "card": [
+    [
+     "KANSA WAS NOT",
+     "#ffffff"
+    ],
+    [
+     "HER BROTHER?",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true
+  },
+  {
+   "id": 2,
+   "voice": "narrator",
+   "hi": "सब मानते हैं: कंस ने, अपनी सगी बहन के बच्चे मारे।",
+   "en": "Everyone believes Kansa killed his own sister's children.",
+   "units": [
+    "[storytelling] सब मानते हैं: कंस ने, अपनी सगी बहन के बच्चे मारे।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर हरिवंश में, यदुवंश का पूरा परिवार लिखा है। राजा आहुक के दो बेटे थे: देवक, और उग्रसेन।",
+   "en": "But the Harivamsha writes out the whole Yadu family. King Ahuka had two sons: Devaka and Ugrasena.",
+   "units": [
+    "[engaged] पर हरिवंश में, यदुवंश का पूरा परिवार लिखा है।",
+    "[storytelling] राजा आहुक के दो बेटे थे: देवक, और उग्रसेन।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "HV 27.25",
+   "quote": {
+    "source": "THE HARIVAMSHA",
+    "ref": "27.25 · CRITICAL EDITION",
+    "lines": [
+     "आहुकस्य तु काश्यायां द्वौ पुत्रौ संबभूवतुः ।",
+     "देवकश्चोग्रसेनश्च देवगर्भसमावुभौ ॥"
+    ],
+    "translit": "āhukasya tu kāśyāyāṃ dvau putrau saṃbabhūvatuḥ, devakaś cograsenaś ca devagarbhasamāv ubhau",
+    "en": "“To Ahuka two sons were born: Devaka and Ugrasena.”",
+    "band": "देवकश्चोग्रसेनश्च देवगर्भसमावुभौ"
+   }
+  },
+  {
+   "id": 4,
+   "voice": "narrator",
+   "hi": "राजा देवक की बेटी थीं, माता देवकी। और राजा उग्रसेन का सबसे बड़ा बेटा था, कंस।",
+   "en": "King Devaka's daughter was Mata Devaki. And King Ugrasena's eldest son was Kansa.",
+   "units": [
+    "[storytelling] राजा देवक की बेटी थीं, माता देवकी।",
+    "[engaged] और राजा उग्रसेन का सबसे बड़ा बेटा था, कंस।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "HV 27.26-28",
+   "quote": {
+    "source": "THE HARIVAMSHA",
+    "ref": "27.28 · CRITICAL EDITION",
+    "lines": [
+     "नवोग्रसेनस्य सुतास्तेषां कंसस्तु पूर्वजः"
+    ],
+    "translit": "navograsenasya sutās teṣāṃ kaṃsas tu pūrvajaḥ",
+    "en": "“Ugrasena had nine sons; Kansa was the eldest.”",
+    "band": "नवोग्रसेनस्य सुतास्तेषां कंसस्तु पूर्वजः"
+   }
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "यानी दो भाइयों के बच्चे। कंस, माता देवकी का चचेरा भाई था।",
+   "en": "Children of two brothers. Kansa was Mata Devaki's cousin.",
+   "units": [
+    "[curious] यानी, दो भाइयों के बच्चे।",
+    "[excited] कंस, माता देवकी का चचेरा भाई था।"
+   ],
+   "unit_gap": 0.1,
+   "lead": 0.1,
+   "tail": 0.15,
+   "cite": "HV 27.25-28; Bhagavata 9.24.21-24",
+   "card": [
+    [
+     "COUSINS",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "फिर भी, भागवत उन्हें कंस की बहन ही कहता है। विवाह के दिन, कंस ने खुद उनका रथ चलाया, बहन को खुश करने के लिए।",
+   "en": "Yet the Bhagavata still calls her his sister. On her wedding day Kansa drove her chariot himself, to make his sister happy.",
+   "units": [
+    "[serious] फिर भी, भागवत उन्हें कंस की बहन ही कहता है।",
+    "[warmly] विवाह के दिन, कंस ने खुद उनका रथ चलाया, बहन को खुश करने के लिए।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "Bhagavata 10.1.30",
+   "quote": {
+    "source": "SRIMAD BHAGAVATAM",
+    "ref": "10.1.30 · A PURANA OF DEVOTION",
+    "lines": [
+     "उग्रसेनसुतः कंसः स्वसुः प्रियचिकीर्षया ।",
+     "रश्मीन् हयानां जग्राह रौक्मै रथशतैर्वृतः ॥"
+    ],
+    "translit": "ugrasena-sutaḥ kaṁsaḥ svasuḥ priya-cikīrṣayā, raśmīn hayānāṁ jagrāha raukmai ratha-śatair vṛtaḥ",
+    "en": "“Kansa, Ugrasena's son, wishing to please his sister, took the horses' reins himself.”",
+    "band": "उग्रसेनसुतः कंसः स्वसुः प्रियचिकीर्षया"
+   }
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "hi": "तभी आकाशवाणी हुई: इसका आठवाँ गर्भ, तुझे मारेगा। और उसी पल, बहन का प्यार, डर में बदल गया।",
+   "en": "Then a voice from the sky: her eighth child will kill you. In that moment, love for a sister turned into fear.",
+   "units": [
+    "[intense] तभी आकाशवाणी हुई: इसका आठवाँ गर्भ, तुझे मारेगा।",
+    "[pause] [serious] और उसी पल, बहन का प्यार, डर में बदल गया।"
+   ],
+   "unit_gap": 0.12,
+   "lead": 0.1,
+   "tail": 0.15,
+   "cite": "Bhagavata 10.1.34",
+   "reveal": true
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "कंस, माता देवकी का सगा भाई नहीं था।",
+   "en": "Kansa was not Mata Devaki's own brother.",
+   "card": [
+    [
+     "KANSA WAS NOT",
+     "#ffffff"
+    ],
+    [
+     "HER BROTHER?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "क्या कंस सच में माता देवकी का भाई था?",
+   "en": "Was Kansa really Mata Devaki's brother?",
+   "card": [
+    [
+     "WAS KANSA HER",
+     "#ffffff"
+    ],
+    [
+     "BROTHER?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "माता देवकी और कंस का असली रिश्ता, बहुत कम लोग जानते हैं।",
+   "en": "Few know how Mata Devaki and Kansa were really related.",
+   "card": [
+    [
+     "THE REAL",
+     "#ffffff"
+    ],
+    [
+     "RELATION",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "thumbnail": {
+  "frame": "32s",
+  "hook": "Was Kansa her own brother?",
+  "stamp": "Not her brother",
+  "line": "The family tree says cousin.",
+  "badge": "Harivamsha 27.25–28 · Bhagavata 10.1.30",
+  "zoom": 1.35,
+  "focus": [
+   620,
+   720
+  ],
+  "art_shift": 330
+ },
+ "score": {
+  "engine": "library",
+  "style": "night_mystery",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "saying they were 'not related' or 'not siblings at all': they were first cousins, and the Bhagavata itself calls her his sister (svasuḥ)",
+  "saying 'svasṛ' cannot mean sister",
+  "the Harivamsha's Drumila story (HV 73) that Kansa was not Ugrasena's son: not used here",
+  "gore: the babies' deaths are told, never shown"
+ ],
+ "verify_note": "HV CE 27.25: Ahuka's two sons Devaka and Ugrasena. 27.26-27: Devaka's seven daughters (Devaki first named) given to Vasudeva. 27.28: Kansa eldest of Ugrasena's nine sons. Bhagavata 9.24.21-24 same tree. 10.1.30: Kansa drives the chariot 'svasuḥ priya-cikīrṣayā'. 10.1.34: the voice, 'the eighth child of her you carry will kill you'. Research: series/untold-mahabharata/research/M02_kansa_cousin.md",
+ "caption": "We grow up hearing that Kansa killed his own sister's children. The family tree tells it a little differently. The Harivamsha (Critical Edition 27.25-28) says King Ahuka had two sons, Devaka and Ugrasena. Devaka's daughter was Mata Devaki; Ugrasena's eldest son was Kansa. So Kansa was her cousin, the son of her father's brother. The Srimad Bhagavatam gives the same tree (9.24.21-24), and still calls her his sister: on her wedding day Kansa took the reins of her chariot himself, to please her (10.1.30). Then a voice from the sky said her eighth child would kill him (10.1.34), and that love turned to fear. Both texts are told with devotion.\n\nSources: Harivamsha (CE) 27.25-28; Srimad Bhagavatam 9.24.21-24, 10.1.30, 10.1.34.",
+ "youtube_title": "Was Kansa Really Mata Devaki's Brother? | Harivamsha #Shorts",
+ "comment_prompt": "Did you know Kansa and Mata Devaki were cousins? 👇 Jai Shri Krishna!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Krishna",
+  "#Kansa",
+  "#Devaki",
+  "#Harivamsha",
+  "#Bhagavatam",
+  "#Mathura",
+  "#JaiShriKrishna"
+ ],
+ "short": {
+  "drop": [],
+  "units": {
+   "5": [
+    1
+   ]
+  },
+  "en": {
+   "5": "Kansa was Mata Devaki's cousin."
+  },
+  "tight": true,
+  "cta_over_art": true,
+  "music": "night_mystery",
+  "format": "SHORT40: written for 40 s",
+  "score": {
+   "style": "night_mystery",
+   "track": "night_mystery_01",
+   "from_s": 6.0
+  }
+ }
+}
