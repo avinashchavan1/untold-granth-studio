@@ -206,10 +206,10 @@
   {
    "id": 6,
    "voice": "narrator",
-   "hi": "और पहले शब्द, अपना परिचय नहीं थे। उन्होंने धीरे से, श्रीराम की कथा सुनाई: राजा दशरथ से, हरण तक।",
-   "en": "And his first words were not about himself. Softly, he told Shri Rama's story: from King Dasharatha to the abduction.",
+   "hi": "और पहले शब्द? श्रीराम की कथा: राजा दशरथ से, हरण तक।",
+   "en": "And his first words? Shri Rama's story: from King Dasharatha to the abduction.",
    "units": [
-    "[engaged] और पहले शब्द, अपना परिचय नहीं थे। उन्होंने धीरे से, श्रीराम की कथा सुनाई: राजा दशरथ से, हरण तक।"
+    "[engaged] और पहले शब्द? श्रीराम की कथा: राजा दशरथ से, हरण तक।"
    ],
    "unit_gap": 0.08,
    "lead": 0.1,
@@ -332,8 +332,14 @@
  ],
  "short": {
   "drop": [],
-  "units": {},
-  "en": {},
+  "units": {
+   "7": [
+    1
+   ]
+  },
+  "en": {
+   "7": "A master of words, he thought not of his learning, but of Mata Sita's fear."
+  },
   "tight": true,
   "cta_over_art": true,
   "music": "devotional_glow",
