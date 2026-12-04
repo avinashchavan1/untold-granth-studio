@@ -70,7 +70,7 @@ const SHOTS = {
   5(ctx, u, p, sh, t, post) {
     const cam = { z: lerp(1.2, 1.28, p), y: 240 }, k = ease(u, 0.2, 1.4);
     lankaCity(ctx, cam, t, 0.8, 1.0);
-    withCam(ctx, cam, 1.1, c => hanu(c, { sit: k, head: lerp(0.05, 0.22, k), gaze: [0.1, 0.5], brow: -0.7, eye: 0.5, smile: -0.5, aN: [0.08, 0.3], aF: [0.06, 0.32], tail: 0 }, 540, ROOF, 760, 1, A47_FIRE));
+    withCam(ctx, cam, 1.1, c => hanu(c, { sit: k, head: lerp(0.05, 0.22, k), gaze: [0.1, 0.5], brow: -0.7, eye: 0.5, smile: -0.5, aN: [0.08, 0.3], aF: [0.06, 0.32], tail: 0 }, 540, ROOF - 110, 720, 1, A47_FIRE));
     dim(ctx, 0.38, '#0a0410');
   },
   // 6 — the turn: his tail still burns, and does not burn him (band 5.53.22)
@@ -88,7 +88,7 @@ const SHOTS = {
     grove(ctx, cam, t, c => {
       glow(c, 640, 1000, 520, '#ffe0b0', 0.3);
       drawFigure(c, CH.sita, P({ sit: 1, eye: blink(t, 4), smile: lerp(0.3, 0.6, bow), gaze: [-0.5, 0.05], aN: [0.1, 0.2], aF: [0.08, 0.22] }), { x: 700, y: 1500, s: 640, face: -1 }, A47_DAWN);
-      hanu(c, { lean: 0.12 * bow, head: 0.12 * bow, gaze: [0.5, 0.1], brow: -0.1, eye: blink(t + 1, 4), smile: lerp(0.3, 0.8, bow), aN: [0.32, -0.02], aF: [0.3, 0.0], handN: 'palm', handF: 'palm', tail: Math.sin(t * 2) * 0.6 }, 300, 1520, 680, 1, A47_DAWN);
+      hanu(c, { lean: 0.12 * bow, head: 0.12 * bow, gaze: [0.5, 0.1], brow: -0.1, eye: blink(t + 1, 4), smile: lerp(0.3, 0.8, bow), aN: [0.32, -0.02], aF: [0.3, 0.0], handN: 'palm', handF: 'palm', tail: Math.sin(t * 2) * 0.6 }, 240, 1520, 660, 1, A47_DAWN);
       petals(c, t, 11, 22, ease(u, 0.4, 1.4));
     });
     dim(ctx, 0.08);
