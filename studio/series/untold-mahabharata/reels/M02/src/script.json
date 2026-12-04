@@ -274,17 +274,17 @@
   }
  ],
  "thumbnail": {
-  "frame": "1s",
+  "frame": "32s",
   "hook": "Was Kansa her own brother?",
   "stamp": "Not her brother",
   "line": "The family tree says cousin.",
   "badge": "Harivamsha 27.25–28 · Bhagavata 10.1.30",
-  "zoom": 1.3,
+  "zoom": 1.35,
   "focus": [
-   540,
-   1150
+   620,
+   720
   ],
-  "art_shift": 200
+  "art_shift": 330
  },
  "score": {
   "engine": "library",
