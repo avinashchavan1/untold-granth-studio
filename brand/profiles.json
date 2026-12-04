@@ -1,9 +1,9 @@
 {
  "instagram": {
   "username": "untoldgranth.official",
-  "name": "Untold Granth | Ramayana Stories",
+  "name": "Untold Granth | Stories from our Granths",
   "category": "Digital creator",
-  "bio": "🪔 Untold stories from the Ramayana, straight from Valmiki\n📜 Every reel shows its verse (Critical Edition)\n🎧 Hindi narration · English subtitles",
+  "bio": "🪔 Untold stories from our Granths\n📜 Ramayana · Mahabharata · Puranas, from the text\n🎧 Every reel shows its verse · Hindi narration",
   "link": "https://www.youtube.com/@untoldgranth",
   "link_title": "YouTube",
   "settings": [
@@ -16,7 +16,7 @@
  "youtube": {
   "handle": "@untoldgranth",
   "name": "Untold Granth",
-  "description": "Stories from the Ramayana that are rarely told the way the original text tells them.\n\nUntold Granth tells short stories from the original texts, starting with the Valmiki Ramayana (Critical Edition). Every video shows the kanda, sarga and verse it comes from, so you can check it yourself. Hindi narration, English subtitles, hand-painted gouache art.\n\nSeries: Untold Ramayana\n\nInstagram: @untoldgranth.official",
+  "description": "Stories from our Granths that are rarely told the way the original texts tell them.\n\nUntold Granth tells short stories and busts popular myths from the Valmiki Ramayana (Critical Edition), the Mahabharata and Harivamsha, the Bhagavad Gita, the Puranas and the Devi Mahatmya. Every video shows the exact verse it comes from, so you can check it yourself. Hindi narration, English subtitles, hand-painted gouache art.\n\nSeries: Untold Ramayana · Untold Mahabharata\n\nInstagram: @untoldgranth.official",
   "keywords": [
    "Untold Granth",
    "Valmiki Ramayana",
@@ -33,7 +33,15 @@
    "Shabari",
    "Ahalya",
    "Indian epics",
-   "Itihasa"
+   "Itihasa",
+   "Mahabharata",
+   "Mahabharat in Hindi",
+   "महाभारत",
+   "Bhagavad Gita",
+   "Puranas",
+   "Devi Mahatmya",
+   "Shri Krishna",
+   "Hindu scriptures"
   ],
   "country": "IN",
   "default_language": "en",
@@ -50,8 +58,8 @@
  },
  "facebook": {
   "name": "Untold Granth",
-  "intro": "Untold stories from the Ramayana, straight from Valmiki. Every reel shows its verse.",
-  "about": "Untold Granth tells little-known stories and busts popular myths from the Valmiki Ramayana (Critical Edition). Every reel quotes the actual verse with its kanda.sarga.verse reference, in Devanagari with an English translation, and compares it respectfully with later tellings such as Tulsidas's Ramcharitmanas. Hindi narration, English subtitles. New reels every day.",
+  "intro": "Untold stories from our Granths: Ramayana, Mahabharata, Puranas. Every reel shows its verse.",
+  "about": "Untold Granth tells little-known stories and busts popular myths from our Granths: the Valmiki Ramayana (Critical Edition), the Mahabharata and Harivamsha, the Bhagavad Gita, the Puranas and the Devi Mahatmya. Every reel quotes the actual verse with its reference, in Devanagari with an English translation, and compares it respectfully with later tellings. Hindi narration, English subtitles. New reels every day.",
   "website": "https://www.youtube.com/@untoldgranth",
   "category": "Digital creator",
   "manual": [
