@@ -276,17 +276,17 @@
   }
  ],
  "thumbnail": {
-  "frame": "1s",
+  "frame": "21s",
   "hook": "Had Mata Sita burned too?",
   "stamp": "His worst fear",
   "line": "Lanka burned. Then the panic.",
   "badge": "Valmiki Ramayana · Sundara 5.53",
   "zoom": 1.3,
   "focus": [
-   540,
-   1150
+   380,
+   520
   ],
-  "art_shift": 200
+  "art_shift": 560
  },
  "score": {
   "engine": "library",
@@ -322,6 +322,11 @@
   "tight": true,
   "cta_over_art": true,
   "music": "night_mystery",
-  "format": "SHORT40: written for 40 s"
+  "format": "SHORT40: written for 40 s",
+  "score": {
+   "style": "night_mystery",
+   "track": "night_mystery_01",
+   "from_s": 6.0
+  }
  }
 }
