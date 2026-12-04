@@ -274,7 +274,7 @@ qs(92, (c, u, p, sh, t) => { lfScene(c, 'peakD', camOf(p, { z0: 1.0, z1: 1.06 })
 // B18 outro
 qs(96, (c, u, p, sh, t) => { lfScene(c, 'gate', camOf(p, { z0: 1.06, z1: 1.14, x0: 120, x1: 160 })); lyingVali(c, sh, u, t, 960, L_GOLD); fig(c, SUG_G, 1280, -1, { sit: 0.6, eye: 0.7, smile: -0.4 }, L_GOLD, FS * 0.9); glow(c, 1280, 1230, 200, '#ffd65a', 0.4); });
 qs(97, (c, u, p, sh, t, post) => { lfScene(c, 'gate', camOf(p)); lyingVali(c, sh, u, t, 900); fig(c, CH.rama, 1300, -1, { bow: 'B', eye: blink(t, 2), head: 0.08 }, L_DUSK);
-  post.ui = cc => { const a = ease(u, 0.4, 1.0); text(cc, "VALI'S QUESTION", 520, 190, { size: 58, weight: 900, color: C_IVORY, alpha: a, stroke: 8 }); text(cc, 'VS', CX, 190, { size: 44, font: 'Montserrat', weight: 800, color: C_GOLD, alpha: a, stroke: 6 }); text(cc, "RAMA'S ANSWER", 1400, 190, { size: 58, weight: 900, color: C_IVORY, alpha: a, stroke: 8 }); }; });
+  post.ui = cc => { const a = ease(u, 0.4, 1.0); text(cc, "VALI'S QUESTION", 520, 190, { size: 58, weight: 900, color: C_IVORY, alpha: a, stroke: 8 }); text(cc, 'VS', CX, 190, { size: 44, font: 'Montserrat', weight: 800, color: C_GOLD, alpha: a, stroke: 6 }); text(cc, "SHRI RAMA'S ANSWER", 1400, 190, { size: 54, weight: 900, color: C_IVORY, alpha: a, stroke: 8 }); }; });
 qs(98, wideEnd);
 
 // ---------- dispatch: every shot gets its act title (first shot of an act) and its verse chip ----------
