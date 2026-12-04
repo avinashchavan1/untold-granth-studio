@@ -1,0 +1,342 @@
+{
+ "reel": "A08",
+ "title": "Why Hanuman Ji Didn't Speak Like a Brahmin to Mata Sita",
+ "series": "untold-ramayana",
+ "fps": 24,
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40 s",
+ "post_on": "2026-12-15",
+ "source": "Valmiki Ramayana, Sundara Kanda 28–29 (Critical Edition; vulgate 5.30–31)",
+ "source_card": {
+  "title": [
+   "VALMIKI",
+   "RAMAYANA"
+  ],
+  "sub": "SUNDARA KANDA · CHAPTER 28",
+  "edition": "CRITICAL EDITION"
+ },
+ "claims": [
+  {
+   "claim": "Hidden in the tree, Hanuman ji weighed how to speak to Sita",
+   "ref": "5.28.2, 40",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "Not speaking: she may give up her life; speaking: great risk",
+   "ref": "5.28.8-12, 36",
+   "quote_sa": "एष दोषो महान् हि स्यान्मम सीताभिभाषणे । प्राणत्यागश्च वैदेह्या भवेदनभिभाषणे",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "If he spoke refined speech like a Brahmin, Sita would take him for Ravana and be afraid",
+   "ref": "5.28.18",
+   "quote_sa": "यदि वाचं प्रदास्यामि द्विजातिरिव संस्कृताम् । रावणं मन्यमाना मां सीता भीता भविष्यति",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "Ravana had come to Sita disguised as a wandering ascetic; she took him for a Brahmin guest",
+   "ref": "3.44.2-3; 3.45.2",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "He decided to speak human words, full of meaning",
+   "ref": "5.28.19",
+   "quote_sa": "अवश्यमेव वक्तव्यं मानुषं वाक्यमर्थवत्",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "He chose to begin by praising Shri Rama so she would not be alarmed",
+   "ref": "5.28.40-43",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "He told Shri Rama's story from King Dasharatha to the abduction",
+   "ref": "5.29.2-9",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "Astonished, Sita looked up at the tree and saw him",
+   "ref": "5.29.10-12",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  },
+  {
+   "claim": "Shri Rama called Hanuman ji skilled in words (vakyajna)",
+   "ref": "4.3.25 (also 4.3.22)",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit (CE)"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "voice": "narrator",
+   "hi": "हनुमान जी, ब्राह्मणों जैसी शुद्ध संस्कृत बोल सकते थे। फिर भी, माता सीता से वैसे नहीं बोले। क्यों?",
+   "en": "Hanuman ji could speak pure Sanskrit like a Brahmin. Yet he didn't speak that way to Mata Sita. Why?",
+   "units": [
+    "[dramatically] हनुमान जी, ब्राह्मणों जैसी शुद्ध संस्कृत बोल सकते थे।",
+    "[intense] फिर भी, माता सीता से वैसे नहीं बोले। क्यों?"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.15,
+   "card": [
+    [
+     "WHY NOT",
+     "#ffffff"
+    ],
+    [
+     "SANSKRIT?",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true
+  },
+  {
+   "id": 2,
+   "voice": "narrator",
+   "hi": "हम सोचते हैं, हनुमान जी सीधे पेड़ से उतरे, और बोल पड़े।",
+   "en": "We think Hanuman ji simply came down from the tree and spoke.",
+   "units": [
+    "[storytelling] हम सोचते हैं, हनुमान जी सीधे पेड़ से उतरे, और बोल पड़े।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर वाल्मीकि लिखते हैं: पेड़ में छिपकर, वे सोच में पड़ गए। बोलूँ, तो खतरा। न बोलूँ, तो माता सीता प्राण त्याग देंगी।",
+   "en": "But Valmiki writes: hidden in the tree, he stopped to think. If I speak, there is danger. If I don't, Mata Sita may give up her life.",
+   "units": [
+    "[engaged] पर वाल्मीकि लिखते हैं: पेड़ में छिपकर, वे सोच में पड़ गए।",
+    "[serious] बोलूँ, तो खतरा। न बोलूँ, तो माता सीता प्राण त्याग देंगी।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "5.28.2, 8-12, 36",
+   "quote": {
+    "source": "VALMIKI RAMAYANA",
+    "ref": "SUNDARA 5.28.36 · CRITICAL EDITION",
+    "lines": [
+     "एष दोषो महान् हि स्यान्मम सीताभिभाषणे ।",
+     "प्राणत्यागश्च वैदेह्या भवेदनभिभाषणे ॥"
+    ],
+    "translit": "eṣa doṣo mahān hi syān mama sītābhibhāṣaṇe, prāṇatyāgaś ca vaidehyā bhaved anabhibhāṣaṇe",
+    "en": "“Speaking to Sita is a great risk; not speaking, and she may give up her life.”",
+    "band": "एष दोषो महान् हि स्यान्मम सीताभिभाषणे"
+   }
+  },
+  {
+   "id": 4,
+   "voice": "narrator",
+   "hi": "अगर मैं ब्राह्मण जैसी संस्कृत बोलूँ, तो माता सीता मुझे रावण समझकर डर जाएँगी। क्योंकि रावण, साधु का वेश बनाकर ही आया था।",
+   "en": "If I speak Sanskrit like a Brahmin, Mata Sita will take me for Ravana and be afraid. Because Ravana had come disguised as an ascetic.",
+   "units": [
+    "[serious] अगर मैं ब्राह्मण जैसी संस्कृत बोलूँ, तो माता सीता मुझे रावण समझकर डर जाएँगी।",
+    "[engaged] क्योंकि रावण, साधु का वेश बनाकर ही आया था।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "5.28.18-21; 3.44.2-3, 3.45.2",
+   "quote": {
+    "source": "VALMIKI RAMAYANA",
+    "ref": "SUNDARA 5.28.18 · CRITICAL EDITION",
+    "lines": [
+     "यदि वाचं प्रदास्यामि द्विजातिरिव संस्कृताम् ।",
+     "रावणं मन्यमाना मां सीता भीता भविष्यति ॥"
+    ],
+    "translit": "yadi vācaṃ pradāsyāmi dvijātir iva saṃskṛtām, rāvaṇaṃ manyamānā māṃ sītā bhītā bhaviṣyati",
+    "en": "“If I speak refined speech like a Brahmin, Sita will take me for Ravana and be afraid.”",
+    "band": "रावणं मन्यमाना मां सीता भीता भविष्यति"
+   }
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "इसलिए उन्होंने चुनी, आम इंसान की बोली: सीधी, और अर्थ से भरी।",
+   "en": "So he chose the speech of ordinary people: simple, and full of meaning.",
+   "units": [
+    "[excited] इसलिए उन्होंने चुनी, आम इंसान की बोली: सीधी, और अर्थ से भरी।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "5.28.19",
+   "reveal": true,
+   "quote": {
+    "source": "VALMIKI RAMAYANA",
+    "ref": "SUNDARA 5.28.19 · CRITICAL EDITION",
+    "lines": [
+     "अवश्यमेव वक्तव्यं मानुषं वाक्यमर्थवत् ।",
+     "मया सान्त्वयितुं शक्या नान्यथेयमनिन्दिता ॥"
+    ],
+    "translit": "avaśyam eva vaktavyaṃ mānuṣaṃ vākyam arthavat, mayā sāntvayituṃ śakyā nānyatheyam aninditā",
+    "en": "“I must speak human words, full of meaning; there is no other way to comfort her.”",
+    "band": "अवश्यमेव वक्तव्यं मानुषं वाक्यमर्थवत्"
+   }
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "और पहले शब्द, अपना परिचय नहीं थे। उन्होंने धीरे से, श्रीराम की कथा सुनाई: राजा दशरथ से, हरण तक।",
+   "en": "And his first words were not about himself. Softly, he told Shri Rama's story: from King Dasharatha to the abduction.",
+   "units": [
+    "[engaged] और पहले शब्द, अपना परिचय नहीं थे। उन्होंने धीरे से, श्रीराम की कथा सुनाई: राजा दशरथ से, हरण तक।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "5.28.40-43; 5.29.1-9"
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "hi": "कथा सुनकर, माता सीता ने ऊपर देखा, और हनुमान जी दिखे। बोलने में निपुण हनुमान जी ने, अपना ज्ञान नहीं, माता सीता का डर देखा।",
+   "en": "Hearing it, Mata Sita looked up and saw Hanuman ji. A master of words, he thought not of his learning, but of her fear.",
+   "units": [
+    "[warmly] कथा सुनकर, माता सीता ने ऊपर देखा, और हनुमान जी दिखे।",
+    "[warmly] बोलने में निपुण हनुमान जी ने, अपना ज्ञान नहीं, माता सीता का डर देखा।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.15,
+   "cite": "5.29.10-12; 4.3.25",
+   "reveal": true
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "हनुमान जी, ब्राह्मणों जैसी शुद्ध संस्कृत बोल सकते थे। फिर भी, माता सीता से वैसे नहीं बोले। क्यों?",
+   "en": "Hanuman ji could speak pure Sanskrit like a Brahmin. Yet he didn't speak that way to Mata Sita. Why?",
+   "card": [
+    [
+     "WHY NOT",
+     "#ffffff"
+    ],
+    [
+     "SANSKRIT?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "माता सीता से पहली बात करने से पहले, हनुमान जी डरे हुए थे।",
+   "en": "Before his first word to Mata Sita, Hanuman ji was worried.",
+   "card": [
+    [
+     "HIS FIRST",
+     "#ffffff"
+    ],
+    [
+     "WORDS",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "एक गलत शब्द, और माता सीता हनुमान जी को रावण समझ लेतीं।",
+   "en": "One wrong word, and Mata Sita would have taken Hanuman ji for Ravana.",
+   "card": [
+    [
+     "ONE WRONG",
+     "#ffffff"
+    ],
+    [
+     "WORD",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "thumbnail": {
+  "frame": "1s",
+  "hook": "Why not Sanskrit?",
+  "stamp": "His wise choice",
+  "line": "One wrong word, and she'd see Ravana.",
+  "badge": "Valmiki Ramayana · Sundara 5.28.18–19",
+  "zoom": 1.3,
+  "focus": [
+   540,
+   1000
+  ],
+  "art_shift": 150
+ },
+ "score": {
+  "engine": "library",
+  "style": "devotional_glow",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "naming a dialect (Awadhi, Prakrit): the CE says only 'human words, full of meaning', not a Brahmin's refined speech (5.28.17-19)",
+  "the 'he studied all grammar / Vedas' verses (vulgate 4.3.28-34): not in the CE",
+  "the ring in his first words: it comes later",
+  "any hint Hanuman ji was timid: his care was for Mata Sita"
+ ],
+ "verify_note": "CE 5.28 read whole (44 v.): 2 many thoughts; 8-12 she may give up life; 11 can't speak before rakshasis; 17 'I will speak human, refined speech'; 18 'if like a dvija, she'll think me Ravana and fear'; 19 'human words full of meaning'; 20-35 risks of a cry, capture, mission lost; 36 the dilemma; 40-43 decides to praise Rama first, sweet words she will believe. 5.29.1-9 narrates Dasharatha to the abduction; 10-12 she looks up and sees him. 3.44.2-3 Ravana as parivrajaka; 3.45.2 Sita: 'a Brahmin and a guest'. 4.3.22, 25 vakyakushala/vakyajna; vulgate 4.3.28-34 grammar praise absent in CE.",
+ "caption": "Hanuman ji could have spoken to Mata Sita in refined Sanskrit, like a Brahmin. He chose not to. Hidden in the shimshapa tree, he weighed it: if he spoke, there was danger; if he didn't, she might give up her life (Sundara Kanda 5.28.36). 'If I speak refined speech like a Brahmin, Sita will take me for Ravana and be afraid' (5.28.18), because Ravana had come to her disguised as an ascetic (Aranya 3.44.2-3). So: 'I must speak human words, full of meaning' (5.28.19). His first words were not about himself: he told Shri Rama's story, from King Dasharatha to the abduction (5.28.40-43; 5.29.2-9). Mata Sita looked up and saw him (5.29.11-12). Shri Rama had called him a master of words (Kishkindha 4.3.25). A master speaks in the listener's language.\n\nSources: Valmiki Ramayana, Sundara Kanda 28-29; Aranya Kanda 44-45; Kishkindha Kanda 3 (Critical Edition).",
+ "youtube_title": "Why Hanuman Ji Didn't Speak Sanskrit to Mata Sita | Valmiki Ramayana #Shorts",
+ "comment_prompt": "Did you know Hanuman ji planned his very first words? 👇 Jai Shri Ram!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Hanuman",
+  "#JaiHanuman",
+  "#SitaRam",
+  "#AshokVatika",
+  "#Ramayana",
+  "#Valmiki",
+  "#SundaraKanda"
+ ],
+ "short": {
+  "drop": [],
+  "units": {},
+  "en": {},
+  "tight": true,
+  "cta_over_art": true,
+  "music": "devotional_glow",
+  "format": "SHORT40: written for 40 s"
+ }
+}
