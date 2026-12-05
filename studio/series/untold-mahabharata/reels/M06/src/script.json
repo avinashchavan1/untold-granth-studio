@@ -264,14 +264,14 @@
   "frame": "26s",
   "hook": "Yada yada: an answer to what?",
   "stamp": "The next verse",
-  "line": "Arjuna's question, Gita 4.",
+  "line": "Lord Krishna's full promise",
   "badge": "Bhagavad Gita 4.4 · 4.8 · 4.9",
-  "zoom": 1.25,
+  "zoom": 1.2,
   "focus": [
    540,
    760
   ],
-  "art_shift": 100
+  "art_shift": 220
  },
  "score": {
   "engine": "library",
