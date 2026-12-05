@@ -84,3 +84,21 @@ AI video (Google Flow, 3D CGI style) under our own UI layer. Pack: `reels/M04/fl
 - Known nits: the hook card sits over Draupadi's hair/forehead ornament on frame 1 (eyes clear); during the last 1 s loop dissolve the
   FOLLOW/SUBSCRIBE button lies over her lower face (same placement as the classic loop).
 - Clips/takes/sheets are not in git (`.gitignore`: `studio/**/flow/{clips,takes,sheets}/`); they are on the Mac that made them.
+
+### Flow v2: photoreal live-action epic look (M04, Dec 5 2026)
+Owner, after v1: "more continuity and more real or better looking; use the classic TV Mahabharata as reference". Costume and set style
+borrowed only (silk, gold crowns, lamplit court, painted-epic palace); no real actor's face. Edit list `reels/M04/flow/edl_v2.json`.
+- Output: `out/M04_LOOK_flow3d_v2.mp4`, `out/M04_LOOK_flow3d_v2_youtube.mp4`, `out/M04_LOOK_v1_vs_v2.mp4` (side by side).
+- Model: Veo 3.1 Quality, 8 s, x2 takes. **Quality takes no image ingredients** ("You cannot use image ingredients with this model"), so:
+  1. Look stills first (Nano Banana, 0 credits): 2–3 options per character, owner picks (Draupadi A1, Lord Krishna deep blue option 2).
+     Rename the picked tiles "ING <name>" so the ingredient picker search finds them.
+  2. One KEYFRAME still per clip in Image mode with the ING references (same hall, same costumes) = continuity lives in the keyframes.
+  3. Video → Frames, Start frame = the keyframe (right-click tile → Add to prompt). C8 uses Start + End (Draupadi praying → Lord Krishna's
+     hand on heart; a 2nd "Add to prompt" fills End) for a one-shot thread flight from the hall to Dwarka.
+  The prompt only describes MOTION + camera ("Photorealistic live-action cinematic shot, natural motion, 35mm film look, … no text").
+- Credits: 18,584 → 16,984 = **1,600** (100 per take, 16 takes, all kept as options). ~10x v1 per clip.
+- Grid tip: every submission puts 2 new tiles in front, so a keyframe moves +2; submitting keyframes in reverse grid order keeps the next
+  one on the same tile. Download per tile: right-click → Download → 720p (scripted with a menuitem click).
+- Picks: C1 t2 (t1 drifts to a checker floor), C2 t1 (silk cascade), C3 t1 (t2 throws a die into the lens), C4 t1, C5 t1, C6 t1,
+  C7 t1 + t2 as C7b cutaways, C8 t1 (t2 thread looks like lightning). Draupadi fully covered in every take; no letterboxing.
+- Clips/takes/sheets are not in git (`flow/{clips_v2,takes_v2,sheets}/`); keyframes + look options are in `flow/options_v2/`.

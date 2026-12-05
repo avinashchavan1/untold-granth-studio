@@ -1,0 +1,18 @@
+{
+  "note": "v2 (photoreal live-action epic look, Veo Quality from keyframes): cuts per shot of src/timeline_short.json. Each cut = clip + in-point (s); 'dur' (s) except the last cut of a shot, which takes the rest. Push-in / pull-out alternate per cut.",
+  "timeline": "src/timeline_short.json",
+  "clips": "flow/clips_v2",
+  "crop": {},
+  "zoom": 0.05,
+  "shots": [
+    [ { "clip": "C1", "in": 0.0, "dur": 2.4 }, { "clip": "C1", "in": 3.4, "dur": 2.0 }, { "clip": "C1", "in": 5.8 } ],
+    [ { "clip": "C2", "in": 0.0, "dur": 2.6 }, { "clip": "C2", "in": 4.0 } ],
+    [ { "clip": "C3", "in": 0.2, "dur": 2.4 }, { "clip": "C3", "in": 3.6, "dur": 2.3 }, { "clip": "C4", "in": 0.0, "dur": 2.6 }, { "clip": "C4", "in": 3.0 } ],
+    [ { "clip": "C5", "in": 0.3, "dur": 2.3 }, { "clip": "C5", "in": 3.0, "dur": 2.3 }, { "clip": "C5", "in": 5.6 } ],
+    [ { "clip": "C6", "in": 0.2, "dur": 1.6 }, { "clip": "C6", "in": 5.0 } ],
+    [ { "clip": "C7", "in": 0.0, "dur": 2.4 }, { "clip": "C7b", "in": 1.5, "dur": 2.4 }, { "clip": "C7", "in": 3.0, "dur": 2.4 }, { "clip": "C7b", "in": 4.5, "dur": 2.0 }, { "clip": "C7", "in": 5.4 } ],
+    [ { "clip": "C8", "in": 0.0, "dur": 2.0 }, { "clip": "C8", "in": 2.6, "dur": 2.0 }, { "clip": "C8", "in": 5.4 } ],
+    [ { "clip": "C7b", "in": 4.0 } ]
+  ],
+  "loop": { "fade": 1.0 }
+}

@@ -30,3 +30,5 @@ studio/series/*/music/_new_*.mp3
 studio/**/flow/clips/
 studio/**/flow/takes/
 studio/**/flow/sheets/
+studio/**/flow/clips_v2/
+studio/**/flow/takes_v2/
