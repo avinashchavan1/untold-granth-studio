@@ -98,3 +98,4 @@ function kavacha(c, x, y, s, face = 1, t = 0, o = {}) {
   const ex = x + face * s * 0.016, ey = y - s * 0.872; c.save(); c.globalAlpha = a; glow(c, ex, ey, s * 0.03, '#ffe080', 0.6);
   c.beginPath(); c.arc(ex, ey, s * 0.009, 0, Math.PI * 2); c.fillStyle = '#ffd040'; c.fill(); c.lineWidth = s * 0.003; c.strokeStyle = '#8a5a10'; c.stroke(); c.restore();
 }
+Object.assign(CH, { kunti: CH.kunti_a, karna: CH.karna_a, surya: CH.surya_a });   // owner's picks, Dec 5 2026 (M03)
