@@ -48,7 +48,7 @@ def grid(reel):
     cuts = [(l, f) for l, f in cuts if os.path.exists(f)]
     if not cuts: sys.exit("no cuts yet")
     names = {"classic": "0 NOW", "paper": "1 PAINTED PAPER", "miniature": "2 MINIATURE", "comic": "3 COMIC INK", "cinema": "4 CINEMATIC 2.5D", "anime": "5 ANIME-FILM PAINT"}
-    font = "/home/user/untold-granth-studio/studio/engine/fonts/Montserrat.ttf"
+    font = os.path.join(HERE, "..", "studio", "engine", "fonts", "Montserrat.ttf")
     inp, fl = [], []
     for i, (l, f) in enumerate(cuts):
         inp += ["-i", f]; fl.append(f"[{i}:v]scale=360:640,drawtext=fontfile={font}:text='{names[l]}':x=(w-tw)/2:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=6[v{i}]")
