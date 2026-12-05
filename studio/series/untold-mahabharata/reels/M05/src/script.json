@@ -261,17 +261,17 @@
   }
  ],
  "thumbnail": {
-  "frame": "22s",
+  "frame": "12s",
   "hook": "Did Hanuman ji hear the Gita?",
   "stamp": "On the flag",
   "line": "A promise to his brother.",
   "badge": "Mahabharata 3.150.15 · Gita 1.20",
-  "zoom": 1.25,
+  "zoom": 1.35,
   "focus": [
-   540,
-   700
+   330,
+   800
   ],
-  "art_shift": 100
+  "art_shift": 110
  },
  "score": {
   "engine": "library",
