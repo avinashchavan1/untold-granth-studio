@@ -102,3 +102,15 @@ borrowed only (silk, gold crowns, lamplit court, painted-epic palace); no real a
 - Picks: C1 t2 (t1 drifts to a checker floor), C2 t1 (silk cascade), C3 t1 (t2 throws a die into the lens), C4 t1, C5 t1, C6 t1,
   C7 t1 + t2 as C7b cutaways, C8 t1 (t2 thread looks like lightning). Draupadi fully covered in every take; no letterboxing.
 - Clips/takes/sheets are not in git (`flow/{clips_v2,takes_v2,sheets}/`); keyframes + look options are in `flow/options_v2/`.
+
+### Flow v3: every clip matches its line, budget ≤ 200 credits (owner, Dec 5 2026)
+Owner on v2: "too expensive, max budget ~200 credits" and "you say vastra haran and that guy is not even taking Draupadi's vastra".
+- Audit (1 fps sheet next to the captions) found 3 wrong pictures + 1 missing one, all now fixed: "dragged her into the hall" showed
+  them standing calmly; "pull at her garment" showed him pulling a separate cloth off the floor; "another garment appeared" showed only
+  a floor heap; "Draupadi cried Govinda" showed only Krishna. Table: `reels/M04/flow/SHOTPLAN.md`. Edit list `flow/edl_v3.json`.
+- RULE: write the shot plan first (caption phrase + time → who does what to whom), build the keyframe so the action is IN the still
+  (e.g. the silk visibly runs from HER sari into his fists), then animate. Check the cut against the plan again.
+- Prices per 8 s take (Dec 5): Veo 3.1 Lite **5**, Fast 10, Quality 100, Omni 1.2 Flash 24 (checked earlier); Fast/Quality/Omni 1.1 leave Dec 7.
+  Lite from a good keyframe looked as real as Quality here. Budget for a SHORT40 reel: ~10 clips × 2 takes on Lite ≈ 100 credits,
+  keyframes 0 credits, room for retakes inside 200.
+- Fix cost: 20 credits (DRAG + PULL, 2 Lite takes each); Lite renders in ~1 min. Rejected: PULL take 1 (silk turns into a floating blob).
