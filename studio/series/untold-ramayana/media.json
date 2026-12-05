@@ -38,6 +38,12 @@
      "post_url": "https://www.instagram.com/reel/Df6uESsiqNp/",
      "posted_at": "2026-11-19T09:07:22.761+00:00"
     },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/2146493652637975",
+     "posted_at": "2026-11-28T05:36:53.666+00:00",
+     "scheduled_for": "2026-11-28T05:30:00+00:00"
+    },
     "youtube": {
      "state": "posted",
      "post_url": "https://youtube.com/shorts/XN6ARvMREOw",
@@ -80,6 +86,12 @@
      "post_url": "https://youtube.com/shorts/aF5rw29wH8M",
      "posted_at": "2026-11-19T09:14:38.587+00:00"
     },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/1649728230286990",
+     "posted_at": "2026-11-29T05:36:20.827+00:00",
+     "scheduled_for": "2026-11-29T05:30:00+00:00"
+    },
     "instagram": {
      "state": "posted",
      "post_url": "https://www.instagram.com/reel/Df7X-ioESMp/",
@@ -117,15 +129,21 @@
     "caption": "untold-ramayana/A03/A03_caption.txt"
    },
    "posts": {
-    "youtube": {
-     "state": "posted",
-     "post_url": "https://youtube.com/shorts/pQ322G-DroE",
-     "posted_at": "2026-11-20T12:01:08.12+00:00"
-    },
     "instagram": {
      "state": "posted",
      "post_url": "https://www.instagram.com/reel/Df9nIAGFZF1/",
      "posted_at": "2026-11-20T12:04:13.255+00:00"
+    },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/1789456922169456",
+     "posted_at": "2026-11-30T05:36:07.996+00:00",
+     "scheduled_for": "2026-11-30T05:30:00+00:00"
+    },
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/pQ322G-DroE",
+     "posted_at": "2026-11-20T12:01:08.12+00:00"
     }
    }
   },
@@ -168,6 +186,12 @@
      "state": "posted",
      "post_url": "https://youtube.com/shorts/TYHl0kinvFg",
      "posted_at": "2026-11-22T02:58:42.522+00:00"
+    },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/3031403980543534",
+     "posted_at": "2026-12-01T05:35:11.337+00:00",
+     "scheduled_for": "2026-12-01T05:30:00+00:00"
     }
    }
   },
@@ -210,6 +234,12 @@
      "state": "posted",
      "post_url": "https://youtube.com/shorts/xEygpt_Wbyo",
      "posted_at": "2026-11-24T12:07:15.778+00:00"
+    },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/1889355355419565",
+     "posted_at": "2026-12-02T05:35:31.955+00:00",
+     "scheduled_for": "2026-12-02T05:30:00+00:00"
     }
    }
   },
@@ -243,34 +273,84 @@
     "caption": "untold-ramayana/A07/A07_caption.txt"
    },
    "posts": {
-    "instagram": {
+    "facebook": {
      "state": "posted",
-     "post_url": "https://www.instagram.com/reel/DgFcl4kiGuJ/",
-     "posted_at": "2026-11-23T13:07:51.797+00:00"
+     "post_url": "https://www.facebook.com/reel/3213066325555770",
+     "posted_at": "2026-12-03T05:35:55.24+00:00",
+     "scheduled_for": "2026-12-03T05:30:00+00:00"
     },
     "youtube": {
      "state": "posted",
      "post_url": "https://youtube.com/shorts/EDB-Dqii-aI",
      "posted_at": "2026-11-23T11:15:33.492+00:00"
+    },
+    "instagram": {
+     "state": "posted",
+     "post_url": "https://www.instagram.com/reel/DgFcl4kiGuJ/",
+     "posted_at": "2026-11-23T13:07:51.797+00:00"
+    }
+   }
+  },
+  {
+   "code": "A08",
+   "title": "Why Hanuman Ji Didn't Speak Like a Brahmin to Mata Sita",
+   "stage": "approved",
+   "app": "https://untold-granth-studio.avinashchavan.com/reels/A08",
+   "masters": {
+    "instagram_facebook": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A08/A08_INSTAGRAM_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A08/A08_INSTAGRAM_SHORT.mp4",
+     "mb": 177,
+     "spec": "SHORT CUT · 1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
+    },
+    "youtube": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A08/A08_YOUTUBE_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A08/A08_YOUTUBE_SHORT.mp4",
+     "mb": 354,
+     "spec": "SHORT CUT · 2160×3840 · H.264 High CRF 14 · AAC 384k · YouTube"
+    }
+   },
+   "audio_pack": {
+    "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A08/A08_audio.tar.gz?download=true",
+    "path": "untold-ramayana/A08/A08_audio.tar.gz"
+   },
+   "storage": {
+    "preview": "untold-ramayana/A08/A08_INSTAGRAM_SHORT_web.mp4",
+    "thumbnail": "untold-ramayana/A08/A08_cover.jpg",
+    "citations": "untold-ramayana/A08/A08_citations.md",
+    "caption": "untold-ramayana/A08/A08_caption.txt"
+   },
+   "posts": {
+    "instagram": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-12T06:00:00+00:00"
+    },
+    "facebook": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-12T14:00:00+00:00"
+    },
+    "youtube": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-12T14:30:00+00:00"
     }
    }
   },
   {
    "code": "A101",
    "title": "Who Struck Lakshmana? The Second Mountain",
-   "stage": "approved",
+   "stage": "published",
    "app": "https://untold-granth-studio.avinashchavan.com/reels/A101",
    "masters": {
     "instagram_facebook": {
      "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A101/A101_INSTAGRAM_MASTER.mp4?download=true",
      "path": "untold-ramayana/A101/A101_INSTAGRAM_MASTER.mp4",
-     "mb": 287,
+     "mb": 282,
      "spec": "1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
     },
     "youtube": {
      "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A101/A101_YOUTUBE_MASTER.mp4?download=true",
      "path": "untold-ramayana/A101/A101_YOUTUBE_MASTER.mp4",
-     "mb": 552,
+     "mb": 539,
      "spec": "2160×3840 (4K) · H.264 High CRF 14 · AAC 384k · YouTube"
     }
    },
@@ -284,24 +364,43 @@
     "citations": "untold-ramayana/A101/A101_citations.md",
     "caption": "untold-ramayana/A101/A101_caption.txt"
    },
-   "posts": {}
+   "posts": {
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/EXV_9Fnlf5I",
+     "posted_at": "2026-12-02T13:35:40.442+00:00",
+     "scheduled_for": "2026-12-02T13:30:00+00:00"
+    },
+    "instagram": {
+     "state": "posted",
+     "post_url": "https://www.instagram.com/reel/DgeQcPMB8su/",
+     "posted_at": "2026-12-03T04:21:22.135+00:00",
+     "scheduled_for": "2026-12-02T14:30:00+00:00"
+    },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/4524986474430763",
+     "posted_at": "2026-12-03T04:21:19.895+00:00",
+     "scheduled_for": "2026-12-08T05:30:00+00:00"
+    }
+   }
   },
   {
    "code": "A102",
    "title": "Did Lakshmana Never Sleep?",
-   "stage": "review",
+   "stage": "dropped",
    "app": "https://untold-granth-studio.avinashchavan.com/reels/A102",
    "masters": {
     "instagram_facebook": {
      "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A102/A102_INSTAGRAM_MASTER.mp4?download=true",
      "path": "untold-ramayana/A102/A102_INSTAGRAM_MASTER.mp4",
-     "mb": 350,
+     "mb": 345,
      "spec": "1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
     },
     "youtube": {
      "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A102/A102_YOUTUBE_MASTER.mp4?download=true",
      "path": "untold-ramayana/A102/A102_YOUTUBE_MASTER.mp4",
-     "mb": 670,
+     "mb": 660,
      "spec": "2160×3840 (4K) · H.264 High CRF 14 · AAC 384k · YouTube"
     }
    },
@@ -320,7 +419,7 @@
   {
    "code": "A103",
    "title": "The Year Sugriva Waited at the Cave",
-   "stage": "review",
+   "stage": "published",
    "app": "https://untold-granth-studio.avinashchavan.com/reels/A103",
    "masters": {
     "instagram_facebook": {
@@ -332,7 +431,7 @@
     "youtube": {
      "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A103/A103_YOUTUBE_MASTER.mp4?download=true",
      "path": "untold-ramayana/A103/A103_YOUTUBE_MASTER.mp4",
-     "mb": 665,
+     "mb": 666,
      "spec": "2160×3840 (4K) · H.264 High CRF 14 · AAC 384k · YouTube"
     }
    },
@@ -346,25 +445,44 @@
     "citations": "untold-ramayana/A103/A103_citations.md",
     "caption": "untold-ramayana/A103/A103_caption.txt"
    },
-   "posts": {}
+   "posts": {
+    "instagram": {
+     "state": "posted",
+     "post_url": "https://www.instagram.com/reel/DgXoq-FikIA/",
+     "posted_at": "2026-11-30T14:39:25.047+00:00",
+     "scheduled_for": "2026-11-30T14:30:00+00:00"
+    },
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/T2P5eX2nUj4",
+     "posted_at": "2026-11-30T13:31:22.467+00:00",
+     "scheduled_for": "2026-11-30T13:30:00+00:00"
+    },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/1560883579233612",
+     "posted_at": "2026-11-30T14:37:59.643+00:00",
+     "scheduled_for": "2026-11-30T14:30:00+00:00"
+    }
+   }
   },
   {
    "code": "A104",
    "title": "Vali's Last Gift: the Golden Garland",
-   "stage": "review",
+   "stage": "approved",
    "app": "https://untold-granth-studio.avinashchavan.com/reels/A104",
    "masters": {
     "instagram_facebook": {
-     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A104/A104_INSTAGRAM_MASTER.mp4?download=true",
-     "path": "untold-ramayana/A104/A104_INSTAGRAM_MASTER.mp4",
-     "mb": 374,
-     "spec": "1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A104/A104_INSTAGRAM_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A104/A104_INSTAGRAM_SHORT.mp4",
+     "mb": 135,
+     "spec": "SHORT CUT · 1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
     },
     "youtube": {
-     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A104/A104_YOUTUBE_MASTER.mp4?download=true",
-     "path": "untold-ramayana/A104/A104_YOUTUBE_MASTER.mp4",
-     "mb": 719,
-     "spec": "2160×3840 (4K) · H.264 High CRF 14 · AAC 384k · YouTube"
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A104/A104_YOUTUBE_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A104/A104_YOUTUBE_SHORT.mp4",
+     "mb": 269,
+     "spec": "SHORT CUT · 2160×3840 · H.264 High CRF 14 · AAC 384k · YouTube"
     }
    },
    "audio_pack": {
@@ -372,12 +490,131 @@
     "path": "untold-ramayana/A104/A104_audio.tar.gz"
    },
    "storage": {
-    "preview": "untold-ramayana/A104/A104_final.mp4",
+    "preview": "untold-ramayana/A104/A104_short_preview.mp4",
     "thumbnail": "untold-ramayana/A104/A104_cover.jpg",
     "citations": "untold-ramayana/A104/A104_citations.md",
     "caption": "untold-ramayana/A104/A104_caption.txt"
    },
+   "posts": {
+    "youtube": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-08T13:30:00+00:00"
+    },
+    "instagram": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-08T14:30:00+00:00"
+    },
+    "facebook": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-08T14:30:00+00:00"
+    }
+   }
+  },
+  {
+   "code": "A105",
+   "title": "The Curse That Came True That Night",
+   "stage": "dropped",
+   "app": "https://untold-granth-studio.avinashchavan.com/reels/A105",
+   "masters": {
+    "instagram_facebook": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A105/A105_INSTAGRAM_MASTER.mp4?download=true",
+     "path": "untold-ramayana/A105/A105_INSTAGRAM_MASTER.mp4",
+     "mb": 345,
+     "spec": "1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
+    },
+    "youtube": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A105/A105_YOUTUBE_MASTER.mp4?download=true",
+     "path": "untold-ramayana/A105/A105_YOUTUBE_MASTER.mp4",
+     "mb": 659,
+     "spec": "2160×3840 · H.264 High CRF 14 · AAC 384k · YouTube"
+    }
+   },
+   "audio_pack": {
+    "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A105/A105_audio.tar.gz?download=true",
+    "path": "untold-ramayana/A105/A105_audio.tar.gz"
+   },
+   "storage": {
+    "preview": "untold-ramayana/A105/A105_final.mp4",
+    "thumbnail": "untold-ramayana/A105/A105_cover.jpg",
+    "citations": "untold-ramayana/A105/A105_citations.md",
+    "caption": "untold-ramayana/A105/A105_caption.txt"
+   },
    "posts": {}
+  },
+  {
+   "code": "A106",
+   "title": "Rama Said No",
+   "stage": "dropped",
+   "app": "https://untold-granth-studio.avinashchavan.com/reels/A106",
+   "masters": {
+    "instagram_facebook": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A106/A106_INSTAGRAM_MASTER.mp4?download=true",
+     "path": "untold-ramayana/A106/A106_INSTAGRAM_MASTER.mp4",
+     "mb": 281,
+     "spec": "1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
+    },
+    "youtube": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A106/A106_YOUTUBE_MASTER.mp4?download=true",
+     "path": "untold-ramayana/A106/A106_YOUTUBE_MASTER.mp4",
+     "mb": 547,
+     "spec": "2160×3840 · H.264 High CRF 14 · AAC 384k · YouTube"
+    }
+   },
+   "audio_pack": {
+    "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A106/A106_audio.tar.gz?download=true",
+    "path": "untold-ramayana/A106/A106_audio.tar.gz"
+   },
+   "storage": {
+    "preview": "untold-ramayana/A106/A106_final.mp4",
+    "thumbnail": "untold-ramayana/A106/A106_cover.jpg",
+    "citations": "untold-ramayana/A106/A106_citations.md",
+    "caption": "untold-ramayana/A106/A106_caption.txt"
+   },
+   "posts": {}
+  },
+  {
+   "code": "A15",
+   "title": "Did Mata Sita Scold Shri Rama?",
+   "stage": "approved",
+   "app": "https://untold-granth-studio.avinashchavan.com/reels/A15",
+   "masters": {
+    "instagram_facebook": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A15/A15_INSTAGRAM_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A15/A15_INSTAGRAM_SHORT.mp4",
+     "mb": 159,
+     "spec": "SHORT CUT · 1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
+    },
+    "youtube": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A15/A15_YOUTUBE_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A15/A15_YOUTUBE_SHORT.mp4",
+     "mb": 316,
+     "spec": "SHORT CUT · 2160×3840 · H.264 High CRF 14 · AAC 384k · YouTube"
+    }
+   },
+   "audio_pack": {
+    "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A15/A15_audio.tar.gz?download=true",
+    "path": "untold-ramayana/A15/A15_audio.tar.gz"
+   },
+   "storage": {
+    "preview": "untold-ramayana/A15/A15_short_preview.mp4",
+    "thumbnail": "untold-ramayana/A15/A15_cover.jpg",
+    "citations": "untold-ramayana/A15/A15_citations.md",
+    "caption": "untold-ramayana/A15/A15_caption.txt"
+   },
+   "posts": {
+    "youtube": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-07T13:30:00+00:00"
+    },
+    "instagram": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-07T14:30:00+00:00"
+    },
+    "facebook": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-07T14:30:00+00:00"
+    }
+   }
   },
   {
    "code": "A17",
@@ -386,16 +623,16 @@
    "app": "https://untold-granth-studio.avinashchavan.com/reels/A17",
    "masters": {
     "instagram_facebook": {
-     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A17/A17_INSTAGRAM_MASTER.mp4?download=true",
-     "path": "untold-ramayana/A17/A17_INSTAGRAM_MASTER.mp4",
-     "mb": 229,
-     "spec": "1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A17/A17_INSTAGRAM_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A17/A17_INSTAGRAM_SHORT.mp4",
+     "mb": 145,
+     "spec": "SHORT CUT · 1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
     },
     "youtube": {
-     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A17/A17_YOUTUBE_MASTER.mp4?download=true",
-     "path": "untold-ramayana/A17/A17_YOUTUBE_MASTER.mp4",
-     "mb": 437,
-     "spec": "2160×3840 (4K) · H.264 High CRF 14 · AAC 384k · YouTube"
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A17/A17_YOUTUBE_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A17/A17_YOUTUBE_SHORT.mp4",
+     "mb": 282,
+     "spec": "SHORT CUT · 2160×3840 · H.264 High CRF 14 · AAC 384k · YouTube"
     }
    },
    "audio_pack": {
@@ -403,30 +640,43 @@
     "path": "untold-ramayana/A17/A17_audio.tar.gz"
    },
    "storage": {
-    "preview": "untold-ramayana/A17/A17_final.mp4",
+    "preview": "untold-ramayana/A17/A17_short_preview.mp4",
     "thumbnail": "untold-ramayana/A17/A17_cover.jpg",
     "citations": "untold-ramayana/A17/A17_citations.md",
     "caption": "untold-ramayana/A17/A17_caption.txt"
    },
-   "posts": {}
+   "posts": {
+    "facebook": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-10T14:00:00+00:00"
+    },
+    "youtube": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-10T14:30:00+00:00"
+    },
+    "instagram": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-10T08:30:00+00:00"
+    }
+   }
   },
   {
    "code": "A18",
-   "title": "No Swayamvara at the Bow",
+   "title": "Did Mata Sita Have a Swayamvara?",
    "stage": "approved",
    "app": "https://untold-granth-studio.avinashchavan.com/reels/A18",
    "masters": {
     "instagram_facebook": {
-     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A18/A18_INSTAGRAM_MASTER.mp4?download=true",
-     "path": "untold-ramayana/A18/A18_INSTAGRAM_MASTER.mp4",
-     "mb": 379,
-     "spec": "1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A18/A18_INSTAGRAM_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A18/A18_INSTAGRAM_SHORT.mp4",
+     "mb": 151,
+     "spec": "SHORT CUT · 1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
     },
     "youtube": {
-     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A18/A18_YOUTUBE_MASTER.mp4?download=true",
-     "path": "untold-ramayana/A18/A18_YOUTUBE_MASTER.mp4",
-     "mb": 715,
-     "spec": "2160×3840 (4K) · H.264 High CRF 14 · AAC 384k · YouTube"
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A18/A18_YOUTUBE_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A18/A18_YOUTUBE_SHORT.mp4",
+     "mb": 293,
+     "spec": "SHORT CUT · 2160×3840 · H.264 High CRF 14 · AAC 384k · YouTube"
     }
    },
    "audio_pack": {
@@ -434,29 +684,42 @@
     "path": "untold-ramayana/A18/A18_audio.tar.gz"
    },
    "storage": {
-    "preview": "untold-ramayana/A18/A18_final.mp4",
+    "preview": "untold-ramayana/A18/A18_short_preview.mp4",
     "thumbnail": "untold-ramayana/A18/A18_cover.jpg",
     "citations": "untold-ramayana/A18/A18_citations.md",
     "caption": "untold-ramayana/A18/A18_caption.txt"
    },
-   "posts": {}
+   "posts": {
+    "facebook": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-14T14:00:00+00:00"
+    },
+    "youtube": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-14T14:30:00+00:00"
+    },
+    "instagram": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-14T08:30:00+00:00"
+    }
+   }
   },
   {
    "code": "A23",
    "title": "Hanuman Took the Mountain Back",
-   "stage": "approved",
+   "stage": "published",
    "app": "https://untold-granth-studio.avinashchavan.com/reels/A23",
    "masters": {
     "instagram_facebook": {
      "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A23/A23_INSTAGRAM_MASTER.mp4?download=true",
      "path": "untold-ramayana/A23/A23_INSTAGRAM_MASTER.mp4",
-     "mb": 384,
+     "mb": 380,
      "spec": "1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
     },
     "youtube": {
      "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A23/A23_YOUTUBE_MASTER.mp4?download=true",
      "path": "untold-ramayana/A23/A23_YOUTUBE_MASTER.mp4",
-     "mb": 743,
+     "mb": 723,
      "spec": "2160×3840 (4K) · H.264 High CRF 14 · AAC 384k · YouTube"
     }
    },
@@ -470,18 +733,37 @@
     "citations": "untold-ramayana/A23/A23_citations.md",
     "caption": "untold-ramayana/A23/A23_caption.txt"
    },
-   "posts": {}
+   "posts": {
+    "instagram": {
+     "state": "posted",
+     "post_url": "https://www.instagram.com/reel/DgaNW_yiQj4/",
+     "posted_at": "2026-12-01T14:37:41.576+00:00",
+     "scheduled_for": "2026-12-01T14:30:00+00:00"
+    },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/1416398230291835",
+     "posted_at": "2026-12-01T14:40:17.933+00:00",
+     "scheduled_for": "2026-12-01T14:30:00+00:00"
+    },
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/WZRVqSyKfYA",
+     "posted_at": "2026-12-01T13:32:13.055+00:00",
+     "scheduled_for": "2026-12-01T13:30:00+00:00"
+    }
+   }
   },
   {
    "code": "A34",
    "title": "Seven Trees, One Arrow: Then Nothing",
-   "stage": "review",
+   "stage": "published",
    "app": "https://untold-granth-studio.avinashchavan.com/reels/A34",
    "masters": {
     "instagram_facebook": {
      "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A34/A34_INSTAGRAM_MASTER.mp4?download=true",
      "path": "untold-ramayana/A34/A34_INSTAGRAM_MASTER.mp4",
-     "mb": 303,
+     "mb": 304,
      "spec": "1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
     },
     "youtube": {
@@ -501,12 +783,31 @@
     "citations": "untold-ramayana/A34/A34_citations.md",
     "caption": "untold-ramayana/A34/A34_caption.txt"
    },
-   "posts": {}
+   "posts": {
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/1142733405041900",
+     "posted_at": "2026-11-29T14:36:15.832+00:00",
+     "scheduled_for": "2026-11-29T14:30:00+00:00"
+    },
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/HKPXk1nSa2Y",
+     "posted_at": "2026-11-29T13:31:13.757+00:00",
+     "scheduled_for": "2026-11-29T13:30:00+00:00"
+    },
+    "instagram": {
+     "state": "posted",
+     "post_url": "https://www.instagram.com/reel/DgVDqDSqCXU/",
+     "posted_at": "2026-11-29T14:36:26.976+00:00",
+     "scheduled_for": "2026-11-29T14:30:00+00:00"
+    }
+   }
   },
   {
    "code": "A35",
    "title": "Why Rama Shot Vali From Hiding: His Own Answer",
-   "stage": "review",
+   "stage": "published",
    "app": "https://untold-granth-studio.avinashchavan.com/reels/A35",
    "masters": {
     "instagram_facebook": {
@@ -532,12 +833,27 @@
     "citations": "untold-ramayana/A35/A35_citations.md",
     "caption": "untold-ramayana/A35/A35_caption.txt"
    },
-   "posts": {}
+   "posts": {
+    "facebook": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-07T05:30:00+00:00"
+    },
+    "instagram": {
+     "state": "posted",
+     "post_url": "https://www.instagram.com/reel/DgQTwFSyB6L/",
+     "posted_at": "2026-11-27T18:22:06.281+00:00"
+    },
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/kmdqkWcO5kE",
+     "posted_at": "2026-11-27T15:15:12.968+00:00"
+    }
+   }
   },
   {
    "code": "A36",
    "title": "Tara Warned Vali",
-   "stage": "approved",
+   "stage": "published",
    "app": "https://untold-granth-studio.avinashchavan.com/reels/A36",
    "masters": {
     "instagram_facebook": {
@@ -563,7 +879,120 @@
     "citations": "untold-ramayana/A36/A36_citations.md",
     "caption": "untold-ramayana/A36/A36_caption.txt"
    },
-   "posts": {}
+   "posts": {
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/bKipgsKcuns",
+     "posted_at": "2026-11-28T13:31:54.375+00:00",
+     "scheduled_for": "2026-11-28T13:30:00+00:00"
+    },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/1142798175124453",
+     "posted_at": "2026-11-28T14:37:10.761+00:00",
+     "scheduled_for": "2026-11-28T14:30:00+00:00"
+    },
+    "instagram": {
+     "state": "posted",
+     "post_url": "https://www.instagram.com/reel/DgSe8E_hZJd/",
+     "posted_at": "2026-11-28T14:38:11.788+00:00",
+     "scheduled_for": "2026-11-28T14:30:00+00:00"
+    }
+   }
+  },
+  {
+   "code": "A38",
+   "title": "Why Didn't Hanuman Ji Defeat Vali?",
+   "stage": "approved",
+   "app": "https://untold-granth-studio.avinashchavan.com/reels/A38",
+   "masters": {
+    "instagram_facebook": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A38/A38_INSTAGRAM_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A38/A38_INSTAGRAM_SHORT.mp4",
+     "mb": 150,
+     "spec": "SHORT CUT · 1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
+    },
+    "youtube": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A38/A38_YOUTUBE_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A38/A38_YOUTUBE_SHORT.mp4",
+     "mb": 298,
+     "spec": "SHORT CUT · 2160×3840 · H.264 High CRF 14 · AAC 384k · YouTube"
+    }
+   },
+   "audio_pack": {
+    "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A38/A38_audio.tar.gz?download=true",
+    "path": "untold-ramayana/A38/A38_audio.tar.gz"
+   },
+   "storage": {
+    "preview": "untold-ramayana/A38/A38_short_preview.mp4",
+    "thumbnail": "untold-ramayana/A38/A38_cover.jpg",
+    "citations": "untold-ramayana/A38/A38_citations.md",
+    "caption": "untold-ramayana/A38/A38_caption.txt"
+   },
+   "posts": {
+    "youtube": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-11T13:30:00+00:00"
+    },
+    "instagram": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-11T14:30:00+00:00"
+    },
+    "facebook": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-11T14:30:00+00:00"
+    }
+   }
+  },
+  {
+   "code": "A47",
+   "title": "Hanuman Ji's Worst Fear in Burning Lanka",
+   "stage": "published",
+   "app": "https://untold-granth-studio.avinashchavan.com/reels/A47",
+   "masters": {
+    "instagram_facebook": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A47/A47_INSTAGRAM_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A47/A47_INSTAGRAM_SHORT.mp4",
+     "mb": 175,
+     "spec": "SHORT CUT · 1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
+    },
+    "youtube": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A47/A47_YOUTUBE_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A47/A47_YOUTUBE_SHORT.mp4",
+     "mb": 343,
+     "spec": "SHORT CUT · 2160×3840 · H.264 High CRF 14 · AAC 384k · YouTube"
+    }
+   },
+   "audio_pack": {
+    "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A47/A47_audio.tar.gz?download=true",
+    "path": "untold-ramayana/A47/A47_audio.tar.gz"
+   },
+   "storage": {
+    "preview": "untold-ramayana/A47/A47_INSTAGRAM_SHORT_web.mp4",
+    "thumbnail": "untold-ramayana/A47/A47_cover.jpg",
+    "citations": "untold-ramayana/A47/A47_citations.md",
+    "caption": "untold-ramayana/A47/A47_caption.txt"
+   },
+   "posts": {
+    "instagram": {
+     "state": "posted",
+     "post_url": "https://www.instagram.com/reel/DgjlzXavvpY/",
+     "posted_at": "2026-12-05T06:03:50.855+00:00",
+     "scheduled_for": "2026-12-05T06:00:00+00:00"
+    },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/1924007648959146",
+     "posted_at": "2026-12-05T06:04:53.482+00:00",
+     "scheduled_for": "2026-12-05T06:00:00+00:00"
+    },
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/eAyseK2HRW4",
+     "posted_at": "2026-12-05T06:01:18.228+00:00",
+     "scheduled_for": "2026-12-05T06:00:00+00:00"
+    }
+   }
   },
   {
    "code": "A53",
@@ -595,6 +1024,12 @@
     "caption": "untold-ramayana/A53/A53_caption.txt"
    },
    "posts": {
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/1835751130994672",
+     "posted_at": "2026-12-05T05:36:03.808+00:00",
+     "scheduled_for": "2026-12-05T05:30:00+00:00"
+    },
     "instagram": {
      "state": "posted",
      "post_url": "https://www.instagram.com/reel/DgNjxLYzYDz/",
@@ -608,22 +1043,66 @@
    }
   },
   {
+   "code": "A62",
+   "title": "Shravan Kumar? Not in Valmiki",
+   "stage": "approved",
+   "app": "https://untold-granth-studio.avinashchavan.com/reels/A62",
+   "masters": {
+    "instagram_facebook": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A62/A62_INSTAGRAM_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A62/A62_INSTAGRAM_SHORT.mp4",
+     "mb": 127,
+     "spec": "SHORT CUT · 1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
+    },
+    "youtube": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A62/A62_YOUTUBE_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A62/A62_YOUTUBE_SHORT.mp4",
+     "mb": 255,
+     "spec": "SHORT CUT · 2160×3840 · H.264 High CRF 14 · AAC 384k · YouTube"
+    }
+   },
+   "audio_pack": {
+    "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A62/A62_audio.tar.gz?download=true",
+    "path": "untold-ramayana/A62/A62_audio.tar.gz"
+   },
+   "storage": {
+    "preview": "untold-ramayana/A62/A62_short_preview.mp4",
+    "thumbnail": "untold-ramayana/A62/A62_cover.jpg",
+    "citations": "untold-ramayana/A62/A62_citations.md",
+    "caption": "untold-ramayana/A62/A62_caption.txt"
+   },
+   "posts": {
+    "youtube": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-15T15:00:00+00:00"
+    },
+    "instagram": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-15T08:00:00+00:00"
+    },
+    "facebook": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-15T14:00:00+00:00"
+    }
+   }
+  },
+  {
    "code": "A82",
-   "title": "Who Was Shanta?",
-   "stage": "review",
+   "title": "Did Shri Rama Have a Sister?",
+   "stage": "published",
    "app": "https://untold-granth-studio.avinashchavan.com/reels/A82",
    "masters": {
     "instagram_facebook": {
-     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A82/A82_INSTAGRAM_MASTER.mp4?download=true",
-     "path": "untold-ramayana/A82/A82_INSTAGRAM_MASTER.mp4",
-     "mb": 413,
-     "spec": "1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A82/A82_INSTAGRAM_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A82/A82_INSTAGRAM_SHORT.mp4",
+     "mb": 145,
+     "spec": "SHORT CUT · 1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
     },
     "youtube": {
-     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A82/A82_YOUTUBE_MASTER.mp4?download=true",
-     "path": "untold-ramayana/A82/A82_YOUTUBE_MASTER.mp4",
-     "mb": 758,
-     "spec": "2160×3840 (4K) · H.264 High CRF 14 · AAC 384k · YouTube"
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A82/A82_YOUTUBE_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A82/A82_YOUTUBE_SHORT.mp4",
+     "mb": 283,
+     "spec": "SHORT CUT · 2160×3840 · H.264 High CRF 14 · AAC 384k · YouTube"
     }
    },
    "audio_pack": {
@@ -631,12 +1110,31 @@
     "path": "untold-ramayana/A82/A82_audio.tar.gz"
    },
    "storage": {
-    "preview": "untold-ramayana/A82/A82_preview_web.mp4",
+    "preview": "untold-ramayana/A82/A82_short_preview.mp4",
     "thumbnail": "untold-ramayana/A82/A82_cover.jpg",
     "citations": "untold-ramayana/A82/A82_citations.md",
     "caption": "untold-ramayana/A82/A82_caption.txt"
    },
-   "posts": {}
+   "posts": {
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/gCTCHYQfizE",
+     "posted_at": "2026-12-04T13:31:54.263+00:00",
+     "scheduled_for": "2026-12-04T13:30:00+00:00"
+    },
+    "instagram": {
+     "state": "posted",
+     "post_url": "https://www.instagram.com/reel/Dgh7ZcfvjHm/",
+     "posted_at": "2026-12-04T14:34:13.657+00:00",
+     "scheduled_for": "2026-12-04T14:30:00+00:00"
+    },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/1835375470918432",
+     "posted_at": "2026-12-04T14:34:06.707+00:00",
+     "scheduled_for": "2026-12-04T14:30:00+00:00"
+    }
+   }
   },
   {
    "code": "A89",
@@ -668,6 +1166,10 @@
     "caption": "untold-ramayana/A89/A89_caption.txt"
    },
    "posts": {
+    "facebook": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-08T05:30:00+00:00"
+    },
     "instagram": {
      "state": "posted",
      "post_url": "https://www.instagram.com/reel/DgAb2wxAOxH/",
@@ -710,29 +1212,41 @@
     "caption": "untold-ramayana/A92/A92_caption.txt"
    },
    "posts": {
-    "youtube": {
-     "state": "posted",
-     "post_url": "https://youtube.com/shorts/jLi4SnR45C0",
-     "posted_at": "2026-11-25T15:13:13.614+00:00"
-    },
     "instagram": {
      "state": "posted",
      "post_url": "https://www.instagram.com/reel/DgK1-keM7vO/",
      "posted_at": "2026-11-25T15:25:42.555+00:00"
+    },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/1556067263048484",
+     "posted_at": "2026-12-04T05:35:38.7+00:00",
+     "scheduled_for": "2026-12-04T05:30:00+00:00"
+    },
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/jLi4SnR45C0",
+     "posted_at": "2026-11-25T15:13:13.614+00:00"
     }
    }
   },
   {
    "code": "LF01",
    "title": "Vali's Death, as Valmiki Tells It",
-   "stage": "review",
+   "stage": "approved",
    "app": "https://untold-granth-studio.avinashchavan.com/reels/LF01",
    "masters": {
+    "instagram_facebook": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/LF01/LF01_INSTAGRAM_MASTER.mp4?download=true",
+     "path": "untold-ramayana/LF01/LF01_INSTAGRAM_MASTER.mp4",
+     "mb": 1737,
+     "spec": "1920×1080 (16:9) · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
+    },
     "youtube": {
      "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/LF01/LF01_YOUTUBE_MASTER.mp4?download=true",
      "path": "untold-ramayana/LF01/LF01_YOUTUBE_MASTER.mp4",
-     "mb": 3901,
-     "spec": "2160×3840 (4K) · H.264 High CRF 14 · AAC 384k · YouTube"
+     "mb": 3890,
+     "spec": "3840×2160 (16:9) · H.264 High CRF 14 · AAC 384k · YouTube"
     }
    },
    "audio_pack": {
@@ -742,9 +1256,23 @@
    "storage": {
     "preview": "untold-ramayana/LF01/LF01_review.mp4",
     "thumbnail": "untold-ramayana/LF01/LF01_thumb_wide.jpg",
-    "citations": "untold-ramayana/LF01/LF01_citations.md"
+    "citations": "untold-ramayana/LF01/LF01_citations.md",
+    "caption": "untold-ramayana/LF01/LF01_caption.txt"
    },
-   "posts": {}
+   "posts": {
+    "instagram": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-06T05:30:00+00:00"
+    },
+    "youtube": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-06T05:30:00+00:00"
+    },
+    "facebook": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-06T05:30:00+00:00"
+    }
+   }
   }
  ]
 }
