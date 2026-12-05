@@ -127,9 +127,9 @@
   {
    "id": 1,
    "voice": "narrator",
-   "hi": "भगवान शिव ने केतकी के फूल को, अपनी पूजा से निकाल दिया। पर कहानी यहीं खत्म नहीं होती।",
+   "hi": "भगवान शिव ने केतकी को, अपनी पूजा से निकाल दिया। पर कहानी यहीं खत्म नहीं होती।",
    "units": [
-    "[dramatically] भगवान शिव ने केतकी के फूल को, अपनी पूजा से निकाल दिया।",
+    "[dramatically] भगवान शिव ने केतकी को, अपनी पूजा से निकाल दिया।",
     "[intense] पर कहानी यहीं खत्म नहीं होती।"
    ],
    "unit_gap": 0.08,
@@ -151,22 +151,9 @@
   {
    "id": 2,
    "voice": "narrator",
-   "hi": "सब जानते हैं: केतकी ने झूठ बोला, इसलिए श्राप मिला। पर कैसा झूठ? और फिर क्या हुआ?",
-   "units": [
-    "[storytelling] सब जानते हैं: केतकी ने झूठ बोला, इसलिए श्राप मिला।",
-    "[curious] पर कैसा झूठ? और फिर क्या हुआ?"
-   ],
-   "unit_gap": 0.08,
-   "lead": 0.1,
-   "tail": 0.12,
-   "en": "Everyone knows: the Ketaki lied, so it was cursed. But what lie? And what happened next?"
-  },
-  {
-   "id": 3,
-   "voice": "narrator",
    "hi": "शिव पुराण कहता है: ब्रह्मा जी और भगवान विष्णु में बहस हुई: बड़ा कौन? तभी दोनों के बीच, आग का एक विशाल स्तंभ प्रकट हुआ।",
    "units": [
-    "[engaged] शिव पुराण कहता है: ब्रह्मा जी और भगवान विष्णु में बहस हुई: बड़ा कौन?",
+    "[storytelling] शिव पुराण कहता है: ब्रह्मा जी और भगवान विष्णु में बहस हुई: बड़ा कौन?",
     "[intense] तभी दोनों के बीच, आग का एक विशाल स्तंभ प्रकट हुआ।"
    ],
    "unit_gap": 0.08,
@@ -176,34 +163,18 @@
    "cite": "Shiva Purana 1.6.9; 1.7.11"
   },
   {
-   "id": 4,
+   "id": 3,
    "voice": "narrator",
-   "hi": "भगवान विष्णु वराह बनकर नीचे गए, ब्रह्मा जी हंस बनकर ऊपर। भगवान विष्णु लौटे, और सच कहा: अंत नहीं मिला।",
+   "hi": "भगवान विष्णु उसका अंत ढूँढने नीचे गए, ब्रह्मा जी ऊपर। ऊपर, ब्रह्मा जी ने एक गिरते केतकी के फूल से कहा: गवाही दो, कि मैंने अंत देख लिया। और केतकी ने, झूठ में कहा: हाँ।",
    "units": [
-    "[storytelling] भगवान विष्णु वराह बनकर नीचे गए, ब्रह्मा जी हंस बनकर ऊपर।",
-    "[serious] भगवान विष्णु लौटे, और सच कहा: अंत नहीं मिला।"
-   ],
-   "unit_gap": 0.08,
-   "lead": 0.1,
-   "tail": 0.12,
-   "en": "Lord Vishnu went down as a boar, Brahma ji up as a swan. Lord Vishnu came back and told the truth: he found no end.",
-   "cite": "Shiva Purana 1.7.16-18; 1.7.31"
-  },
-  {
-   "id": 5,
-   "voice": "narrator",
-   "hi": "ऊपर, ब्रह्मा जी को एक गिरता हुआ केतकी का फूल मिला। उन्होंने कहा: गवाही दो, कि मैंने स्तंभ का अंत देख लिया। और केतकी ने, झूठ में कहा: हाँ।",
-   "units": [
-    "[curious] ऊपर, ब्रह्मा जी को एक गिरता हुआ केतकी का फूल मिला।",
-    "[intense] उन्होंने कहा: गवाही दो, कि मैंने स्तंभ का अंत देख लिया।",
+    "[engaged] भगवान विष्णु उसका अंत ढूँढने नीचे गए, ब्रह्मा जी ऊपर।",
+    "[curious] ऊपर, ब्रह्मा जी ने एक गिरते केतकी के फूल से कहा: गवाही दो, कि मैंने अंत देख लिया।",
     "[pause] [dramatically] और केतकी ने, झूठ में कहा: हाँ।"
    ],
    "unit_gap": 0.08,
    "lead": 0.1,
    "tail": 0.12,
-   "en": "Up high, Brahma ji met a falling Ketaki flower. He said: be my witness that I saw the pillar's top. And the Ketaki falsely said: yes.",
-   "cite": "Shiva Purana 1.7.19-27",
-   "reveal": true,
+   "en": "Lord Vishnu went down to find its end, Brahma ji went up. Up high, Brahma ji told a falling Ketaki flower: be my witness that I saw the top. And the Ketaki falsely said: yes.",
    "quote": {
     "source": "SHIVA PURANA",
     "ref": "VIDYESHVARA SAMHITA 7.27",
@@ -213,21 +184,22 @@
     "translit": "tato 'vadat tatra hi ketakaṃ mṛṣā tatheti",
     "en": "“Then the Ketaki falsely said: so it is.”",
     "band": "केतकं मृषा तथेति"
-   }
+   },
+   "cite": "Shiva Purana 1.7.16-27",
+   "reveal": true
   },
   {
-   "id": 6,
+   "id": 4,
    "voice": "narrator",
-   "hi": "तब भगवान शिव ने कहा: केतकी, तू झूठी है। दूर चली जा। मुझे तेरा फूल प्रिय है, फिर भी अब ये मेरी पूजा में नहीं चढ़ेगा।",
+   "hi": "तब भगवान शिव बोले: केतकी, तेरा फूल मुझे प्रिय है। पर अब, ये मेरी पूजा में नहीं चढ़ेगा।",
    "units": [
-    "[serious] तब भगवान शिव ने कहा: केतकी, तू झूठी है। दूर चली जा।",
-    "[intense] मुझे तेरा फूल प्रिय है, फिर भी अब ये मेरी पूजा में नहीं चढ़ेगा।"
+    "[serious] तब भगवान शिव बोले: केतकी, तेरा फूल मुझे प्रिय है।",
+    "[intense] पर अब, ये मेरी पूजा में नहीं चढ़ेगा।"
    ],
    "unit_gap": 0.08,
    "lead": 0.1,
    "tail": 0.12,
-   "en": "Then Lord Shiva said: Ketaki, you lied. Go far away. I love your flower, yet from now on it will not be in my worship.",
-   "cite": "Shiva Purana 1.8.15",
+   "en": "Then Lord Shiva said: Ketaki, I love your flower. But from now on, it will not be in my worship.",
    "quote": {
     "source": "SHIVA PURANA",
     "ref": "VIDYESHVARA SAMHITA 8.15",
@@ -238,22 +210,21 @@
     "translit": "re re ketaka duṣṭas tvaṃ śaṭha dūram ito vraja, mamāpi prema te puṣpe mā bhūt pūjāsv itaḥ param",
     "en": "“Even though I love your flower, let it not be in my worship from now on.”",
     "band": "ममापि प्रेम ते पुष्पे"
-   }
+   },
+   "cite": "Shiva Purana 1.8.15"
   },
   {
-   "id": 7,
+   "id": 5,
    "voice": "narrator",
-   "hi": "केतकी ने रोकर क्षमा माँगी। और भगवान शिव ने कहा: मेरे भक्त तुम्हें धारण करेंगे, और तुम मंडप बनकर, मेरे ऊपर सजोगी।",
+   "hi": "केतकी ने रोकर क्षमा माँगी। तो भगवान शिव बोले: मेरे भक्त तुम्हें धारण करेंगे, और तुम मंडप बनकर, मेरे ऊपर रहोगी।",
    "units": [
     "[storytelling] केतकी ने रोकर क्षमा माँगी।",
-    "[pause] [warmly] और भगवान शिव ने कहा: मेरे भक्त तुम्हें धारण करेंगे, और तुम मंडप बनकर, मेरे ऊपर सजोगी।"
+    "[pause] [warmly] तो भगवान शिव बोले: मेरे भक्त तुम्हें धारण करेंगे, और तुम मंडप बनकर, मेरे ऊपर रहोगी।"
    ],
    "unit_gap": 0.08,
    "lead": 0.1,
    "tail": 0.12,
-   "en": "The Ketaki wept and begged forgiveness. And Lord Shiva said: my devotees will wear you, and as a canopy, you will be above me.",
-   "cite": "Shiva Purana 1.8.17-20",
-   "reveal": true,
+   "en": "The Ketaki wept and begged forgiveness. So Lord Shiva said: my devotees will wear you, and as a canopy, you will be above me.",
    "quote": {
     "source": "SHIVA PURANA",
     "ref": "VIDYESHVARA SAMHITA 8.20",
@@ -264,22 +235,25 @@
     "translit": "madīyās tvāṃ dhariṣyanti janma te saphalaṃ tataḥ, tvaṃ vai vitānavyājena mamopari bhaviṣyasi",
     "en": "“My devotees will wear you, so your birth will bear fruit; and as a canopy you will be above me.”",
     "band": "वितानव्याजेन ममोपरि भविष्यसि"
-   }
+   },
+   "cite": "Shiva Purana 1.8.17-20",
+   "reveal": true
   },
   {
-   "id": 8,
+   "id": 6,
    "voice": "narrator",
    "hi": "यानी झूठ की सज़ा भी मिली, और क्षमा भी। तो ये श्राप था, या वरदान?",
    "units": [
-    "[engaged] यानी झूठ की सज़ा भी मिली, और क्षमा भी। तो ये श्राप था, या वरदान?"
+    "[engaged] यानी झूठ की सज़ा भी मिली, और क्षमा भी।",
+    "[curious] तो ये श्राप था, या वरदान?"
    ],
    "unit_gap": 0.08,
    "lead": 0.1,
    "tail": 0.12,
-   "en": "So the lie was punished, and the plea was forgiven too. Was it a curse, or a blessing?"
+   "en": "So the lie was punished, and forgiven too. Was it a curse, or a blessing?"
   },
   {
-   "id": 9,
+   "id": 7,
    "voice": "narrator",
    "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
    "en": "",
@@ -294,7 +268,7 @@
   }
  ],
  "thumbnail": {
-  "frame": "30s",
+  "frame": "24s",
   "hook": "Banned from Shiva's puja?",
   "stamp": "Then above Him",
   "line": "The Shiva Purana says more.",
