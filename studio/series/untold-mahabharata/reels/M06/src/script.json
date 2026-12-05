@@ -1,0 +1,320 @@
+{
+ "reel": "M06",
+ "title": "Yada Yada: The Verse After",
+ "series": "untold-mahabharata",
+ "fps": 24,
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40-45 s",
+ "post_on": "2026-12-20",
+ "source": "Mahabharata (Critical Edition, BORI): Bhishma 6.26.1-10 (Bhagavad Gita 4.1-10)",
+ "source_card": {
+  "title": [
+   "BHAGAVAD",
+   "GITA"
+  ],
+  "sub": "CHAPTER 4 · VERSES 1–10",
+  "edition": "CRITICAL EDITION"
+ },
+ "claims": [
+  {
+   "claim": "Lord Krishna says he first taught this yoga to Vivasvan (the Sun)",
+   "ref": "Gita 4.1 (MBh 6.26.1)",
+   "quote_sa": "इमं विवस्वते योगं प्रोक्तवानहमव्ययम्",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith), MBh06"
+   ]
+  },
+  {
+   "claim": "Arjuna asks: your birth is recent, Vivasvan's ancient; how did you teach him first?",
+   "ref": "Gita 4.4",
+   "quote_sa": "अपरं भवतो जन्म परं जन्म विवस्वतः। कथमेतद्विजानीयां त्वमादौ प्रोक्तवानिति॥",
+   "verified": true,
+   "sources": [
+    "MBh06"
+   ]
+  },
+  {
+   "claim": "Many births of mine and yours have passed; I know them all, you do not",
+   "ref": "Gita 4.5",
+   "quote_sa": "",
+   "verified": true,
+   "sources": [
+    "MBh06"
+   ]
+  },
+  {
+   "claim": "Whenever dharma declines I come; to protect the good, destroy wrongdoers, establish dharma, age after age",
+   "ref": "Gita 4.7-8",
+   "quote_sa": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत। ... धर्मसंस्थापनार्थाय संभवामि युगे युगे॥",
+   "verified": true,
+   "sources": [
+    "MBh06"
+   ]
+  },
+  {
+   "claim": "Whoever truly knows his divine birth and deeds is not born again; he comes to Krishna",
+   "ref": "Gita 4.9",
+   "quote_sa": "जन्म कर्म च मे दिव्यमेवं यो वेत्ति तत्त्वतः। त्यक्त्वा देहं पुनर्जन्म नैति मामेति सोऽर्जुन॥",
+   "verified": true,
+   "sources": [
+    "MBh06"
+   ]
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "यदा यदा हि धर्मस्य: ये श्लोक सबको याद है। पर ये, किस सवाल का जवाब था?",
+   "en": "Yada yada hi dharmasya: everyone knows this verse. But what question did it answer?",
+   "card": [
+    [
+     "YADA YADA:",
+     "#ffffff"
+    ],
+    [
+     "AN ANSWER TO WHAT?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "यदा यदा के बाद, अगला श्लोक क्या कहता है?",
+   "en": "What does the verse after Yada Yada say?",
+   "card": [
+    [
+     "THE VERSE",
+     "#ffffff"
+    ],
+    [
+     "AFTER YADA YADA",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "अर्जुन ने श्रीकृष्ण से एक सवाल पूछा, और जवाब मिला: यदा यदा हि धर्मस्य।",
+   "en": "Arjuna asked Lord Krishna a question, and the answer was: Yada yada.",
+   "card": [
+    [
+     "ARJUNA'S",
+     "#ffffff"
+    ],
+    [
+     "QUESTION",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "voice": "narrator",
+   "hi": "यदा यदा हि धर्मस्य: ये श्लोक सबको याद है। पर ये, किस सवाल का जवाब था?",
+   "units": [
+    "[dramatically] यदा यदा हि धर्मस्य: ये श्लोक सबको याद है।",
+    "[curious] पर ये, किस सवाल का जवाब था?"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Yada yada hi dharmasya: everyone knows this verse. But what question did it answer?",
+   "card": [
+    [
+     "YADA YADA:",
+     "#ffffff"
+    ],
+    [
+     "AN ANSWER TO WHAT?",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true
+  },
+  {
+   "id": 2,
+   "voice": "narrator",
+   "hi": "हम इसे ऐसे सुनते हैं: जब भी धर्म घटेगा, भगवान आएँगे। बस इतना।",
+   "units": [
+    "[storytelling] हम इसे ऐसे सुनते हैं: जब भी धर्म घटेगा, भगवान आएँगे। बस इतना।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "We hear it like this: whenever dharma declines, God will come. That's all."
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "गीता के चौथे अध्याय में, श्रीकृष्ण कहते हैं: ये योग मैंने सबसे पहले, सूर्य देव को सिखाया था।",
+   "units": [
+    "[engaged] गीता के चौथे अध्याय में, श्रीकृष्ण कहते हैं: ये योग मैंने सबसे पहले, सूर्य देव को सिखाया था।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "In the Gita's fourth chapter, Lord Krishna says: I first taught this yoga to Surya Dev.",
+   "cite": "Gita 4.1"
+  },
+  {
+   "id": 4,
+   "voice": "narrator",
+   "hi": "अर्जुन हैरान होकर पूछते हैं: आपका जन्म तो अभी हुआ, सूर्य देव का बहुत पहले। ये कैसे हो सकता है?",
+   "units": [
+    "[curious] अर्जुन हैरान होकर पूछते हैं: आपका जन्म तो अभी हुआ, सूर्य देव का बहुत पहले।",
+    "[intense] ये कैसे हो सकता है?"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Arjuna asks, amazed: you were born just now, Surya Dev long ago. How can this be?",
+   "cite": "Gita 4.4",
+   "quote": {
+    "source": "BHAGAVAD GITA",
+    "ref": "GITA 4.4 · MAHABHARATA 6.26.4",
+    "lines": [
+     "अपरं भवतो जन्म परं जन्म विवस्वतः।",
+     "कथमेतद्विजानीयां त्वमादौ प्रोक्तवानिति॥"
+    ],
+    "translit": "aparaṃ bhavato janma paraṃ janma vivasvataḥ, katham etad vijānīyāṃ tvam ādau proktavān iti",
+    "en": "“Your birth is recent, the Sun's is ancient: how am I to understand that you taught it in the beginning?”",
+    "band": "अपरं भवतो जन्म परं जन्म विवस्वतः"
+   }
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "श्रीकृष्ण कहते हैं: मेरे और तुम्हारे, बहुत जन्म हो चुके हैं। मैं सब जानता हूँ, तुम नहीं।",
+   "units": [
+    "[serious] श्रीकृष्ण कहते हैं: मेरे और तुम्हारे, बहुत जन्म हो चुके हैं। मैं सब जानता हूँ, तुम नहीं।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Lord Krishna says: many births of mine and yours have passed. I know them all; you do not.",
+   "cite": "Gita 4.5"
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "और फिर वो वचन: जब-जब धर्म घटता है, मैं आता हूँ। सज्जनों की रक्षा और धर्म की स्थापना के लिए, हर युग में।",
+   "units": [
+    "[intense] और फिर वो वचन: जब-जब धर्म घटता है, मैं आता हूँ।",
+    "[dramatically] सज्जनों की रक्षा और धर्म की स्थापना के लिए, हर युग में।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "And then the promise: whenever dharma declines, I come. To protect the good and to establish dharma, in every age.",
+   "cite": "Gita 4.7-8",
+   "reveal": true,
+   "quote": {
+    "source": "BHAGAVAD GITA",
+    "ref": "GITA 4.8 · MAHABHARATA 6.26.8",
+    "lines": [
+     "परित्राणाय साधूनां विनाशाय च दुष्कृताम्।",
+     "धर्मसंस्थापनार्थाय संभवामि युगे युगे॥"
+    ],
+    "translit": "paritrāṇāya sādhūnāṃ vināśāya ca duṣkṛtām, dharmasaṃsthāpanārthāya saṃbhavāmi yuge yuge",
+    "en": "“To protect the good, to destroy wrongdoers, to establish dharma, I come into being age after age.”",
+    "band": "संभवामि युगे युगे"
+   }
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "hi": "पर अगला श्लोक, कम लोग सुनाते हैं। जो मेरे दिव्य जन्म और कर्म को, सच में जान लेता है, वो फिर जन्म नहीं लेता। वो मुझ तक पहुँचता है।",
+   "units": [
+    "[serious] पर अगला श्लोक, कम लोग सुनाते हैं।",
+    "[warmly] जो मेरे दिव्य जन्म और कर्म को, सच में जान लेता है, वो फिर जन्म नहीं लेता। वो मुझ तक पहुँचता है।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "But few tell the next verse. Whoever truly knows my divine birth and deeds is not born again. He comes to me.",
+   "cite": "Gita 4.9",
+   "reveal": true,
+   "quote": {
+    "source": "BHAGAVAD GITA",
+    "ref": "GITA 4.9 · MAHABHARATA 6.26.9",
+    "lines": [
+     "जन्म कर्म च मे दिव्यमेवं यो वेत्ति तत्त्वतः।",
+     "त्यक्त्वा देहं पुनर्जन्म नैति मामेति सोऽर्जुन॥"
+    ],
+    "translit": "janma karma ca me divyam evaṃ yo vetti tattvataḥ, tyaktvā dehaṃ punarjanma naiti mām eti so 'rjuna",
+    "en": "“Whoever truly knows my divine birth and deeds does not return to birth on leaving the body: he comes to me, Arjuna.”",
+    "band": "त्यक्त्वा देहं पुनर्जन्म नैति मामेति"
+   }
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "यानी ये वचन, सिर्फ़ दुनिया के लिए नहीं। हम में से, हर एक के लिए है।",
+   "units": [
+    "[engaged] यानी ये वचन, सिर्फ़ दुनिया के लिए नहीं। हम में से, हर एक के लिए है।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "So this promise is not only for the world. It is for each one of us."
+  },
+  {
+   "id": 9,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "30s",
+  "hook": "Yada yada: an answer to what?",
+  "stamp": "The next verse",
+  "line": "Arjuna's question, Gita 4.",
+  "badge": "Bhagavad Gita 4.4 · 4.8 · 4.9",
+  "zoom": 1.25,
+  "focus": [
+   540,
+   760
+  ],
+  "art_shift": 100
+ },
+ "score": {
+  "engine": "library",
+  "style": "devotional_glow",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "reading 4.9 as 'everyone is saved': it says whoever truly knows his divine birth and deeds",
+  "any political or modern reading of 'destroy the wicked'"
+ ],
+ "verify_note": "CE read: Bhishma 6.26.1-10 (Gita 4.1-10). Research: series/untold-mahabharata/research/M06_yada_yada.md. Posts on Gita Jayanti (Dec 20 2026).",
+ "caption": "'Yada yada hi dharmasya' is the Gita's most famous promise, and it was an answer to a question. In Gita chapter 4, Lord Krishna says he first taught this yoga to Vivasvan, the Sun (4.1). Arjuna asks: 'your birth is recent, the Sun's ancient; how did you teach him first?' (4.4). Lord Krishna: 'many births of mine and yours have passed; I know them all, you do not' (4.5). Then the promise: whenever dharma declines, I come, to protect the good and establish dharma, age after age (4.7-8). The next verse goes further: whoever truly knows my divine birth and deeds is not born again; he comes to me (4.9). Happy Gita Jayanti.\n\nSources: Bhagavad Gita 4.1-4.9 (Mahabharata, Critical Edition, Bhishma Parva 6.26).",
+ "youtube_title": "Yada Yada Hi Dharmasya: The Question Behind It | Gita Jayanti #Shorts",
+ "comment_prompt": "Did you know the verse after Yada Yada? 👇 Jai Shri Krishna!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#BhagavadGita",
+  "#GitaJayanti",
+  "#YadaYada",
+  "#ShriKrishna",
+  "#Arjuna",
+  "#Mahabharata",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "devotional_glow",
+  "format": "SHORT40: written for 40-45 s"
+ }
+}

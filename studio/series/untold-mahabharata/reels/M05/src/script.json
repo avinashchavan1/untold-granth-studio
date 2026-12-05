@@ -1,0 +1,309 @@
+{
+ "reel": "M05",
+ "title": "Did Hanuman Ji Hear the Gita?",
+ "series": "untold-mahabharata",
+ "fps": 24,
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40-45 s",
+ "post_on": "2026-12-19",
+ "source": "Mahabharata (Critical Edition, BORI): Vana 3.146-3.150; Bhishma 6.23.20-21 (Gita 1.20-21); 6.40.74-75 (Gita 18.74-75)",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
+  ],
+  "sub": "VANA 150 · GITA 1 & 18",
+  "edition": "CRITICAL EDITION"
+ },
+ "claims": [
+  {
+   "claim": "Meeting Bhima, Hanuman ji was reminded of Shri Rama; both are sons of Vayu",
+   "ref": "MBh 3.147; 3.150.6",
+   "quote_sa": "",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith), MBh03"
+   ]
+  },
+  {
+   "claim": "Hanuman ji promised Bhima to stand on Arjuna's (Vijaya's) flag and let out terrible roars that take the enemies' breath",
+   "ref": "MBh 3.150.14-15",
+   "quote_sa": "विजयस्य ध्वजस्थश्च नादान्मोक्ष्यामि दारुणान्। शत्रूणां ते प्राणहरान्",
+   "verified": true,
+   "sources": [
+    "MBh03"
+   ]
+  },
+  {
+   "claim": "In the Gita Arjuna is called kapidhvaja, 'he whose banner bears the monkey'",
+   "ref": "Gita 1.20 (MBh 6.23.20)",
+   "quote_sa": "अथ व्यवस्थितान्दृष्ट्वा धार्तराष्ट्रान्कपिध्वजः",
+   "verified": true,
+   "sources": [
+    "MBh06"
+   ]
+  },
+  {
+   "claim": "Sanjaya says he heard the Gita by Vyasa's grace",
+   "ref": "Gita 18.75 (MBh 6.40.75)",
+   "quote_sa": "व्यासप्रसादाच्छ्रुतवानेतद्गुह्यमहं परम्",
+   "verified": true,
+   "sources": [
+    "MBh06"
+   ]
+  },
+  {
+   "claim": "The Gita does not say whether Hanuman ji heard it (no हनूमान्/वानर/मारुति in 6.23-6.40, only kapidhvaja)",
+   "ref": "MBh 6.23-6.40 searched",
+   "quote_sa": "",
+   "verified": true,
+   "sources": [
+    "MBh06"
+   ]
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "क्या हनुमान जी ने गीता सुनी थी? गीता खुद क्या कहती है?",
+   "en": "Did Hanuman ji hear the Gita? What does the Gita itself say?",
+   "card": [
+    [
+     "DID HANUMAN JI",
+     "#ffffff"
+    ],
+    [
+     "HEAR THE GITA?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "अर्जुन की ध्वजा पर हनुमान जी क्यों बैठे थे?",
+   "en": "Why was Hanuman ji on Arjuna's flag?",
+   "card": [
+    [
+     "WHY ON",
+     "#ffffff"
+    ],
+    [
+     "ARJUNA'S FLAG?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "हनुमान जी ने भीम को एक वचन दिया था।",
+   "en": "Hanuman ji made Bhima a promise.",
+   "card": [
+    [
+     "A PROMISE",
+     "#ffffff"
+    ],
+    [
+     "TO BHIMA",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "voice": "narrator",
+   "hi": "क्या हनुमान जी ने, गीता सुनी थी? गीता खुद, क्या कहती है?",
+   "units": [
+    "[curious] क्या हनुमान जी ने, गीता सुनी थी?",
+    "[intense] गीता खुद, क्या कहती है?"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Did Hanuman ji hear the Gita? What does the Gita itself say?",
+   "card": [
+    [
+     "DID HANUMAN JI",
+     "#ffffff"
+    ],
+    [
+     "HEAR THE GITA?",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true
+  },
+  {
+   "id": 2,
+   "voice": "narrator",
+   "hi": "कहते हैं: हनुमान जी, अर्जुन के रथ की ध्वजा पर बैठे थे, और उन्होंने पूरी गीता सुनी।",
+   "units": [
+    "[storytelling] कहते हैं: हनुमान जी, अर्जुन के रथ की ध्वजा पर बैठे थे, और उन्होंने पूरी गीता सुनी।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "It's said: Hanuman ji sat on the flag of Arjuna's chariot and heard the whole Gita."
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "ये कहानी शुरू होती है, एक जंगल में। भीम और हनुमान जी, दोनों वायु देव के पुत्र थे। भीम से मिलकर, हनुमान जी को प्रभु श्रीराम की याद आ गई।",
+   "units": [
+    "[engaged] ये कहानी शुरू होती है, एक जंगल में।",
+    "[warmly] भीम और हनुमान जी, दोनों वायु देव के पुत्र थे। भीम से मिलकर, हनुमान जी को प्रभु श्रीराम की याद आ गई।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "The story begins in a forest. Bhima and Hanuman ji were both sons of Vayu Dev. Meeting Bhima, Hanuman ji was reminded of Shri Rama.",
+   "cite": "MBh 3.147; 3.150.6"
+  },
+  {
+   "id": 4,
+   "voice": "narrator",
+   "hi": "उन्होंने भीम को वचन दिया: युद्ध में, मैं अर्जुन की ध्वजा पर रहूँगा। और ऐसी गर्जना करूँगा, कि शत्रुओं के होश उड़ जाएँ।",
+   "units": [
+    "[intense] उन्होंने भीम को वचन दिया: युद्ध में, मैं अर्जुन की ध्वजा पर रहूँगा।",
+    "[dramatically] और ऐसी गर्जना करूँगा, कि शत्रुओं के होश उड़ जाएँ।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "He promised Bhima: in the war, I will be on Arjuna's flag. And I will roar so that your enemies lose their nerve.",
+   "cite": "MBh 3.150.14-15",
+   "reveal": true,
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "VANA 3.150.15 · CRITICAL EDITION",
+    "lines": [
+     "विजयस्य ध्वजस्थश्च नादान्मोक्ष्यामि दारुणान्।",
+     "शत्रूणां ते प्राणहरान्..."
+    ],
+    "translit": "vijayasya dhvajasthaś ca nādān mokṣyāmi dāruṇān, śatrūṇāṃ te prāṇaharān",
+    "en": "“Standing on Arjuna's flag, I will let out terrible roars that take your enemies' breath.”",
+    "band": "विजयस्य ध्वजस्थश्च नादान्मोक्ष्यामि"
+   }
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "और गीता के पहले ही अध्याय में, अर्जुन को कहा गया है: कपिध्वज। यानी, जिसकी ध्वजा पर वानर है।",
+   "units": [
+    "[engaged] और गीता के पहले ही अध्याय में, अर्जुन को कहा गया है: कपिध्वज।",
+    "[serious] यानी, जिसकी ध्वजा पर वानर है।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "And in the Gita's very first chapter, Arjuna is called Kapidhvaja: the one whose flag bears the monkey.",
+   "cite": "Gita 1.20 (MBh 6.23.20)",
+   "quote": {
+    "source": "BHAGAVAD GITA",
+    "ref": "GITA 1.20 · MAHABHARATA 6.23.20",
+    "lines": [
+     "अथ व्यवस्थितान्दृष्ट्वा धार्तराष्ट्रान्कपिध्वजः।"
+    ],
+    "translit": "atha vyavasthitān dṛṣṭvā dhārtarāṣṭrān kapidhvajaḥ",
+    "en": "“Then the monkey-bannered one, seeing Dhritarashtra's sons drawn up...”",
+    "band": "धार्तराष्ट्रान्कपिध्वजः"
+   }
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "पर गीता सुनी किसने? गीता खुद बताती है: अर्जुन ने, और संजय ने, व्यास जी की कृपा से।",
+   "units": [
+    "[curious] पर गीता सुनी किसने?",
+    "[storytelling] गीता खुद बताती है: अर्जुन ने, और संजय ने, व्यास जी की कृपा से।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "But who heard the Gita? The Gita itself tells us: Arjuna, and Sanjaya, by the grace of Vyasa ji.",
+   "cite": "Gita 18.74-75 (MBh 6.40.74-75)",
+   "quote": {
+    "source": "BHAGAVAD GITA",
+    "ref": "GITA 18.75 · MAHABHARATA 6.40.75",
+    "lines": [
+     "व्यासप्रसादाच्छ्रुतवानेतद्गुह्यमहं परम्।"
+    ],
+    "translit": "vyāsaprasādāc chrutavān etad guhyam ahaṃ param",
+    "en": "“By Vyasa's grace I heard this supreme secret.”",
+    "band": "व्यासप्रसादाच्छ्रुतवान्"
+   }
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "hi": "हनुमान जी ने गीता सुनी या नहीं, गीता ये नहीं बताती। वो बस इतना कहती है: ध्वजा पर वानर था। वहीं, जहाँ बैठने का वचन, हनुमान जी ने अपने भाई को दिया था।",
+   "units": [
+    "[serious] हनुमान जी ने गीता सुनी या नहीं, गीता ये नहीं बताती।",
+    "[warmly] वो बस इतना कहती है: ध्वजा पर वानर था। वहीं, जहाँ बैठने का वचन, हनुमान जी ने अपने भाई को दिया था।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Whether Hanuman ji heard the Gita, the Gita doesn't say. It only says: the monkey was on the flag. Right where Hanuman ji had promised his brother he would be.",
+   "cite": "Gita 1.20; MBh 3.150.15",
+   "reveal": true
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "20s",
+  "hook": "Did Hanuman ji hear the Gita?",
+  "stamp": "On the flag",
+  "line": "A promise to his brother.",
+  "badge": "Mahabharata 3.150.15 · Gita 1.20",
+  "zoom": 1.25,
+  "focus": [
+   540,
+   700
+  ],
+  "art_shift": 100
+ },
+ "score": {
+  "engine": "library",
+  "style": "heroic_strings",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "saying 'Hanuman ji did not hear the Gita': the text is silent; say only 'the Gita doesn't say'",
+  "saying the Gita names Hanuman ji: it says kapidhvaja; the promise is in the Vana Parva",
+  "any mocking of the popular telling: both are told with devotion"
+ ],
+ "verify_note": "CE read: Vana 3.146-3.150 (Bhima meets Hanuman; promise 3.150.14-15); Gita 1.20-21 (6.23.20-21); Gita 18.73-78 (6.40.73-78); 6.23-6.40 searched for हनू/वानर/मारुति (none). Research: series/untold-mahabharata/research/M05_hanuman_flag.md",
+ "caption": "It's often said that Hanuman ji sat on Arjuna's flag and heard the whole Gita. The Mahabharata (Critical Edition) tells where that flag comes from. In the forest, Bhima met Hanuman ji, his elder brother (both sons of Vayu Dev), and Hanuman ji was reminded of Shri Rama (Vana 3.150.6). He promised Bhima: 'standing on Arjuna's flag I will roar so your enemies lose their breath' (3.150.14-15). In the Gita's first chapter Arjuna is called Kapidhvaja, 'the monkey-bannered' (Gita 1.20). Who heard the Gita? Arjuna, and Sanjaya by the grace of Vyasa ji (Gita 18.74-75). Whether Hanuman ji heard it, the Gita does not say; it says the monkey was on the flag, where he had promised to be. Told with devotion; this is what the text says.\n\nSources: Mahabharata, Critical Edition (BORI): Vana Parva 3.147-3.150; Bhagavad Gita 1.20, 18.74-75 (Bhishma Parva 6.23, 6.40).",
+ "youtube_title": "Did Hanuman Ji Hear the Bhagavad Gita? | Mahabharata #Shorts",
+ "comment_prompt": "Had you heard about Hanuman ji's promise to Bhima? 👇 Jai Hanuman!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Mahabharata",
+  "#HanumanJi",
+  "#BhagavadGita",
+  "#Arjuna",
+  "#Bhima",
+  "#JaiHanuman",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "heroic_strings",
+  "format": "SHORT40: written for 40-45 s"
+ }
+}
