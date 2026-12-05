@@ -1,0 +1,324 @@
+{
+ "reel": "M03",
+ "title": "Karna Was Not Born From Mata Kunti's Ear",
+ "series": "untold-mahabharata",
+ "fps": 24,
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40-45 s",
+ "post_on": "2026-12-13",
+ "source": "Mahabharata (Critical Edition, BORI): Adi 1.104.4-21; Vana (Aranyaka) 3.290-294",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
+  ],
+  "sub": "ADI 104 · VANA 290–294",
+  "edition": "CRITICAL EDITION"
+ },
+ "claims": [
+  {
+   "claim": "Kunti served Durvasa; he gave her a mantra: whichever god you call, you will have a son by his grace",
+   "ref": "MBh 1.104.4-7",
+   "quote_sa": "यं यं देवं त्वमेतेन मन्त्रेणावाहयिष्यसि। तस्य तस्य प्रसादेन पुत्रस्तव भविष्यति॥",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith), MBh01"
+   ]
+  },
+  {
+   "claim": "Out of curiosity, still a maiden, she called the Sun, and he came",
+   "ref": "MBh 1.104.8-9; 3.290.1-5",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text"
+   ]
+  },
+  {
+   "claim": "The Sun, by yoga, entered her and touched her at the navel",
+   "ref": "MBh 3.291.23",
+   "quote_sa": "तथेत्युक्त्वा तु तां कुन्तीमाविवेश विहंगमः। स्वर्भानुशत्रुर्योगात्मा नाभ्यां पस्पर्श चैव ताम्॥",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text, MBh03"
+   ]
+  },
+  {
+   "claim": "A pregnancy began; she hid it; in time she gave birth, still a maiden by the god's grace",
+   "ref": "MBh 3.292.1-4; 1.104.10-12",
+   "quote_sa": "ततः कालेन सा गर्भं सुषुवे वरवर्णिनी। कन्यैव तस्य देवस्य प्रसादादमरप्रभम्॥",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text"
+   ]
+  },
+  {
+   "claim": "The child was born wearing armour and golden earrings",
+   "ref": "MBh 1.104.11; 3.292.5",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text"
+   ]
+  },
+  {
+   "claim": "Afraid of her family, she set him afloat in a basket on the Ashva river",
+   "ref": "MBh 3.292.6-7; 1.104.13",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text"
+   ]
+  },
+  {
+   "claim": "Neither CE telling says he was born from her ear",
+   "ref": "MBh 1.104.1-21; 3.290-294 (read in full)",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "voice": "narrator",
+   "hi": "कर्ण, माता कुंती के कान से पैदा नहीं हुए थे।",
+   "units": [
+    "[dramatically] कर्ण, माता कुंती के कान से पैदा नहीं हुए थे।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Karna was not born from Mata Kunti's ear.",
+   "card": [
+    [
+     "NOT BORN FROM",
+     "#ffffff"
+    ],
+    [
+     "AN EAR?",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true
+  },
+  {
+   "id": 2,
+   "voice": "narrator",
+   "hi": "सब मानते हैं: नाम कर्ण, यानी कान। इसलिए वो कान से जन्मे।",
+   "units": [
+    "[storytelling] सब मानते हैं: नाम कर्ण, यानी कान। इसलिए वो कान से जन्मे।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Everyone believes: Karna means ear, so he was born from an ear."
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर महाभारत कहती है: ऋषि दुर्वासा ने, राजकुमारी कुंती को एक मंत्र दिया: जिस देवता को बुलाओगी, उनसे पुत्र मिलेगा।",
+   "units": [
+    "[engaged] पर महाभारत कहती है: ऋषि दुर्वासा ने, राजकुमारी कुंती को एक मंत्र दिया: जिस देवता को बुलाओगी, उनसे पुत्र मिलेगा।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "But the Mahabharata says: the sage Durvasa gave Princess Kunti a mantra: call any god, and he will give you a son.",
+   "cite": "MBh 1.104.4-7"
+  },
+  {
+   "id": 4,
+   "voice": "narrator",
+   "hi": "माता कुंती ने, बस जिज्ञासा में, सूर्य देव को बुला लिया। और सूर्य देव, सच में आ गए।",
+   "units": [
+    "[curious] माता कुंती ने, बस जिज्ञासा में, सूर्य देव को बुला लिया।",
+    "[intense] और सूर्य देव, सच में आ गए।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Just out of curiosity, Mata Kunti called Surya Dev. And Surya Dev really came.",
+   "cite": "MBh 1.104.8-9; 3.290"
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "वन पर्व कहता है: सूर्य देव ने, योग से, उनकी नाभि को छुआ। कान को नहीं।",
+   "units": [
+    "[intense] वन पर्व कहता है: सूर्य देव ने, योग से, उनकी नाभि को छुआ।",
+    "[pause] [dramatically] कान को नहीं।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "The Vana Parva says: by his yogic power, Surya Dev touched her navel. Not her ear.",
+   "cite": "MBh 3.291.23",
+   "reveal": true,
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "VANA 3.291.23 · CRITICAL EDITION",
+    "lines": [
+     "तथेत्युक्त्वा तु तां कुन्तीमाविवेश विहंगमः।",
+     "स्वर्भानुशत्रुर्योगात्मा नाभ्यां पस्पर्श चैव ताम्॥"
+    ],
+    "translit": "tathety uktvā tu tāṃ kuntīm āviveśa vihaṃgamaḥ, svarbhānuśatrur yogātmā nābhyāṃ pasparśa caiva tām",
+    "en": "“Saying ‘so be it’, the Sun entered Kunti by yoga, and touched her at the navel.”",
+    "band": "योगात्मा नाभ्यां पस्पर्श चैव ताम्"
+   },
+   "force_take": {
+    "0": 1
+   }
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "फिर गर्भ ठहरा। समय आने पर, माता कुंती ने पुत्र को जन्म दिया: सोने का कवच और कुंडल पहने हुए।",
+   "units": [
+    "[storytelling] फिर गर्भ ठहरा।",
+    "[engaged] समय आने पर, माता कुंती ने पुत्र को जन्म दिया: सोने का कवच और कुंडल पहने हुए।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Then she conceived. In time, Mata Kunti gave birth to a son, wearing golden armour and earrings.",
+   "cite": "MBh 3.292.1-5; 1.104.10-11",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "VANA 3.292.4 · CRITICAL EDITION",
+    "lines": [
+     "ततः कालेन सा गर्भं सुषुवे वरवर्णिनी।",
+     "कन्यैव तस्य देवस्य प्रसादादमरप्रभम्॥"
+    ],
+    "translit": "tataḥ kālena sā garbhaṃ suṣuve varavarṇinī, kanyaiva tasya devasya prasādād amaraprabham",
+    "en": "“In time she gave birth to the child, shining like an immortal, and by the god's grace she was still a maiden.”",
+    "band": "ततः कालेन सा गर्भं सुषुवे"
+   }
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "hi": "असली चमत्कार कान नहीं था। सूर्य देव के वरदान से, वो फिर भी कन्या ही रहीं।",
+   "units": [
+    "[serious] असली चमत्कार कान नहीं था।",
+    "[storytelling] सूर्य देव के वरदान से, वो फिर भी कन्या ही रहीं।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "The real miracle was not an ear. By Surya Dev's blessing, she remained a maiden.",
+   "cite": "MBh 1.104.12; 3.291.16; 3.292.4",
+   "reveal": true,
+   "force_take": {
+    "1": 1
+   }
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "कर्ण, माता कुंती के कान से पैदा नहीं हुए थे।",
+   "en": "Karna was not born from Mata Kunti's ear.",
+   "card": [
+    [
+     "NOT BORN FROM",
+     "#ffffff"
+    ],
+    [
+     "AN EAR?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "क्या कर्ण सच में कान से पैदा हुए थे?",
+   "en": "Was Karna really born from an ear?",
+   "card": [
+    [
+     "BORN FROM",
+     "#ffffff"
+    ],
+    [
+     "AN EAR?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "सूर्य देव ने माता कुंती को कहाँ छुआ था? कान को नहीं।",
+   "en": "Where did Surya Dev touch Mata Kunti? Not her ear.",
+   "card": [
+    [
+     "NOT THE EAR.",
+     "#ffffff"
+    ],
+    [
+     "THEN WHERE?",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "thumbnail": {
+  "frame": "26s",
+  "hook": "Born from an ear?",
+  "stamp": "Not an ear",
+  "line": "The Mahabharata says something else.",
+  "badge": "Mahabharata 3.291.23 · 3.292.4",
+  "zoom": 1.3,
+  "focus": [
+   540,
+   760
+  ],
+  "art_shift": 120
+ },
+ "score": {
+  "engine": "library",
+  "style": "tender_sorrow",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "mocking retellings that say 'ear': say the CE tellings don't say it",
+  "naming a specific text as the source of the ear story (not read)",
+  "any sensual framing: the text stresses he did not defile her (3.291.28); keep it reverent",
+  "the CE's name etymology: 'Vaikartana Karna' comes from cutting off the armour (1.104.21); not used, keep it simple"
+ ],
+ "verify_note": "CE read in full from J. D. Smith's BORI e-text. Adi 1.104.4-21 and Vana 3.290-294. Navel: 3.291.23. Birth: 3.292.1-4 (suṣuve), 1.104.10 (ajījanat). Maiden again: 1.104.12, 3.291.16, 3.292.4. Basket: 3.292.6-7. Research: series/untold-mahabharata/research/M03_karna_birth.md",
+ "caption": "We often hear that Karna was born from Mata Kunti's ear, since 'karna' means ear. The Mahabharata (Critical Edition) tells it twice, and neither telling says so. Princess Kunti served the sage Durvasa, who gave her a mantra to call any god for a son (Adi 1.104.4-7). Out of curiosity she called Surya Dev, and he came. The Vana Parva says he entered her by yoga and touched her at the navel (3.291.23). She conceived, and in time gave birth to a son wearing golden armour and earrings, and by the god's grace she stayed a maiden (3.292.1-5; Adi 1.104.10-12). Afraid of her family, she set him on the river in a basket (3.292.6-7). Retellings are told with devotion; this is what the Critical Edition says.\n\nSources: Mahabharata, Critical Edition (BORI): Adi Parva 1.104.4-13; Vana Parva 3.290-292.",
+ "youtube_title": "Was Karna Really Born From Kunti's Ear? | Mahabharata #Shorts",
+ "comment_prompt": "Had you heard the ear story? 👇 Jai Surya Dev!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Mahabharata",
+  "#Karna",
+  "#Kunti",
+  "#SuryaDev",
+  "#VanaParva",
+  "#Mahabharat",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "tender_sorrow",
+  "format": "SHORT40: written for 40-45 s",
+  "score": {
+   "style": "tender_sorrow",
+   "track": "tender_sorrow_01",
+   "from_s": 1.0
+  }
+ }
+}

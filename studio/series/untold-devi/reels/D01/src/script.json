@@ -1,0 +1,307 @@
+{
+ "reel": "D01",
+ "title": "Maa Durga Drank Before Slaying Mahishasura",
+ "series": "untold-devi",
+ "fps": 24,
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40 s",
+ "post_on": "2026-12-11",
+ "source": "Devi Mahatmya (Durga Saptashati) chapter 3, Markandeya Purana",
+ "source_card": {
+  "title": [
+   "DEVI",
+   "MAHATMYA"
+  ],
+  "sub": "DURGA SAPTASHATI · CHAPTER 3",
+  "edition": "MARKANDEYA PURANA"
+ },
+ "claims": [
+  {
+   "claim": "In the last fight Mahishasura became a lion, a man with a sword, an elephant, then a buffalo again",
+   "ref": "DM 3.29-33",
+   "verified": true,
+   "sources": [
+    "drikpanchang Durga Saptashati (Sanskrit + Hindi)",
+    "hindupad transliteration"
+   ]
+  },
+  {
+   "claim": "Angered, Chandika drank the finest drink again and again and laughed with red eyes",
+   "ref": "DM 3.34",
+   "quote_sa": "ततः क्रुद्धा जगन्माता चण्डिका पानमुत्तमम् । पपौ पुनः पुनश्चैव जहासारुणलोचना",
+   "verified": true,
+   "sources": [
+    "drikpanchang Durga Saptashati (Sanskrit + Hindi)",
+    "hindupad transliteration"
+   ]
+  },
+  {
+   "claim": "She said: roar for a moment, fool, while I drink madhu; when you are slain, the gods will roar",
+   "ref": "DM 3.38 (3.37 in some editions)",
+   "quote_sa": "गर्ज गर्ज क्षणं मूढ मधु यावत्पिबाम्यहम्",
+   "verified": true,
+   "sources": [
+    "drikpanchang Durga Saptashati (Sanskrit + Hindi)",
+    "hindupad transliteration"
+   ]
+  },
+  {
+   "claim": "She leapt on him, pressed his neck with her foot and struck him",
+   "ref": "DM 3.40",
+   "verified": true,
+   "sources": [
+    "drikpanchang Durga Saptashati (Sanskrit + Hindi)",
+    "hindupad transliteration"
+   ]
+  },
+  {
+   "claim": "Half emerged from his own mouth, he was beheaded with her great sword",
+   "ref": "DM 3.41-42",
+   "verified": true,
+   "sources": [
+    "drikpanchang Durga Saptashati (Sanskrit + Hindi)",
+    "hindupad transliteration"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "voice": "narrator",
+   "hi": "महिषासुर के वध से ठीक पहले, माँ दुर्गा ने मधु पिया। और फिर, ज़ोर से हँस पड़ीं। क्यों?",
+   "en": "Just before slaying Mahishasura, Maa Durga drank madhu. And then she laughed out loud. Why?",
+   "units": [
+    "[dramatically] महिषासुर के वध से ठीक पहले, माँ दुर्गा ने मधु पिया।",
+    "[intense] और फिर, ज़ोर से हँस पड़ीं। क्यों?"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.15,
+   "card": [
+    [
+     "SHE DRANK,",
+     "#ffffff"
+    ],
+    [
+     "THEN STRUCK",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true
+  },
+  {
+   "id": 2,
+   "voice": "narrator",
+   "hi": "हम सोचते हैं, माँ दुर्गा ने एक ही वार में, महिषासुर को मार दिया।",
+   "en": "We think Maa Durga killed Mahishasura with a single blow.",
+   "units": [
+    "[storytelling] हम सोचते हैं, माँ दुर्गा ने एक ही वार में, महिषासुर को मार दिया।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर देवी माहात्म्य में लिखा है: महिषासुर रूप बदलता रहा। पहले शेर बना, फिर तलवार वाला योद्धा, फिर हाथी, और फिर से भैंसा।",
+   "en": "But the Devi Mahatmya says: Mahishasura kept changing form. First a lion, then a warrior with a sword, then an elephant, and a buffalo again.",
+   "units": [
+    "[engaged] पर देवी माहात्म्य में लिखा है: महिषासुर रूप बदलता रहा।",
+    "[intense] पहले शेर बना, फिर तलवार वाला योद्धा, फिर हाथी, और फिर से भैंसा।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "3.29-33"
+  },
+  {
+   "id": 4,
+   "voice": "narrator",
+   "hi": "तब क्रोध में, जगन्माता ने उत्तम मधु पिया, बार-बार, और लाल आँखों से हँसीं।",
+   "en": "Then, in anger, the Mother of the world drank the finest madhu, again and again, and laughed with reddened eyes.",
+   "units": [
+    "[serious] तब क्रोध में, जगन्माता ने उत्तम मधु पिया, बार-बार, और लाल आँखों से हँसीं।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "3.34",
+   "quote": {
+    "source": "DURGA SAPTASHATI",
+    "ref": "DEVI MAHATMYA 3.34",
+    "lines": [
+     "ततः क्रुद्धा जगन्माता चण्डिका पानमुत्तमम् ।",
+     "पपौ पुनः पुनश्चैव जहासारुणलोचना ॥"
+    ],
+    "translit": "tataḥ kruddhā jaganmātā caṇḍikā pānam uttamam, papau punaḥ punaś caiva jahāsāruṇalocanā",
+    "en": "“Then, angered, Chandika, Mother of the world, drank the finest drink again and again, and laughed, her eyes red.”",
+    "band": "ततः क्रुद्धा जगन्माता चण्डिका पानमुत्तमम्"
+   }
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "फिर बोलीं: गरज ले मूर्ख, बस कुछ पल, जब तक मैं मधु पी रही हूँ। मेरे हाथों तू मरेगा, तब देवता गरजेंगे।",
+   "en": "Then she said: Roar, fool, for a moment, while I drink this madhu. When you die by my hand, the gods will roar.",
+   "units": [
+    "[intense] फिर बोलीं: गरज ले मूर्ख, बस कुछ पल, जब तक मैं मधु पी रही हूँ।",
+    "[dramatically] मेरे हाथों तू मरेगा, तब देवता गरजेंगे।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "cite": "3.38 (3.37 in some editions)",
+   "reveal": true,
+   "quote": {
+    "source": "DURGA SAPTASHATI",
+    "ref": "DEVI MAHATMYA 3.38",
+    "lines": [
+     "गर्ज गर्ज क्षणं मूढ मधु यावत्पिबाम्यहम् ।",
+     "मया त्वयि हतेऽत्रैव गर्जिष्यन्त्याशु देवताः ॥"
+    ],
+    "translit": "garja garja kṣaṇaṃ mūḍha madhu yāvat pibāmy aham, mayā tvayi hate 'traiva garjiṣyanty āśu devatāḥ",
+    "en": "“Roar, roar for a moment, fool, while I drink this madhu. When you are slain by me, the gods will soon roar.”",
+    "band": "गर्ज गर्ज क्षणं मूढ मधु यावत्पिबाम्यहम्"
+   }
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "यानी, उसकी गर्जना बस कुछ पल की है। असली गर्जना, उसकी हार के बाद देवताओं की होगी।",
+   "en": "Meaning: his roar would last only a moment. The real roar would be the gods', after his defeat.",
+   "units": [
+    "[engaged] यानी, उसकी गर्जना बस कुछ पल की है। असली गर्जना, उसकी हार के बाद देवताओं की होगी।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "hi": "फिर वे उछलीं, पैर से उसकी गर्दन दबाई, और तलवार से उसका सिर काट दिया।",
+   "en": "Then she leapt, pressed his neck down with her foot, and cut off his head with her sword.",
+   "units": [
+    "[excited] फिर वे उछलीं, पैर से उसकी गर्दन दबाई, और तलवार से उसका सिर काट दिया।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.15,
+   "cite": "3.40-42",
+   "reveal": true
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "महिषासुर के वध से ठीक पहले, माँ दुर्गा ने मधु पिया। और फिर, ज़ोर से हँस पड़ीं। क्यों?",
+   "en": "Just before slaying Mahishasura, Maa Durga drank madhu. And then she laughed out loud. Why?",
+   "card": [
+    [
+     "SHE DRANK,",
+     "#ffffff"
+    ],
+    [
+     "THEN STRUCK",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "महिषासुर से माँ दुर्गा के आखिरी शब्द क्या थे?",
+   "en": "What were Maa Durga's last words to Mahishasura?",
+   "card": [
+    [
+     "HER LAST",
+     "#ffffff"
+    ],
+    [
+     "WORDS TO HIM",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "माँ दुर्गा ने महिषासुर से कहा: गरज ले, मूर्ख।",
+   "en": "Maa Durga told Mahishasura: roar, fool.",
+   "card": [
+    [
+     "ROAR,",
+     "#ffffff"
+    ],
+    [
+     "FOOL",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "thumbnail": {
+  "frame": "1s",
+  "hook": "What did she drink?",
+  "stamp": "Before the final blow",
+  "line": "She drank, laughed, then struck.",
+  "badge": "Devi Mahatmya 3.34 · 3.38",
+  "zoom": 1.35,
+  "focus": [
+   440,
+   1050
+  ],
+  "art_shift": 400
+ },
+ "score": {
+  "engine": "library",
+  "style": "epic_pulse",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "calling it alcohol or wine: the text says 'pānam uttamam' and 'madhu'; we say madhu / the finest drink",
+  "any mockery or casual tone about the Devi",
+  "claiming one fixed verse number without noting editions differ by one after 3.36"
+ ],
+ "verify_note": "Durga Saptashati ch. 3 read 3.29-3.42 on drikpanchang (Sanskrit + Hindi) and hindupad (transliteration). 29-33 forms: lion, man with sword, elephant (trunk cut), buffalo; 34 she drinks 'pānam uttamam' again and again, laughs, red eyes; 35-36 he roars, hurls mountains; she speaks flushed; 38 (37) 'garja garja kshanam mudha'; 40 leaps, foot on neck, trident; 41 he half emerges from his mouth; 42 beheaded with the great sword.",
+ "caption": "We imagine Maa Durga ending Mahishasura in a single blow. The Durga Saptashati tells it differently. In the final fight he kept changing form: a lion, a warrior with a sword, an elephant, then a buffalo again (Devi Mahatmya 3.29-33). Then, in anger, the Mother of the world 'drank the finest drink again and again, and laughed, her eyes red' (3.34). And she told him: 'Roar, roar for a moment, fool, while I drink this madhu. When you are slain by me, the gods will soon roar' (3.38; 3.37 in some editions). His roar would last a moment; the gods' roar would follow his defeat. Then she leapt, pressed his neck with her foot, and as he half emerged in his true form, cut off his head (3.40-42). Jai Mata Di!\n\nSource: Devi Mahatmya (Durga Saptashati), chapter 3, in the Markandeya Purana.",
+ "youtube_title": "What Maa Durga Said Before Slaying Mahishasura | Durga Saptashati #Shorts",
+ "comment_prompt": "Did you know Maa Durga's own words to Mahishasura? 👇 Jai Mata Di!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#MaaDurga",
+  "#JaiMataDi",
+  "#Mahishasura",
+  "#DurgaSaptashati",
+  "#DeviMahatmya",
+  "#Navratri",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [
+   6
+  ],
+  "units": {},
+  "en": {},
+  "tight": true,
+  "cta_over_art": true,
+  "music": "epic_pulse",
+  "format": "SHORT40: written for 40 s",
+  "score": {
+   "style": "epic_pulse",
+   "track": "epic_pulse_01",
+   "from_s": 0.0
+  }
+ }
+}

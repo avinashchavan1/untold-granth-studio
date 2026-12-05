@@ -1,5 +1,5 @@
 {
- "_doc": "Hindu festival calendar (India, IST) used by Untold Granth. Re-check dates a year ahead on two panchang sites; approx = may differ by a day.",
+ "_doc": "Hindu festival calendar (India, IST) used by Untold Granth. Re-check dates a year ahead on two panchang sites; approx = may differ by a day. weekly (owner, Dec 5 2026): each weekday's deity: Sun Surya, Mon Shiva, Tue+Sat Hanuman, Wed Ganesha, Thu Vishnu/Krishna, Fri Devi; a reel whose title/hashtags match gets that day.",
  "timezone_offset_min": 330,
  "occasions": [
   {
@@ -42,9 +42,10 @@
    "name": "Gita Jayanti",
    "what": "Mokshada Ekadashi (some calendars 19 Dec)",
    "themes": [
-    "devotion"
+    "devotion",
+    "krishna"
    ],
-   "weight": 1,
+   "weight": 4,
    "approx": true,
    "devotional": true
   },
@@ -153,9 +154,39 @@
   [
    "rama",
    "\\brama\\b"
+  ],
+  [
+   "devi",
+   "durga|\\bdevi\\b|mahisha|chandi|yogamaya|vindhyavasini|navratri|jaimatadi|goddess"
+  ],
+  [
+   "krishna",
+   "krishna|kansa|devaki|vasudeva|yashoda|gita|arjuna|govinda"
+  ],
+  [
+   "vishnu",
+   "vishnu|narayana|avatar"
+  ],
+  [
+   "ganesha",
+   "ganesha|ganapati|vinayak"
   ]
  ],
  "weekly": [
+  {
+   "theme": "sun",
+   "days": [
+    0
+   ],
+   "label": "Surya Dev's day"
+  },
+  {
+   "theme": "shiva",
+   "days": [
+    1
+   ],
+   "label": "Bhagwan Shiva's day"
+  },
   {
    "theme": "hanuman",
    "days": [
@@ -163,6 +194,34 @@
     6
    ],
    "label": "Hanuman's day"
+  },
+  {
+   "theme": "ganesha",
+   "days": [
+    3
+   ],
+   "label": "Ganesha's day"
+  },
+  {
+   "theme": "vishnu",
+   "days": [
+    4
+   ],
+   "label": "Bhagwan Vishnu's day"
+  },
+  {
+   "theme": "krishna",
+   "days": [
+    4
+   ],
+   "label": "Shri Krishna's day (Vishnu's day)"
+  },
+  {
+   "theme": "devi",
+   "days": [
+    5
+   ],
+   "label": "Devi's day"
   }
  ],
  "post_days": [
