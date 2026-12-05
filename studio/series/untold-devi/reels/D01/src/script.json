@@ -297,6 +297,11 @@
   "tight": true,
   "cta_over_art": true,
   "music": "epic_pulse",
-  "format": "SHORT40: written for 40 s"
+  "format": "SHORT40: written for 40 s",
+  "score": {
+   "style": "epic_pulse",
+   "track": "epic_pulse_01",
+   "from_s": 0.0
+  }
  }
 }
