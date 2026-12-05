@@ -43,3 +43,16 @@ Respectful names on cards; faces clear of text; figures above y≈1450 (captions
 template_sync after engine changes; commit + push after every step; never post.
 
 Start a fresh session with: **"animation lab: start"** (read this file first).
+
+## Progress (session Dec 5 2026)
+- DONE `engine/art/looks.js` (in the template too): `LOOK=paper|miniature|comic|cinema|anime` env. Each look = finish (SVG filters in
+  `engine/js/index.html`: roughS = gentler boil, posterM = miniature flat colour, inkC = comic posterize + ink edges) + grade/light/bloom/
+  particles/border overlays + figure outline + transition set. No LOOK = the classic finish, unchanged (posted/unposted reels render as before).
+- DONE transitions (LOOK only): dissolve, glow, flash, whip, paper, ink, iris; first 0.5 s of each shot blends from the last frame of the
+  previous one; `script.json → shots[].in` overrides ('cut' = none). Cuts per look: `LOOKS.<name>.cuts`.
+- DONE figure life (LOOK only, `lifePose` in looks.js, called from `drawFigure`): breathing sway, weight shift, head + gaze drift,
+  auto blinks (only when the shot left `eye` at 1), cloth/tail sway; `P({ still: true })` turns it off for a figure.
+- DONE acting library in rigs.js: `ACT` presets (bow, namaste, bless, point, kneel, weep, embrace, strike, turn) + `act(keys, u)` tweens.
+- DONE `scripts/look_lab.py <reel> classic,paper,...` → `out/<ID>_LOOK_<name>.mp4` (1080p, the reel's own mix) and `grid` → `<ID>_LOOK_GRID.mp4`.
+- TODO: lip-sync is per reel already (`mouthEnv`); bigger close-ups, crowds/creatures and per-reel acting need shots.js work on the
+  winning look; miniature has no true flat gold sky yet (needs set-level sky colours).
