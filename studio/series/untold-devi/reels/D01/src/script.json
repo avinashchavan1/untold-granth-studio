@@ -67,11 +67,11 @@
   {
    "id": 1,
    "voice": "narrator",
-   "hi": "महिषासुर के वध से ठीक पहले, माँ दुर्गा ने मधु पिया, और हँसीं। क्यों?",
-   "en": "Just before slaying Mahishasura, Maa Durga drank madhu and laughed. Why?",
+   "hi": "महिषासुर के वध से ठीक पहले, माँ दुर्गा ने मधु पिया। और फिर, ज़ोर से हँस पड़ीं। क्यों?",
+   "en": "Just before slaying Mahishasura, Maa Durga drank madhu. And then she laughed out loud. Why?",
    "units": [
-    "[dramatically] महिषासुर के वध से ठीक पहले, माँ दुर्गा ने मधु पिया, और हँसीं।",
-    "[intense] क्यों?"
+    "[dramatically] महिषासुर के वध से ठीक पहले, माँ दुर्गा ने मधु पिया।",
+    "[intense] और फिर, ज़ोर से हँस पड़ीं। क्यों?"
    ],
    "unit_gap": 0.08,
    "lead": 0.1,
@@ -103,11 +103,11 @@
   {
    "id": 3,
    "voice": "narrator",
-   "hi": "पर देवी माहात्म्य में लिखा है: महिषासुर रूप बदलता रहा। सिंह, तलवार वाला योद्धा, हाथी, और फिर से भैंसा।",
-   "en": "But the Devi Mahatmya says: Mahishasura kept changing form. A lion, a warrior with a sword, an elephant, and a buffalo again.",
+   "hi": "पर देवी माहात्म्य में लिखा है: महिषासुर रूप बदलता रहा। पहले शेर बना, फिर तलवार वाला योद्धा, फिर हाथी, और फिर से भैंसा।",
+   "en": "But the Devi Mahatmya says: Mahishasura kept changing form. First a lion, then a warrior with a sword, then an elephant, and a buffalo again.",
    "units": [
     "[engaged] पर देवी माहात्म्य में लिखा है: महिषासुर रूप बदलता रहा।",
-    "[intense] सिंह, तलवार वाला योद्धा, हाथी, और फिर से भैंसा।"
+    "[intense] पहले शेर बना, फिर तलवार वाला योद्धा, फिर हाथी, और फिर से भैंसा।"
    ],
    "unit_gap": 0.08,
    "lead": 0.1,
@@ -207,8 +207,8 @@
  ],
  "hook_options": [
   {
-   "hi": "महिषासुर के वध से ठीक पहले, माँ दुर्गा ने मधु पिया, और हँसीं। क्यों?",
-   "en": "Just before slaying Mahishasura, Maa Durga drank madhu and laughed. Why?",
+   "hi": "महिषासुर के वध से ठीक पहले, माँ दुर्गा ने मधु पिया। और फिर, ज़ोर से हँस पड़ीं। क्यों?",
+   "en": "Just before slaying Mahishasura, Maa Durga drank madhu. And then she laughed out loud. Why?",
    "card": [
     [
      "SHE DRANK,",
@@ -289,7 +289,9 @@
   "#Shorts"
  ],
  "short": {
-  "drop": [],
+  "drop": [
+   6
+  ],
   "units": {},
   "en": {},
   "tight": true,
