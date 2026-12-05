@@ -54,5 +54,6 @@ Start a fresh session with: **"animation lab: start"** (read this file first).
   auto blinks (only when the shot left `eye` at 1), cloth/tail sway; `P({ still: true })` turns it off for a figure.
 - DONE acting library in rigs.js: `ACT` presets (bow, namaste, bless, point, kneel, weep, embrace, strike, turn) + `act(keys, u)` tweens.
 - DONE `scripts/look_lab.py <reel> classic,paper,...` → `out/<ID>_LOOK_<name>.mp4` (1080p, the reel's own mix) and `grid` → `<ID>_LOOK_GRID.mp4`.
+- DONE review cuts + grids: M04, M05, P01, A07 × classic + 5 looks (out/<ID>_LOOK_*.mp4, sent to the owner Dec 5). WAITING: owner picks a look.
 - TODO: lip-sync is per reel already (`mouthEnv`); bigger close-ups, crowds/creatures and per-reel acting need shots.js work on the
   winning look; miniature has no true flat gold sky yet (needs set-level sky colours).
