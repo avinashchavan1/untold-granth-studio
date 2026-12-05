@@ -114,16 +114,14 @@
   {
    "id": 3,
    "voice": "narrator",
-   "hi": "पर महाभारत में पूरी कथा है। राजकुमारी कुंती ने ऋषि दुर्वासा की सेवा की, और ऋषि ने उन्हें एक मंत्र दिया: जिस देवता को बुलाओगी, उनसे पुत्र मिलेगा।",
+   "hi": "पर महाभारत कहती है: ऋषि दुर्वासा ने, राजकुमारी कुंती को एक मंत्र दिया: जिस देवता को बुलाओगी, उनसे पुत्र मिलेगा।",
    "units": [
-    "[engaged] पर महाभारत में पूरी कथा है।",
-    "[storytelling] राजकुमारी कुंती ने ऋषि दुर्वासा की सेवा की।",
-    "[storytelling] ऋषि ने उन्हें एक मंत्र दिया: जिस देवता को बुलाओगी, उनसे पुत्र मिलेगा।"
+    "[engaged] पर महाभारत कहती है: ऋषि दुर्वासा ने, राजकुमारी कुंती को एक मंत्र दिया: जिस देवता को बुलाओगी, उनसे पुत्र मिलेगा।"
    ],
    "unit_gap": 0.08,
    "lead": 0.1,
    "tail": 0.12,
-   "en": "But the Mahabharata tells the whole story. Princess Kunti served the sage Durvasa, and he gave her a mantra: call any god, and he will give you a son.",
+   "en": "But the Mahabharata says: the sage Durvasa gave Princess Kunti a mantra: call any god, and he will give you a son.",
    "cite": "MBh 1.104.4-7"
   },
   {
@@ -164,6 +162,9 @@
     "translit": "tathety uktvā tu tāṃ kuntīm āviveśa vihaṃgamaḥ, svarbhānuśatrur yogātmā nābhyāṃ pasparśa caiva tām",
     "en": "“Saying ‘so be it’, the Sun entered Kunti by yoga, and touched her at the navel.”",
     "band": "योगात्मा नाभ्यां पस्पर्श चैव ताम्"
+   },
+   "force_take": {
+    "0": 1
    }
   },
   {
@@ -194,18 +195,20 @@
   {
    "id": 7,
    "voice": "narrator",
-   "hi": "असली चमत्कार कान नहीं था। सूर्य देव के वरदान से, वो फिर भी कन्या ही रहीं। और डर के मारे, उन्होंने अपने बच्चे को टोकरी में रखकर, नदी में बहा दिया।",
+   "hi": "असली चमत्कार कान नहीं था। सूर्य देव के वरदान से, वो फिर भी कन्या ही रहीं।",
    "units": [
     "[serious] असली चमत्कार कान नहीं था।",
-    "[storytelling] सूर्य देव के वरदान से, वो फिर भी कन्या ही रहीं।",
-    "[pause] [serious] और डर के मारे, उन्होंने अपने बच्चे को टोकरी में रखकर, नदी में बहा दिया।"
+    "[storytelling] सूर्य देव के वरदान से, वो फिर भी कन्या ही रहीं।"
    ],
    "unit_gap": 0.08,
    "lead": 0.1,
    "tail": 0.12,
-   "en": "The real miracle was not an ear. By Surya Dev's blessing, she remained a maiden. And out of fear, she laid her baby in a basket and set it on the river.",
-   "cite": "MBh 1.104.12-13; 3.292.4-7",
-   "reveal": true
+   "en": "The real miracle was not an ear. By Surya Dev's blessing, she remained a maiden.",
+   "cite": "MBh 1.104.12; 3.291.16; 3.292.4",
+   "reveal": true,
+   "force_take": {
+    "1": 1
+   }
   },
   {
    "id": 8,
