@@ -253,14 +253,14 @@
   "frame": "1s",
   "hook": "What did she drink?",
   "stamp": "Before the final blow",
-  "line": "Her own words, Durga Saptashati 3.38",
+  "line": "She drank, laughed, then struck.",
   "badge": "Devi Mahatmya 3.34 · 3.38",
-  "zoom": 1.3,
+  "zoom": 1.35,
   "focus": [
-   540,
-   1000
+   440,
+   1050
   ],
-  "art_shift": 250
+  "art_shift": 400
  },
  "score": {
   "engine": "library",
