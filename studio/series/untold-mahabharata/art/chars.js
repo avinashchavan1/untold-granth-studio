@@ -132,3 +132,6 @@ function gada(c, h, s) {
   for (let i = -2; i <= 2; i++) stroke(c, x + i * s * 0.02, y - s * 0.215, x + i * s * 0.024, y - s * 0.325, s * 0.004, '#8a5a14', 0.6);
 }
 Object.assign(CH, { krishna: CH.krishna_a, arjuna: CH.arjuna_b, draupadi: CH.draupadi_a, bhima: CH.bhima_a });   // owner's picks, Dec 5 2026 (M04–M06)
+
+// Hanuman ji: the Ramayana series' locked look (A07: crowned, red-orange, red cloth), same figure in the Mahabharata (M05)
+Object.assign(CH, { hanuman: { kind: 'man', vanara: true, crown: true, skin: '#c8743a', skinSh: '#86482a', muzzle: '#f2d4a8', cloth: '#b4201c', clothSh: '#6e1420', sash: '#e6b450', hair: '#a85a24' } });
