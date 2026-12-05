@@ -304,6 +304,11 @@
   "tight": true,
   "cta_over_art": true,
   "music": "heroic_strings",
-  "format": "SHORT40: written for 40-45 s"
+  "format": "SHORT40: written for 40-45 s",
+  "score": {
+   "style": "heroic_strings",
+   "track": "a104_alt",
+   "from_s": 6.0
+  }
  }
 }
