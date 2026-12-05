@@ -163,6 +163,7 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
   account only later, once the Hindi channel is stronger. Check whether the YouTube API can add the track; if not, Studio by hand.
 
 ## Full-length videos (owner, Nov 22 2026)
+- **Posting (owner, Dec 5 2026): a long-form video goes to ALL platforms (YouTube, Instagram, Facebook) on Sunday 11:00 IST and gets the day to itself: no short that day** (autopilot, best slot and the scheduler all follow it). No extra gap: our shorts get ~all their views within 24 h (stats_log), so Monday's evening short (~32 h later) is fine.
 - NEW 16:9 full-length videos (~10–12 min), never stitched from old reels; 4–6 reels are DERIVED from each. Plan, method and the
   pilot (Vali's death, Kishkindha): `studio/series/untold-ramayana/LONGFORM.md`. Start it in a fresh session: "long-form pilot: Vali".
 
