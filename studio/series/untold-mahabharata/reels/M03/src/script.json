@@ -314,6 +314,11 @@
   "tight": true,
   "cta_over_art": true,
   "music": "tender_sorrow",
-  "format": "SHORT40: written for 40-45 s"
+  "format": "SHORT40: written for 40-45 s",
+  "score": {
+   "style": "tender_sorrow",
+   "track": "tender_sorrow_01",
+   "from_s": 1.0
+  }
  }
 }
