@@ -292,6 +292,11 @@
   "tight": true,
   "cta_over_art": true,
   "music": "royal_court",
-  "format": "SHORT40: written for 40-45 s"
+  "format": "SHORT40: written for 40-45 s",
+  "score": {
+   "style": "royal_court",
+   "track": "a18_main",
+   "from_s": 2.0
+  }
  }
 }
