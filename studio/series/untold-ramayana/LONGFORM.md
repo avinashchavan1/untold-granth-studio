@@ -28,10 +28,18 @@ major-character rule in CLAUDE.md applies to both.
 - With a daily reel the rest of the month (~22 standalone reels × ~2.5–3k) the total is ≈ 100k characters/month: ElevenLabs Creator (100k).
 - Autopilot posts at most one full-length video a week (Sunday 11 AM IST), so two a month fit.
 
+## Posting calendar (owner, Dec 5 2026: "make it")
+- **2 a month, the 1st and 3rd Sundays, 11:00 IST, on ALL platforms (YouTube, Instagram, Facebook); that day has no short.**
+- Dates (`longform.json → post_on`; copy it into the video's script.json `post_on` when production starts):
+  LF01 Dec 6 2026 · LF02 Jan 3 2027 · LF03 Jan 17 · LF04 Feb 7 · LF05 Feb 21 · LF06 Mar 7. No long-form Dec 20 (Gita Jayanti reel; voice budget).
+- Once a video is in production (scripted or later), its `post_on` Sunday is kept free of shorts by the autopilot and "Use best slot";
+  approving it schedules it on that Sunday.
+- The 2 weeks after: normal daily shorts; 2–3 of them are its derived reels (Tue/Thu/Sat), each linking to the full video.
+- Review after LF01's first week: views + new followers vs ~4 shorts of the same voice budget → keep 2/month, drop to 1, or (with a bigger voice plan) go weekly.
+
 ## Next five (planned Nov 27 2026, plan only: nothing researched or generated yet)
 Each has `longform/<code>/longform.json` (stage "idea", visible on the app's Long-form page). Every beat says "verify in the CE before scripting".
-Posting: Autopilot puts an approved long-form video on YouTube on a Sunday at 11 AM IST (the channel's best long-form slot), never on a day
-that already has a long-form video; reels keep their own one-a-day evening slot.
+Posting: see "Posting calendar" above (all platforms, 1st/3rd Sunday 11 AM IST, no short that day).
 
 | Code | Title | Arc | Derived reels (plan IDs) | Owner decisions first | Suggested |
 |---|---|---|---|---|---|
