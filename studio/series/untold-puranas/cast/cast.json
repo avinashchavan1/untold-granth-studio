@@ -1,0 +1,35 @@
+{
+  "model": "Chatterbox Multilingual (ResembleAI/chatterbox, MIT), language_id=hi — for every voice with engine=chatterbox",
+  "fx": {
+    "maricha": "Rama voice + octave-down shadow at 45% + compression + long forest echo"
+  },
+  "note": "LOCKED cast after voice audition. Every reel must use these exact reference clips.",
+  "how_to_add_a_character": "1) find a natural CC-BY/CC0 reference clip (8-12 s, clean, one speaker; FLEURS/IndicVoices-R) 2) make_reel.py audition 3) lock: copy to voices/<name>.wav and add an entry here with source + licence. Never clone a real person's voice without written consent.",
+  "voice_choice_rule": "User chooses voices only for major characters (series.json → major_characters). Claude chooses minor characters' voices.",
+  "engine_rule": "ALL character voices are ElevenLabs (user rule, Nov 2026). make_reel.py check fails on any other engine; posted reels keep the audio they were posted with.",
+  "voices": {
+    "narrator": {
+      "engine": "elevenlabs",
+      "voice_id": "vIdhHAZdn1bGjKe1dFw8",
+      "name": "Rudra – Intense Documentary Narrator",
+      "model": "eleven_v4",
+      "language": "hi",
+      "delivery": "eleven_v4 audio tags per line, e.g. [curious], [dramatically], [softly], [intense], [deep voice], [pause]",
+      "processing": "light polish only: highpass 45Hz, gentle 2:1 compression, tiny room",
+      "chosen": "2026-11-18 narrator shortlist option 8",
+      "fx": "highpass=f=45,acompressor=threshold=-20dB:ratio=2:attack=15:release=200:makeup=1,aecho=0.9:0.12:35|60:0.05|0.03",
+      "mix_gain": 1.0,
+      "f0_hz": 125,
+      "f0_max_rise": 175,
+      "calm_rule": "Storytelling house style (owner, Nov 28 2026, option D of an A/B/C/D audition): energetic storyteller. Tags [storytelling] [engaged] [intense] [confident] [serious] [curious] [pause]; no [softly]/[thoughtfully] and no '…' inside lines (they made him slow and moaning). The picker drops takes whose median pitch is above f0_hz + f0_max_rise (300 Hz: owner, Nov 28 2026: 'some shouting is fine'; only screeches/broken takes are dropped). [excited] and [dramatically] are allowed for hooks, reveals and climaxes.",
+      "sloka": "USER choice (Nov 21 2026): the narrator Rudra also recites the Sanskrit ślokas, after an audition against Shardul K, Hari Kavi, Sudhir, Shrey and Kanika (cast/audition/sloka/).",
+      "voice_settings": {
+        "stability": 0.32,
+        "similarity_boost": 0.8,
+        "style": 0.6,
+        "speed": 1.18
+      },
+      "delivery_chosen": "Owner, Nov 28 2026: option D (stability 0.32, style 0.6, speed 1.18, storytelling/intense tags); audition in scratchpad narrator_energy_options.mp3"
+    }
+  }
+}

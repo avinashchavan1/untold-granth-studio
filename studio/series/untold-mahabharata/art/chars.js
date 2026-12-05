@@ -99,3 +99,39 @@ function kavacha(c, x, y, s, face = 1, t = 0, o = {}) {
   c.beginPath(); c.arc(ex, ey, s * 0.009, 0, Math.PI * 2); c.fillStyle = '#ffd040'; c.fill(); c.lineWidth = s * 0.003; c.strokeStyle = '#8a5a10'; c.stroke(); c.restore();
 }
 Object.assign(CH, { kunti: CH.kunti_a, karna: CH.karna_a, surya: CH.surya_a });   // owner's picks, Dec 5 2026 (M03)
+
+// M04–M06 look audition (owner picks; Sabha 2.60–62, Vana 3.150, Gita 1.20, 4.4–9). Krishna = dark blue-black ("Krishna"), yellow silk (pitambara),
+// peacock feather; Arjuna = the archer with the Gandiva, kapidhvaja; Draupadi = "Krishna", dark-complexioned (Adi), the Pandavas' queen; Bhima = the strong one, mace.
+Object.assign(CH, {
+  krishna_a: { kind: 'man', god: true, skin: '#3a4a8a', skinSh: '#22285a', cloth: '#e6b02a', clothSh: '#a0741a', sash: '#c41e3a', hair: '#0a0a14' },   // A: deep blue, yellow pitambara, red sash
+  krishna_b: { kind: 'man', god: true, skin: '#4a6aa8', skinSh: '#2a3e72', cloth: '#f0c84a', clothSh: '#b08a2a', sash: '#2a8a6a', hair: '#0a0a14' },   // B: lighter sky-blue, gold-yellow, green sash
+  krishna_c: { kind: 'man', god: true, skin: '#3a3450', skinSh: '#221e34', cloth: '#e6b02a', clothSh: '#a0741a', sash: '#e6dcc4', hair: '#0a0a14' },   // C: dusky blue-black (shyama), yellow, ivory sash
+  arjuna_a:  { kind: 'man', god: true, bow: true, skin: '#c99d7c', skinSh: '#8c6a78', cloth: '#efe2c4', clothSh: '#b0a088', sash: '#2a5a9a', hair: '#0e0c18' },   // A: ivory + blue sash, crowned, bow
+  arjuna_b:  { kind: 'man', god: true, bow: true, skin: '#a87a58', skinSh: '#6c4c48', cloth: '#2a5a9a', clothSh: '#16325a', sash: '#e6b450', hair: '#0e0c18' },   // B: darker skin (Arjuna is dark in the text), royal blue + gold
+  arjuna_c:  { kind: 'man', bow: true, skin: '#b88a66', skinSh: '#7a5a54', cloth: '#e0d6c0', clothSh: '#a09682', sash: '#a8301e', hair: '#0e0c18' },             // C: warrior, no crown, ivory + red sash
+  draupadi_a: { kind: 'woman', skin: '#a87a5c', skinSh: '#6e4c4a', cloth: '#b4201c', clothSh: '#6e1420', border: '#e6b450', blouse: '#e6b450', hair: '#0d0a16' },   // A: dusky skin, red sari, gold border
+  draupadi_b: { kind: 'woman', skin: '#b8886a', skinSh: '#7a5858', cloth: '#5a1a5a', clothSh: '#360e36', border: '#e6b450', blouse: '#e6b450', hair: '#0d0a16' },   // B: plum-purple sari, gold
+  draupadi_c: { kind: 'woman', skin: '#9a6c50', skinSh: '#62443e', cloth: '#d86a2a', clothSh: '#9a4418', border: '#2a5a8a', blouse: '#2a5a8a', hair: '#0d0a16' },   // C: darker skin, saffron-orange sari, blue border
+  bhima_a:   { kind: 'man', god: true, skin: '#b07a52', skinSh: '#724e40', cloth: '#7a2a1a', clothSh: '#4a160e', sash: '#e6b450', hair: '#0e0c18' },   // A: crowned, maroon + gold, mace
+  bhima_b:   { kind: 'man', skin: '#9a6a48', skinSh: '#62443a', cloth: '#d88a1e', clothSh: '#9a5a14', sash: '#7a2a1a', hair: '#0e0c18' },             // B: no crown, saffron + maroon, mace
+  bhima_c:   { kind: 'man', god: true, sage: true, skin: '#a87450', skinSh: '#6a4a3c', cloth: '#2a4a3a', clothSh: '#162a20', sash: '#c8a040', hair: '#0e0c18' },   // C: crowned + black beard, dark green + gold
+});
+// Krishna's peacock feather in the crown, over a figure's head centre HC
+function peacockFeather(c, HC, s, t = 0) {
+  const [x, y] = HC, sw = Math.sin(t * 1.4) * 0.04, bx = x + s * 0.012, by = y - s * 0.095;
+  c.save(); c.translate(bx, by); c.rotate(0.28 + sw);
+  stroke(c, 0, 0, 0, -s * 0.12, s * 0.004, '#3a6a3a');
+  for (let i = 0; i < 9; i++) { const yy = -s * 0.02 - i * s * 0.011; stroke(c, 0, yy, -s * 0.026, yy - s * 0.01, s * 0.003, '#4a8a4a', 0.8); stroke(c, 0, yy, s * 0.026, yy - s * 0.01, s * 0.003, '#4a8a4a', 0.8); }
+  dab(c, 0, -s * 0.115, s * 0.026, s * 0.034, 0, '#1a6a5a'); dab(c, 0, -s * 0.112, s * 0.017, s * 0.023, 0, '#e6b02a'); dab(c, 0, -s * 0.11, s * 0.011, s * 0.015, 0, '#1a3a8a'); dab(c, 0, -s * 0.108, s * 0.005, s * 0.007, 0, '#0a0a20');
+  c.restore();
+}
+// Bhima's mace (gada), held upright at hand position h
+function gada(c, h, s) {
+  const [x, y] = h; stroke(c, x, y + s * 0.05, x, y - s * 0.22, s * 0.014, '#8a6a2a');
+  dab(c, x, y - s * 0.27, s * 0.055, s * 0.065, 0, '#c8962a'); dab(c, x - s * 0.015, y - s * 0.285, s * 0.022, s * 0.03, 0, '#f0d080', 0.7);
+  for (let i = -2; i <= 2; i++) stroke(c, x + i * s * 0.02, y - s * 0.215, x + i * s * 0.024, y - s * 0.325, s * 0.004, '#8a5a14', 0.6);
+}
+Object.assign(CH, { krishna: CH.krishna_a, arjuna: CH.arjuna_b, draupadi: CH.draupadi_a, bhima: CH.bhima_a });   // owner's picks, Dec 5 2026 (M04–M06)
+
+// Hanuman ji: the Ramayana series' locked look (A07: crowned, red-orange, red cloth), same figure in the Mahabharata (M05)
+Object.assign(CH, { hanuman: { kind: 'man', vanara: true, crown: true, skin: '#c8743a', skinSh: '#86482a', muzzle: '#f2d4a8', cloth: '#b4201c', clothSh: '#6e1420', sash: '#e6b450', hair: '#a85a24' } });

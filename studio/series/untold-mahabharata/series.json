@@ -48,7 +48,11 @@
       "vasudeva",
       "kunti",
       "karna",
-      "surya"
+      "surya",
+      "krishna",
+      "arjuna",
+      "draupadi",
+      "bhima"
     ],
     "ask_user_when_first_needed": [
       "krishna",
@@ -162,6 +166,30 @@
     "surya": {
       "look": "surya_a",
       "desc": "golden skin, red + gold, crowned, sun-disc halo with rays (sunHalo)",
+      "approved_by": "user",
+      "date": "Dec 5 2026"
+    },
+    "krishna": {
+      "look": "krishna_a",
+      "desc": "deep blue skin, yellow pitambara, red sash, gold crown with a peacock feather (peacockFeather)",
+      "approved_by": "user",
+      "date": "Dec 5 2026"
+    },
+    "arjuna": {
+      "look": "arjuna_b",
+      "desc": "darker skin (the text calls him dark), royal blue + gold, crowned, Gandiva bow",
+      "approved_by": "user",
+      "date": "Dec 5 2026"
+    },
+    "draupadi": {
+      "look": "draupadi_a",
+      "desc": "dusky skin (she is \"Krishna\", dark-complexioned), red sari with gold border",
+      "approved_by": "user",
+      "date": "Dec 5 2026"
+    },
+    "bhima": {
+      "look": "bhima_a",
+      "desc": "crowned prince, maroon + gold, mace (gada)",
       "approved_by": "user",
       "date": "Dec 5 2026"
     }
