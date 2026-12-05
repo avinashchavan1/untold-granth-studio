@@ -178,14 +178,14 @@
    "days": [
     0
    ],
-   "label": "Surya Dev's day (Sunday)"
+   "label": "Surya Dev's day"
   },
   {
    "theme": "shiva",
    "days": [
     1
    ],
-   "label": "Bhagwan Shiva's day (Monday)"
+   "label": "Bhagwan Shiva's day"
   },
   {
    "theme": "hanuman",
@@ -200,28 +200,28 @@
    "days": [
     3
    ],
-   "label": "Ganesha's day (Wednesday)"
+   "label": "Ganesha's day"
   },
   {
    "theme": "vishnu",
    "days": [
     4
    ],
-   "label": "Bhagwan Vishnu's day (Thursday)"
+   "label": "Bhagwan Vishnu's day"
   },
   {
    "theme": "krishna",
    "days": [
     4
    ],
-   "label": "Shri Krishna (Vishnu's day, Thursday)"
+   "label": "Shri Krishna's day (Vishnu's day)"
   },
   {
    "theme": "devi",
    "days": [
     5
    ],
-   "label": "Devi's day (Friday)"
+   "label": "Devi's day"
   }
  ],
  "post_days": [
