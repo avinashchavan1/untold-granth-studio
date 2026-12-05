@@ -136,3 +136,5 @@ function drawMahisha(c, look, x, y, s, face, light, o = {}) {
   if (o.sword) { const h = f.handN; stroke(c, h[0], h[1], h[0] + face * s * 0.05, h[1] - s * 0.34, s * 0.014, '#d8dce8'); stroke(c, h[0] - s * 0.03, h[1] - s * 0.01, h[0] + s * 0.03, h[1] - s * 0.01, s * 0.012, GOLD); }
   return f;
 }
+// owner's picks (Dec 5 2026, D01): devi = durga_c with 18 arms; Mahishasura = the horned warrior ('man'); the lion as drawn
+Object.assign(CH, { devi: CH.durga_c });

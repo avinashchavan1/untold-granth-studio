@@ -41,7 +41,10 @@
  "major_characters": {
   "rule": "User picks the voice (audition with options) ONLY for major, recurring characters. Minor / one-episode characters: Claude auditions 3-5 openly-licensed candidates, picks the best by fit + pronunciation, locks it, and notes it in cast.json.",
   "locked": [
-   "narrator"
+   "narrator",
+   "devi",
+   "mahishasura",
+   "lion"
   ],
   "ask_user_when_first_needed": [
    "devi",
@@ -102,7 +105,29 @@
   "protected_names": [],
   "forms": {}
  },
- "character_looks": {},
+ "character_looks": {
+  "devi": {
+   "approved_by": "user",
+   "reel": "D01",
+   "date": "2026-12-05",
+   "rig": "drawDevi(c, 'devi', x, y, s, face, light, { arms: 18 }) in art/chars.js (CH.devi = durga_c)",
+   "look": "Battle form (Mahalakshmi of the Saptashati meditation): coral skin, yellow sari with red border, gold crown, EIGHTEEN arms with weapons, riding her lion (owner's pick C)"
+  },
+  "mahishasura": {
+   "approved_by": "user",
+   "reel": "D01",
+   "date": "2026-12-05",
+   "rig": "drawMahisha(c, 'man', ...) warrior form; drawBuffalo / drawMahisha(c, 'beast', ...) buffalo form",
+   "look": "A dark demon warrior with wide buffalo horns and a sword (owner's pick A); the great black buffalo for his buffalo form"
+  },
+  "lion": {
+   "approved_by": "user",
+   "reel": "D01",
+   "date": "2026-12-05",
+   "rig": "drawLion(c, x, y, s, face, t, {roar, run})",
+   "look": "Tawny lion with a deep russet mane (shown in the owner's chosen sheet)"
+  }
+ },
  "experiments": {},
  "source_title": "Devi Mahatmya",
  "manuscript_lines": [
