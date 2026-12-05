@@ -57,3 +57,30 @@ Start a fresh session with: **"animation lab: start"** (read this file first).
 - DONE review cuts + grids: M04, M05, P01, A07 × classic + 5 looks (out/<ID>_LOOK_*.mp4, sent to the owner Dec 5). WAITING: owner picks a look.
 - TODO: lip-sync is per reel already (`mouthEnv`); bigger close-ups, crowds/creatures and per-reel acting need shots.js work on the
   winning look; miniature has no true flat gold sky yet (needs set-level sky colours).
+
+## Flow 3D test: M04 (session Dec 5 2026)
+AI video (Google Flow, 3D CGI style) under our own UI layer. Pack: `reels/M04/flow/FLOW_PACK.md`; edit list `reels/M04/flow/edl.json`.
+- Output: `out/M04_LOOK_flow3d.mp4` (Instagram), `out/M04_LOOK_flow3d_youtube.mp4`, `out/M04_LOOK_side_by_side.mp4` (vs classic).
+  1080x1920, 24 fps, 54.17 s, the reel's recorded `mix_short*.wav` (nothing re-recorded). Sent to the owner; WAITING: owner verdict.
+- Method: `REEL=<reel> TIMELINE=timeline_short.json PLATFORM=… node studio/engine/js/render.js overlay 0 <frames> overlay.mov` renders only
+  the UI (hook card, captions, verse band, logo, CTA, loop hook fade) on a transparent canvas (PNG-in-MOV, alpha); `scripts/clip_cut.py <reel>`
+  cuts the clips per `flow/edl.json` (2–5 cuts per shot, a new picture every 2–3 s, alternating 6 % push-in / pull-out, 2x supersampled
+  zoompan so it doesn't jitter), dissolves the last 1 s into the opening frame (loop), overlays the UI and muxes the mix.
+- Flow setup: new project, Veo 3.1 Fast, 9:16, Ingredients to Video, "Return silent videos" on, x2 takes per prompt.
+  Ingredient images (Nano Banana, 0 credits): Draupadi + Lord Krishna (match `character_looks`), Dushasana. Owner picked option 1/1/2.
+- Credits: 18,734 → 18,584 = **150 credits** for 8 kept clips (~19 per kept clip; a Fast video = 10 credits per take, refused
+  prompts are refunded). 720p downloads (free); the 1080p upscale is slow and was skipped; 4K costs 50.
+- What worked: the STYLE line + Ingredients keep Draupadi and Lord Krishna on-model across clips; Draupadi stayed fully covered in every
+  take; slow push-ins and close-ups (tear, sweating face) cut well at 2–3 s; Krishna's two terrace takes alternate well on the long shot 6.
+- Problems + fixes:
+  - Any prompt with the Dushasana ingredient was refused ("might violate our policies about generating prominent people"). Fix: drop that
+    ingredient, describe him in text ("a proud fictional prince with a thin moustache, small gold crown, gold armbands and a dark green
+    dhoti"); C4/C5/C6 then passed and he stays consistent (green dhoti) across them.
+  - C8 (Krishna hears the cry) needed a rephrase: a golden thread of light travels from Draupadi to Lord Krishna; 1 of 2 takes came back.
+  - Some takes came back letterboxed inside 9:16 (C3, C6): `cropdetect` every clip, set `crop` per clip in the edl.
+  - Two takes stuck at 99 % and vanished on reload: regenerate. Download with real clicks (Download batch = zip of both takes);
+    Chrome asks once to allow multiple downloads.
+  - C4 has a glow bubble in its last ~2 s: avoid in the edl. One C2 take showed a figure that isn't the blue Krishna: rejected.
+- Known nits: the hook card sits over Draupadi's hair/forehead ornament on frame 1 (eyes clear); during the last 1 s loop dissolve the
+  FOLLOW/SUBSCRIBE button lies over her lower face (same placement as the classic loop).
+- Clips/takes/sheets are not in git (`.gitignore`: `studio/**/flow/{clips,takes,sheets}/`); they are on the Mac that made them.
