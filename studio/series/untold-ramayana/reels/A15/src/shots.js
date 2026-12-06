@@ -35,20 +35,20 @@ const fwd = (c, x, y, s, t) => { for (let i = 0; i < 3; i++) { const k = (t * 0.
 
 const SHOTS = {
   1(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 3), m = mouthEnv(sh, u), turn = ease(u, st[1] - 0.2, st[1] + 0.6), cam = { z: lerp(1.3, 1.38, p), x: 0, y: 240 };
+    const st = sentenceStarts(sh, 3), m = mouthEnv(sh, u), turn = ease(u, st[1] - 0.2, st[1] + 0.6), cam = { z: lerp(1.3, 1.38, p) + 0.16 * sm(ease(u, st[1], st[1] + 1.4)), x: 110 * sm(ease(u, st[1], st[1] + 1.4)), y: 240 };   // v7: push in on Mata Sita as she turns
     pal(ctx, cam, t, c => {
       rama(c, { brow: 0.3, smile: 0, eye: blink(t, 4), gaze: [0.5, 0.1] }, 380);
       sita(c, turn < 0.5 ? { handN: 'namaste', handF: 'none', aN: [0.115, 0.1], aF: [0.115, 0.1], head: 0.08, brow: 0.4, eye: blink(t, 3), smile: -0.05, gaze: [-0.5, 0.3] }
                          : { aN: [0.24, -0.02], handN: 'palm', aF: [0.06, 0.12], head: -0.04, brow: -0.45, eye: blink(t, 3) * 1.05, smile: -0.2, mouth: m * 0.7, gaze: [-0.6, 0] }, 720);
     });
     ctx.fillStyle = rgba('#c89a5a', 0.16 * (1 - turn)); ctx.fillRect(0, 0, W, H); dim(ctx, 0.3);
-    post.flash = 0.25 * ease(u, st[1], st[1] + 0.2) * (1 - ease(u, st[1] + 0.2, st[1] + 0.8)); post.flashCol = '#fff0c0';
+    post.flash = 0.25 * ease(u, st[1], st[1] + 0.2) * (1 - ease(u, st[1] + 0.2, st[1] + 0.8)); post.flashCol = '#fff0c0'; sfxAt(st[1], 'cut', { cut: 'whip' });
     post.ui = c => cards(c, sh, u, TL.short ? [-0.4, -0.4] : [0.15, st[1]], 440, 124, 108);   // SHORT40: whole hook card from frame 1
   },
   2(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 2), m = mouthEnv(sh, u), cam = { z: lerp(1.3, 1.36, p), x: -60, y: 280 }, hit = ease(u, st[0] + 0.6, st[0] + 1.6);
+    const st = sentenceStarts(sh, 2), m = mouthEnv(sh, u), hit = ease(u, st[0] + 0.6, st[0] + 1.6), fo = sm(ease(u, st[1] - 0.3, st[1] + 1.2)), cam = { z: lerp(1.3, 1.36, p) + 0.12 * fo, x: lerp(-60, 120, fo), y: 280 };   // v7: from Shri Rama to Mata Sita
     pal(ctx, cam, t, c => {
-      rama(c, { aN: [0.2, 0.1], handN: 'palm', brow: 0.35, smile: 0, eye: blink(t, 4), mouth: m * 0.8, gaze: [0.5, 0] }, 400);
+      rama(c, act([[0, 'stand', { brow: 0.35, gaze: [0.5, 0] }], [st[0] + 0.5, 'point', { brow: 0.35, gaze: [0.5, 0.1] }], [st[1] - 0.2, 'stand', { brow: 0.4, gaze: [0.5, 0.2] }]], u, { eye: blink(t, 4), mouth: m * 0.8 }), 400);
       sita(c, { head: 0.06 * hit, brow: 0.6 * hit, eye: blink(t, 3) * lerp(1, 1.15, hit), smile: -0.2 * hit, tear: 0.6 * ease(u, st[1], st[1] + 1.5), gaze: [-0.5, 0] }, 700);
     });
     dim(ctx, 0.15);
@@ -58,8 +58,10 @@ const SHOTS = {
     const st = sentenceStarts(sh, 2), m = mouthEnv(sh, u), cam = { z: lerp(1.28, 1.34, p), x: 0, y: 260 }, step = ease(u, st[1], st[1] + 1.2);
     pal(ctx, cam, t, c => {
       rama(c, { brow: 0.3, eye: blink(t, 4), smile: 0, gaze: [0.5, 0] }, 360);
+      if (step > 0 && step < 1) fwd(c, lerp(720, 640, step) - 120, PF - 300, 220, t);
       sita(c, { aN: [0.24, -0.02], handN: 'palm', aF: [0.06, 0.12], brow: -0.3, eye: blink(t, 3), smile: 0.05, mouth: m * 0.8, gaze: [-0.5, 0] }, lerp(720, 640, step));
     });
+    [0, 0.4, 0.8].forEach(k => sfxAt(st[1] + k, 'step', { g: 0.7 }));
     dim(ctx, 0.12);
     post.ui = c => sub(c, 'AHEAD OF YOU · 2.24.5', 440, ease(u, st[1] + 0.4, st[1] + 0.8), C_GOLD);
   },
@@ -69,15 +71,15 @@ const SHOTS = {
     const st = sentenceStarts(sh, 2), m = mouthEnv(sh, u), cam = { z: lerp(1.3, 1.38, p), x: -40, y: 270 }, yes = ease(u, st[1] - 0.2, st[1] + 1.0);
     pal(ctx, cam, t, c => {
       glow(c, 540, PF - 380, 600, '#ffd890', 0.22 * yes);
-      rama(c, { aN: [0.2, 0.1], handN: 'palm', brow: lerp(0.3, -0.1, yes), eye: blink(t, 4), smile: lerp(0.1, 0.5, yes), mouth: m * 0.8, gaze: [0.5, 0] }, 400, RS, 1, yes > 0.5 ? L_WARM15 : L_LAMP15);
+      rama(c, act([[0, 'stand', { brow: 0.3, smile: 0.1, gaze: [0.5, 0] }], [st[1] - 0.1, 'stand', { brow: 0.2, smile: 0.2, gaze: [0.5, 0] }], [st[1] + 0.8, 'bless', { brow: -0.1, smile: 0.5, gaze: [0.5, 0] }]], u, { eye: blink(t, 4), mouth: m * 0.8 }), 400, RS, 1, yes > 0.5 ? L_WARM15 : L_LAMP15);
       sita(c, { brow: lerp(0.5, -0.1, yes), eye: blink(t, 3) * lerp(0.8, 1.1, yes), smile: lerp(-0.1, 0.7, yes), tear: 0.6 * (1 - yes), gaze: [-0.5, 0] }, 680, SS, -1, yes > 0.5 ? L_WARM15 : L_LAMP15);
     });
-    dim(ctx, 0.12);
+    dim(ctx, 0.12); post.divine = 0.6 * yes; sfxAt(st[1] + 0.6, 'bless', { g: 0.8 });
     post.ui = c => { label(c, 'FOLLOW ME', 440, yes, C_GOLD, 108); sub(c, 'AYODHYA 2.27.26 · 2.27.30', 520, ease(u, st[1] + 0.6, st[1] + 1.0)); };
   },
   6(ctx, u, p, sh, t, post) { endCard(ctx, u, p, sh, t, post); },
   104(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 2), cam = { z: lerp(1.25, 1.45, p), x: 40, y: 260 }, rise = ease(u, st[1], st[1] + 1.2);
+    const st = sentenceStarts(sh, 2), rise = ease(u, st[1], st[1] + 1.2), cam = { z: lerp(1.25, 1.45, p) + 0.1 * sm(rise), x: 40 + 90 * sm(rise), y: 260 };
     pal(ctx, cam, t, c => {
       rama(c, { head: 0.1, brow: 0.45, eye: blink(t, 4), smile: -0.05, gaze: [lerp(0.5, -0.2, ease(u, 0.2, 1.2)), 0.3] }, 380);
       glow(c, 700, PF - 360, 460, '#ff8a50', 0.25 * rise);
@@ -85,6 +87,7 @@ const SHOTS = {
     });
     dim(ctx, 0.28);
     post.flash = 0.3 * ease(u, st[1] + 0.5, st[1] + 0.7) * (1 - ease(u, st[1] + 0.7, st[1] + 1.3)); post.flashCol = '#ffd0a0';
+    const sk = u - st[1] - 0.6; post.shake = sk > 0 ? 0.45 * Math.exp(-sk * 3) : 0; post.shock = [{ x: 700, y: 900, k: sk / 0.9, a: 0.6 }]; sfxAt(st[1] + 0.6, 'thunder', { g: 0.5 });   // v7: the rebuke lands
     post.ui = c => { cards(c, sh, u, [st[1] + 0.6, st[1] + 1.4], 440, 124, 108); sub(c, 'AYODHYA 2.27.2', 700, ease(u, st[1] + 1.6, st[1] + 2.0)); };
   },
   7(ctx, u, p, sh, t, post) {
@@ -94,7 +97,7 @@ const SHOTS = {
       rama(c, { brow: lerp(0.4, 0, sun), eye: blink(t, 4), smile: lerp(0, 0.15, sun), gaze: [0.5, 0] }, 380, RS, 1, sun > 0.5 ? L_WARM15 : L_LAMP15);
       sita(c, { aN: [0.2, 0.06], handN: 'palm', aF: [0.08, 0.1], brow: lerp(-0.3, 0.2, sun), eye: blink(t, 3), smile: lerp(0, 0.4, sun), gaze: [-0.5, -0.05] }, 700);
     });
-    dim(ctx, 0.2);
+    dim(ctx, 0.2); post.divine = 0.7 * sun; if (sun > 0) sfxAt(st[2], 'bless', { g: 0.7 });
     post.ui = c => { cards(c, sh, u, [st[1], st[2]], 430, 124, 104); sub(c, 'AYODHYA 2.27.4', 690, ease(u, st[2] + 0.5, st[2] + 0.9)); };
   },
 };
