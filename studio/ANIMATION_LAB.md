@@ -151,3 +151,17 @@ light sweep; the loop ends on that framing. 12 `sfx` events (`ev()`, `sfxAt(at, 
 steps, whooshes, shimmer, wings, roar; ducked under the voice; −14 LUFS). 14 `qa` telemetry → `scripts/reel_qa.py` (faces under caption / band /
 hook card, frozen stretches, jitter, edge gaps, loudness → `out/<ID>_QA.md`). `look_lab.py` runs foley + QA for v6 cuts.
 Not done: water ripples (sets don't mark water). Foley is in the review cuts only; masters (`masters.py`) still use the plain mix.
+
+### v7: VFX, "all" then "keep all" (owner, Dec 6 2026), on top of v6
+Engine (`LOOKS.smooth.vfx` switches; `LOOK=classic` untouched). Light: `rays` shafts zoom-blurred out from the frame's brightest spot
+(`brightSpot`, 5x5 smoothed so a glint can't win; strength per set `RAY_SETS`), `bloom` 0.14, `flare` soft sun glare in open-sky sets
+(`FLARE_SETS`, kept low), `figLight` key light wraps onto the lit side, `longShadow` a figure's silhouette laid on the ground in low-sun sets
+(`SHADOW_SETS`; not for seated figures or `light.long: 0`, e.g. Arjuna standing on the chariot). Depth: `haze` far layers take the air's
+colour (`HAZE_SETS`, cached `hazedLayer`), `occlude` soft dark leaves / a curtain / a trunk by the lens, moving 2.4x the camera (not on the
+hook shot; top-right, the logo is top-left). Elements: `smoke` off every `flame()` and `fire()`, `waterReflect(c, wy, t)` + `ripples()`,
+`weather` falling leaves in forests, `post.weather = 'rain' | 'storm'` (rain, splashes, darker grade, lightning + a `thunder` event).
+Impact: `post.shake` (camera), `post.shock = { x, y, k }` (a ring that bends the picture). Helpers for shots: `arrowTrail`, `sparks`,
+`dustBurst`, `cosmos`, `halo`, `glowTrail`. Cuts: `paint` a watercolour bleed when the set changes. Sound: foley adds the paint swell + thunder.
+**Characters keep their colour** (owner: "too much flares making the main characters lose the real vibrant colour"): every figure is stamped
+into `FIG_MASK`; the finish takes a clean copy before bloom / shafts / glare / light leak and puts 85% of it back on the characters (`keepFig`).
+Test scene for what M05 doesn't use: `reels/_vfxlab` (not a reel). Review: `reels/M05/out/M05_v6_vs_vfx_v7b.mp4` (QA PASS).

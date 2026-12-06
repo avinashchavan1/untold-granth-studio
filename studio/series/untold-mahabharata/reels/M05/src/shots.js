@@ -28,7 +28,7 @@ function arjunaChariot(c, x, y, s, t, o = {}) {
   if ((o.flagA ?? 1) > 0) { c.save(); c.globalAlpha = o.flagA ?? 1; glow(c, fx, fy - s * 0.25, s * 0.55, '#ffd890', 0.35 + 0.1 * Math.sin(t * 2));
     hanuman(c, fx, fy + s * 0.05, s * 0.8, 1, t, Object.assign({ sit: 1, gaze: [0.4, 0.2], aN: [0.12, 0.12], aF: [0.12, 0.14], handN: 'namaste', handF: 'namaste' }, o.hpose || {})); c.restore(); }
   krishna(c, x + s * 0.5, y - s * 0.52, s * 1.75, 1, t, Object.assign({ sit: 1, aN: [0.3, 0.05], aF: [0.3, 0.08], handN: 'hold', handF: 'hold', gaze: [0.6, 0] }, o.kpose || {}));
-  fig(c, 'arjuna', Object.assign({ bow: 'N', aN: [0.18, -0.02], aF: [0.2, -0.05], handF: 'fist', eye: blink(t, 5), brow: 0.2, gaze: [0.6, 0] }, o.apose || {}), x - s * 0.12, y - s * 0.5, s * 1.75, 1, K_DAWN_R);
+  fig(c, 'arjuna', Object.assign({ bow: 'N', aN: [0.18, -0.02], aF: [0.2, -0.05], handF: 'fist', eye: blink(t, 5), brow: 0.2, gaze: [0.6, 0] }, o.apose || {}), x - s * 0.12, y - s * 0.5, s * 1.75, 1, Object.assign({ long: 0 }, K_DAWN_R));
 }
 // the wind of Vayu Dev: soft curling streaks
 function wind(c, x, y, r, t, a = 1) { for (let i = 0; i < 9; i++) { const ang = t * 1.2 + i * 0.7, rr = r * (0.4 + 0.07 * i); stroke(c, x + Math.cos(ang) * rr, y + Math.sin(ang) * rr * 0.5, x + Math.cos(ang + 0.6) * rr, y + Math.sin(ang + 0.6) * rr * 0.5, 6, '#e8f4ff', 0.35 * a, 0.3); } }
@@ -67,7 +67,8 @@ const SHOTS = {
   4(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), roar = ease(u, st[1], st[1] + 0.6), cu = ease(u, 0.4, st[1]), hit = Math.exp(-Math.max(0, u - st[1]) * 5) * (u > st[1] ? 1 : 0);
     const cam = { z: lerp(1.06, 1.12, p) + 0.2 * cu + 0.06 * hit, x: -30 * cu, y: 100 - 140 * cu };   // close-up on his face as he promises; punch-in on the roar
-    post.ownCam = true; post.divine = 0.8 * roar; sfxAt(st[1], 'roar', { g: 1 });   // divine moment: aura + god rays + the roar's sound
+    post.ownCam = true; post.divine = 0.8 * roar; sfxAt(st[1], 'roar', { g: 1 });
+    const sk = u - st[1]; post.shake = sk > 0 ? 0.9 * Math.exp(-sk * 2.6) : 0; post.shock = [{ x: 560, y: 880, k: sk / 0.9 }, { x: 560, y: 880, k: (sk - 0.35) / 0.9, a: 0.7 }];   // v7: the roar shakes the frame, a shockwave rolls out   // divine moment: aura + god rays + the roar's sound
     set(ctx, BG.for, cam, t, c => { glow(c, 520, 900, 560, '#ffd070', 0.2 + 0.25 * roar); divineAura(c, 470, 1150, 640, t, roar);
       if (roar > 0) for (let i = 0; i < 4; i++) { const k = ((t * 0.8 + i / 4) % 1); c.save(); c.globalAlpha = 0.5 * roar * (1 - k); c.strokeStyle = '#ffe8b0'; c.lineWidth = 8; c.beginPath(); c.arc(560, 880, 120 + k * 500, -0.9, 0.9); c.stroke(); c.restore(); }
       hanuman(c, 460, 1660, 980, 1, t, { speak: true, smile: 0.2 * (1 - roar), mouth: 0.1 + 0.5 * roar, brow: 0.1 + 0.3 * roar, gaze: [0.5, -0.1 - 0.1 * roar],

@@ -9,7 +9,7 @@ async function init() {
 }
 // paint shot i at time t into the scene canvas (world space); returns what the finish and UI need
 function paintShot(i, t) {
-  const sh = TL.shots[i], u = t - sh.start, p = clamp(u / sh.dur), post = { sat: 1, flash: 0 }; NOW_T = t; NOW_SHOT = i; NOW_SH = sh; NOW_U = u; SCENE_KIND = ''; FIG_SPEED = 0; FRAME_FIGS = []; LIGHT_DIR = 0; POST_NOW = post; MATCH_PT = null;
+  const sh = TL.shots[i], u = t - sh.start, p = clamp(u / sh.dur), post = { sat: 1, flash: 0 }; NOW_T = t; NOW_SHOT = i; NOW_SH = sh; NOW_U = u; SCENE_KIND = ''; FIG_SPEED = 0; FRAME_FIGS = []; LIGHT_DIR = 0; POST_NOW = post; MATCH_PT = null; if (LK && LK.vfx) figMaskReset();
   sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.globalAlpha = 1; sctx.globalCompositeOperation = 'source-over'; sctx.fillStyle = '#05060f'; sctx.fillRect(0, 0, W, H);
   if (TL.short && sh.cta && TL.cta_over_art && i > 0) ctaOverArt(sctx, u, p, sh, t, post, TL.shots[i - 1]);   // SHORT40: no end card
   else SHOTS[sh.id](sctx, u, p, sh, t, post);
@@ -30,8 +30,10 @@ function finishArt(ctx, n, i, t, S) {
   cam = lookCam(cam, sh, u, i);
   if (cam && TL.short && i === TL.shots.length - 1) { const lp = ease(u, sh.dur - 1.0, sh.dur - 0.05), h = story && LK.hookMotion ? storyCam(TL.shots[0], 0, 0, {}) : { z: 1, dx: 0, dy: 0 };   // loop: end on the opening framing
     cam = { z: lerp(cam.z, h.z, lp), dx: lerp(cam.dx || 0, h.dx, lp), dy: lerp(cam.dy || 0, h.dy, lp) }; }
+  if (LK && LK.vfx && post.shake > 0.001) cam = shakeCam(cam, post.shake, t);   // v7: camera shake on an impact
   if (LK && !MATCH_PT && FRAME_FIGS.length) { const F = FRAME_FIGS.slice().sort((a, b) => b.r - a.r)[0]; if (F.fx !== undefined) MATCH_PT = [F.fx, F.fy]; }
-  if (ctx === fctx) LAST_CAM = { cam, cr };   // loop: end on the opening framing   // SHORT40: a visual beat every 2.4 s
+  if (ctx === fctx) LAST_CAM = { cam, cr };
+  if (LK && LK.vfx) FIG_FRAME = { cr, cam };   // v7: frame window for the characters' colour mask   // loop: end on the opening framing   // SHORT40: a visual beat every 2.4 s
   if (!lookFinish(ctx, scene, cr, cam, n, post)) {
     // gouache finish: rough painted edges (boiling on threes), brush drag, paper grain, vignette
     if (cam) { ctx.save(); ctx.translate(FW / 2 + (cam.dx || 0), FH / 2 + (cam.dy || 0)); ctx.rotate(cam.rot || 0); ctx.scale(cam.z || 1, cam.z || 1); ctx.translate(-FW / 2, -FH / 2); }
@@ -42,6 +44,7 @@ function finishArt(ctx, n, i, t, S) {
     ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.34; ctx.drawImage(TEX.grain, -(k * 37 % 40), -(k * 53 % 40), FW + 40, FH + 40);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.drawImage(TEX.vig, 0, 0);
   } else lookOverlay(ctx, n, t, cam, sh, u);
+  if (LK && LK.vfx && post.shock) vfxShock(ctx, post.shock, cr, cam);   // v7: shockwave ring
   if (LK && LK.mblur && ctx === fctx) speedBlur(ctx, n, i, u, cam);
   if (post.flash > 0) { ctx.fillStyle = rgba(post.flashCol || '#ffffff', post.flash); ctx.fillRect(0, 0, FW, FH); }
 }
@@ -70,6 +73,7 @@ function renderFrame(n, q) {
   finishArt(fctx, n, i, t, S);
   // v6 match cut: a soft cut between two shots in the same place becomes a zoom-through on the main face
   if (inTr && tr === 'dissolve' && LK.matchCuts && !sh.in && !sh.cta && kPrev && kPrev === SCENE_KIND) tr = 'match';
+  else if (inTr && tr === 'dissolve' && LK.vfx && LK.vfx.paint && !sh.cta && kPrev && SCENE_KIND && kPrev !== SCENE_KIND) tr = 'paint';   // v7: a new place bleeds in like wet paint
   if (LK && i > 0 && u0 < 1 / FPS - 1e-6) ev('cut', { cut: tr || 'cut', shot: i });
   if (LK && SHOT_KIND.last !== SCENE_KIND + '|' + i) { SHOT_KIND.last = SCENE_KIND + '|' + i; ev('scene', { kind: SCENE_KIND || 'none', shot: i }); }
   if (LK && i === 0 && u0 < 1 / FPS - 1e-6) ev('hook', {});

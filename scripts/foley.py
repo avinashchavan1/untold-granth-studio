@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Foley for a rendered reel (LOOK smooth v6, owner Dec 6 2026 "do all 14"): sound that follows the picture.
   python3 scripts/foley.py <reel dir> <events.json> <in mix.wav> <out mix.wav>
-The renderer writes events while it paints (studio/engine/art/looks.js → ev()): footsteps, cuts (whip / glow / match), the set on screen,
+The renderer writes events while it paints (studio/engine/art/looks.js → ev()): footsteps, cuts (whip / glow / match / paint), thunder, the set on screen,
 birds crossing, blessings, the hook's first frame, and anything a shot asks for (sfxAt(at, 'roar')). This adds, all synthesised (no samples):
   ambience per set   forest night: crickets + low wind · dawn / hermitage / shore: birdsong + breeze · battlefield: wind + far rumble ·
                      palace / court: lamp crackle + room tone · snow: wind
@@ -123,6 +123,8 @@ def main(reel, evf, mix_in, mix_out):
         elif ty == "cut" and e.get("cut") == "whip": place(fx, whoosh(0.55, seed=int(t * 10)), t - 0.15, 0.55)
         elif ty == "cut" and e.get("cut") == "match": place(fx, whoosh(0.45, 400, 1500, 300, 1200, seed=int(t * 10)), t - 0.1, 0.28)
         elif ty == "cut" and e.get("cut") == "glow": place(fx, shimmer(1.6, 1320, int(t)), t, 0.32)
+        elif ty == "cut" and e.get("cut") == "paint": place(fx, whoosh(0.8, 150, 600, 500, 2200, seed=int(t * 10)), t - 0.1, 0.22); place(fx, shimmer(1.2, 660, int(t) + 5), t + 0.15, 0.12)   # v7 paint bleed: soft wet swell
+        elif ty == "thunder": place(fx, boom(2.2), t + 0.05, 0.6); place(fx, crackle(1.0, int(t * 3)) , t, 0.4); place(fx, rumble(3.0, int(t)) * env(3.0, 0.2, 1.5), t + 0.2, 0.7)   # v7 storm
         elif ty == "bless": place(fx, shimmer(1.8, 1760, int(t) + 3), t, 0.3, 0.2)
         elif ty == "birds": place(fx, wings(int(t)), t + 0.3, 0.25, -0.5); place(fx, chirp(int(t * 7)), t + 0.8, 0.2, 0.5)
         elif ty == "hook": place(fx, boom(), 0.0, 0.55); place(fx, shimmer(1.2, 990, 9), 0.05, 0.18)

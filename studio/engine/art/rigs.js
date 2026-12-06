@@ -219,7 +219,9 @@ function drawFigure(ctx, ch, pose, pl, light = {}) {
   const info = figureBody(x, ch, pose);
   x.setTransform(1, 0, 0, 1, 0, 0);
   if (LKon && LK.contact) contactFX(ctx, ch, pose, pl, info, S, f);   // LOOK: foot shadows + dust on steps (under the figure)
+  if (LKon && VX('longShadow')) figLongShadow(ctx, A, T, pl, S, light, pose);   // v7: long shadow from a low sun
   if (light.tint) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = rgba(light.tint, light.tintA === undefined ? 0.25 : light.tintA); x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; }
+  if (LKon && VX('figLight') && light.rim) figLightWrap(x, T, pl, S, light);   // v7: key light wraps onto the lit side
   if (light.rim) {
     const b = B.getContext('2d'), zs = Math.hypot(T.a, T.b) * S, d = (light.dir || 1), off = clamp(zs * 0.0055, 2, 7);
     b.globalCompositeOperation = 'source-over'; b.clearRect(0, 0, W, H); b.drawImage(A, 0, 0); b.globalCompositeOperation = 'destination-out'; b.drawImage(A, -d * off, off * 0.75);
@@ -231,6 +233,7 @@ function drawFigure(ctx, ch, pose, pl, light = {}) {
   }
   if (typeof LK !== 'undefined' && LK && LK.fig.outline && light.outline !== 0 && (light.alpha === undefined || light.alpha > 0.5)) figOutline(ctx, A, B, LK.fig.outline * clamp(Math.hypot(T.a, T.b) * S / 700, 0.6, 1.6), LK.fig.outlineCol);   // LOOK: ink / miniature line
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = light.alpha === undefined ? 1 : light.alpha; ctx.drawImage(A, 0, 0); ctx.restore();
+  if (LKon && LK.vfx && typeof figMaskAdd === 'function') figMaskAdd(ctx, A, light.alpha === undefined ? 1 : light.alpha);   // v7: where the characters are (their colour is kept under glow)
   const pt = q => [pl.x + S * f * q[0], pl.y + S * q[1]];
   if (LKon) {
     if (LK.contact) contactFront(ctx, ch, pose, pl, info, S, f);   // grass at the feet, in front

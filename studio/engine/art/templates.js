@@ -30,6 +30,7 @@ function fire(ctx, cx, base, w, h, t, seed, n, a = 1) {
       tongue(ctx, px, base, w / n * 1.7 * ws + 12, hh, noise1(t * 3.5 + i * 2.2 + li) * w * 0.14, col, a * 0.95);
     }
   });
+  if (typeof VX === 'function' && VX('smoke')) smokeColumn(ctx, cx, base - h * 0.9, w, t, seed, a);   // v7: smoke rising off the fire
 }
 function embers(ctx, t, seed, n, cx, base, spread, a = 1) {
   for (let i = 0; i < n; i++) { const h1 = hash(seed + i * 1.9), h2 = hash(seed + i * 4.1), life = (t * (0.35 + h2 * 0.5) + h1 * 5) % 1, x = cx + (h1 - 0.5) * spread * 2 + Math.sin(t * 3 + i) * 40 * life, y = base - life * (700 + h2 * 700); dab(ctx, x, y, 3 + h2 * 4, 3 + h2 * 4, 0, life < 0.4 ? '#ffe08a' : '#ff6a2a', (1 - life) * a); }

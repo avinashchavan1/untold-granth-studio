@@ -30,7 +30,8 @@ const LOOKS = {
                lipsync: true, listen: true, dof: { base: 0.25, close: 0.45, reveal: 0.35 }, wind: true, glint: true, flicker: true,
                scene: true, mblur: 0.38, smartCuts: true,
                props: true, hands: true, contact: true, emote: true, gait: true, live: true, secondary: true, mood: true, divine: true,
-               matchCuts: true, autoAct: true, storyCam: true, hookMotion: true, sfx: true, qa: true,
+               matchCuts: true, autoAct: true, storyCam: true, hookMotion: true, sfx: true, qa: true, bloom: 0.14,
+               vfx: { keepFig: 0.85, rays: 1, flare: 1, figLight: 1, longShadow: 1, occlude: 1, haze: 1, smoke: 1, weather: 1, shock: 1, paint: 1 },
                motes: { n: 16, col: '#ffe7b0', a: 0.32, size: 2.6 }, fig: { outline: 0 }, cuts: ['dissolve', 'dissolve', 'glow'] },
   paper:     { label: 'Painted paper', rough: 'roughS', boil: 4, brush: 0.30, grain: 0.30, vig: 1, filter: 'saturate(1.12) contrast(1.10)', camAmp: 1.15,
                light: { col: '#ffd59a', a: 0.12, from: -1 }, motes: { n: 34, col: '#ffe7b0', a: 0.55, size: 3.2 }, bloom: 0.10, haze: 0.04,
@@ -166,7 +167,7 @@ function dofAmount(depth, cam) {
   return clamp(far * (LK.dof.base + LK.dof.close * close + LK.dof.reveal * rev), 0, 0.92);
 }
 const _blurC = new WeakMap();
-function blurredLayer(L) { let b = _blurC.get(L); if (!b) { b = mk(L.c.width, L.c.height); const x = b.getContext('2d'); x.filter = 'blur(9px)'; x.drawImage(L.c, 0, 0); x.filter = 'none'; _blurC.set(L, b); } return b; }
+function blurredLayer(L) { let b = _blurC.get(L); if (!b) { b = mk(L.c.width, L.c.height); const x = b.getContext('2d'); x.filter = 'blur(9px)'; x.drawImage(VX('haze') ? hazedLayer(L) : L.c, 0, 0); x.filter = 'none'; _blurC.set(L, b); } return b; }
 // ---------- glints (LOOK.glint): a small star twinkles on a crown / gold band now and then ----------
 function glint(ctx, x, y, r, a) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter'; glow(ctx, x, y, r * 1.6, '#fff0c0', 0.35 * a);
@@ -236,6 +237,7 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
     const g = fctx.createLinearGradient(0, 0, 0, FH); g.addColorStop(0, rgba(LK.grade.hi, 1)); g.addColorStop(0.6, rgba(LK.grade.hi, 0.2)); g.addColorStop(1, rgba(LK.grade.hi, 0));
     fctx.globalCompositeOperation = 'overlay'; fctx.globalAlpha = LK.grade.hiA * 2; fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH);
   }
+  if (LK.vfx && LK.vfx.keepFig) figClean(fctx);   // v7: the characters' true colour, before any glow / shafts / glare
   if (LK.bloom) {   // glow of the bright parts: a small, blurred, contrasty copy screened back
     const b = lbuf('bloom', FW / 6 | 0, FH / 6 | 0), bx = b.getContext('2d'); bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalAlpha = 1; bx.globalCompositeOperation = 'source-over';
     bx.filter = 'brightness(0.7) contrast(2.8) saturate(1.3) blur(5px)'; bx.drawImage(fctx.canvas, 0, 0, b.width, b.height); bx.filter = 'none';
@@ -260,6 +262,7 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
       fctx.save(); fctx.translate(x0, -40); fctx.rotate(ang); const g = fctx.createLinearGradient(0, 0, 0, FH * 1.2); g.addColorStop(0, rgba(RY.col, a)); g.addColorStop(1, rgba(RY.col, 0));
       const gx = fctx.createLinearGradient(-sw, 0, sw, 0); fctx.fillStyle = g; fctx.globalAlpha = 1; fctx.beginPath(); fctx.moveTo(-sw * 0.3, 0); fctx.lineTo(sw * 0.3, 0); fctx.lineTo(sw, FH * 1.2); fctx.lineTo(-sw, FH * 1.2); fctx.closePath(); fctx.filter = 'blur(18px)'; fctx.fill(); fctx.filter = 'none'; fctx.restore(); }
   }
+  if (LK.vfx) { fctx.restore(); vfxLight(fctx, t, sh, u, divA); if (LK.vfx.keepFig) figRestore(fctx, LK.vfx.keepFig); fctx.save(); fctx.setTransform(1, 0, 0, 1, 0, 0); }   // v7: light shafts + sun glare
   fctx.globalCompositeOperation = 'source-over'; fctx.globalAlpha = 1;
   if (LK.mist) {    // low mist: two soft bands drifting across the lower third, at different speeds (near band faster, with parallax)
     for (let j = 0; j < 2; j++) { const y = FH * (0.68 + 0.1 * j) + 30 * Math.sin(t * 0.2 + j * 2), sp = j ? 26 : 12, par = j ? 1.4 : 0.6;
@@ -301,6 +304,7 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
       const x = (ph * 0.9 + h1 * FW - cx) % (FW + 200) - 100, y = (h2 * FH * 0.85 + Math.sin(t * 0.9 + i) * 70 + ph * 0.35) % FH, rr = t * (1 + h1) + i;
       dab(fctx, x, y, 9 + 5 * h2, 4 + 2 * Math.abs(Math.sin(rr * 1.7)), rr, i % 3 ? '#ffd2dc' : '#fff4f0', 0.75); }
   }
+  if (LK.vfx) { fctx.globalCompositeOperation = 'source-over'; fctx.globalAlpha = 1; vfxNear(fctx, t, cx, sh, u); }   // v7: falling leaves, occluders, rain / storm
   if (LK.brush) { fctx.globalCompositeOperation = 'overlay'; fctx.globalAlpha = LK.brush; fctx.drawImage(TEX.brush[k], 0, 0); }
   if (LK.grain) { fctx.globalCompositeOperation = 'soft-light'; fctx.globalAlpha = LK.grain; fctx.drawImage(TEX.grain, -(k * 37 % 40), -(k * 53 % 40), FW + 40, FH + 40); }
   if (LK.halftone) { fctx.globalCompositeOperation = 'multiply'; fctx.globalAlpha = LK.halftone; fctx.drawImage(LBUF.half, 0, 0); }
@@ -332,6 +336,8 @@ function lookTransition(fctx, from, type, k, i) {
     const zt = 1.12 - 0.12 * e, zf = 1 + 0.2 * e; c.fillStyle = '#05060f'; c.fillRect(0, 0, FW, FH);
     c.save(); c.translate(px, py); c.scale(zt, zt); c.translate(-px, -py); c.drawImage(to, 0, 0); c.restore();
     c.save(); c.globalAlpha = 1 - e; c.translate(px, py); c.scale(zf, zf); c.translate(-px, -py); c.filter = `blur(${Math.round(6 * e)}px)`; c.drawImage(from, 0, 0); c.filter = 'none'; c.restore();
+  } else if (type === 'paint') {   // v7 watercolour bleed (a change of place)
+    paintBleed(c, from, k, i);
   } else if (type === 'flash') {   // light flash: quick white-gold bloom over the change
     if (k < 0.35) c.drawImage(from, 0, 0); const a = Math.sin(Math.PI * clamp(k / 0.7)) * 0.85; c.fillStyle = rgba('#fff4dc', a); c.fillRect(0, 0, FW, FH);
   } else if (type === 'glow') {    // dissolve through warm glow
@@ -531,4 +537,296 @@ function storyCam(sh, u, i, post) {
       dx = lerp(dx, clamp((1 - z) * fx, -(z - 1) * FW / 2, (z - 1) * FW / 2), aim); dy = lerp(dy, clamp((1 - z) * fy, -(z - 1) * FH / 2, (z - 1) * FH / 2), aim); }
   }
   return { z, dx, dy };
+}
+
+// =====================================================================================================================
+// v7 VFX (owner, Dec 6 2026: "upgraded vfx" → "all"): light shafts, bloom, figure light + long shadows, sun glare, foreground
+// occluders, distance haze, fire smoke, water reflections + ripples, weather, shockwave + shake, action trails, divine forms,
+// paint-bleed transitions. Each switch lives in LK.vfx (LOOKS.smooth); LOOK=classic is untouched.
+// =====================================================================================================================
+const VX = k => !!(typeof LK !== 'undefined' && LK && LK.vfx && LK.vfx[k]);
+const RAY_SETS = { Dawn: 0.5, Forest: 0.65, Hermitage: 0.5, LakeHermitage: 0.5, Palace: 0.42, Court: 0.4, Doorway: 0.5, SkyHigh: 0.45, Shore: 0.5, WideRiver: 0.5, Battlefield: 0.4, SnowRange: 0.4 };
+const FLARE_SETS = { Dawn: 0.5, SkyHigh: 0.55, Shore: 0.5, Hermitage: 0.4, LakeHermitage: 0.4, WideRiver: 0.5, SnowRange: 0.3 };
+const HAZE_SETS = { Dawn: '#d88a80', Forest: '#8fb0a4', Battlefield: '#b0603e', Hermitage: '#c8b4cc', LakeHermitage: '#c8bcd8', SkyHigh: '#f0b8a8', SnowRange: '#a8b8e8', Shore: '#d8a888', WideRiver: '#9aa0c8' };
+const SHADOW_SETS = { Dawn: 1, Shore: 0.9, Hermitage: 0.8, LakeHermitage: 0.8, Battlefield: 0.7, WideRiver: 0.8, Forest: 0.65 };
+const KEY_LIGHT = { Dawn: '#ffb878', Forest: '#e8f4b0', Palace: '#ffc070', Court: '#ffc070', Doorway: '#ffc070', Battlefield: '#ff9050', Hermitage: '#ffd0a0', LakeHermitage: '#ffd8b0', Shore: '#ffc090', WideRiver: '#ffd0a8', SkyHigh: '#ffd0a0', SnowRange: '#c8d8ff' };
+const OCC_SETS = { Forest: 'leaves', Hermitage: 'leaves', LakeHermitage: 'leaves', WideRiver: 'leaves', Dawn: 'twig', Palace: 'drape', Court: 'drape' };
+const LEAF_SETS = { Forest: 1, Hermitage: 0.6, LakeHermitage: 0.6, RuinedHermitage: 1 };
+
+// ---- the brightest spot of the frame (the sun, a lamp): where light shafts and the glare come from ----
+let VFX_SUN = null;
+function brightSpot(src) {
+  const w = 36, h = 64; let b = LBUF.lum; if (!b) { b = LBUF.lum = mk(w, h); b._x = b.getContext('2d', { willReadFrequently: true }); }
+  const x = b._x; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'copy'; x.drawImage(src, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h).data, L = new Float32Array(w * h), rows = Math.floor(h * 0.78); let mx = 0;
+  for (let i = 0; i < w * rows; i++) { const l = (0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2]) / 255; L[i] = l; if (l > mx) mx = l; }
+  const Bl = new Float32Array(w * h); for (let yy = 0; yy < rows; yy++) for (let xx = 0; xx < w; xx++) { let s = 0, n = 0; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const X = xx + i, Y = yy + j; if (X >= 0 && X < w && Y >= 0 && Y < rows) { s += L[Y * w + X]; n++; } } Bl[yy * w + xx] = s / n; }   // a 5x5 box: a small glint can't win
+  mx = 0; for (let i = 0; i < w * rows; i++) if (Bl[i] > mx) mx = Bl[i]; L.set(Bl);
+  if (mx < 0.42) return null; const th = mx * 0.92; let sx = 0, sy = 0, sw = 0;
+  for (let i = 0; i < w * rows; i++) if (L[i] >= th) { const q = L[i] - th + 0.01; sx += (i % w + 0.5) * q; sy += ((i / w | 0) + 0.5) * q; sw += q; }
+  return { x: sx / sw * FW / w, y: sy / sw * FH / h, b: mx };
+}
+// ---- light shafts: a bright pass, zoom-blurred outward from the light (4 doubling passes = 16 taps), screened back ----
+function vfxRays(fctx, S, amt) {
+  const w = FW / 4 | 0, h = FH / 4 | 0, A = lbuf('rayA', w, h), B = lbuf('rayB', w, h), cx = S.x / 4, cy = S.y / 4;
+  const ax = A.getContext('2d'); ax.setTransform(1, 0, 0, 1, 0, 0); ax.globalAlpha = 1; ax.globalCompositeOperation = 'copy'; ax.filter = 'brightness(0.74) contrast(3.0) saturate(1.35)'; ax.drawImage(fctx.canvas, 0, 0, w, h); ax.filter = 'none';
+  const mg = ax.createRadialGradient(cx, cy, 0, cx, cy, w * 0.6); mg.addColorStop(0, 'rgba(0,0,0,1)'); mg.addColorStop(0.5, 'rgba(0,0,0,0.55)'); mg.addColorStop(1, 'rgba(0,0,0,0)');   // only light near the source makes shafts
+  ax.globalCompositeOperation = 'destination-in'; ax.fillStyle = mg; ax.fillRect(0, 0, w, h);
+  let src = A, dst = B;
+  for (const s of [1.035, 1.075, 1.16, 1.36]) {
+    const dx = dst.getContext('2d'); dx.setTransform(1, 0, 0, 1, 0, 0); dx.globalCompositeOperation = 'copy'; dx.globalAlpha = 0.5; dx.drawImage(src, 0, 0);
+    dx.globalCompositeOperation = 'lighter'; dx.translate(cx, cy); dx.scale(s, s); dx.translate(-cx, -cy); dx.drawImage(src, 0, 0); dx.setTransform(1, 0, 0, 1, 0, 0); dx.globalAlpha = 1;
+    const sw = src; src = dst; dst = sw;
+  }
+  fctx.save(); fctx.setTransform(1, 0, 0, 1, 0, 0); fctx.globalCompositeOperation = 'screen'; fctx.globalAlpha = amt; fctx.imageSmoothingQuality = 'high'; fctx.drawImage(src, 0, 0, FW, FH); fctx.restore();
+}
+// ---- sun glare: a soft anamorphic streak, a slow star, and a few faint ghosts on the line through the frame centre ----
+function vfxFlare(c, S, amt, t) {
+  const k = clamp((S.b - 0.55) / 0.2) * amt; if (k < 0.03) return;
+  const cx = FW / 2, cy = FH * 0.45, vx = cx - S.x, vy = cy - S.y;
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'screen'; c.globalAlpha = 1;
+  c.save(); c.translate(S.x, S.y); c.scale(1, 0.03); glow(c, 0, 0, FW * 0.7, '#ffd8a8', 0.3 * k); c.restore();
+  glow(c, S.x, S.y, 130, '#fff4dc', 0.3 * k);
+  for (let i = 0; i < 6; i++) { c.save(); c.translate(S.x, S.y); c.rotate(i * Math.PI / 3 + t * 0.04 + 0.3); c.scale(1, 0.018); glow(c, 0, 0, 240, '#fff0d0', 0.2 * k); c.restore(); }
+  [[0.6, 30, '#ffb060', 0.10], [1.0, 66, '#80c0ff', 0.05], [1.3, 20, '#ffe0a0', 0.12], [1.6, 104, '#c080ff', 0.04], [2.05, 44, '#a0ffc0', 0.06]].forEach(([f, r, col, a]) => {
+    const x = S.x + vx * f, y = S.y + vy * f, g = c.createRadialGradient(x, y, r * 0.55, x, y, r);
+    g.addColorStop(0, rgba(col, a * k * 0.7)); g.addColorStop(0.85, rgba(col, a * k * 1.3)); g.addColorStop(1, rgba(col, 0)); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); });
+  const hx = S.x + vx * 1.8, hy = S.y + vy * 1.8; c.fillStyle = rgba('#ffd0a0', 0.05 * k); c.beginPath(); for (let j = 0; j < 6; j++) { const an = j * TAU / 6 + 0.3; j ? c.lineTo(hx + Math.cos(an) * 56, hy + Math.sin(an) * 56) : c.moveTo(hx + Math.cos(an) * 56, hy + Math.sin(an) * 56); } c.closePath(); c.fill();
+  c.restore();
+}
+function vfxLight(fctx, t, sh, u, divA) {
+  const kind = SCENE_KIND, ra = (RAY_SETS[kind] || 0) * (1 - 0.4 * divA), fl = FLARE_SETS[kind] || 0;
+  if (!(VX('rays') && ra) && !(VX('flare') && fl)) return;
+  const S = VFX_SUN = brightSpot(fctx.canvas); if (!S) return;
+  if (VX('rays') && ra) vfxRays(fctx, S, ra * clamp((S.b - 0.38) / 0.22));
+  if (VX('flare') && fl) vfxFlare(fctx, S, fl, t);
+}
+// ---- distance haze: far set layers take on the air's colour (cached per layer) ----
+const _hazeC = new WeakMap();
+function hazedLayer(L) {
+  const col = HAZE_SETS[L.kind]; if (!col || L.depth <= 0.12 || L.depth >= 0.6) return L.c;
+  let b = _hazeC.get(L); if (b) return b;
+  b = mk(L.c.width, L.c.height); const x = b.getContext('2d'); x.drawImage(L.c, 0, 0);
+  const k = clamp((0.6 - L.depth) / 0.45), g = x.createLinearGradient(0, M + HORIZON - 520, 0, M + HORIZON + 260);
+  g.addColorStop(0, rgba(col, 0.2 * k)); g.addColorStop(0.75, rgba(col, 0.42 * k)); g.addColorStop(1, rgba(col, 0.18 * k));
+  x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(0, 0, b.width, b.height); _hazeC.set(L, b); return b;
+}
+// ---- figure light: key light wraps onto the lit side, the far side and the feet go a little darker (rigs.js drawFigure) ----
+function figLightWrap(x, T, pl, S, light) {
+  const col = KEY_LIGHT[SCENE_KIND]; if (!col) return; const d = light.dir || 1;
+  const zs = Math.hypot(T.a, T.b) * S, px = T.a * pl.x + T.c * pl.y + T.e, py = T.b * pl.x + T.d * pl.y + T.f;
+  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-atop';
+  const g = x.createLinearGradient(px + d * zs * 0.3, py - zs * 0.95, px - d * zs * 0.15, py - zs * 0.35); g.addColorStop(0, rgba(col, 0.18)); g.addColorStop(0.6, rgba(col, 0.04)); g.addColorStop(1, rgba(col, 0));
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const g2 = x.createLinearGradient(px - d * zs * 0.32, 0, px + d * zs * 0.04, 0); g2.addColorStop(0, rgba('#0a0818', 0.3)); g2.addColorStop(1, rgba('#0a0818', 0)); x.fillStyle = g2; x.fillRect(0, 0, W, H);
+  const g3 = x.createLinearGradient(0, py - zs * 0.22, 0, py); g3.addColorStop(0, rgba('#0a0818', 0)); g3.addColorStop(1, rgba('#0a0818', 0.32)); x.fillStyle = g3; x.fillRect(0, 0, W, H);
+  x.restore();
+}
+// ---- long shadow: the figure's silhouette laid on the ground away from the low sun, fading with distance ----
+function figLongShadow(ctx, A, T, pl, S, light, pose) {
+  const k = SHADOW_SETS[SCENE_KIND]; if (!k || light.long === 0 || light.shadow === 0 || pose.sit) return;
+  const d = light.dir || 1, zs = Math.hypot(T.a, T.b) * S, fx = T.a * pl.x + T.c * pl.y + T.e, fy = T.b * pl.x + T.d * pl.y + T.f;
+  const w = W / 4 | 0, h = H / 4 | 0, sb = lbuf('lsh', w, h), sx = sb.getContext('2d');
+  sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalAlpha = 1; sx.globalCompositeOperation = 'copy'; sx.filter = 'blur(1.5px)'; sx.drawImage(A, 0, 0, w, h); sx.filter = 'none';
+  sx.globalCompositeOperation = 'source-in'; sx.fillStyle = '#06040e'; sx.fillRect(0, 0, w, h);
+  const g = sx.createRadialGradient(fx / 4, fy / 4, 0, fx / 4, fy / 4, zs / 4); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0.1)');
+  sx.globalCompositeOperation = 'destination-in'; sx.fillStyle = g; sx.fillRect(0, 0, w, h); sx.globalCompositeOperation = 'source-over';
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 0.5 * k * (light.alpha === undefined ? 1 : light.alpha);
+  ctx.translate(fx, fy); ctx.transform(1, 0, d * 1.45, -0.2, 0, 0); ctx.translate(-fx, -fy); ctx.drawImage(sb, 0, 0, W, H); ctx.restore();
+}
+// ---- smoke: soft puffs rising and curling off a flame / a fire (sets.js flame, templates.js fire) ----
+function smokeWisp(c, x, y, s, t, seed = 0, a = 1, col = '#7a6a78') {
+  const wx = typeof WINDX === 'function' ? WINDX(t) / 90 : 0;
+  for (let i = 0; i < 9; i++) { const life = (t * 0.3 + i / 9 + hash(seed * 7.3 + 1)) % 1, yy = y - life * s * 22, xx = x + (noise1(life * 2.5 + seed * 3.1 + t * 0.15) * 3 + wx * 2) * s * life;
+    glow(c, xx, yy, s * (0.6 + 2.6 * life), col, a * 0.14 * sm(clamp(life * 5)) * (1 - life)); }
+}
+function smokeColumn(c, x, y, w, t, seed = 0, a = 1) {
+  const wx = typeof WINDX === 'function' ? WINDX(t) : 0;
+  for (let i = 0; i < 12; i++) { const life = (t * 0.12 + i / 12 + hash(seed * 3.9 + 2)) % 1, yy = y - life * 760, xx = x + noise1(life * 2 + seed + t * 0.1) * w * 0.8 * life + wx * 1.6 * life;
+    glow(c, xx, yy, w * (0.5 + 1.8 * life), i % 2 ? '#6a5a5a' : '#857070', a * 0.42 * sm(clamp(life * 4)) * (1 - life)); }
+}
+// ---- water: the canvas above the waterline, flipped and rippled into the water below; rings spreading on the surface ----
+function waterReflect(c, wy, t, o = {}) {
+  const m = c.getTransform(), cv = c.canvas, Y = Math.round(m.d * wy + m.f), Hh = Math.min(Math.round((o.depth || 520) * m.d), cv.height - Y, Y); if (Hh <= 4) return;
+  const buf = lbuf('wref', W, H), bx = buf.getContext('2d');
+  bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalAlpha = 1; bx.globalCompositeOperation = 'copy'; bx.setTransform(1, 0, 0, -1, 0, Hh); bx.drawImage(cv, 0, Y - Hh, cv.width, Hh, 0, 0, cv.width, Hh); bx.setTransform(1, 0, 0, 1, 0, 0);
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); const st = 3, amp0 = o.amp || 9;
+  for (let yy = 0; yy < Hh; yy += st) { const q = yy / Hh, amp = amp0 * (0.25 + q * 1.5), off = Math.sin(yy * 0.11 / (0.35 + q) + t * 2.4) * amp + noise1(yy * 0.04 + t * 0.8) * amp * 0.7;
+    c.globalAlpha = (o.a || 0.6) * Math.pow(1 - q, 1.3); c.drawImage(buf, 0, yy, cv.width, st, off, Y + yy, cv.width, st); }
+  const g = c.createLinearGradient(0, Y, 0, Y + Hh); g.addColorStop(0, rgba(o.col || '#2a3a6a', 0.12)); g.addColorStop(1, rgba(o.col || '#2a3a6a', 0.45));
+  c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, Y, cv.width, Hh);
+  for (let i = 0; i < 40; i++) { const h1 = hash(i * 3.7 + 9), h2 = hash(i * 1.9 + 4), yy = Y + Math.pow(h2, 1.6) * Hh, xx = (h1 * cv.width + t * (20 + 30 * h2)) % cv.width;   // glints on the ripples
+    c.globalAlpha = 0.35 * Math.pow(0.5 + 0.5 * Math.sin(t * (1.5 + h1 * 2) + i), 3); c.fillStyle = '#fff4e0'; c.fillRect(xx, yy, 18 + 40 * h2, 2); }
+  c.restore();
+}
+function ripples(c, x, y, t, a = 1, s = 1, seed = 0) {
+  for (let i = 0; i < 4; i++) { const k = (t * 0.45 + i / 4 + hash(seed + 1)) % 1, rx = s * (24 + 240 * k);
+    c.save(); c.globalAlpha = a * 0.6 * (1 - k) * sm(clamp(k * 6)); c.strokeStyle = '#eef2ff'; c.lineWidth = 3 * (1 - k) + 1; c.beginPath(); c.ellipse(x, y, rx, rx * 0.17, 0, 0, TAU); c.stroke(); c.restore(); }
+}
+// ---- weather: falling leaves (forest sets), rain, storm with lightning (post.weather = 'rain' | 'storm') ----
+function vfxLeaves(c, t, cx, n) {
+  const cols = ['#7a8a3a', '#a8902a', '#5a7a3a', '#c07a2a'];
+  for (let i = 0; i < n; i++) { const h1 = hash(i * 5.7 + 1), h2 = hash(i * 2.9 + 3), sp = 60 + 60 * h1, y = ((h2 * FH * 1.2 + t * sp) % (FH * 1.2)) - FH * 0.1;
+    const x = ((h1 * FW + Math.sin(t * (0.8 + h2) + i) * 90 + WINDX(t) * 1.2 - cx * 1.2) % FW + FW) % FW, rot = t * (1.1 + h1) + i, flip = Math.cos(t * (2 + h2 * 2) + i * 3), s = 0.8 + 0.6 * h2;
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(flip * s, s); c.globalAlpha = 0.85; c.fillStyle = cols[i % 4];
+    c.beginPath(); c.moveTo(-14, 0); c.quadraticCurveTo(0, -8, 14, 0); c.quadraticCurveTo(0, 8, -14, 0); c.fill(); c.strokeStyle = 'rgba(40,30,10,0.5)'; c.lineWidth = 1; c.beginPath(); c.moveTo(-14, 0); c.lineTo(16, 0); c.stroke(); c.restore(); }
+}
+function vfxRain(c, t, cx, storm) {
+  const ang = 0.16 + 0.12 * (WIND(t) - 0.5);
+  c.save(); c.globalCompositeOperation = 'screen'; c.lineCap = 'round';
+  for (let L = 0; L < 2; L++) { const n = L ? 90 : 170, sp = L ? 2600 : 1700, len = L ? 96 : 48, al = (L ? 0.42 : 0.28) * (storm ? 1.2 : 1);
+    c.strokeStyle = rgba('#c8d4f0', al); c.lineWidth = L ? 2.4 : 1.3; c.beginPath();
+    for (let i = 0; i < n; i++) { const h1 = hash(i * 3.17 + L * 50), h2 = hash(i * 7.31 + L * 20), y = ((h2 * (FH + 200) + t * sp) % (FH + 200)) - 100, x = ((h1 * (FW + 400) + y * Math.tan(ang) - cx * (L ? 1.6 : 0.6)) % (FW + 400) + FW + 400) % (FW + 400) - 200;
+      c.moveTo(x, y); c.lineTo(x - Math.sin(ang) * len, y - Math.cos(ang) * len); }
+    c.stroke(); }
+  c.lineWidth = 1.5;
+  for (let i = 0; i < 46; i++) { const h1 = hash(i * 9.1), per = 0.5 + 0.4 * hash(i * 4.4), cyc = Math.floor((t + h1 * 3) / per), ph = ((t + h1 * 3) % per) / per; if (ph > 0.4) continue;
+    const k = ph / 0.4, x = hash(i * 2.2 + cyc * 1.31) * FW, y = FH * (0.74 + 0.24 * hash(i * 5.5 + cyc)); c.strokeStyle = rgba('#dce4ff', 0.4 * (1 - k)); c.beginPath(); c.ellipse(x, y, 4 + 18 * k, (4 + 18 * k) * 0.25, 0, 0, TAU); c.stroke(); }
+  c.restore();
+}
+function vfxStormGrade(c) { c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = 1; c.fillStyle = 'rgba(80,90,130,0.5)'; c.fillRect(0, 0, FW, FH); c.restore(); }
+function vfxLightning(c, t) {
+  const per = 3.6, idx = Math.floor(t / per), ph = t - idx * per, h = hash(idx * 7.7 + 3); if (ph > 0.6) return;
+  const fl = ph < 0.08 ? 1 : ph < 0.14 ? 0.3 : ph < 0.22 ? 0.85 : Math.max(0, 1 - (ph - 0.22) / 0.38) * 0.6, r = rng(idx * 13 + 1);
+  const pts = [[FW * (0.15 + 0.7 * h), -20]]; let x = pts[0][0], y = -20; while (y < FH * 0.42) { x += (r() - 0.5) * 130; y += 50 + r() * 60; pts.push([x, y]); }
+  const br = [pts[3]]; let bx = pts[3][0], by = pts[3][1]; for (let j = 0; j < 4; j++) { bx += 30 + r() * 60; by += 40 + r() * 40; br.push([bx, by]); }
+  c.save(); c.globalCompositeOperation = 'lighter'; [pts, br].forEach((P, j) => { const q = j ? 0.6 : 1; line(c, P, 24 * q, '#6a7aff', 0.3 * fl, false); line(c, P, 7 * q, '#dde6ff', 0.8 * fl, false); line(c, P, 2.5 * q, '#ffffff', fl, false); });
+  c.globalCompositeOperation = 'screen'; c.globalAlpha = 1; c.fillStyle = rgba('#dfe6ff', 0.45 * fl); c.fillRect(0, 0, FW, FH); c.restore();
+  if (ph < 1 / FPS) ev('thunder', { g: 1 });
+}
+// ---- foreground occluders: soft dark shapes right by the lens (leaves, a curtain, smoke), moving more than the set ----
+function occluderSprite(type) {
+  const key = 'occ_' + type; if (LBUF[key]) return LBUF[key];
+  const c = mk(560, 560), x = c.getContext('2d'), r = rng(type.length * 31 + 7);
+  if (type === 'leaves' || type === 'twig') {
+    const n = type === 'twig' ? 26 : 80; stroke(x, 560, 60, 230, 300, type === 'twig' ? 8 : 16, '#080e0a', 1); stroke(x, 400, 160, 330, 60, 6, '#080e0a', 1);
+    for (let i = 0; i < n; i++) { const a = r() * TAU, dd = Math.pow(r(), 0.6) * (type === 'twig' ? 150 : 220), px = 340 + Math.cos(a) * dd, py = 200 + Math.sin(a) * dd * 0.75; dab(x, px, py, 24 + r() * 26, 9 + r() * 9, r() * TAU, jit(type === 'twig' ? '#1a1018' : '#0a1410', r, 6), 0.95); }
+  } else if (type === 'drape') {
+    for (let i = 0; i < 9; i++) { const xx = 330 + i * 26; stroke(x, xx, 0, xx + 18 * Math.sin(i), 560, 30, i % 2 ? '#3a0c1a' : '#2a0814', 0.95); }
+    stroke(x, 300, 0, 300, 560, 40, '#5a3a10', 0.9); stroke(x, 300, 0, 300, 560, 10, '#c89a40', 0.6);
+  } else { for (let i = 0; i < 26; i++) dab(x, 300 + r() * 260, 60 + r() * 300, 80 + r() * 90, 50 + r() * 50, r() * TAU, jit('#140c10', r, 6), 0.5); }
+  const b = mk(560, 560), bx = b.getContext('2d'); bx.filter = 'blur(12px)'; bx.drawImage(c, 0, 0); bx.filter = 'none'; LBUF[key] = b; return b;
+}
+function vfxOcclude(c, t, cx) {
+  const type = OCC_SETS[SCENE_KIND]; if (!type) return; const s = occluderSprite(type), sw = WIND(t) - 0.5, par = -cx * 2.4;
+  c.save(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 0.95;
+  c.translate(FW - 470 + par + 10 * Math.sin(t * 0.6), -150 + 6 * Math.sin(t * 0.8)); c.translate(280, 280); c.rotate(0.05 + 0.05 * sw); c.translate(-280, -280); c.drawImage(s, 0, 0); c.restore();
+  if (type === 'leaves' && SCENE_KIND === 'Forest') {   // a tree trunk right at the left edge, passing with the camera
+    c.save(); c.globalAlpha = 0.9; c.filter = 'blur(10px)'; c.fillStyle = '#060a08'; c.beginPath(); const x0 = -70 + par * 1.2; c.moveTo(x0, -20); c.lineTo(x0 + 90, -20); c.lineTo(x0 + 70, FH + 20); c.lineTo(x0 - 20, FH + 20); c.closePath(); c.fill(); c.filter = 'none'; c.restore();
+  }
+}
+function vfxNear(fctx, t, cx, sh, u) {
+  const w = (POST_NOW && POST_NOW.weather) || '';
+  fctx.save(); fctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (VX('weather') && w === 'storm') vfxStormGrade(fctx);
+  if (VX('weather') && LEAF_SETS[SCENE_KIND] && !w) vfxLeaves(fctx, t, cx, Math.round(10 * LEAF_SETS[SCENE_KIND]));
+  if (VX('occlude') && NOW_SHOT !== 0) vfxOcclude(fctx, t, cx);
+  if (VX('weather') && (w === 'rain' || w === 'storm')) vfxRain(fctx, t, cx, w === 'storm');
+  if (VX('weather') && w === 'storm') vfxLightning(fctx, t);
+  fctx.restore();
+}
+// ---- impact: a shockwave ring that bends the picture behind it (post.shock = { x, y (world), k 0..1 }), after the finish ----
+function vfxShock(c, s, cr, cam) {
+  for (const q of (Array.isArray(s) ? s : [s])) { const k = q.k; if (!(k > 0 && k < 1)) continue;
+    const z = (cam && cam.z) || 1, fx0 = -10 + (q.x - cr.x) * (FW + 20) / FW, fy0 = -18 + (q.y - cr.y) * (FH + 36) / FH;
+    const x = FW / 2 + ((cam && cam.dx) || 0) + z * (fx0 - FW / 2), y = FH / 2 + ((cam && cam.dy) || 0) + z * (fy0 - FH / 2);
+    const R = (q.r || FW * 1.1) * sm(k) * z, w = (80 * (1 - k) + 20) * z, a = (q.a === undefined ? 1 : q.a) * (1 - k);
+    const buf = lbuf('shk'), bx = buf.getContext('2d'); bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalAlpha = 1; bx.globalCompositeOperation = 'copy'; bx.drawImage(c.canvas, 0, 0);
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath(); c.arc(x, y, R + w, 0, TAU); c.arc(x, y, Math.max(0, R - w), 0, TAU, true); c.clip();
+    const sc = 1 + 0.08 * a; c.translate(x, y); c.scale(sc, sc); c.translate(-x, -y); c.drawImage(buf, 0, 0); c.restore();
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'screen'; c.strokeStyle = rgba(q.col || '#fff0d0', 0.4 * a); c.lineWidth = w * 0.3; c.filter = 'blur(6px)';
+    c.beginPath(); c.arc(x, y, R + w * 0.5, 0, TAU); c.stroke(); c.filter = 'none'; c.restore();
+  }
+}
+function shakeCam(cam, s, t) {
+  const c = Object.assign({ z: 1, dx: 0, dy: 0, rot: 0 }, cam || {});
+  return { z: (c.z || 1) + 0.02 * s, dx: (c.dx || 0) + s * 28 * noise1(t * 38 + 1), dy: (c.dy || 0) + s * 22 * noise1(t * 33 + 7), rot: (c.rot || 0) + s * 0.009 * noise1(t * 27 + 3) };
+}
+// ---- action: a glowing arrow trail, sparks on an impact, a dust cloud on a landing (shots call these) ----
+function arrowTrail(c, x0, y0, x1, y1, k, t, o = {}) {
+  if (k <= 0) return; const kk = Math.min(1, k), x = lerp(x0, x1, kk), y = lerp(y0, y1, kk), ang = Math.atan2(y1 - y0, x1 - x0), col = o.col || '#ffd27a', s = o.s || 1;
+  const tl = Math.min(kk, o.trail || 0.4), tx = lerp(x0, x1, kk - tl), ty = lerp(y0, y1, kk - tl);
+  c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(tx, ty, x, y); g.addColorStop(0, rgba(col, 0)); g.addColorStop(1, rgba(col, 0.8));
+  c.strokeStyle = g; c.lineCap = 'round'; c.lineWidth = 18 * s; c.globalAlpha = 0.35; c.beginPath(); c.moveTo(tx, ty); c.lineTo(x, y); c.stroke();
+  c.lineWidth = 5 * s; c.globalAlpha = 0.95; c.stroke(); c.globalAlpha = 1; glow(c, x, y, 80 * s, col, 0.55); c.restore();
+  c.save(); c.translate(x, y); c.rotate(ang); stroke(c, -110 * s, 0, 0, 0, 4 * s, '#5a3a1a', 1);
+  c.fillStyle = '#e0d8c8'; c.beginPath(); c.moveTo(16 * s, 0); c.lineTo(-8 * s, -8 * s); c.lineTo(-8 * s, 8 * s); c.closePath(); c.fill();
+  for (const sg of [-1, 1]) { c.fillStyle = '#c84a3a'; c.beginPath(); c.moveTo(-100 * s, 0); c.lineTo(-124 * s, sg * 12 * s); c.lineTo(-90 * s, sg * 2 * s); c.closePath(); c.fill(); }
+  c.restore();
+}
+function sparks(c, x, y, u, seed = 1, n = 28, a = 1) {
+  if (u < 0 || u > 1.4) return; c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+  for (let i = 0; i < n; i++) { const h1 = hash(seed + i * 3.1), h2 = hash(seed + i * 5.7), life = 0.5 + 0.7 * h2; if (u > life) continue;
+    const an = -Math.PI / 2 + (h1 - 0.5) * 2.8, v = 500 + 700 * h2, G = 1500, px = x + Math.cos(an) * v * u, py = y + Math.sin(an) * v * u + 0.5 * G * u * u, vx = Math.cos(an) * v, vy = Math.sin(an) * v + G * u, q = 1 - u / life, dt = 0.03;
+    c.globalAlpha = 1; c.strokeStyle = rgba(q > 0.5 ? '#fff0b0' : '#ff9a3a', a * q); c.lineWidth = 2 + 2.5 * q; c.beginPath(); c.moveTo(px, py); c.lineTo(px - vx * dt, py - vy * dt); c.stroke(); }
+  glow(c, x, y, 180, '#ffc870', a * 0.7 * Math.max(0, 1 - u * 4)); c.restore();
+}
+function dustBurst(c, x, y, u, seed = 1, a = 1, s = 1) {
+  if (u < 0 || u > 2.2) return;
+  for (let i = 0; i < 18; i++) { const h1 = hash(seed + i * 2.3), h2 = hash(seed + i * 6.1), dir = (h1 - 0.5) * 2, k = 1 - Math.exp(-u * (2.2 + h2 * 2));
+    const px = x + dir * 380 * s * k, py = y - (30 + 110 * h2) * s * k + 10, rr = s * (40 + 100 * k) * (0.6 + 0.6 * h2);
+    glow(c, px, py, rr, h2 < 0.5 ? '#9a8068' : '#c0a688', a * 0.42 * (1 - u / 2.2)); }
+}
+// ---- divine: a turning cosmos (the universal form), a rayed halo, a glowing trail ----
+function cosmos(c, x, y, r, t, a = 1) {
+  if (a <= 0) return; const b = lbuf('cosmos', 1024, 1024), bx = b.getContext('2d'), R = 500;
+  bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalAlpha = 1; bx.globalCompositeOperation = 'source-over'; bx.clearRect(0, 0, 1024, 1024);
+  const g = bx.createRadialGradient(512, 512, 0, 512, 512, R); g.addColorStop(0, '#2a1850'); g.addColorStop(0.5, '#120c34'); g.addColorStop(1, '#05041a'); bx.fillStyle = g; bx.beginPath(); bx.arc(512, 512, R, 0, TAU); bx.fill();
+  bx.globalCompositeOperation = 'lighter';
+  [['#6a2aa8', 0], ['#1a6ab0', 2.1], ['#b03a7a', 4.2], ['#2a9a9a', 1.0]].forEach(([col, ph], i) => { const an = ph + t * 0.06, dd = 150 + 60 * Math.sin(t * 0.3 + i); glow(bx, 512 + Math.cos(an) * dd, 512 + Math.sin(an) * dd, 260, col, 0.35); });
+  for (let i = 0; i < 560; i++) { const h1 = hash(i * 1.37 + 3), h2 = hash(i * 7.11 + 1), arm = i % 3, dd = Math.pow(h1, 0.7) * R * 0.95, an = arm * TAU / 3 + dd * 0.012 + (h2 - 0.5) * 0.7 + t * 0.08;
+    const tw = 0.5 + 0.5 * Math.sin(t * (2 + h2 * 3) + i), s = 0.8 + 2.4 * h2 * h2; bx.fillStyle = rgba(h2 > 0.8 ? '#ffe8c0' : h2 > 0.5 ? '#c8d8ff' : '#ffffff', (0.4 + 0.6 * tw) * (1 - dd / R * 0.5));
+    bx.fillRect(512 + Math.cos(an) * dd - s / 2, 512 + Math.sin(an) * dd - s / 2, s, s); }
+  glow(bx, 512, 512, 150, '#fff0d0', 0.7); glow(bx, 512, 512, 50, '#ffffff', 0.9);
+  bx.globalCompositeOperation = 'destination-in'; const e = bx.createRadialGradient(512, 512, R * 0.7, 512, 512, R); e.addColorStop(0, 'rgba(0,0,0,1)'); e.addColorStop(1, 'rgba(0,0,0,0)'); bx.fillStyle = e; bx.fillRect(0, 0, 1024, 1024);
+  c.save(); c.globalAlpha *= a; c.drawImage(b, x - r, y - r, r * 2, r * 2); c.restore();
+}
+function halo(c, x, y, r, t, a = 1) {
+  c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, r * 1.5, '#ffd27a', 0.3 * a);
+  for (let i = 0; i < 36; i++) { const an = i / 36 * TAU + t * 0.15, L = r * (i % 2 ? 1.25 : 1.55); c.save(); c.translate(x, y); c.rotate(an); const g = c.createLinearGradient(r * 0.7, 0, L, 0);
+    g.addColorStop(0, rgba('#fff0c0', 0.5 * a)); g.addColorStop(1, rgba('#ffc860', 0)); c.fillStyle = g; c.beginPath(); c.moveTo(r * 0.7, -r * 0.025); c.lineTo(L, 0); c.lineTo(r * 0.7, r * 0.025); c.closePath(); c.fill(); c.restore(); }
+  c.globalAlpha = 1; c.strokeStyle = rgba('#ffe8a0', 0.8 * a); c.lineWidth = r * 0.03; c.beginPath(); c.arc(x, y, r * 0.72, 0, TAU); c.stroke();
+  c.strokeStyle = rgba('#fff8e0', 0.5 * a); c.lineWidth = r * 0.012; c.beginPath(); c.arc(x, y, r * 0.8, 0, TAU); c.stroke(); c.restore();
+}
+function glowTrail(c, pts, t, a = 1, col = '#ffd27a') {
+  c.save(); c.globalCompositeOperation = 'lighter'; line(c, pts, 34, col, 0.18 * a); line(c, pts, 12, col, 0.5 * a); line(c, pts, 4, '#fffbe8', 0.9 * a); c.globalAlpha = 1;
+  for (let i = 0; i < 18; i++) { const q = (t * 0.35 + i / 18) % 1, j = q * (pts.length - 1), k0 = Math.floor(j), f = j - k0, p0 = pts[k0], p1 = pts[Math.min(k0 + 1, pts.length - 1)];
+    const px = lerp(p0[0], p1[0], f) + Math.sin(i * 7 + t * 3) * 14, py = lerp(p0[1], p1[1], f) + Math.cos(i * 5 + t * 2) * 14, s = Math.sin(Math.PI * q);
+    glow(c, px, py, 20, col, 0.4 * a * s); dab(c, px, py, 3, 3, 0, '#fffbe8', a * s); }
+  c.restore();
+}
+// ---- paint-bleed transition: the old picture dissolves away in spreading, soft-edged blooms of wet paint ----
+function paintBleed(c, from, k, i) {
+  const e = sm(k), m = lbuf('mask'), mx = m.getContext('2d'); mx.setTransform(1, 0, 0, 1, 0, 0); mx.globalAlpha = 1; mx.globalCompositeOperation = 'copy'; mx.drawImage(from, 0, 0);
+  mx.globalCompositeOperation = 'destination-out'; mx.filter = 'blur(18px)'; mx.fillStyle = '#000';
+  for (let b = 0; b < 7; b++) { const h1 = hash(i * 13 + b * 3.3), h2 = hash(i * 7 + b * 5.1), h3 = hash(b * 9.9 + i), bx = FW * (0.1 + 0.8 * h1), by = FH * (0.1 + 0.8 * h2), st = h3 * 0.35;
+    const kk = clamp((e - st) / (1 - st)), R = kk * Math.hypot(FW, FH) * (0.45 + 0.35 * h3); if (R <= 0) continue;
+    mx.beginPath(); for (let j = 0; j <= 56; j++) { const an = j / 56 * TAU, rr = R * (1 + 0.22 * noise1(Math.cos(an) * 1.6 + Math.sin(an) * 1.1 + b * 5 + i) + 0.07 * Math.sin(an * 9 + b)), px = bx + Math.cos(an) * rr, py = by + Math.sin(an) * rr; j ? mx.lineTo(px, py) : mx.moveTo(px, py); }
+    mx.closePath(); mx.fill(); }
+  mx.filter = 'none'; mx.globalCompositeOperation = 'source-over'; c.drawImage(m, 0, 0);
+  c.globalCompositeOperation = 'overlay'; c.globalAlpha = 0.35 * Math.sin(Math.PI * k); c.drawImage(TEX.brush[i % 3], 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+}
+
+// ---- keep the characters' colour (owner, Dec 6 2026: "too much flares making the main characters lose the real vibrant colour"):
+// every figure is also stamped into a mask; the finish takes a clean copy of the frame before bloom / shafts / glare / light leak,
+// and puts most of it back on the characters, so the light plays on the set while the faces and clothes stay true ----
+let FIG_MASK = null, FIG_ANY = false;
+function figMaskReset() { if (!FIG_MASK) FIG_MASK = mk(W, H); const x = FIG_MASK.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); FIG_ANY = false; }
+function figMaskAdd(ctx, A, a) {
+  if (typeof scene === 'undefined' || ctx.canvas !== scene) return; if (!FIG_MASK) figMaskReset();
+  const x = FIG_MASK.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = a; x.globalCompositeOperation = 'source-over'; x.drawImage(A, 0, 0); x.globalAlpha = 1; FIG_ANY = true;
+}
+let FIG_FRAME = null;   // { cr, cam } of the frame being finished (main.js finishArt)
+function figClean(fctx) {
+  if (!FIG_ANY || !FIG_FRAME) return; const c = lbuf('figClean'), x = c.getContext('2d');
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'copy'; x.drawImage(fctx.canvas, 0, 0);
+  const m = lbuf('figMaskF'), mx = m.getContext('2d'), { cr, cam } = FIG_FRAME;   // the mask in frame space: same window + camera as the art
+  mx.setTransform(1, 0, 0, 1, 0, 0); mx.globalAlpha = 1; mx.globalCompositeOperation = 'source-over'; mx.clearRect(0, 0, FW, FH);
+  if (cam) { mx.translate(FW / 2 + (cam.dx || 0), FH / 2 + (cam.dy || 0)); mx.rotate(cam.rot || 0); mx.scale(cam.z || 1, cam.z || 1); mx.translate(-FW / 2, -FH / 2); }
+  mx.filter = 'blur(2px)'; mx.drawImage(FIG_MASK, cr.x, cr.y, FW, FH, -10, -18, FW + 20, FH + 36); mx.filter = 'none'; mx.setTransform(1, 0, 0, 1, 0, 0);
+  x.globalCompositeOperation = 'destination-in'; x.drawImage(m, 0, 0); x.globalCompositeOperation = 'source-over'; c._ok = true;
+}
+function figRestore(fctx, k) {
+  const c = LBUF.figClean; if (!c || !c._ok) return; c._ok = false;
+  fctx.save(); fctx.setTransform(1, 0, 0, 1, 0, 0); fctx.globalCompositeOperation = 'source-over'; fctx.globalAlpha = k; fctx.drawImage(c, 0, 0); fctx.restore();
 }
