@@ -49,7 +49,7 @@ const SHOTS = {
   2(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 4), x = ease(u, st[3] - 0.6, st[3] + 0.4);
     if (x < 1) {
-      const bg = BG.gn, cam = { z: lerp(1.15, 1.24, ease(u, 0, st[3])), x: 60, y: 260 };
+      const bg = BG.gn, cam = { z: lerp(1.15, 1.24, ease(u, 0, st[3])), x: 60, y: 470 };   // QA: the sleepers lie above the captions
       const ng = ease(u, st[1], st[1] + 1.2); post.divine = 0.55 * ng * (1 - x); if (ng > 0) sfxAt(st[1], 'bless', { g: 0.7 });   // v7: the goddess of sleep's glow
       ganga(ctx, bg, cam, t, c => nidraGlow(c, 760, 520, t, ng), c => {
         lying(c, CH.sita, 470, GANGA_BANK + 130, 380, {}, MEMORY); lying(c, CH.rama, 540, GANGA_BANK + 180, 400, { bow: 0, quiver: 0 }, MEMORY);
