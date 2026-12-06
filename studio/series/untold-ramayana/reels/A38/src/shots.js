@@ -34,7 +34,7 @@ const SIL = { rim: '#f4b48c', rimA: 0.5, dir: 1, tint: '#0a0820', tintA: 0.75 };
 const CURSE = { source: "VALMIKI RAMAYANA", ref: "UTTARA 7.36.33", lines: ["बाधसे यत् समाश्रित्य बलमस्मान्प्लवंगम ।", "तद्दीर्घकालं वेत्तासि नास्माकं शापमोहितः ॥"], band: "तद्दीर्घकालं वेत्तासि नास्माकं शापमोहितः", translit: "bādhase yat samāśritya balamasmānplavaṃgama, taddīrghakālaṃ vettāsi nāsmākaṃ śāpamohitaḥ", en: "“O monkey, the strength you lean on to harass us, you will not know it for a long time, bewildered by our curse.”" };
 const SHOTS = {
   1(ctx, u, p, sh, t, post) {
-    const bg = BG.herD, cam = { z: lerp(1.08, 1.16, p), x: 0, y: 40 }, st = sentenceStarts(sh, 2);
+    const bg = BG.herD, cam = { z: lerp(1.08, 1.26, sm(p)), x: lerp(0, 120, sm(p)), y: lerp(40, 110, sm(p)) }, st = sentenceStarts(sh, 2);   // v7: push in on Hanuman ji watching
     hermitage(ctx, bg, cam, t, c => {
       chase(c, u, t, -300, SIL);
       fig(c, CH.hanuman, { aN: [0.1, 0.16], aF: [0.08, 0.2], eye: blink(t, 4), brow: 0.4, gaze: [-0.6, 0], tail: Math.sin(t * 1.5) * 0.5 }, 820, HG + 120, 640, -1, L_DUSK);
@@ -43,7 +43,7 @@ const SHOTS = {
     post.ui = c => cardUI(c, u, sh.card || [], TL.short ? -1 : Math.max(0.15, st[1] - 0.1));
   },
   2(ctx, u, p, sh, t, post) {
-    const bg = BG.court, cam = { z: lerp(1.12, 1.18, p), x: 0, y: 90 }, m = mouthEnv(sh, u);
+    const bg = BG.court, cam = { z: lerp(1.12, 1.26, sm(p)), x: lerp(0, -70, sm(p)), y: 90 }, m = mouthEnv(sh, u);   // v7: push in on Shri Rama's question
     court(ctx, bg, cam, t, c => {
       fig(c, CH.agastya, { sit: 1, aN: [0.1, 0.16], aF: [0.08, 0.2], eye: blink(t, 6), smile: 0.3, gaze: [-0.5, 0], head: 0.04 }, 800, COURT_FLOOR + 40, 520, -1, L_DAY);
       fig(c, RAMA_K, { aN: [0.2, -0.02], handN: 'palm', aF: [0.06, 0.18], eye: blink(t, 5), brow: 0.4, mouth: m, smile: 0.1, gaze: [0.5, 0.05], head: Math.sin(u * 12) * 0.012 * (m > 0.1 ? 1 : 0) }, 360, COURT_FLOOR + 110, 660, 1, L_DAY);
@@ -52,6 +52,7 @@ const SHOTS = {
   },
   3(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), bg = BG.her, cam = { z: lerp(1.15, 1.22, p), x: 0, y: 80 }, boon = ease(u, st[0] + 1.5, st[0] + 2.3), play = ease(u, st[1], st[1] + 0.4);
+    post.divine = 0.5 * boon * (1 - play); sfxAt(st[0] + 1.5, 'bless', { g: 0.8 });   // v7: the gods' boons shine on the child
     hermitage(ctx, bg, cam, t, c => {
       fig(c, CH.bhrigu, { sit: 1, aN: [0.1, 0.16], aF: [0.08, 0.2], eye: 0.1, head: 0.05, gaze: [0.3, 0.3] }, 840, HG + 20, 480, -1, L_DAY);
       const hop = Math.abs(Math.sin(u * 5)) * 120 * play, bx = lerp(300, 560 + Math.sin(u * 2.5) * 200, play);
@@ -64,7 +65,7 @@ const SHOTS = {
   // 4 — the sages' curse as a verse band over the curse scene (backdrop 108)
   4(ctx, u, p, sh, t, post) { quoteCard(ctx, u, sh, t, post, Object.assign({ enAt: 0.4 }, CURSE)); },
   5(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 2), bg = BG.herD, cam = { z: lerp(1.1, 1.18, p), x: 0, y: 40 }, inC = false;
+    const st = sentenceStarts(sh, 2), fo = sm(ease(u, st[1] - 0.3, st[1] + 1.2)), bg = BG.herD, cam = { z: lerp(1.1, 1.18, p) + 0.14 * fo, x: 120 * fo, y: 40 + 80 * fo }, inC = false;   // v7: close on Hanuman ji, who does not remember
     if (!inC) {
       hermitage(ctx, bg, cam, t, c => {
         chase(c, u, t, -300, SIL);
@@ -81,6 +82,7 @@ const SHOTS = {
   },
   6(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 3), g = ease(u, 0.2, st[1] - 0.2), bg = BG.shN, cam = { z: lerp(1.2, 0.95, g), x: 0, y: lerp(240, 0, g) };
+    post.divine = 0.7 * g; sfxAt(0.3, 'roar', { g: 0.8 }); const sk = u - (st[1] - 0.2); post.shake = sk > 0 ? 0.7 * Math.exp(-sk * 2.6) : 0; post.shock = [{ x: 720, y: 900, k: sk / 0.9, a: 0.7 }];   // v7: he remembers and grows
     shore(ctx, bg, cam, t, c => {
       glow(c, 700, SHORE_Y - 400 - 500 * g, 300 + 500 * g, '#ffc860', 0.3 * g);
       fig(c, CH.jambavan, { sit: 1, aN: [0.1, 0.1], eye: 0.4, brow: 0.3, smile: 0.4, gaze: [0.5, -0.8 * g] }, 300, SHORE_Y + 20, 520, 1, L_NIGHT);
@@ -95,6 +97,7 @@ const SHOTS = {
   7(ctx, u, p, sh, t, post) { endCard(ctx, u, p, sh, t, post); },
   108(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), bg = BG.herD, cam = { z: lerp(1.2, 1.3, p), x: 0, y: 100 }, curse = ease(u, st[1], st[1] + 1.6);
+    sfxAt(st[1], 'thunder', { g: 0.6 }); const sk = u - st[1]; post.shake = sk > 0 ? 0.35 * Math.exp(-sk * 3) : 0; post.shock = [{ x: 360, y: 1000, k: sk / 1.1, a: 0.5 }];   // v7: the curse falls
     hermitage(ctx, bg, cam, t, c => {
       fig(c, CH.bhrigu, { lean: 0.05, aN: [0.3, -0.3], handN: 'palm', aF: [0.06, 0.2], eye: 1, brow: 0.8, gaze: [-0.5, 0.2] }, 700, HG + 60, 560, -1, L_SAGE);
       fig(c, CH.angiras, { aN: [0.28, -0.24], handN: 'point', aF: [0.08, 0.2], eye: 1, brow: 0.8, gaze: [-0.5, 0.2] }, 900, HG + 40, 520, -1, L_SAGE);
