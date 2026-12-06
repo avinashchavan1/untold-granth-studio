@@ -10,12 +10,15 @@
 //   smooth    the CLASSIC look unchanged (same gouache finish, grain, colours); only the motion is smoother: the paper boil on sixes
 //             (half the jitter), stronger figure life (breathing, weight shift, head + gaze drift, blinks, cloth sway), eased camera
 //             beats, 0.7 s dissolves between shots, a few dust motes drifting in the light; v3: boil on eights, pose springs
-//             (every limb eases into a new pose with a small settle), a slow handheld camera float, a faint warm light breathing
+//             (every limb eases into a new pose with a small settle), a slow handheld camera float, a faint warm light breathing;
+//             v4: 2.5D depth (the set's layers drift at their own speed: far hills slow, near trees fast), talking gestures
+//             (a speaking figure nods and moves its hands with the words), low mist drifting through the set
 // A shot may pick its transition in script.json → shots[].in ('dissolve' | 'glow' | 'flash' | 'whip' | 'paper' | 'ink' | 'iris' | 'cut').
 const LOOK_NAME = (typeof LOOK !== 'undefined' && LOOK) || '';
 const LOOKS = {
   smooth:    { label: 'Classic, smoother', classic: true, boil: 8, life: 1.8, camAmp: 1.0, camEase: 1.0, transD: 0.7,
                spring: { w: 15, z: 0.62 }, float: 6, light: { col: '#ffd59a', a: 0.06, from: -1 },
+               parallax: { x: 46, y: 14, zDepth: 0.65 }, talk: 1, mist: { a: 0.07, col: '#e8e0f0' },
                motes: { n: 16, col: '#ffe7b0', a: 0.32, size: 2.6 }, fig: { outline: 0 }, cuts: ['dissolve', 'dissolve', 'glow'] },
   paper:     { label: 'Painted paper', rough: 'roughS', boil: 4, brush: 0.30, grain: 0.30, vig: 1, filter: 'saturate(1.12) contrast(1.10)', camAmp: 1.15,
                light: { col: '#ffd59a', a: 0.12, from: -1 }, motes: { n: 34, col: '#ffe7b0', a: 0.55, size: 3.2 }, bloom: 0.10, haze: 0.04,
@@ -40,6 +43,10 @@ let NOW_SHOT = -1;   // current shot index, set by main.js (pose springs keep th
 // ---------- pose springs (LOOK.spring): a figure's pose follows the shot's pose through a slightly underdamped spring, so a
 // pose change (raise the bow, turn, bow down) eases in with follow-through instead of moving stiffly. State per shot + figure
 // (n-th drawing of the same character in a frame); a jump in time (new chunk, transition frame) just snaps to the pose.
+const _talk = new Map();   // per figure: how much it is talking (0..1), eased over ~0.3 s so gestures start and stop softly
+function talkLevel(id, on) { const st = _talk.get(id) || { t: NOW_T, v: 0 }, dt = NOW_T - st.t;
+  if (dt < 0 || dt > 0.15) { st.v = on ? 1 : 0; } else if (dt > 0) st.v += ((on ? 1 : 0) - st.v) * (1 - Math.exp(-dt / 0.3));
+  st.t = NOW_T; _talk.set(id, st); return st.v; }
 const SPR_N = ['lean', 'head', 'brow', 'smile', 'bowAng', 'sit', 'elN', 'elF', 'dy', 'pleat'], SPR_A = ['aN', 'aF', 'lN', 'lF', 'gaze'];
 const _spr = new Map(), _sprCount = new Map(); let _sprT = -1;
 function _sprVals(p) { const v = []; for (const k of SPR_N) v.push(+p[k] || 0); for (const k of SPR_A) { const a = p[k] || [0, 0]; v.push(+a[0] || 0, +a[1] || 0); } return v; }
@@ -77,6 +84,11 @@ function lifePose(ch, p) {
   if (p.handF === 'relaxed') q.aF = [p.aF[0] + A * 0.006 * noise1(t * 0.55 + s + 9), p.aF[1] - A * 0.005 * breath];
   q.pleat = p.pleat + A * 0.012 * Math.sin(t * 1.6 + s);
   if (typeof p.tail === 'number') q.tail = p.tail + A * 0.25 * Math.sin(t * 1.3 + s);
+  if (LK.talk) {   // talking: while the mouth moves, small nods on the words, brows lift, the open hand beats with the speech
+    const tk = talkLevel(s, (p.mouth || 0) > 0.03), b = Math.sin(t * 6.3 + s) * 0.5 + 0.5, nod = Math.sin(t * 3.1 + s);
+    if (tk > 0.01) { q.head += LK.talk * tk * (0.045 * nod + 0.02 * b); q.brow = (q.brow || 0) + LK.talk * tk * 0.18 * b; q.lean += LK.talk * tk * 0.012 * nod;
+      for (const [h, a] of [['handN', 'aN'], ['handF', 'aF']]) if (p[h] === 'palm' || p[h] === 'relaxed' || p[h] === 'bless') q[a] = [q[a][0] + LK.talk * tk * 0.03 * b, q[a][1] - LK.talk * tk * 0.025 * b]; }
+  }
   if (Math.abs(p.eye - 1) < 0.06) {   // natural blink every 3.2–4.8 s (0.16 s), only when the shot did not animate the eyes itself
     const per = 3.2 + 1.6 * hash(s), ph = (t + s * 1.7) % per; if (ph < 0.16) q.eye = p.eye * (0.05 + 0.95 * Math.abs(ph / 0.08 - 1));
   }
@@ -168,6 +180,11 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
       const gx = fctx.createLinearGradient(-sw, 0, sw, 0); fctx.fillStyle = g; fctx.globalAlpha = 1; fctx.beginPath(); fctx.moveTo(-sw * 0.3, 0); fctx.lineTo(sw * 0.3, 0); fctx.lineTo(sw, FH * 1.2); fctx.lineTo(-sw, FH * 1.2); fctx.closePath(); fctx.filter = 'blur(18px)'; fctx.fill(); fctx.filter = 'none'; fctx.restore(); }
   }
   fctx.globalCompositeOperation = 'source-over'; fctx.globalAlpha = 1;
+  if (LK.mist) {    // low mist: two soft bands drifting across the lower third, at different speeds (near band faster, with parallax)
+    for (let j = 0; j < 2; j++) { const y = FH * (0.68 + 0.1 * j) + 30 * Math.sin(t * 0.2 + j * 2), sp = j ? 26 : 12, par = j ? 1.4 : 0.6;
+      for (let i = 0; i < 5; i++) { const x = ((i * 420 + t * sp - cx * par) % (FW + 840) + FW + 840) % (FW + 840) - 420, h1 = hash(i * 5.1 + j * 13);
+        fctx.save(); fctx.translate(x, y + 40 * (h1 - 0.5)); fctx.scale(1, 0.28); glow(fctx, 0, 0, 340 + 120 * h1, LK.mist.col, LK.mist.a * (0.6 + 0.4 * Math.sin(t * 0.3 + i + j))); fctx.restore(); } }
+  }
   if (LK.motes) {   // dust in the light: tiny warm specks, drifting up
     const m = LK.motes; for (let i = 0; i < m.n; i++) { const h1 = hash(i * 3.7 + 1), h2 = hash(i * 8.1 + 4), sp = 14 + 22 * hash(i * 5.3);
       const x = (h1 * FW + noise1(t * 0.3 + i) * 50 - cx * 0.6 + FW) % FW, y = FH - ((h2 * FH + t * sp) % FH), a = m.a * (0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * 1.3 + i))) * clamp(1 - y / FH * 0.3);
