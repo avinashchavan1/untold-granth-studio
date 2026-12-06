@@ -285,7 +285,7 @@ function figureBody(x, ch, p) {
   if (LKf && LK.secondary && man && ch.god && !ch.sage && !ch.vanara && p.sit < 0.5) {   // LOOK: an uttariya (scarf) trailing behind the shoulders, in the breeze
     const fl = Math.sin(NOW_T * 3.1 + hip[0] * 9), col = mix(ch.sash, ch.cloth, 0.45), a0 = add(N, rot([-0.05, 0.03], lean)), a1 = add(hip, [-0.1 - 0.04 * sw, -0.16 + 0.01 * fl]),
       a2 = add(hip, [-0.13 - 0.08 * sw, -0.02 + 0.015 * fl]), a3 = add(hip, [-0.15 - 0.13 * sw + 0.02 * fl, 0.09 + 0.02 * Math.sin(NOW_T * 4.3)]);
-    line(x, [a0, a1, a2, a3], 0.02, col, 0.92); line(x, [a1, a2, a3], 0.012, mix(col, '#000000', 0.25), 0.5); }
+    ribbon(x, [a0, a1, a2, a3], [0.012, 0.03, 0.04, 0.034], col, mix(col, '#000000', 0.28), NOW_T); }
   if (LKf && LK.props && ch.mace && p.mace !== 0 && p.sit < 0.5) {   // LOOK: the mace, held in the far hand over the shoulder, or resting at the side
     if (!maceCarry(p, ch)) drawMace(x, [-0.2, -0.01], [0.16, -0.99], 0.4);   // resting on the ground at the side (the hands are busy)
   }
@@ -376,6 +376,15 @@ function figureBody(x, ch, p) {
   return { hip, N, HC, handN: aN.hand, handF: aF.hand, ftN: p.sit < 0.5 && !fem ? LN.ft : (fem ? [0.03, 0] : null), ftF: p.sit < 0.5 && !fem ? LF.ft : (fem ? [-0.03, 0] : null) };
 }
 
+// a cloth ribbon along a centre line: tapered width, a soft ripple on the edges, a darker fold down the middle (LOOK scarf)
+function ribbon(x, pts, ws, col, fold, t) {
+  const L = [], R = [], n = 14;
+  for (let i = 0; i <= n; i++) { const u = i / n, seg = Math.min(pts.length - 2, Math.floor(u * (pts.length - 1))), f = u * (pts.length - 1) - seg, p0 = pts[seg], p1 = pts[seg + 1];
+    const c = [lerp(p0[0], p1[0], f), lerp(p0[1], p1[1], f)], dx = p1[0] - p0[0], dy = p1[1] - p0[1], dl = Math.hypot(dx, dy) || 1, w = lerp(ws[seg], ws[seg + 1], f) * (1 + 0.18 * u * Math.sin(t * 5 - u * 9));
+    L.push([c[0] - dy / dl * w / 2, c[1] + dx / dl * w / 2]); R.push([c[0] + dy / dl * w / 2, c[1] - dx / dl * w / 2]); }
+  x.fillStyle = col; x.beginPath(); L.forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); R.reverse().forEach(q => x.lineTo(q[0], q[1])); x.closePath(); x.fill();
+  R.reverse(); line(x, L.slice(3).map((q, i) => [lerp(q[0], R[i + 3][0], 0.62), lerp(q[1], R[i + 3][1], 0.62)]), 0.005, fold, 0.6);
+}
 const maceCarry = (p, ch) => (p.handN === 'relaxed' || p.handN === 'hold') && !(ch.bow && p.bow === 'N');
 // ---------- golden deer ----------
 function drawDeer(ctx, px, py, s, ph, lift, face = 1) {

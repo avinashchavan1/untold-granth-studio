@@ -44,7 +44,7 @@ const SHOTS = {
   // 2 — what's said: he sat on the flag and heard the whole Gita (closer on the flag; Lord Krishna teaching below)
   2(ctx, u, p, sh, t, post) {
     const up = ease(u, 1.6, 3.6), cam = { z: lerp(1.0, 1.05, p) + 0.14 * up, x: -150 * up, y: 30 - 230 * up }; post.ownCam = true;   // story camera: up to the flag on "flag"
-    set(ctx, BG.dawn, cam, t, c => { arjunaChariot(c, 560, 1850, 480, t, { kpose: { gaze: [-0.5, -0.3], aN: [0.35, -0.1], handN: 'palm', handF: 'hold', speak: true, mouth: 0.15 }, apose: { gaze: [0.5, 0.2], eye: 0.8 }, hpose: { eye: 0.15 + 0.1 * up, smile: 0.5, gaze: [0.4, 0.5] } }); });
+    set(ctx, BG.dawn, cam, t, c => { arjunaChariot(c, 510, 1720, 480, t, { kpose: { gaze: [-0.5, -0.3], aN: [0.35, -0.1], handN: 'palm', handF: 'hold', speak: true, mouth: 0.15 }, apose: { gaze: [0.5, 0.2], eye: 0.8 }, hpose: { eye: 0.15 + 0.1 * up, smile: 0.5, gaze: [0.4, 0.5] } }); });
     dim(ctx, 0.15, '#3a3060');
     post.ui = c => label(c, 'THE WHOLE GITA?', 420, ease(u, 0.5, 1.0), C_IVORY, 58);
   },

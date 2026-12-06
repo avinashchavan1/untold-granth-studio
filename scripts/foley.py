@@ -48,7 +48,7 @@ def birdsong(d, seed=2):
 def crackle(d, seed=3):
     n = int(d * SR); r = np.random.default_rng(seed); y = np.zeros(n); k = int(d * 7)
     for i in r.integers(0, n - 400, k):
-        L = int(r.uniform(40, 300)); y[i:i + L] += bandnoise(L / SR, 1500, 7000, int(r.integers(1e6))) * np.exp(-np.arange(L) / (L / 4)) * r.uniform(0.2, 1)
+        b = bandnoise(r.uniform(40, 300) / SR, 1500, 7000, int(r.integers(1e6))); L = len(b); y[i:i + L] += b * np.exp(-np.arange(L) / (L / 4)) * r.uniform(0.2, 1)
     return y * 0.7 + 0.25 * bandnoise(d, 300, 1500, seed + 1) * lfo(d, 0.6, 0.5, seed)
 def rumble(d, seed=4):
     return bandnoise(d, 35, 140, seed) * lfo(d, 0.08, 0.5, seed)

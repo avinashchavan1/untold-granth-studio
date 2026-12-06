@@ -134,3 +134,20 @@ battle sets (`FIRE_SCENES`). 6 `scene` particles by set kind (`SCENE_FX`: embers
 Per reel (written in `shots.js`, shown on M05 only): 9 acting by `act()` beats (Bhima walks in, bows, namaste; Hanuman blesses, roars with a fist),
 10 face close-ups (camera pushes to the face on the key line, faces kept above y≈1450 clear of cards), 11 story-timed camera (moves start on
 `sentenceStarts`). Other reels get 9–11 only when their shots are reworked. Review: `reels/M05/out/M05_classic_vs_smooth_v5.mp4`.
+
+### v6: "do all 14" (owner, Dec 6 2026), on top of v5
+Engine (`LOOKS.smooth` flags; `LOOK=classic` untouched):
+1 `props` mace (`CH.*.mace`: Bhima, Hanuman ji in the Mahabharata cast) carried in the near hand over the shoulder, set down at the side
+when the hands are busy; Lord Krishna's flute in the sash (`ch.flute`). A pose can hide it (`mace: 0`). 2 `hands` finger poses (`drawHandFine`).
+3 `contact` foot shadows, a dust puff + footstep event on each step, grass at the feet in forest / hermitage sets. 4 `emote` faces follow the
+sentence's narration tag (`EMO_TAG` → `EMO`), full on a speaker, half on the others. 5 `gait` hips dip and rise, lean, fuller arm swing (`gaitPose`).
+6 `live` birds cross the sky, the sky layer drifts, forest trees sway (layer skew), chariot flags flutter. 7 `secondary` a swing per figure
+(speed + breeze) moves garlands, earrings and a trailing scarf (`ribbon`, crowned men). 8 `mood` grade per tag (`MOOD`), the light leak
+comes from the rim-light side, god rays on reveals / `post.divine`. 9 `divine` `divineAura()`, blessing sparkles from a `bless` hand (ACT.bless).
+10 `matchCuts` a soft cut between shots in the same set becomes a zoom-through on the main face. 11 `autoAct` + `storyCam` a beat (nod + hand)
+on each new sentence; SHORT40 camera beats on sentence starts (≤ 2.6 s apart); the sentence that names a figure on screen (or a reveal's last)
+pushes in to that face. Shots that move their own camera set `post.ownCam` (beats only). 13 `hookMotion` the first second pushes out with a
+light sweep; the loop ends on that framing. 12 `sfx` events (`ev()`, `sfxAt(at, 'roar')`) → `scripts/foley.py` (synthesised ambience per set +
+steps, whooshes, shimmer, wings, roar; ducked under the voice; −14 LUFS). 14 `qa` telemetry → `scripts/reel_qa.py` (faces under caption / band /
+hook card, frozen stretches, jitter, edge gaps, loudness → `out/<ID>_QA.md`). `look_lab.py` runs foley + QA for v6 cuts.
+Not done: water ripples (sets don't mark water). Foley is in the review cuts only; masters (`masters.py`) still use the plain mix.
