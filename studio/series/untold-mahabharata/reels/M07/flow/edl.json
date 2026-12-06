@@ -1,0 +1,125 @@
+{
+ "note": "Every clip matched to its line (SHOTPLAN.md). Shot 6: father's lesson (C3 tail, C5 tail), Bhima (C6), Jayadratha stops the Pandavas (C6b).",
+ "timeline": "src/timeline_short.json",
+ "clips": "flow/clips",
+ "crop": {},
+ "zoom": 0.05,
+ "shots": [
+  [
+   {
+    "clip": "C1",
+    "in": 0.0,
+    "dur": 2.6
+   },
+   {
+    "clip": "C1",
+    "in": 3.6
+   }
+  ],
+  [
+   {
+    "clip": "C2",
+    "in": 0.0,
+    "dur": 2.8
+   },
+   {
+    "clip": "C2",
+    "in": 3.0,
+    "dur": 2.7
+   },
+   {
+    "clip": "C2x",
+    "in": 3.9
+   }
+  ],
+  [
+   {
+    "clip": "C3",
+    "in": 0.0,
+    "dur": 3.0
+   },
+   {
+    "clip": "C3",
+    "in": 3.2
+   }
+  ],
+  [
+   {
+    "clip": "C4",
+    "in": 0.0,
+    "dur": 3.0
+   },
+   {
+    "clip": "C4b",
+    "in": 0.5,
+    "dur": 2.2
+   },
+   {
+    "clip": "C4b",
+    "in": 4.0
+   }
+  ],
+  [
+   {
+    "clip": "C5",
+    "in": 0.0,
+    "dur": 2.6
+   },
+   {
+    "clip": "C5",
+    "in": 3.0,
+    "dur": 2.4
+   },
+   {
+    "clip": "C5x",
+    "in": 4.4
+   }
+  ],
+  [
+   {
+    "clip": "C3",
+    "in": 6.3,
+    "dur": 1.55
+   },
+   {
+    "clip": "C5",
+    "in": 5.4,
+    "dur": 1.75
+   },
+   {
+    "clip": "C6",
+    "in": 0.0,
+    "dur": 2.4
+   },
+   {
+    "clip": "C6b",
+    "in": 2.0,
+    "dur": 2.6
+   },
+   {
+    "clip": "C6bx",
+    "in": 4.5
+   }
+  ],
+  [
+   {
+    "clip": "C7",
+    "in": 0.0,
+    "dur": 2.5
+   },
+   {
+    "clip": "C7",
+    "in": 3.0
+   }
+  ],
+  [
+   {
+    "clip": "C7x",
+    "in": 4.0
+   }
+  ]
+ ],
+ "loop": {
+  "fade": 1.0
+ }
+}

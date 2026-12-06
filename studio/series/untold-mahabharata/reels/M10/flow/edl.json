@@ -1,0 +1,110 @@
+{
+ "note": "Every clip matched to its line (SHOTPLAN.md). C5 is cut before its built-in cross-fade (3.9 s). Shot 5: Duryodhana to his father (C5), Draupadi and the women laughing, no words (C2x, C2).",
+ "timeline": "src/timeline_short.json",
+ "clips": "flow/clips",
+ "crop": {},
+ "zoom": 0.05,
+ "shots": [
+  [
+   {
+    "clip": "C1",
+    "in": 0.0,
+    "dur": 2.2
+   },
+   {
+    "clip": "C1",
+    "in": 2.6
+   }
+  ],
+  [
+   {
+    "clip": "C1x",
+    "in": 3.0,
+    "dur": 2.4
+   },
+   {
+    "clip": "C2",
+    "in": 0.0,
+    "dur": 4.0
+   },
+   {
+    "clip": "C2x",
+    "in": 4.4
+   }
+  ],
+  [
+   {
+    "clip": "C3",
+    "in": 0.0,
+    "dur": 3.0
+   },
+   {
+    "clip": "C3",
+    "in": 3.6
+   }
+  ],
+  [
+   {
+    "clip": "C4",
+    "in": 0.0,
+    "dur": 3.2
+   },
+   {
+    "clip": "C4x",
+    "in": 3.5
+   }
+  ],
+  [
+   {
+    "clip": "C5",
+    "in": 0.0,
+    "dur": 3.6
+   },
+   {
+    "clip": "C2x",
+    "in": 0.5,
+    "dur": 3.0
+   },
+   {
+    "clip": "C2",
+    "in": 4.3
+   }
+  ],
+  [
+   {
+    "clip": "C6",
+    "in": 0.0,
+    "dur": 2.3
+   },
+   {
+    "clip": "C6",
+    "in": 3.0
+   }
+  ],
+  [
+   {
+    "clip": "C7",
+    "in": 0.0,
+    "dur": 3.2
+   },
+   {
+    "clip": "C7x",
+    "in": 0.0,
+    "dur": 2.2
+   },
+   {
+    "clip": "C7",
+    "in": 4.0
+   }
+  ],
+  [
+   {
+    "clip": "C6x",
+    "in": 0.0
+   }
+  ]
+ ],
+ "loop": {
+  "fade": 1.0
+ }
+}
