@@ -32,7 +32,7 @@ const SHOTS = {
   // 1 — hook: Duryodhana standing in the pool, drenched and furious. Card from frame 1; "so what happened?" pushes in.
   1(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), q = ease(u, st[1] - 0.2, st[1] + 1.4);
-    const cam = { z: lerp(1.04, 1.08, p) + 0.1 * q, x: -10 * q, y: 50 - 70 * q }; post.ownCam = true;
+    const cam = { z: lerp(1.04, 1.08, p) + 0.08 * q, x: -10 * q, y: 170 + 60 * q }; post.ownCam = true;   // QA: keep his face above the captions
     hall(ctx, cam, t, c => { poolBack(c, t); wetDury(c, t, 520, 860, { gaze: [0.3, -0.2 + 0.2 * q] }); poolFront(c, t); });
     dim(ctx, 0.06);
     post.ui = c => cards(c, sh, u, TL.short ? [-1, -1] : [0.15, 0.45]);
