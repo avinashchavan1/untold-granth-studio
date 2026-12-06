@@ -54,12 +54,13 @@ const ashram = (ctx, cam, t, mid) => { hermitage(ctx, BG.ash, cam, t, mid, 0.4);
 const CURSE = { source: "VALMIKI RAMAYANA", ref: "AYODHYA 2.58.46", lines: ["पुत्रव्यसनजं दुःखं यदेतन्मम साम्प्रतम् ।", "एवं त्वं पुत्रशोकेन राजन् कालं करिष्यसि ॥"], band: "एवं त्वं पुत्रशोकेन राजन् कालं करिष्यसि", translit: "putravyasanajaṃ duḥkhaṃ yadetanmama sāmpratam, evaṃ tvaṃ putraśokena rājan kālaṃ kariṣyasi", en: "“As I now grieve the loss of my son, so you too, O King, will die of grief for a son.”" };
 const SHOTS = {
   1(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.12, 1.2, p), x: 0, y: 120 };
+    const cam = { z: lerp(1.12, 1.3, sm(p)), x: 0, y: lerp(120, 170, sm(p)) };   // v7: push in on the floating pot
     night(ctx, cam, t, c => { ripples(c, 600, RB - 40, t); pot(c, 600, RB - 60 + Math.sin(t * 2) * 6, 130, 0.6 + Math.sin(t * 1.3) * 0.08, 0); });
     dim(ctx, 0.25); post.ui = c => cards(c, sh, u, TL.short ? [-0.4, -0.4] : [0.15, sentenceStarts(sh, 1)[0] + 0.4], 470, 124, 104);
   },
   2(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.1, 1.16, p), x: 0, y: 160 }, bg = BG.ash, x = lerp(300, 720, ease(u, 0, sh.dur));
+    const cam = { z: lerp(1.1, 1.16, p), x: 0, y: 160 }, bg = BG.ash, x = lerp(300, 720, ease(u, 0, sh.dur));   // v7: the camera walks with him
+    for (let k = 0.3; k < sh.dur - 0.3; k += 0.75) sfxAt(k, 'step', { g: 0.6 });
     hermitage(ctx, bg, cam, t, c => {
       const wp = walkPose(u * 2.4, 0.25, { eye: blink(t, 4), smile: 0.2, aN: [0.42, -0.34], aF: [0.42, -0.34] });
       stroke(c, x - 330, RB - 520, x + 330, RB - 520, 12, '#8a6a3a', 1);                                   // the pole across his shoulders
@@ -72,7 +73,7 @@ const SHOTS = {
     post.ui = c => label(c, 'THE STORY WE KNOW', 400, ease(u, 0.2, 0.6), C_GOLD, 80);
   },
   3(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 3), cam = { z: lerp(1.15, 1.22, p), x: 0, y: 170 };
+    const st = sentenceStarts(sh, 3), fo = sm(ease(u, st[1] - 0.3, st[1] + 1.4)), cam = { z: lerp(1.15, 1.22, p) + 0.1 * fo, x: 50 * fo, y: 170 + 40 * fo };   // v7: closer on the lone boy at the river
     night(ctx, cam, t, c => { ascetic(c, 560, RB + 20, 620, 1, { eye: blink(t, 4), smile: 0.15, gaze: [0.5, 0.2], aN: [0.2, 0.18], aF: [0.05, 0.12] }); pot(c, 700, RB - 330, 130, 0, 1); });
     dim(ctx, 0.3); post.ui = c => cards(c, sh, u, [st[1], st[1] + 1.4], 250, 120, 100);
   },
@@ -89,13 +90,14 @@ const SHOTS = {
   // 5 — the blind father's curse (2.58.46) as a verse band over A105's curse scene (backdrop 109)
   5(ctx, u, p, sh, t, post) { quoteCard(ctx, u, sh, t, post, Object.assign({ enAt: 0.4 }, CURSE)); },
   6(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 4), cam = { z: lerp(1.12, 1.2, p), x: 0, y: 170 };
+    const st = sentenceStarts(sh, 4), cam = { z: lerp(1.12, 1.26, sm(p)), x: 0, y: lerp(170, 210, sm(p)) };
     night(ctx, cam, t, c => { glow(c, 560, RB - 600, 520, '#c8d8ff', 0.18); ascetic(c, 560, RB + 20, 660, 1, { eye: blink(t, 4), smile: 0.3, gaze: [0.2, 0], handN: 'namaste', handF: 'none', aN: [0.115, 0.1], aF: [0.115, 0.1] }); });
     dim(ctx, 0.3); post.ui = c => cards(c, sh, u, [st[0] + 0.6, st[1]], 250, 116, 92);
   },
   7(ctx, u, p, sh, t, post) { endCard(ctx, u, p, sh, t, post); },
   109(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.3, 1.4, p), x: 120, y: 280 };
+    const cam = { z: lerp(1.3, 1.46, sm(p)), x: lerp(120, 200, sm(p)), y: 280 };
+    sfxAt(0.4, 'thunder', { g: 0.6 }); const sk = u - 0.4; post.shake = sk > 0 ? 0.4 * Math.exp(-sk * 2.8) : 0; post.shock = [{ x: 360, y: 1000, k: sk / 1.1, a: 0.5 }];   // v7: the father's curse lands
     ashram(ctx, cam, t, c => { fig(c, 'andhamuni', { sit: 1, eye: 0.02, head: 0.05, brow: 1, smile: -0.6, mouth: 0.25 * Math.abs(Math.sin(u * 7)), gaze: [0.5, 0], aN: [0.3, -0.12], handN: 'palm' }, 360, RB + 10, 560, 1, { rim: '#ff9a60', rimA: 0.9, dir: 1, tint: '#3a0a14', tintA: 0.3 });
       fig(c, 'dasharatha', { sit: 1, eye: 0.5, head: 0.25, handN: 'namaste', handF: 'none', aN: [0.115, 0.1], aF: [0.115, 0.1] }, 860, RB + 30, 540, -1, SIL); });
     ctx.fillStyle = rgba('#5a0a14', 0.18); ctx.fillRect(0, 0, W, H); dim(ctx, 0.15);
