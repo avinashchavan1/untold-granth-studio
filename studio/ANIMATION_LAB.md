@@ -114,3 +114,10 @@ Owner on v2: "too expensive, max budget ~200 credits" and "you say vastra haran 
   Lite from a good keyframe looked as real as Quality here. Budget for a SHORT40 reel: ~10 clips × 2 takes on Lite ≈ 100 credits,
   keyframes 0 credits, room for retakes inside 200.
 - Fix cost: 20 credits (DRAG + PULL, 2 Lite takes each); Lite renders in ~1 min. Rejected: PULL take 1 (silk turns into a floating blob).
+
+## LOOK=smooth: the classic look, smoother motion only (owner, Dec 6 2026: "keep the theme as in our main release, slightly improve animations")
+- Owner asked to push it further three times: v1 → v4 (`engine/art/looks.js → LOOKS.smooth`). Classic gouache finish, colours, grain unchanged.
+  v1 figure life + soft dissolves; v2 boil on sixes, stronger life, eased gaze, camera beats eased over 1 s, 0.7 s dissolves, dust motes;
+  v3 pose springs (follow-through), handheld float, boil on eights, faint warm light; v4 2.5D layer parallax (`withCam`), talking gestures, low mist.
+- Review cuts: `reels/M05/out/M05_classic_vs_smooth_v{2,3,4}.mp4` (sent). Frame jitter vs classic: v2 −22 %, v3 −27 %.
+- WAITING: owner said "not yet" (Dec 6) on making v4 the default. Not merged; not template-synced. Reels render classic unless LOOK=smooth.
