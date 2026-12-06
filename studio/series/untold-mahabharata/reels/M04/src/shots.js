@@ -20,7 +20,7 @@ const krishna = (c, x, y, s, face, t, pose = {}, light = K_DIV) => { const f = f
 const draupadi = (c, x, y, s, face, t, pose = {}, light = K_HALL) => fig(c, 'draupadi', Object.assign({ eye: blink(t, 2) }, pose), x, y, s, face, light);
 const dush = (c, x, y, s, face, t, pose = {}, light = K_HALL_L) => fig(c, 'dushasana', Object.assign({ eye: blink(t, 5), brow: 0.4, smile: 0 }, pose), x, y, s, face, light);
 // the endless garment: a red-and-gold ribbon, waving; k = how much has appeared (0..1)
-function ribbon(c, pts, w, t, k = 1, col = '#b4201c', bord = '#e6b450') {
+function sariRibbon(c, pts, w, t, k = 1, col = '#b4201c', bord = '#e6b450') {
   const n = Math.max(2, Math.floor(pts.length * k)); if (n < 3) return;
   const P = pts.slice(0, n).map(([x, y], i) => [x, y + Math.sin(t * 3 + i * 0.5) * w * 0.12]);
   const nrm = P.map((p, i) => { const q = P[Math.min(i + 1, n - 1)], o = P[Math.max(i - 1, 0)], dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy) || 1; return [-dy / L, dx / L]; });
@@ -43,26 +43,27 @@ function heap(c, x, y, s, t) { const cols = ['#b4201c', '#e6b450', '#8a1a2a', '#
 const SHOTS = {
   // 1 — hook: the hall; Draupadi, hands joined, the glowing endless cloth rising around her. Card from frame 1.
   1(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.06, 1.12, p), y: 80 };
+    const cam = { z: lerp(1.06, 1.2, sm(p)), x: lerp(0, -40, sm(p)), y: 80 }; post.divine = 0.35;   // v7: a slow push into the miracle
     hall(ctx, cam, t, c => { glow(c, 540, 1000, 620, '#ffd070', 0.35);
-      ribbon(c, pathPts(570, 1060, 1180, 380, 70, 50, t * 0.5), 90, t, 1);
+      sariRibbon(c, pathPts(570, 1060, 1180, 380, 70, 50, t * 0.5), 90, t, 1);
       draupadi(c, 480, 1620, 880, 1, t, { gaze: [0.2, -0.6], eye: 0.6, aN: [0.12, 0.12], aF: [0.12, 0.14], handN: 'namaste', handF: 'namaste', smile: 0 }, K_DIV); });
     dim(ctx, 0.3, '#1a0a14');
     post.ui = c => cards(c, sh, u, TL.short ? [-1, -1] : [0.15, 0.45]);
   },
   // 2 — what we have all seen: Lord Krishna appears in the sky and the sari grows (dreamlike tint)
   2(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.0, 1.05, p), y: 40 }, k = ease(u, 0.4, 3.0);
+    const cam = { z: lerp(1.0, 1.1, sm(p)), y: 40 }, k = ease(u, 0.4, 3.0); post.divine = 0.7 * k; sfxAt(0.4, 'bless', { g: 0.8 });   // v7: Lord Krishna appears in light
     hall(ctx, cam, t, c => { glow(c, 760, 600, 520, '#fff0c0', 0.45);
       const f = krishna(c, 780, 1240, 640, -1, t, { gaze: [-0.4, 0.3], aN: [0.38, 0.0], handN: 'bless', smile: 0.5 });
-      ribbon(c, pathPts(f.handN[0], f.handN[1], 380, 1240, 40, 32, t), 50, t, k);
+      sariRibbon(c, pathPts(f.handN[0], f.handN[1], 380, 1240, 40, 32, t), 50, t, k);
       draupadi(c, 330, 1640, 820, 1, t, { gaze: [0.4, -0.5], eye: 0.8, aN: [0.12, 0.12], aF: [0.12, 0.14], handN: 'namaste', handF: 'namaste' }, K_DIV); });
     dim(ctx, 0.18, '#3a3060');
     post.ui = c => label(c, 'WHAT WE HAVE SEEN', 420, ease(u, 0.3, 0.8), C_IVORY, 56);
   },
   // 3 — the Pandavas lose even Draupadi at dice; Dushasana drags her in and mocks: "call Krishna!" (2.60.22-26)
   3(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.04, 1.1, p), y: 80 }, st = sentenceStarts(sh, 2), dr = ease(u, st[1] - 0.2, st[1] + 2.0);
+    const st = sentenceStarts(sh, 2), dr = ease(u, st[1] - 0.2, st[1] + 2.0), mk = sm(ease(u, st[1] + 1.4, st[1] + 2.6)), cam = { z: lerp(1.04, 1.1, p) + 0.1 * mk, x: 90 * mk, y: 80 };   // v7: push in on Dushasana's mockery
+    sfxAt(st[1] - 0.1, 'cut', { cut: 'whip' }); const sk = u - st[1] - 0.2; post.shake = sk > 0 ? 0.3 * Math.exp(-sk * 3) : 0;
     hall(ctx, cam, t, c => {
       if (dr < 1) { c.save(); c.globalAlpha = 1 - dr;   // the dice board, the Pandavas with heads bowed
         dab(c, 540, 1480, 300, 60, 0, '#6a3a1a'); for (let i = 0; i < 4; i++) dab(c, 420 + i * 80, 1470, 18, 14, 0.3 * i, '#f0e6cc');
@@ -75,10 +76,11 @@ const SHOTS = {
   },
   // 4 — he pulls the garment; another just like it appears, again and again (2.61.40-41, band)
   4(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.06, 1.12, p), y: 90 }, st = sentenceStarts(sh, 2), k = ease(u, 0.3, st[1] + 2.5), mir = ease(u, st[1], st[1] + 0.8);
+    const st = sentenceStarts(sh, 2), k = ease(u, 0.3, st[1] + 2.5), mir = ease(u, st[1], st[1] + 0.8), cam = { z: lerp(1.06, 1.12, p) + 0.1 * sm(mir), x: -70 * sm(mir), y: 90 };
+    post.divine = 0.7 * mir; sfxAt(st[1], 'bless', { g: 1 }); post.shock = [{ x: 380, y: 1000, k: (u - st[1]) / 1.0, a: 0.5 }];   // v7: the cloth appears again and again
     hall(ctx, cam, t, c => { glow(c, 360, 1000, 420, '#ffe8a0', 0.3 + 0.35 * mir);
       draupadi(c, 330, 1640, 860, 1, t, { eye: 0.15, gaze: [0, -0.3], aN: [0.12, 0.12], aF: [0.12, 0.14], handN: 'namaste', handF: 'namaste', smile: 0.05 }, K_DIV);
-      const pts = pathPts(420, 1180, 900, 1150, 40 + 40 * mir, 44, t * 1.5); ribbon(c, pts, 90, t, 0.3 + 0.7 * k);
+      const pts = pathPts(420, 1180, 900, 1150, 40 + 40 * mir, 44, t * 1.5); sariRibbon(c, pts, 90, t, 0.3 + 0.7 * k);
       dush(c, 900, 1640, 900, -1, t, { lean: -0.08 - 0.05 * Math.sin(t * 5), aN: [0.32, 0.12], aF: [0.3, 0.16], handN: 'hold', handF: 'hold', mouth: 0.2, brow: 0.5 + 0.3 * mir });
       if (mir > 0) for (let i = 0; i < 12; i++) { const q = (t * 0.4 + i / 12) % 1; glow(c, 380 + Math.sin(i * 2) * 120, lerp(1300, 700, q), 18, '#fff0b0', 0.8 * mir * (1 - q)); } });
     dim(ctx, 0.28, '#1a0a14');
@@ -86,7 +88,7 @@ const SHOTS = {
   },
   // 5 — a heap of cloth; Dushasana sits down, tired and ashamed (2.61.48); the verse does not say who gave it
   5(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.04, 1.1, p), y: 80 };
+    const cam = { z: lerp(1.04, 1.16, sm(p)), x: lerp(0, 60, sm(p)), y: 80 };
     hall(ctx, cam, t, c => { heap(c, 600, 1380, 640, t);
       draupadi(c, 300, 1640, 840, 1, t, { eye: 0.7, gaze: [0.2, -0.4], aN: [0.12, 0.12], aF: [0.12, 0.14], handN: 'namaste', handF: 'namaste', smile: 0.1 }, K_DIV);
       dush(c, 880, 1660, 800, -1, t, { sit: 0.8, bowAng: 0.25, eye: 0.4, brow: -0.2, mouth: 0.1, aN: [0.1, 0.25], aF: [0.08, 0.28] }); });
@@ -95,7 +97,8 @@ const SHOTS = {
   },
   // 6 — years later, Lord Krishna himself: "she cried 'Govinda!' when I was far away; this debt never leaves my heart" (5.58.21, band)
   6(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.04, 1.1, p), y: 70 }, st = sentenceStarts(sh, 2), mem = ease(u, st[1] + 0.8, st[1] + 2.2);
+    const st = sentenceStarts(sh, 2), mem = ease(u, st[1] + 0.8, st[1] + 2.2), cam = { z: lerp(1.04, 1.1, p) + 0.08 * sm(ease(u, 0, st[1] + 0.8)), x: 50 * sm(ease(u, 0, st[1] + 0.8)), y: 70 };   // v7: close on Lord Krishna as he remembers
+    sfxAt(st[1] + 0.8, 'bless', { g: 0.7 });
     pal(ctx, cam, t, c => {
       if (mem > 0) { c.save(); c.globalAlpha = 0.75 * mem; glow(c, 330, 820, 300, '#ffd8a0', 0.4); draupadi(c, 330, 1180, 520, 1, t, { gaze: [0.3, -0.5], eye: 0.8, mouth: 0.3, aN: [0.12, 0.12], aF: [0.12, 0.14], handN: 'namaste', handF: 'namaste' }, K_DIV); c.restore(); }
       krishna(c, 720, 1660, 900, -1, t, { smile: 0.15, brow: 0.15, gaze: [0.3, 0.1], aN: [0.12, 0.2], handN: 'palm', eye: 0.85 }, K_NIGHT); });
@@ -104,7 +107,7 @@ const SHOTS = {
   },
   // 7 — the meaning: he was not in the hall, but her cry reached his heart (a thread of light across the distance)
   7(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.08, 1.14, p), y: 80 }, k = ease(u, 0.4, 2.4);
+    const cam = { z: lerp(1.08, 1.14, p), y: 80 }, k = ease(u, 0.4, 2.4); post.divine = 0.5 * k; sfxAt(0.4, 'bless', { g: 0.8 });   // v7: her cry reaches his heart
     pal(ctx, cam, t, c => {
       const pts = pathPts(330, 1050, 760, 1020, 30, 30, t); for (let i = 1; i < Math.floor(30 * k); i++) stroke(c, pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], 8, '#ffe8a0', 0.8);
       glow(c, 760, 1020, 120, '#ffe8a0', 0.6 * k);

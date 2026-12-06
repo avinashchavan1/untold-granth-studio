@@ -550,7 +550,7 @@ const FLARE_SETS = { Dawn: 0.5, SkyHigh: 0.55, Shore: 0.5, Hermitage: 0.4, LakeH
 const HAZE_SETS = { Dawn: '#d88a80', Forest: '#8fb0a4', Battlefield: '#b0603e', Hermitage: '#c8b4cc', LakeHermitage: '#c8bcd8', SkyHigh: '#f0b8a8', SnowRange: '#a8b8e8', Shore: '#d8a888', WideRiver: '#9aa0c8' };
 const SHADOW_SETS = { Dawn: 1, Shore: 0.9, Hermitage: 0.8, LakeHermitage: 0.8, Battlefield: 0.7, WideRiver: 0.8, Forest: 0.65 };
 const KEY_LIGHT = { Dawn: '#ffb878', Forest: '#e8f4b0', Palace: '#ffc070', Court: '#ffc070', Doorway: '#ffc070', Battlefield: '#ff9050', Hermitage: '#ffd0a0', LakeHermitage: '#ffd8b0', Shore: '#ffc090', WideRiver: '#ffd0a8', SkyHigh: '#ffd0a0', SnowRange: '#c8d8ff' };
-const OCC_SETS = { Forest: 'leaves', Hermitage: 'leaves', LakeHermitage: 'leaves', WideRiver: 'leaves', Dawn: 'twig', Palace: 'drape', Court: 'drape' };
+const OCC_SETS = { Forest: 'leaves', Hermitage: 'leaves', LakeHermitage: 'leaves', WideRiver: 'leaves', Dawn: 'twig' };   // no 'drape' on Palace/Court (owner, Dec 6 2026): it read as a hard dark-red block in the top-right corner
 const LEAF_SETS = { Forest: 1, Hermitage: 0.6, LakeHermitage: 0.6, RuinedHermitage: 1 };
 
 // ---- the brightest spot of the frame (the sun, a lamp): where light shafts and the glare come from ----

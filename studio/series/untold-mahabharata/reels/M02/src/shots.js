@@ -45,7 +45,7 @@ function weddingRide(c, t, x, y, s, light, kansaPose = {}) {
 const SHOTS = {
   // 1 — hook: Kansa in his lamp-lit hall; Mata Devaki behind him; the card from frame 1
   1(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.16, 1.24, p), x: 0, y: 200 };
+    const cam = { z: lerp(1.16, 1.24, p), x: 0, y: 60 };   // QA: heads clear of the hook card
     pal(ctx, cam, t, c => {
       fig(c, 'devaki', { gaze: [-0.4, 0], eye: blink(t, 4), smile: 0.1 }, 790, PF - 20, 520, -1, M2_LAMP);
       fig(c, 'kansa', { gaze: [0.5, -0.05], brow: 0.5, smile: -0.05, eye: blink(t, 5), aN: [0.12, 0.16], aF: [0.1, 0.18] }, 340, PF, 700, 1, M2_LAMP);
@@ -67,7 +67,7 @@ const SHOTS = {
   3(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), cam = { z: lerp(1.1, 1.18, p), x: 0, y: 160 }, k = ease(u, st[1] - 0.2, st[1] + 0.8);
     pal(ctx, cam, t, c => {
-      fig(c, 'ahuka', { sit: 1, gaze: [0, 0], smile: 0.3, eye: blink(t, 6), aN: [0.1, 0.2], aF: [0.1, 0.2] }, 540, PF - 40, 620, 1, M2_LAMP);
+      fig(c, 'ahuka', act([[0, 'stand', { sit: 1, gaze: [0, 0], smile: 0.3, eye: blink(t, 6), aN: [0.1, 0.2], aF: [0.1, 0.2] }], [st[1] + 0.2, 'stand', { sit: 1, gaze: [0, 0], smile: 0.3, aN: [0.1, 0.2], aF: [0.1, 0.2] }], [st[1] + 0.8, 'bless', { sit: 1, gaze: [-0.3, 0.1], aF: [0.1, 0.2] }]], u), 540, PF - 40, 620, 1, M2_LAMP);   // acting: the old king blesses his sons
       if (k > 0) { c.save(); c.globalAlpha = k;
         fig(c, 'devaka', { gaze: [0.4, 0], smile: 0.3, eye: blink(t + 1, 5) }, 200, PF + 40, 600, 1, M2_LAMP);
         fig(c, 'ugrasena', { gaze: [-0.4, 0], smile: 0.2, eye: blink(t + 2, 5) }, 880, PF + 40, 600, -1, M2_LAMP); c.restore(); }
@@ -77,7 +77,8 @@ const SHOTS = {
   },
   // 4 — each brother's child: Devaka with Mata Devaki, Ugrasena with Kansa (band: HV 27.28)
   4(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 2), cam = { z: lerp(1.12, 1.18, p), x: 0, y: 180 }, a = ease(u, 0.1, 0.6), b = ease(u, st[1] - 0.2, st[1] + 0.5);
+    const st = sentenceStarts(sh, 2), a = ease(u, 0.1, 0.6), b = ease(u, st[1] - 0.2, st[1] + 0.5), pan = ease(u, st[1] - 0.4, st[1] + 0.8);
+    const cam = { z: lerp(1.12, 1.16, p) + 0.08, x: lerp(-150, 150, pan), y: 180 }; post.ownCam = true;   // story camera: on Mata Devaki's family, then across to Kansa's
     pal(ctx, cam, t, c => {
       c.save(); c.globalAlpha = a;
       fig(c, 'devaka', { gaze: [0.4, 0], smile: 0.4, eye: blink(t, 5), aN: [0.2, 0.04], handN: 'palm' }, 120, PF + 10, 560, 1, M2_LAMP);
@@ -107,7 +108,8 @@ const SHOTS = {
   // 7 — the voice from the sky; love turns to fear (Bhagavata 10.1.34)
   7(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), bg = BG.dawn, dark = ease(u, 0.0, 0.8), fear = ease(u, st[1] - 0.3, st[1] + 0.8);
-    const shake = (1 - ease(u, 0.2, 1.4)) * 8, cam = { z: lerp(1.2, 1.3, p), x: Math.sin(t * 50) * shake, y: 200 };
+    const shake = (1 - ease(u, 0.2, 1.4)) * 8, cam = { z: lerp(1.2, 1.3, p) + 0.18 * fear, x: Math.sin(t * 50) * shake - 150 * fear, y: 200 - 60 * fear };
+    post.ownCam = true; post.divine = 0.6 * dark * (1 - fear); sfxAt(0.1, 'thunder'); post.shock = [{ x: 540, y: 300, k: (u - 0.1) / 1.0, a: 0.6 }];   // v7: the voice from the sky; then a close-up on Kansa as love turns to fear
     drawLayer(ctx, cam, bg.sky); drawLayer(ctx, cam, bg.far); nightSky(ctx, t, 0.75 * dark); drawLayer(ctx, cam, bg.mid);
     withCam(ctx, cam, 0.9, c => { glow(c, 540, 300, 520, '#c8d8ff', 0.35 * dark * (0.7 + 0.3 * Math.sin(t * 9))); weddingRide(c, t * 0.3, 540, 1420, 720, M2_NIGHT, { gaze: [lerp(-0.5, 0.4, fear), lerp(-0.6, 0, fear)], head: lerp(-0.14, 0.02, fear), brow: lerp(0.2, 0.9, fear), smile: lerp(-0.1, -0.35, fear) }); });
     drawLayer(ctx, cam, bg.fg); dim(ctx, 0.15);

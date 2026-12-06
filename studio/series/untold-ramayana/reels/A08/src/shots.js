@@ -47,7 +47,7 @@ const SHOTS = {
   },
   // 3 — but Valmiki: hidden in the leaves, he stops to think; Mata Sita grieves below (band 5.28.36)
   3(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 2), cam = { z: lerp(1.12, 1.2, p), x: 40, y: 140 }, k = ease(u, st[1] - 0.2, st[1] + 0.6);
+    const st = sentenceStarts(sh, 2), k = ease(u, st[1] - 0.2, st[1] + 0.6), cu = ease(u, st[1] - 0.3, st[1] + 1.6), cam = { z: lerp(1.12, 1.18, p) + 0.08 * cu, x: 40 - 30 * cu, y: 140 + 110 * cu }; post.ownCam = true;   // story camera: in on the dilemma (QA: Mata Sita's face stays above the captions)
     grove(ctx, cam, t, c => { bough(c, 60, 1020, 640, 990);
       hanu(c, { sit: 1, gaze: [0.6, 0.5], brow: lerp(-0.2, -0.6, k), eye: blink(t, 3), smile: lerp(0, -0.3, k), aN: [0.25, -0.3], handN: 'fist', aF: [0.12, 0.15], head: 0.08, tail: 0 }, 330, 1000, 480, 1, A8_NIGHT);
       leafVeil(c, 330, 760, 300, 90, 0.28, 9); leafVeil(c, 560, 1010, 90, 80, 0.7, 10);
@@ -85,7 +85,7 @@ const SHOTS = {
   },
   // 7 — she looks up and sees him, glowing like the rising sun (5.29.12); he bows with joined palms
   7(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 2), cam = { z: lerp(1.08, 1.14, p), y: 120 }, up = ease(u, 0.2, 1.2), bow = ease(u, st[1] - 0.2, st[1] + 0.8);
+    const st = sentenceStarts(sh, 2), cam = { z: lerp(1.08, 1.14, p), y: 120 }, up = ease(u, 0.2, 1.2), bow = ease(u, st[1] - 0.2, st[1] + 0.8); post.divine = 0.45 * up; sfxAt(0.3, 'bless');   // the moment she sees him: soft god light
     grove(ctx, cam, t, c => { bough(c, 40, 1000, 620, 970);
       glow(c, 330, 820, 420, '#ffd890', 0.45 * up); glow(c, 330, 820, 180, '#fff0c8', 0.35 * up);
       hanu(c, { sit: 1, lean: 0.12 * bow, head: 0.1 * bow, gaze: [0.6, 0.5], brow: -0.05, eye: blink(t + 1, 4), smile: lerp(0.4, 0.8, bow), aN: [0.32, -0.02], aF: [0.3, 0.0], handN: 'palm', handF: 'palm', tail: Math.sin(t * 2) * 0.6 }, 320, 980, 460, 1, A8_WARM);

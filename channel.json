@@ -3,7 +3,7 @@
   "id": "untold-granth",
   "name": "Untold Granth",
   "app_title": "Untold Granth Studio",
-  "app_url": "https://untold-granth-studio.avinashchavan.com",
+  "app_url": "https://untold-granth-studio-app.netlify.app",
   "series": {
     "id": "untold-ramayana",
     "name": "Untold Ramayana",
@@ -49,7 +49,7 @@
     "supabase_url": "https://spsrryrycowxmgiofyxo.supabase.co",
     "supabase_publishable_key": "sb_publishable_wZsdbYBPgVSg9Mp10mKqMg_nxMWHjmD",
     "hf_masters_repo": "Avinash1443/untold-granth-masters",
-    "netlify_site_id": "f1c552aa-f1fb-450d-b878-606862a3f1f1",
+    "netlify_site_id": "3e12221e-9f37-44a4-87f1-7690006432d8",
     "github_repo": "avinashchavan1/untold-granth-studio"
   },
   "owner": {

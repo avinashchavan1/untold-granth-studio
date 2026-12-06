@@ -2,7 +2,7 @@
 
 Short reels (9:16, ~60–75 s) that bust myths and reveal little-known facts from the **Valmiki Ramayana, Critical Edition (CE)**,
 for Instagram **@untoldgranth.official** and YouTube **@untoldgranth**. Hindi narration, English everywhere else.
-The owner reviews and posts from the app: https://untold-granth-studio.avinashchavan.com
+The owner reviews and posts from the app: https://untold-granth-studio-app.netlify.app (until the custom domain https://untold-granth-studio.avinashchavan.com moves to the new Netlify account)
 
 ## Start of every session (do this first, ~1 min)
 1. `bash scripts/bootstrap.sh` (Python deps for the engine; ffmpeg/Playwright are preinstalled).
@@ -177,6 +177,9 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
     festival (weight ≥ 5), when a second ready reel truly matches it and 5+ reels are ready (`doubleCandidate` in occasions.ts).
   - "Festival plan" section: upcoming occasions, the reels that fit, and "make X before <date>". Keep `calendar.json → occasions` updated
     a year ahead (check dates on two panchang sites; mark ±1-day ones `approx`). Plan production so festival reels are ready.
+- **Re-shuffle (owner, Dec 6 2026):** Calendar → "Re-shuffle…" clears the scheduled posts of every approved, checked, unposted reel and places
+  them all again (`src/lib/reshuffle.ts`, deterministic: planDays + each platform's best hour + test hours); it shows the whole new plan and
+  asks before changing anything. Kept: Facebook catch-ups of posted reels, long-form, posts due within the hour. Reels in review are not placed.
 - A reel is marked published automatically when both Instagram and YouTube are posted (DB trigger).
 
 ## Sessions and tokens

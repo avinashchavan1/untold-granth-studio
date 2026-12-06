@@ -256,13 +256,17 @@
   }
  ],
  "thumbnail": {
-  "frame": "2s",
+  "frame": "4.5s",
   "hook": "Learned in the womb?",
   "stamp": "His father taught him",
   "line": "Abhimanyu said it himself.",
   "badge": "Mahabharata 7.34.19",
-  "zoom": 1.0,
-  "art_shift": 0
+  "zoom": 1.3,
+  "art_shift": 120,
+  "focus": [
+   420,
+   1000
+  ]
  },
  "score": {
   "engine": "library",

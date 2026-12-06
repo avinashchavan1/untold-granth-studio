@@ -256,16 +256,16 @@
   }
  ],
  "thumbnail": {
-  "frame": "2s",
+  "frame": "14s",
   "hook": "\"A blind man's son\"?",
   "stamp": "Not her words",
   "line": "Draupadi never said it.",
   "badge": "Mahabharata 2.43.7 · 2.46.30",
-  "zoom": 1.4,
-  "art_shift": 130,
+  "zoom": 1.3,
+  "art_shift": 80,
   "focus": [
-   470,
-   685
+   600,
+   1000
   ]
  },
  "score": {

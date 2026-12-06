@@ -137,3 +137,54 @@ Object.assign(CH, { krishna: CH.krishna_a, arjuna: CH.arjuna_b, draupadi: CH.dra
 
 // Hanuman ji: the Ramayana series' locked look (A07: crowned, red-orange, red cloth), same figure in the Mahabharata (M05)
 Object.assign(CH, { hanuman: { kind: 'man', vanara: true, crown: true, mace: true, skin: '#c8743a', skinSh: '#86482a', muzzle: '#f2d4a8', cloth: '#b4201c', clothSh: '#6e1420', sash: '#e6b450', hair: '#a85a24' } });
+
+// M07–M10 painted cast (Dec 6 2026, restyle from the Flow cut to the M05 look). Majors follow their approved looks
+// (series.json → character_looks.<name>.desc); minors are Claude's picks.
+Object.assign(CH, {
+  abhimanyu: { kind: 'man', god: true, bow: true, skin: '#c49a74', skinSh: '#86624e', cloth: '#2a4a8a', clothSh: '#162a52', sash: '#e8902a', hair: '#0e0c18' },   // approved: young prince, blue + saffron, gold, bow
+  abhimanyu_boy: { kind: 'man', band: true, bow: true, skin: '#c8a07a', skinSh: '#8a6852', cloth: '#2a4a8a', clothSh: '#162a52', sash: '#e8902a', hair: '#0e0c18' },  // the same boy before the war: a gold band, no crown
+  drona: { kind: 'monk', sage: true, elder: true, bow: true, skin: '#b88a66', skinSh: '#7a5a4c', cloth: '#d8782a', clothSh: '#94481a', hair: '#ece6dc' },   // approved: elder brahmin warrior, white beard, saffron, great bow
+  yudhishthira: { kind: 'man', god: true, sage: true, skin: '#c49a78', skinSh: '#86664e', cloth: '#efe6cc', clothSh: '#b4a688', sash: '#e6b450', hair: '#141018' },   // approved: calm king, black beard, ivory + gold
+  duryodhana: { kind: 'man', god: true, mace: true, skin: '#c0906a', skinSh: '#82604c', cloth: '#6a1424', clothSh: '#3a0a14', sash: '#1a1418', hair: '#0e0c14' },   // approved: crown prince, maroon + black, gold mace
+  subhadra: { kind: 'woman', skin: '#dcae8c', skinSh: '#a07a74', cloth: '#e0a030', clothSh: '#a06a1a', border: '#b8261e', blouse: '#b8261e', hair: '#0d0a16' },   // minor (Claude): saffron-gold sari, red border
+  kaurava: { kind: 'man', plain: true, skin: '#a87a58', skinSh: '#6c4c40', cloth: '#5a1a22', clothSh: '#340e14', sash: '#8a6a3a', hair: '#0e0c14' },   // minor: a Kaurava soldier (crowds)
+  arjuna_brahmin: { kind: 'man', plain: true, skin: '#a87a58', skinSh: '#6c4c48', cloth: '#efe6cc', clothSh: '#b4a688', sash: '#d8782a', hair: '#0e0c18' },   // Arjuna in a brahmin's guise (1.179): ivory + saffron, no crown, the approved face colours
+  shalya: { kind: 'man', god: true, sage: true, skin: '#c8966e', skinSh: '#8a6450', cloth: '#3a3a7a', clothSh: '#20204a', sash: '#e6b450', hair: '#2a2228' },   // minor (Claude): king of Madra, greying beard, indigo + gold
+  suitor: { kind: 'man', god: true, skin: '#c49470', skinSh: '#86624e', cloth: '#7a4a1a', clothSh: '#4a2a0e', sash: '#e6b450', hair: '#0e0c14' },   // minor: a suitor king (bronze + gold)
+  nakula: { kind: 'man', god: true, skin: '#c89a76', skinSh: '#8a6850', cloth: '#2a7a7a', clothSh: '#164a4a', sash: '#e6b450', hair: '#0e0c18' },   // minor (Claude): the twin, teal + gold
+  sahadeva: { kind: 'man', god: true, skin: '#c49672', skinSh: '#86644c', cloth: '#4a7a2a', clothSh: '#2a4a16', sash: '#e6b450', hair: '#0e0c18' },   // minor (Claude): the twin, leaf green + gold
+  servant: { kind: 'man', plain: true, skin: '#a87a58', skinSh: '#6c4c40', cloth: '#e8dcc0', clothSh: '#a89a7e', sash: '#8a5a2a', hair: '#0e0c14' },   // minor: a palace servant
+  maid: { kind: 'woman', plain: true, skin: '#c8987a', skinSh: '#8a6460', cloth: '#d86a86', clothSh: '#9a3e5a', border: '#e6b450', blouse: '#e6b450', hair: '#0d0a16' },   // minor: a lady of the palace
+  dhrita: { kind: 'man', god: true, sage: true, elder: true, skin: '#c8946c', skinSh: '#8a5e52', cloth: '#7a2a4a', clothSh: '#4a1630', sash: '#e6b450', hair: '#ece6dc' },   // the blind king (as M05)
+  jayadratha: { kind: 'man', god: true, skin: '#c0926c', skinSh: '#80604c', cloth: '#1e5a3a', clothSh: '#0e3422', sash: '#e6b450', hair: '#0e0c18' },   // minor (Claude): king of Sindhu, dark green + gold
+});
+// a soldier of the formation, small and simple (crowds): body, round shield, spear with a glint
+function soldier(c, x, y, s, t, seed = 0, o = {}) {
+  const col = o.col || '#2a1a22', sh = o.shield || '#8a6a3a', sw = Math.sin(t * 1.6 + seed) * 0.02;
+  dab(c, x, y - s * 0.45, s * 0.16, s * 0.42, sw, col); dab(c, x + s * 0.02, y - s * 0.98, s * 0.11, s * 0.12, 0, col);
+  dab(c, x + s * 0.02, y - s * 1.08, s * 0.1, s * 0.05, 0, o.helm || '#6a5a4a', 0.9);
+  stroke(c, x + s * 0.18, y - s * 0.05, x + s * 0.22 + sw * s, y - s * 1.55, s * 0.035, '#3a2a1a', 0.9);
+  dab(c, x + s * 0.22 + sw * s, y - s * 1.6, s * 0.04, s * 0.09, 0, '#d8d0c0', 0.9);
+  dab(c, x - s * 0.1, y - s * 0.55, s * 0.2, s * 0.2, 0, sh); dab(c, x - s * 0.13, y - s * 0.6, s * 0.07, s * 0.07, 0, '#f0d080', 0.6);
+}
+// the chakravyuha: soldiers on a closing spiral, seen from above-and-in-front (cx, cy centre on the ground, R outer radius);
+// prog 0..1 = how much of it has formed (from the centre out); gapA = the entrance (left open at the outer end)
+function vyuha(c, cx, cy, R, t, prog = 1, o = {}) {
+  const N = o.n || 150, turns = o.turns || 2.6, k = o.flat || 0.34, pts = [];
+  for (let i = 0; i < N; i++) { const a = i / N; if (1 - a > prog) continue; const th = a * turns * TAU + (o.rot || 0), r = R * (0.12 + 0.88 * a);
+    if (a > 0.94) continue;   // the gate
+    pts.push([cx + Math.cos(th) * r, cy + Math.sin(th) * r * k, i]); }
+  pts.sort((p, q) => p[1] - q[1]);
+  const base = o.s || 46;
+  pts.forEach(([x, y, i]) => soldier(c, x, y, base * (0.6 + 0.5 * (y - cy + R * k) / (2 * R * k)), t, i, o));
+  if (o.ring) { c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 90; i++) { const a = i / 90, th = a * turns * TAU + (o.rot || 0), r = R * (0.12 + 0.88 * a); dab(c, cx + Math.cos(th) * r, cy + Math.sin(th) * r * k, 6, 6, 0, '#ffd27a', 0.5 * o.ring); } c.restore(); }
+}
+// a glowing drawing of the spiral in the air (Arjuna explaining it): k = how much is drawn; fade = the unfinished rest
+function spiralGlyph(c, cx, cy, R, k, t, o = {}) {
+  const turns = 2.6, N = 220; c.save(); c.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < N; i++) { const a = 1 - i / N, th = a * turns * TAU, r = R * (0.12 + 0.88 * a), x = cx + Math.cos(th) * r, y = cy + Math.sin(th) * r * (o.flat || 0.8);
+    const on = i / N < k, al = on ? 0.75 : (o.ghost || 0) * (i % 6 < 3 ? 1 : 0);
+    if (al > 0) dab(c, x, y, on ? 7 : 4, on ? 7 : 4, 0, on ? (o.col || '#ffd27a') : '#9ab0ff', al); }
+  if (k > 0 && k < 1) { const a = 1 - k, th = a * turns * TAU, r = R * (0.12 + 0.88 * a); glow(c, cx + Math.cos(th) * r, cy + Math.sin(th) * r * (o.flat || 0.8), 40, '#fff0c0', 0.6 + 0.2 * Math.sin(t * 8)); }
+  c.restore();
+}
