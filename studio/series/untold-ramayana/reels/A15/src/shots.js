@@ -35,7 +35,7 @@ const fwd = (c, x, y, s, t) => { for (let i = 0; i < 3; i++) { const k = (t * 0.
 
 const SHOTS = {
   1(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 3), m = mouthEnv(sh, u), turn = ease(u, st[1] - 0.2, st[1] + 0.6), cam = { z: lerp(1.3, 1.38, p) + 0.16 * sm(ease(u, st[1], st[1] + 1.4)), x: 110 * sm(ease(u, st[1], st[1] + 1.4)), y: 240 };   // v7: push in on Mata Sita as she turns
+    const st = sentenceStarts(sh, 3), m = mouthEnv(sh, u), turn = ease(u, st[1] - 0.2, st[1] + 0.6), cam = { z: lerp(1.3, 1.36, p) + 0.1 * sm(ease(u, st[1], st[1] + 1.4)), x: 110 * sm(ease(u, st[1], st[1] + 1.4)), y: 60 };   // v7: push in on Mata Sita as she turns (QA: heads clear of the hook card)
     pal(ctx, cam, t, c => {
       rama(c, { brow: 0.3, smile: 0, eye: blink(t, 4), gaze: [0.5, 0.1] }, 380);
       sita(c, turn < 0.5 ? { handN: 'namaste', handF: 'none', aN: [0.115, 0.1], aF: [0.115, 0.1], head: 0.08, brow: 0.4, eye: blink(t, 3), smile: -0.05, gaze: [-0.5, 0.3] }
