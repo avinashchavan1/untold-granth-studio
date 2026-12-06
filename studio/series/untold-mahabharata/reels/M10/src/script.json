@@ -261,8 +261,12 @@
   "stamp": "Not her words",
   "line": "Draupadi never said it.",
   "badge": "Mahabharata 2.43.7 · 2.46.30",
-  "zoom": 1.0,
-  "art_shift": 0
+  "zoom": 1.4,
+  "art_shift": 130,
+  "focus": [
+   470,
+   685
+  ]
  },
  "score": {
   "engine": "library",

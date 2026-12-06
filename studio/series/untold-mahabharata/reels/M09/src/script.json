@@ -249,13 +249,13 @@
   }
  ],
  "thumbnail": {
-  "frame": "2s",
+  "frame": "4s",
   "hook": "Arjuna forgot the Gita?",
   "stamp": "He asked again",
   "line": "Lord Krishna was not pleased.",
   "badge": "Mahabharata 14.16.6 · 14.16.10",
   "zoom": 1.0,
-  "art_shift": 0
+  "art_shift": 330
  },
  "score": {
   "engine": "library",
