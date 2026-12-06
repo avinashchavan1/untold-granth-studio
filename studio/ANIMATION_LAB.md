@@ -120,4 +120,6 @@ Owner on v2: "too expensive, max budget ~200 credits" and "you say vastra haran 
   v1 figure life + soft dissolves; v2 boil on sixes, stronger life, eased gaze, camera beats eased over 1 s, 0.7 s dissolves, dust motes;
   v3 pose springs (follow-through), handheld float, boil on eights, faint warm light; v4 2.5D layer parallax (`withCam`), talking gestures, low mist.
 - Review cuts: `reels/M05/out/M05_classic_vs_smooth_v{2,3,4}.mp4` (sent). Frame jitter vs classic: v2 −22 %, v3 −27 %.
-- WAITING: owner said "not yet" (Dec 6) on making v4 the default. Not merged; not template-synced. Reels render classic unless LOOK=smooth.
+- Owner said "not yet" (Dec 6), then **"make v4 default" (Dec 6)**: no LOOK = smooth v4; `LOOK=classic` renders the old way.
+  On branch `claude/m04-flow3d-test` (not merged, not template-synced: owner approves every sync to main). Already-uploaded reels keep their files
+  until re-rendered.

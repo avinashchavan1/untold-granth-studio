@@ -1,7 +1,7 @@
 // ===== storyreel-studio art library: LOOKS (animation lab, owner Dec 5 2026) =====
 // A look = a finish preset applied to every frame (grade, edges, texture, light, particles, border) + figure options
-// (outline, idle "life") + a transition library between shots. Chosen with env LOOK=<name> (render.js puts it in series.js);
-// with no LOOK the renderer keeps its classic gouache finish and soft cut exactly as before.
+// (outline, idle "life") + a transition library between shots. Chosen with env LOOK=<name> (render.js puts it in series.js).
+// DEFAULT (owner, Dec 6 2026: "make v4 default"): no LOOK = 'smooth' (v4). LOOK=classic = the old finish, motion and dark soft cut exactly as before.
 //   paper     painted-paper, polished: our gouache look with less boil, richer warm light, dust in the light, smoother camera
 //   miniature Indian miniature (Pahari/Rajput feel): crisp flat colour, warm gold grade, fine dark outlines, ornate border
 //   comic     comic-book ink: posterized colour, ink edges, halftone, bold figure outlines, panel frame (original art)
@@ -14,7 +14,7 @@
 //             v4: 2.5D depth (the set's layers drift at their own speed: far hills slow, near trees fast), talking gestures
 //             (a speaking figure nods and moves its hands with the words), low mist drifting through the set
 // A shot may pick its transition in script.json → shots[].in ('dissolve' | 'glow' | 'flash' | 'whip' | 'paper' | 'ink' | 'iris' | 'cut').
-const LOOK_NAME = (typeof LOOK !== 'undefined' && LOOK) || '';
+const LOOK_NAME = (typeof LOOK !== 'undefined' && LOOK) || 'smooth';   // the default look; LOOK=classic for the old renderer
 const LOOKS = {
   smooth:    { label: 'Classic, smoother', classic: true, boil: 8, life: 1.8, camAmp: 1.0, camEase: 1.0, transD: 0.7,
                spring: { w: 15, z: 0.62 }, float: 6, light: { col: '#ffd59a', a: 0.06, from: -1 },
