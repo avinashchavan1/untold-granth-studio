@@ -165,15 +165,15 @@
   {
    "id": 4,
    "voice": "narrator",
-   "hi": "सेवक ज़ोर से हँसे। भीम, अर्जुन, नकुल और सहदेव भी हँसे।",
+   "hi": "उन्हें देखकर, सेवक ज़ोर से हँस पड़े। भीम, अर्जुन, नकुल और सहदेव भी हँसे।",
    "units": [
-    "[serious] सेवक ज़ोर से हँसे।",
+    "[serious] उन्हें देखकर, सेवक ज़ोर से हँस पड़े।",
     "[engaged] भीम, अर्जुन, नकुल और सहदेव भी हँसे।"
    ],
    "unit_gap": 0.08,
    "lead": 0.1,
    "tail": 0.12,
-   "en": "The servants laughed loudly. Bhima, Arjuna, Nakula and Sahadeva laughed too.",
+   "en": "Seeing him, the servants burst out laughing. Bhima, Arjuna, Nakula and Sahadeva laughed too.",
    "cite": "MBh 2.43.6-7",
    "quote": {
     "source": "THE MAHABHARATA",
@@ -295,6 +295,11 @@
   "tight": true,
   "cta_over_art": true,
   "music": "royal_court",
-  "format": "SHORT40: written for 40-45 s"
+  "format": "SHORT40: written for 40-45 s",
+  "score": {
+   "style": "royal_court",
+   "track": "a18_main",
+   "from_s": 2.0
+  }
  }
 }

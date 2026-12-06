@@ -266,7 +266,7 @@
  },
  "score": {
   "engine": "library",
-  "style": "battle_epic",
+  "style": "epic_pulse",
   "file": "audio/score.mp3",
   "gain": 2.3,
   "duck": 0.6
@@ -294,7 +294,12 @@
   "drop": [],
   "tight": true,
   "cta_over_art": true,
-  "music": "battle_epic",
-  "format": "SHORT40: written for 40-45 s"
+  "music": "epic_pulse",
+  "format": "SHORT40: written for 40-45 s",
+  "score": {
+   "style": "epic_pulse",
+   "track": "epic_pulse_01",
+   "from_s": 0.0
+  }
  }
 }
