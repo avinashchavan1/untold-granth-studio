@@ -177,6 +177,9 @@ The owner reviews and posts from the app: https://untold-granth-studio-app.netli
     festival (weight ≥ 5), when a second ready reel truly matches it and 5+ reels are ready (`doubleCandidate` in occasions.ts).
   - "Festival plan" section: upcoming occasions, the reels that fit, and "make X before <date>". Keep `calendar.json → occasions` updated
     a year ahead (check dates on two panchang sites; mark ±1-day ones `approx`). Plan production so festival reels are ready.
+- **Re-shuffle (owner, Dec 6 2026):** Calendar → "Re-shuffle…" clears the scheduled posts of every approved, checked, unposted reel and places
+  them all again (`src/lib/reshuffle.ts`, deterministic: planDays + each platform's best hour + test hours); it shows the whole new plan and
+  asks before changing anything. Kept: Facebook catch-ups of posted reels, long-form, posts due within the hour. Reels in review are not placed.
 - A reel is marked published automatically when both Instagram and YouTube are posted (DB trigger).
 
 ## Sessions and tokens
