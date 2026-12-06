@@ -9,7 +9,7 @@ async function init() {
 }
 // paint shot i at time t into the scene canvas (world space); returns what the finish and UI need
 function paintShot(i, t) {
-  const sh = TL.shots[i], u = t - sh.start, p = clamp(u / sh.dur), post = { sat: 1, flash: 0 }; NOW_T = t;
+  const sh = TL.shots[i], u = t - sh.start, p = clamp(u / sh.dur), post = { sat: 1, flash: 0 }; NOW_T = t; NOW_SHOT = i;
   sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.globalAlpha = 1; sctx.globalCompositeOperation = 'source-over'; sctx.fillStyle = '#05060f'; sctx.fillRect(0, 0, W, H);
   if (TL.short && sh.cta && TL.cta_over_art && i > 0) ctaOverArt(sctx, u, p, sh, t, post, TL.shots[i - 1]);   // SHORT40: no end card
   else SHOTS[sh.id](sctx, u, p, sh, t, post);

@@ -9,11 +9,13 @@
 //   anime     hand-painted anime-film feel: clean soft edges, lush saturated colour, lifted shadows, soft bloom, drifting petals
 //   smooth    the CLASSIC look unchanged (same gouache finish, grain, colours); only the motion is smoother: the paper boil on sixes
 //             (half the jitter), stronger figure life (breathing, weight shift, head + gaze drift, blinks, cloth sway), eased camera
-//             beats, 0.7 s dissolves between shots, a few dust motes drifting in the light
+//             beats, 0.7 s dissolves between shots, a few dust motes drifting in the light; v3: boil on eights, pose springs
+//             (every limb eases into a new pose with a small settle), a slow handheld camera float, a faint warm light breathing
 // A shot may pick its transition in script.json → shots[].in ('dissolve' | 'glow' | 'flash' | 'whip' | 'paper' | 'ink' | 'iris' | 'cut').
 const LOOK_NAME = (typeof LOOK !== 'undefined' && LOOK) || '';
 const LOOKS = {
-  smooth:    { label: 'Classic, smoother', classic: true, boil: 6, life: 1.8, camAmp: 1.0, camEase: 1.0, transD: 0.7,
+  smooth:    { label: 'Classic, smoother', classic: true, boil: 8, life: 1.8, camAmp: 1.0, camEase: 1.0, transD: 0.7,
+               spring: { w: 15, z: 0.62 }, float: 6, light: { col: '#ffd59a', a: 0.06, from: -1 },
                motes: { n: 16, col: '#ffe7b0', a: 0.32, size: 2.6 }, fig: { outline: 0 }, cuts: ['dissolve', 'dissolve', 'glow'] },
   paper:     { label: 'Painted paper', rough: 'roughS', boil: 4, brush: 0.30, grain: 0.30, vig: 1, filter: 'saturate(1.12) contrast(1.10)', camAmp: 1.15,
                light: { col: '#ffd59a', a: 0.12, from: -1 }, motes: { n: 34, col: '#ffe7b0', a: 0.55, size: 3.2 }, bloom: 0.10, haze: 0.04,
@@ -33,6 +35,30 @@ const LOOKS = {
 };
 const LK = LOOKS[LOOK_NAME] || null;
 let NOW_T = 0;   // current time (s), set by main.js before painting a shot (figures use it for idle life)
+let NOW_SHOT = -1;   // current shot index, set by main.js (pose springs keep their state per shot, so a cut still cuts)
+
+// ---------- pose springs (LOOK.spring): a figure's pose follows the shot's pose through a slightly underdamped spring, so a
+// pose change (raise the bow, turn, bow down) eases in with follow-through instead of moving stiffly. State per shot + figure
+// (n-th drawing of the same character in a frame); a jump in time (new chunk, transition frame) just snaps to the pose.
+const SPR_N = ['lean', 'head', 'brow', 'smile', 'bowAng', 'sit', 'elN', 'elF', 'dy', 'pleat'], SPR_A = ['aN', 'aF', 'lN', 'lF', 'gaze'];
+const _spr = new Map(), _sprCount = new Map(); let _sprT = -1;
+function _sprVals(p) { const v = []; for (const k of SPR_N) v.push(+p[k] || 0); for (const k of SPR_A) { const a = p[k] || [0, 0]; v.push(+a[0] || 0, +a[1] || 0); } return v; }
+function _sprPose(p, x) { const q = Object.assign({}, p); let j = 0; for (const k of SPR_N) { if (typeof p[k] === 'number') q[k] = x[j]; j++; }
+  for (const k of SPR_A) { if (Array.isArray(p[k])) q[k] = [x[j], x[j + 1]]; j += 2; } return q; }
+function springPose(ch, p) {
+  if (!LK || !LK.spring || p.still) return p;
+  if (NOW_T !== _sprT) { _sprT = NOW_T; _sprCount.clear(); }
+  if (!_lifeSeed.has(ch)) _lifeSeed.set(ch, ++_lifeN * 7.31);
+  const c = _sprCount.get(ch) || 0; _sprCount.set(ch, c + 1);
+  const key = NOW_SHOT + '|' + _lifeSeed.get(ch) + '|' + c, tgt = _sprVals(p); let st = _spr.get(key);
+  if (!st || NOW_T < st.t || NOW_T - st.t > 0.15) { _spr.set(key, { t: NOW_T, x: tgt.slice(), v: tgt.map(() => 0) }); return p; }
+  if (NOW_T > st.t) {
+    const w = LK.spring.w, z = LK.spring.z, N = 4, h = (NOW_T - st.t) / N;
+    for (let i = 0; i < tgt.length; i++) for (let k = 0; k < N; k++) { const a = w * w * (tgt[i] - st.x[i]) - 2 * z * w * st.v[i]; st.v[i] += a * h; st.x[i] += st.v[i] * h; }
+    st.t = NOW_T;
+  }
+  return _sprPose(p, st.x);
+}
 
 // ---------- figure life: breathing sway, weight shift, head + gaze drift, auto blinks, cloth/tail sway ----------
 const _lifeSeed = new WeakMap(); let _lifeN = 0;
@@ -68,7 +94,9 @@ function figOutline(ctx, A, B, w, col) {
 function lookCam(cam, sh, u, i) {
   if (!LK) return cam;
   if (!cam) { const d = sh.dur || 4, k = sm(clamp(u / d)), side = i % 2 ? 1 : -1; cam = { z: 1 + 0.045 * k, dx: side * 14 * (k - 0.5), dy: -6 * k }; }
-  const a = LK.camAmp; return { z: 1 + ((cam.z || 1) - 1) * a, dx: (cam.dx || 0) * a, dy: (cam.dy || 0) * a, rot: (cam.rot || 0) * a };
+  const a = LK.camAmp, F = LK.float || 0, t = NOW_T;   // float: a slow handheld drift (px), on top of the shot's own camera
+  return { z: 1 + ((cam.z || 1) - 1) * a + (F ? 0.004 : 0), dx: (cam.dx || 0) * a + F * noise1(t * 0.23 + 1.3), dy: (cam.dy || 0) * a + F * 0.7 * noise1(t * 0.19 + 7.1),
+           rot: (cam.rot || 0) * a + (F ? 0.0012 * noise1(t * 0.17 + 3.7) : 0) };
 }
 
 // ---------- finish ----------

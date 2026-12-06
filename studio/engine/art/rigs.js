@@ -210,6 +210,7 @@ function drawFigure(ctx, ch, pose, pl, light = {}) {
   // ground shadow (drawn straight on ctx)
   if (light.shadow !== 0) { ctx.save(); ctx.translate(pl.x, pl.y + S * 0.004); ctx.scale(1, 0.22); glow(ctx, 0, 0, S * 0.24, '#03040f', light.shadow || 0.55); ctx.restore(); }
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.setTransform(T); x.transform(S * f, 0, 0, S, pl.x, pl.y); x.lineJoin = 'round';
+  if (typeof springPose === 'function') pose = springPose(ch, pose);   // LOOK: pose springs (follow-through on pose changes)
   if (typeof lifePose === 'function') pose = lifePose(ch, pose);   // LOOK lab: idle breathing, sway, gaze drift, blinks (looks.js)
   const info = figureBody(x, ch, pose);
   x.setTransform(1, 0, 0, 1, 0, 0);
