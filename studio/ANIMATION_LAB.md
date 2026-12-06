@@ -165,3 +165,6 @@ Impact: `post.shake` (camera), `post.shock = { x, y, k }` (a ring that bends the
 **Characters keep their colour** (owner: "too much flares making the main characters lose the real vibrant colour"): every figure is stamped
 into `FIG_MASK`; the finish takes a clean copy before bloom / shafts / glare / light leak and puts 85% of it back on the characters (`keepFig`).
 Test scene for what M05 doesn't use: `reels/_vfxlab` (not a reel). Review: `reels/M05/out/M05_v6_vs_vfx_v7b.mp4` (QA PASS).
+Masters (Dec 6 2026): `make_reel.py master` now merges the chunks' events and mixes the picture's sounds into both masters (`foley.py`;
+`FOLEY=0` to skip); events kept as `out/<ID>_SHORT.events.json` for `reel_qa.py`. M05 is the first reel with v7: finals, cover and
+masters uploaded for review (Dec 6 2026). Next (owner): bring the other unreleased reels to this style, one at a time.
