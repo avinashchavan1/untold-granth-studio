@@ -47,7 +47,7 @@ const SHOTS = {
   },
   // 3 — but Valmiki: hidden in the leaves, he stops to think; Mata Sita grieves below (band 5.28.36)
   3(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 2), k = ease(u, st[1] - 0.2, st[1] + 0.6), cu = ease(u, st[1] - 0.3, st[1] + 1.6), cam = { z: lerp(1.12, 1.18, p) + 0.14 * cu, x: 40 - 110 * cu, y: 140 - 160 * cu }; post.ownCam = true;   // story camera: in on his face for the dilemma
+    const st = sentenceStarts(sh, 2), k = ease(u, st[1] - 0.2, st[1] + 0.6), cu = ease(u, st[1] - 0.3, st[1] + 1.6), cam = { z: lerp(1.12, 1.18, p) + 0.08 * cu, x: 40 - 30 * cu, y: 140 + 110 * cu }; post.ownCam = true;   // story camera: in on the dilemma (QA: Mata Sita's face stays above the captions)
     grove(ctx, cam, t, c => { bough(c, 60, 1020, 640, 990);
       hanu(c, { sit: 1, gaze: [0.6, 0.5], brow: lerp(-0.2, -0.6, k), eye: blink(t, 3), smile: lerp(0, -0.3, k), aN: [0.25, -0.3], handN: 'fist', aF: [0.12, 0.15], head: 0.08, tail: 0 }, 330, 1000, 480, 1, A8_NIGHT);
       leafVeil(c, 330, 760, 300, 90, 0.28, 9); leafVeil(c, 560, 1010, 90, 80, 0.7, 10);
