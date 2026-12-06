@@ -26,3 +26,9 @@ studio/**/audio/score_acts/
 studio/**/audio/music_sample*.mp3
 studio/series/*/music/files/
 studio/series/*/music/_new_*.mp3
+# AI video lab (Flow clips): video stays out of git
+studio/**/flow/clips/
+studio/**/flow/takes/
+studio/**/flow/sheets/
+studio/**/flow/clips_v2/
+studio/**/flow/takes_v2/

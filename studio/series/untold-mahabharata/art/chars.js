@@ -131,7 +131,9 @@ function gada(c, h, s) {
   dab(c, x, y - s * 0.27, s * 0.055, s * 0.065, 0, '#c8962a'); dab(c, x - s * 0.015, y - s * 0.285, s * 0.022, s * 0.03, 0, '#f0d080', 0.7);
   for (let i = -2; i <= 2; i++) stroke(c, x + i * s * 0.02, y - s * 0.215, x + i * s * 0.024, y - s * 0.325, s * 0.004, '#8a5a14', 0.6);
 }
-Object.assign(CH, { krishna: CH.krishna_a, arjuna: CH.arjuna_b, draupadi: CH.draupadi_a, bhima: CH.bhima_a });   // owner's picks, Dec 5 2026 (M04–M06)
+Object.assign(CH, { krishna: CH.krishna_a, arjuna: CH.arjuna_b, draupadi: CH.draupadi_a, bhima: CH.bhima_a });
+// props (LOOK smooth v6, owner Dec 6 2026 "do all 14"): Bhima + Hanuman ji carry a mace, Lord Krishna's flute sits in his sash
+['bhima_a', 'bhima_b', 'bhima_c'].forEach(k => { CH[k].mace = true; }); ['krishna_a', 'krishna_b', 'krishna_c'].forEach(k => { CH[k].flute = true; });   // owner's picks, Dec 5 2026 (M04–M06)
 
 // Hanuman ji: the Ramayana series' locked look (A07: crowned, red-orange, red cloth), same figure in the Mahabharata (M05)
-Object.assign(CH, { hanuman: { kind: 'man', vanara: true, crown: true, skin: '#c8743a', skinSh: '#86482a', muzzle: '#f2d4a8', cloth: '#b4201c', clothSh: '#6e1420', sash: '#e6b450', hair: '#a85a24' } });
+Object.assign(CH, { hanuman: { kind: 'man', vanara: true, crown: true, mace: true, skin: '#c8743a', skinSh: '#86482a', muzzle: '#f2d4a8', cloth: '#b4201c', clothSh: '#6e1420', sash: '#e6b450', hair: '#a85a24' } });

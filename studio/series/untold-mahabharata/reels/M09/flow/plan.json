@@ -1,0 +1,123 @@
+{
+ "style_keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. ",
+ "style_motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. ",
+ "model": "Veo 3.1 Lite (5 credits per 8 s take)",
+ "clips": [
+  {
+   "clip": "C1",
+   "shot": 1,
+   "t": [
+    0.0,
+    5.6
+   ],
+   "line": "Arjuna forgot the Gita! And Lord Krishna was not pleased.",
+   "must_show": "Arjuna troubled; Lord Krishna turning, displeased",
+   "refs": [
+    "Arjuna",
+    "Krishna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. A sunlit marble palace hall after the war: Arjuna, troubled, hand on his forehead, stands before Lord Krishna, who turns toward him with a serious, displeased face.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Arjuna lowers his hand from his forehead, embarrassed; Lord Krishna's gentle smile fades into a serious look; slow push-in on Krishna.",
+   "takes": 2
+  },
+  {
+   "clip": "C2",
+   "shot": 2,
+   "t": [
+    5.6,
+    12.0
+   ],
+   "line": "We believe the Gita's wisdom stayed in Arjuna's mind forever",
+   "must_show": "POPULAR image: the Gita on the chariot at Kurukshetra",
+   "refs": [
+    "Arjuna",
+    "Krishna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. On a golden war chariot between two vast armies at Kurukshetra, Lord Krishna, glowing softly, speaks to Arjuna who kneels before him with folded hands; dawn light, banners, dust.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Lord Krishna raises his hand in teaching; a soft golden light surrounds both; Arjuna listens, his face filling with peace; slow orbit.",
+   "takes": 1
+  },
+  {
+   "clip": "C3",
+   "shot": 3,
+   "t": [
+    12.0,
+    18.7
+   ],
+   "line": "After the war, Arjuna and Lord Krishna were in the palace hall",
+   "must_show": "the two walking together in a peaceful palace hall",
+   "refs": [
+    "Arjuna",
+    "Krishna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Wide shot: Lord Krishna and Arjuna walk side by side through a grand sunlit palace hall with white marble pillars, flower garlands and a lotus pool; peaceful afternoon after the war.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. They walk slowly side by side, talking and smiling; sunlight through the pillars; gentle tracking shot.",
+   "takes": 1
+  },
+  {
+   "clip": "C4",
+   "shot": 4,
+   "t": [
+    18.7,
+    25.7
+   ],
+   "line": "Arjuna said: everything you told me during the war, I have forgotten; tell it again",
+   "must_show": "Arjuna pleading with folded hands",
+   "refs": [
+    "Arjuna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Medium close-up of Arjuna in the palace hall, hands folded, looking at Lord Krishna (out of frame) with an embarrassed, pleading face.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Arjuna speaks with folded hands, then bows his head slightly, embarrassed; subtle push-in.",
+   "takes": 2
+  },
+  {
+   "clip": "C5",
+   "shot": 5,
+   "t": [
+    25.7,
+    32.4
+   ],
+   "line": "Lord Krishna was deeply displeased: you did not hold it with faith",
+   "must_show": "Krishna's face, serious and displeased",
+   "refs": [
+    "Krishna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Close-up of Lord Krishna in the palace hall, serious and displeased, eyebrows slightly drawn, looking at Arjuna (out of frame); soft side light.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Lord Krishna speaks firmly, shaking his head slightly; then exhales; the camera holds steady.",
+   "takes": 2
+  },
+  {
+   "clip": "C6",
+   "shot": 6,
+   "t": [
+    32.4,
+    40.1
+   ],
+   "line": "I spoke that wisdom united in yoga; I cannot say it again exactly as it was",
+   "must_show": "Krishna eyes closed in yoga, golden aura, then opening eyes",
+   "refs": [
+    "Krishna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Lord Krishna stands with eyes closed in deep meditation (yoga), a soft golden aura around him, light rays behind, the palace hall fading into a glow.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. The golden aura pulses softly; Lord Krishna slowly opens his eyes, calm; the glow fades back to the hall.",
+   "takes": 1
+  },
+  {
+   "clip": "C7",
+   "shot": 7,
+   "t": [
+    40.1,
+    46.4
+   ],
+   "line": "Then he explained the same wisdom again, as an old story: the Anugita",
+   "must_show": "Krishna seated, telling a story to Arjuna, warm lamp",
+   "refs": [
+    "Krishna",
+    "Arjuna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Evening in the palace: Lord Krishna sits on a cushioned seat telling a story, hand raised gently; Arjuna sits at his feet listening attentively; oil lamps glow.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Lord Krishna speaks and gestures gently; Arjuna listens and slowly smiles; lamp flames flicker; slow push-in.",
+   "takes": 1
+  }
+ ]
+}

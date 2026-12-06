@@ -1,0 +1,305 @@
+{
+ "reel": "M07",
+ "title": "Abhimanyu Did Not Learn the Chakravyuha in the Womb",
+ "series": "untold-mahabharata",
+ "fps": 24,
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40-45 s",
+ "look": "flow",
+ "source": "Mahabharata (Critical Edition, BORI): Adi 1.213.58-67; Drona 7.33-7.35, 7.41.1-18, 7.48",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
+  ],
+  "sub": "ADI 213 · DRONA 34 · 41",
+  "edition": "CRITICAL EDITION"
+ },
+ "claims": [
+  {
+   "claim": "Abhimanyu, son of Arjuna and Subhadra, learned the whole fourfold, tenfold Dhanurveda, divine and human, from Arjuna as a boy",
+   "ref": "MBh 1.213.59-67",
+   "quote_sa": "चतुष्पादं दशविधं धनुर्वेदमरिंदमः। अर्जुनाद्वेद वेदज्ञात्सकलं दिव्यमानुषम्॥",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "Drona arranged the chakravyuha; Yudhishthira told Abhimanyu: we do not know how to break it at all; only you, Arjuna, Krishna or Pradyumna can",
+   "ref": "MBh 7.33.12; 7.34.14-15",
+   "quote_sa": "चक्रव्यूहस्य न वयं विद्म भेदं कथंचन",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "Abhimanyu: my father taught me the way to break into the formation, but I cannot get out if some danger comes",
+   "ref": "MBh 7.34.19",
+   "quote_sa": "उपदिष्टो हि मे पित्रा योगोऽनीकस्य भेदने। नोत्सहे तु विनिर्गन्तुमहं कस्यांचिदापदि॥",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "Bhima promised to follow him in with Dhrishtadyumna, Satyaki and the rest",
+   "ref": "MBh 7.34.22-23",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "Jayadratha alone held back the Pandavas who were following, by a boon from Shiva (Hara/Sharva): you will hold back the four sons of Pandu, except Arjuna",
+   "ref": "MBh 7.41.3-18",
+   "quote_sa": "ददामि ते वरं सौम्य विना पार्थं धनंजयम्। धारयिष्यसि संग्रामे चतुरः पाण्डुनन्दनान्॥",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "No womb-learning story: searched Adi and Drona of the CE for गर्भ with Subhadra / Abhimanyu / vyuha; none (only an unrelated 'garbhavyuha' formation at 7.63.23)",
+   "ref": "MBh 1, 7 (absence)",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "अभिमन्यु ने चक्रव्यूह, माँ के गर्भ में नहीं सीखा था। तो फिर किसने सिखाया?",
+   "en": "Abhimanyu did not learn the chakravyuha in his mother's womb. So who taught him?",
+   "card": [
+    [
+     "NOT IN",
+     "#ffffff"
+    ],
+    [
+     "THE WOMB?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "अभिमन्यु चक्रव्यूह से बाहर क्यों नहीं आ पाए? वजह गर्भ नहीं थी।",
+   "en": "Why couldn't Abhimanyu get out of the chakravyuha? It wasn't the womb.",
+   "card": [
+    [
+     "WHY HE",
+     "#ffffff"
+    ],
+    [
+     "COULDN'T GET OUT",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "अभिमन्यु ने खुद बताया, उन्हें चक्रव्यूह किसने सिखाया।",
+   "en": "Abhimanyu himself said who taught him the chakravyuha.",
+   "card": [
+    [
+     "WHO TAUGHT",
+     "#ffffff"
+    ],
+    [
+     "ABHIMANYU?",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "voice": "narrator",
+   "hi": "अभिमन्यु ने चक्रव्यूह, माँ के गर्भ में नहीं सीखा था। तो फिर किसने सिखाया?",
+   "units": [
+    "[dramatically] अभिमन्यु ने चक्रव्यूह, माँ के गर्भ में नहीं सीखा था।",
+    "[intense] तो फिर किसने सिखाया?"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Abhimanyu did not learn the chakravyuha in his mother's womb. So who taught him?",
+   "card": [
+    [
+     "NOT IN",
+     "#ffffff"
+    ],
+    [
+     "THE WOMB?",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true
+  },
+  {
+   "id": 2,
+   "voice": "narrator",
+   "hi": "हम सब ने सुना है: गर्भ में अभिमन्यु, अर्जुन से चक्रव्यूह सुन रहे थे। माँ सो गईं, इसलिए वो बाहर निकलना नहीं सीख पाए।",
+   "units": [
+    "[storytelling] हम सब ने सुना है: गर्भ में अभिमन्यु, अर्जुन से चक्रव्यूह सुन रहे थे।",
+    "[engaged] माँ सो गईं, इसलिए वो बाहर निकलना नहीं सीख पाए।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "We've all heard it: in the womb, Abhimanyu was listening to Arjuna explain the chakravyuha. His mother fell asleep, so he never learned the way out."
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "महाभारत कहती है: अभिमन्यु ने धनुर्विद्या, बचपन में, पिता अर्जुन से सीखी।",
+   "units": [
+    "[engaged] महाभारत कहती है: अभिमन्यु ने धनुर्विद्या, बचपन में, पिता अर्जुन से सीखी।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "The Mahabharata says: Abhimanyu learned archery as a boy, from his father Arjuna.",
+   "cite": "MBh 1.213.65"
+  },
+  {
+   "id": 4,
+   "voice": "narrator",
+   "hi": "युद्ध में द्रोणाचार्य ने चक्रव्यूह रचा। युधिष्ठिर बोले: हम में से कोई, इसे तोड़ना नहीं जानता।",
+   "units": [
+    "[serious] युद्ध में द्रोणाचार्य ने चक्रव्यूह रचा।",
+    "[intense] युधिष्ठिर बोले: हम में से कोई, इसे तोड़ना नहीं जानता।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "In the war, Dronacharya set up the chakravyuha. Yudhishthira said: none of us knows how to break it.",
+   "cite": "MBh 7.33.12; 7.34.14-15"
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "तब अभिमन्यु ने खुद कहा: पिताजी ने मुझे, व्यूह में घुसना सिखाया है। पर मुसीबत आई, तो बाहर नहीं निकल पाऊँगा।",
+   "units": [
+    "[pause] [dramatically] तब अभिमन्यु ने खुद कहा: पिताजी ने मुझे, व्यूह में घुसना सिखाया है।",
+    "[serious] पर मुसीबत आई, तो बाहर नहीं निकल पाऊँगा।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Then Abhimanyu said it himself: my father taught me how to break in. But if trouble comes, I won't be able to get out.",
+   "cite": "MBh 7.34.19",
+   "reveal": true,
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "DRONA 7.34.19 · CRITICAL EDITION",
+    "lines": [
+     "उपदिष्टो हि मे पित्रा योगोऽनीकस्य भेदने।",
+     "नोत्सहे तु विनिर्गन्तुमहं कस्यांचिदापदि॥"
+    ],
+    "translit": "upadiṣṭo hi me pitrā yogo 'nīkasya bhedane, notsahe tu vinirgantum ahaṃ kasyāṃcid āpadi",
+    "en": "“My father taught me the way to break the formation; but I cannot come out if some danger comes.”",
+    "band": "उपदिष्टो हि मे पित्रा योगोऽनीकस्य भेदने"
+   }
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "यानी अधूरी सीख, पिता से मिली थी। भीम पीछे आने वाले थे। पर जयद्रथ ने, भगवान शिव के वरदान से, पांडवों को द्वार पर ही रोक दिया।",
+   "units": [
+    "[curious] यानी अधूरी सीख, पिता से मिली थी।",
+    "[intense] भीम पीछे आने वाले थे। पर जयद्रथ ने, भगवान शिव के वरदान से, पांडवों को द्वार पर ही रोक दिया।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "So the half-lesson came from his father. Bhima was to follow him in. But Jayadratha, by a boon from Lord Shiva, stopped the Pandavas right at the gate.",
+   "cite": "MBh 7.34.22; 7.41.6-18",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "DRONA 7.41.16-17 · CRITICAL EDITION",
+    "lines": [
+     "ददामि ते वरं सौम्य विना पार्थं धनंजयम्।",
+     "धारयिष्यसि संग्रामे चतुरः पाण्डुनन्दनान्॥"
+    ],
+    "translit": "dadāmi te varaṃ saumya vinā pārthaṃ dhanaṃjayam, dhārayiṣyasi saṃgrāme caturaḥ pāṇḍunandanān",
+    "en": "“I grant you the boon: except Arjuna, you will hold back the four sons of Pandu in battle.”",
+    "band": "धारयिष्यसि संग्रामे चतुरः पाण्डुनन्दनान्"
+   }
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "hi": "अभिमन्यु अकेले लड़े, क्योंकि उनके अपने, अंदर नहीं पहुँच पाए।",
+   "units": [
+    "[warmly] अभिमन्यु अकेले लड़े, क्योंकि उनके अपने, अंदर नहीं पहुँच पाए।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Abhimanyu fought alone, because his own people could not get in."
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "2s",
+  "hook": "Learned in the womb?",
+  "stamp": "His father taught him",
+  "line": "Abhimanyu said it himself.",
+  "badge": "Mahabharata 7.34.19",
+  "zoom": 1.0,
+  "art_shift": 0
+ },
+ "score": {
+  "engine": "library",
+  "style": "epic_pulse",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "saying the womb story is 'fake' or mocking it: say the Critical Edition does not have it; every telling is told with devotion",
+  "blaming any Pandava: Jayadratha held them back by Shiva's boon (7.41)",
+  "gore: Abhimanyu's death is not shown, only his courage"
+ ],
+ "verify_note": "CE read: Adi 1.213.58-70 (birth, training under Arjuna); Drona 7.33-7.35 (chakravyuha, Yudhishthira's request, Abhimanyu's words), 7.41.1-18 (Jayadratha's boon), 7.48 (his fall). Searched Adi + Drona for गर्भ: no womb-learning. Research: research/M07_abhimanyu_womb.md",
+ "caption": "We often hear that Abhimanyu learned to enter the chakravyuha in Subhadra's womb, and missed the way out because she fell asleep. The Mahabharata (Critical Edition) tells it differently. Abhimanyu learned the whole science of archery as a boy, from his father Arjuna (Adi 1.213.65). When Drona set up the chakravyuha, Yudhishthira said none of them knew how to break it (Drona 7.34.14-15). Abhimanyu himself answered: 'My father taught me the way to break in; but I cannot come out if danger comes' (7.34.19). Bhima promised to follow him in (7.34.22), but Jayadratha, by a boon from Lord Shiva, held back the four Pandavas at the gate (7.41.16-17), and Abhimanyu fought alone. Every telling is told with devotion; this is what the Critical Edition says.\n\nSources: Mahabharata, Critical Edition (BORI): Adi Parva 1.213; Drona Parva 7.34, 7.41.",
+ "youtube_title": "Did Abhimanyu Learn the Chakravyuha in the Womb? | Mahabharata #Shorts",
+ "comment_prompt": "Had you heard the womb story? 👇 Jai Shri Krishna!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Mahabharata",
+  "#Abhimanyu",
+  "#Chakravyuha",
+  "#Arjuna",
+  "#DronaParva",
+  "#Mahabharat",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "epic_pulse",
+  "format": "SHORT40: written for 40-45 s",
+  "score": {
+   "style": "epic_pulse",
+   "track": "epic_pulse_01",
+   "from_s": 0.0
+  }
+ }
+}

@@ -249,17 +249,13 @@
   }
  ],
  "thumbnail": {
-  "frame": "3s",
+  "frame": "2s",
   "hook": "Lord Krishna wasn't there?",
   "stamp": "Not in the hall",
   "line": "The Mahabharata tells it differently.",
   "badge": "Mahabharata 2.61.41 · 5.58.21",
-  "zoom": 1.25,
-  "focus": [
-   480,
-   820
-  ],
-  "art_shift": 80
+  "zoom": 1.0,
+  "art_shift": 0
  },
  "score": {
   "engine": "library",

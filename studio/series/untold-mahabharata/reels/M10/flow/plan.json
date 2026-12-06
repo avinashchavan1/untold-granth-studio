@@ -1,0 +1,137 @@
+{
+ "style_keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. ",
+ "style_motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. ",
+ "model": "Veo 3.1 Lite (5 credits per 8 s take)",
+ "clips": [
+  {
+   "clip": "C1",
+   "shot": 1,
+   "t": [
+    0.0,
+    6.7
+   ],
+   "line": "'A blind man's son is blind': Draupadi never said it. What happened in the Maya palace?",
+   "must_show": "Duryodhana falling into the crystal pool, splash",
+   "refs": [
+    "Duryodhana"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Inside a dazzling palace of crystal and marble (the Maya sabha), Duryodhana in maroon and gold steps onto what looks like a polished floor, which is actually a clear pool with lotus flowers.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Duryodhana steps forward and plunges into the clear pool with a big splash; water sprays in slow motion; camera low.",
+   "takes": 2
+  },
+  {
+   "clip": "C2",
+   "shot": 2,
+   "t": [
+    6.7,
+    16.5
+   ],
+   "line": "POPULAR: Draupadi laughed and said 'a blind man's son is blind'",
+   "must_show": "POPULAR image: Draupadi on a balcony laughing at Duryodhana in the water",
+   "refs": [
+    "Draupadi",
+    "Duryodhana"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. From a carved balcony above the crystal hall, Draupadi with two maids looks down, laughing with her hand near her mouth; below, Duryodhana stands soaked in the pool looking up at her in anger.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Draupadi laughs and says something; Duryodhana, dripping, glares up at her; dreamlike soft glow.",
+   "takes": 1
+  },
+  {
+   "clip": "C3",
+   "shot": 3,
+   "t": [
+    16.5,
+    23.7
+   ],
+   "line": "Duryodhana took the water for floor and fell in, clothes and all",
+   "must_show": "Duryodhana lifting his robe over a dry crystal floor, then falling into the pool",
+   "refs": [
+    "Duryodhana"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Duryodhana walks through the crystal hall carefully lifting the hem of his silk robe over a gleaming dry floor that looks like water; ahead a real pool looks like solid floor.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. He lifts his robe over the dry floor, then walks confidently onto the pool and falls in, clothes and all; splash.",
+   "takes": 1
+  },
+  {
+   "clip": "C4",
+   "shot": 4,
+   "t": [
+    23.7,
+    30.7
+   ],
+   "line": "The servants burst out laughing. Bhima, Arjuna, Nakula and Sahadeva laughed too",
+   "must_show": "servants laughing; the four Pandavas laughing",
+   "refs": [
+    "Bhima",
+    "Arjuna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. In the crystal hall: palace servants bring fresh clothes and laugh loudly; behind them on a step, Bhima, Arjuna and the young twins Nakula and Sahadeva (two handsome young princes, identical, light green and gold silk) laugh openly, pointing at the pool.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Everyone laughs heartily; Bhima throws his head back laughing; the twins laugh together; handheld camera.",
+   "takes": 2
+  },
+  {
+   "clip": "C5",
+   "shot": 5,
+   "t": [
+    30.7,
+    40.9
+   ],
+   "line": "Later Duryodhana told his father: Draupadi laughed too, with the women",
+   "must_show": "Duryodhana complaining to blind Dhritarashtra",
+   "refs": [
+    "Duryodhana"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. In the dark Hastinapura palace, Duryodhana, angry, kneels and speaks to his blind father King Dhritarashtra (an old king with a white beard, cloudy unseeing eyes, gold crown, white and gold silk) on a throne lit by lamps.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Duryodhana speaks bitterly, hand clenched; the blind king turns his head toward the voice, listening; slow push-in.",
+   "takes": 1
+  },
+  {
+   "clip": "C5b",
+   "shot": 5,
+   "t": [
+    30.7,
+    40.9
+   ],
+   "line": "Just laughter. No 'blind' line.",
+   "must_show": "Draupadi with the women smiling, no words",
+   "refs": [
+    "Draupadi"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. On the carved balcony of the crystal palace, Draupadi stands with a group of palace women; they smile and laugh softly behind their hands; warm daylight.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. The women laugh softly; Draupadi smiles and turns away; gentle camera drift.",
+   "takes": 1
+  },
+  {
+   "clip": "C6",
+   "shot": 6,
+   "t": [
+    40.9,
+    45.6
+   ],
+   "line": "Sahadeva even kindly showed him the way: King, go this way",
+   "must_show": "Sahadeva kindly pointing Duryodhana to the real door",
+   "refs": [
+    "Duryodhana"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. In the crystal palace, Duryodhana rubs his forehead after hitting a wall painted like a door; the young prince Sahadeva (handsome, light green and gold silk) holds his arm kindly and points to the real open doorway.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Sahadeva gently points and guides Duryodhana toward the real door; Duryodhana pulls his arm away proudly; soft light.",
+   "takes": 2
+  },
+  {
+   "clip": "C7",
+   "shot": 7,
+   "t": [
+    45.6,
+    53.2
+   ],
+   "line": "The real fire was envy: seeing the Pandavas' splendour, Duryodhana's heart burned",
+   "must_show": "Duryodhana looking back at the glittering palace, envy burning",
+   "refs": [
+    "Duryodhana"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Close-up of Duryodhana in his chariot at dusk, looking back at the glittering crystal palace of the Pandavas; firelight reflected in his eyes, jaw clenched with envy.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Duryodhana stares back at the palace, his face hardening; the chariot moves away; the palace glow reflects in his eyes like fire.",
+   "takes": 2
+  }
+ ]
+}

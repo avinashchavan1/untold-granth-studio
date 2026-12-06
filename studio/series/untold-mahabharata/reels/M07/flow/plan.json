@@ -1,0 +1,154 @@
+{
+ "style_keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. ",
+ "style_motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. ",
+ "model": "Veo 3.1 Lite (5 credits per 8 s take)",
+ "clips": [
+  {
+   "clip": "C1",
+   "shot": 1,
+   "t": [
+    0.0,
+    5.7
+   ],
+   "line": "Abhimanyu did not learn the chakravyuha in the womb. So who taught him?",
+   "must_show": "Abhimanyu close, at the edge of a vast spiral army formation, determined",
+   "refs": [
+    "Abhimanyu"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Close-up of the teenage warrior prince Abhimanyu standing in his chariot at dawn on the Kurukshetra battlefield, bow in hand, looking ahead with fearless eyes; behind him, out of focus, a gigantic spiral formation of armies, banners and dust.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Slow push-in on Abhimanyu's face; he lifts his chin and tightens his grip on the bow; dust and banners drift behind him.",
+   "takes": 2
+  },
+  {
+   "clip": "C2",
+   "shot": 2,
+   "t": [
+    5.7,
+    15.1
+   ],
+   "line": "We've all heard it: in the womb, Abhimanyu listened to Arjuna explain the chakravyuha; his mother fell asleep",
+   "must_show": "POPULAR image: pregnant Subhadra resting, Arjuna drawing a spiral formation for her, she falls asleep",
+   "refs": [
+    "Arjuna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Night in a royal chamber lit by oil lamps: Arjuna sits beside his pregnant wife Subhadra (graceful princess, yellow silk sari, gold jewellery) who reclines on a cushioned couch, hand on her belly; Arjuna draws a spiral battle formation with his finger in a tray of sand on a low table.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Arjuna traces the spiral in the sand while talking; Subhadra listens, her eyes slowly close and her head rests on the cushion as she falls asleep; lamp flames flicker; slow camera drift.",
+   "takes": 2
+  },
+  {
+   "clip": "C3",
+   "shot": 3,
+   "t": [
+    15.1,
+    21.2
+   ],
+   "line": "Abhimanyu learned archery as a boy, from his father Arjuna",
+   "must_show": "Arjuna teaching the boy Abhimanyu archery",
+   "refs": [
+    "Arjuna",
+    "Abhimanyu"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Sunlit palace courtyard: Arjuna kneels behind a ten-year-old boy Abhimanyu (a younger version of the teenage prince, same face, long hair tied back, small crown), guiding his arms as the boy draws a small bow at a target.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. The boy draws and releases the arrow; it flies out of frame; Arjuna smiles proudly and ruffles the boy's hair; gentle handheld camera.",
+   "takes": 1
+  },
+  {
+   "clip": "C4",
+   "shot": 4,
+   "t": [
+    21.2,
+    28.5
+   ],
+   "line": "Dronacharya set up the chakravyuha",
+   "must_show": "Drona commanding, the army forming a huge spiral",
+   "refs": [
+    "Drona"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Dronacharya stands on a war chariot raising his great bow as a signal; behind and below him, seen from high, thousands of soldiers, chariots and elephants form a vast rotating spiral wheel formation on the dusty battlefield.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Drona raises his bow; the camera cranes up and back to reveal the spiral formation of the army turning slowly like a wheel; dust rises.",
+   "takes": 1
+  },
+  {
+   "clip": "C4b",
+   "shot": 4,
+   "t": [
+    21.2,
+    28.5
+   ],
+   "line": "Yudhishthira said: none of us knows how to break it",
+   "must_show": "worried Yudhishthira speaking to Abhimanyu in camp",
+   "refs": [
+    "Yudhishthira",
+    "Abhimanyu"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Inside a war tent lit by lamps: Yudhishthira, worried, stands facing the teenage Abhimanyu and speaks to him, one hand open; Abhimanyu listens with a serious face; maps and weapons around.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Yudhishthira speaks with a worried face and gestures toward the battlefield; Abhimanyu listens and nods slowly; subtle push-in.",
+   "takes": 1
+  },
+  {
+   "clip": "C5",
+   "shot": 5,
+   "t": [
+    28.5,
+    36.8
+   ],
+   "line": "Abhimanyu said: my father taught me how to break in; but if trouble comes, I can't get out",
+   "must_show": "Abhimanyu speaking, hand on chest, brave and honest",
+   "refs": [
+    "Abhimanyu"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Medium close-up of the teenage Abhimanyu in the lamp-lit war tent, hand on his chest, speaking with brave, honest eyes; Yudhishthira's shoulder out of focus in the foreground.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Abhimanyu speaks with his hand on his chest, then lowers his eyes for a moment and looks up again, resolute; slow push-in.",
+   "takes": 2
+  },
+  {
+   "clip": "C6",
+   "shot": 6,
+   "t": [
+    36.8,
+    47.4
+   ],
+   "line": "Bhima was to follow him in",
+   "must_show": "Bhima promising, raising his mace, Pandava army behind",
+   "refs": [
+    "Bhima"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Bhima, with his heavy gold mace raised high, shouts a promise to the young Abhimanyu's chariot rushing ahead; the Pandava army with banners behind him in morning dust.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Bhima raises his mace and shouts; Abhimanyu's chariot surges ahead into the dust; the camera follows the chariot.",
+   "takes": 1
+  },
+  {
+   "clip": "C6b",
+   "shot": 6,
+   "t": [
+    36.8,
+    47.4
+   ],
+   "line": "But Jayadratha, by a boon from Lord Shiva, stopped the Pandavas at the gate",
+   "must_show": "Jayadratha blocking the gap in the formation; the Pandavas pushed back",
+   "refs": [
+    "Bhima",
+    "Yudhishthira"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. At a gap in the spiral army formation, King Jayadratha (a proud king with a dark green and black armour and gold crown, holding a bow, a faint divine golden glow around him) stands alone in his chariot blocking the way; in front of him Bhima and Yudhishthira's chariots are forced to halt.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Jayadratha draws his bow and a wall of arrows stops the charging chariots; Bhima's chariot horses rear back; dust and sparks; dramatic low angle.",
+   "takes": 2
+  },
+  {
+   "clip": "C7",
+   "shot": 7,
+   "t": [
+    47.4,
+    52.4
+   ],
+   "line": "Abhimanyu fought alone, because his own people could not get in",
+   "must_show": "Abhimanyu alone inside the formation, surrounded, fighting bravely",
+   "refs": [
+    "Abhimanyu"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Inside the spiral formation: the teenage Abhimanyu alone on his chariot, surrounded on all sides by a ring of enemy warriors and chariots, shooting arrows bravely, golden sunlight cutting through the dust.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Abhimanyu turns and shoots arrows in every direction as the ring of warriors closes; the camera slowly circles him; no blood.",
+   "takes": 2
+  }
+ ]
+}

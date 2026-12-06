@@ -1,0 +1,18 @@
+{
+  "note": "Edit list for the Flow 3D look test: cuts per shot of src/timeline_short.json. Each cut = clip + in-point (s); 'dur' (s) except the last cut of a shot, which takes the rest. Push-in / pull-out alternate per cut.",
+  "timeline": "src/timeline_short.json",
+  "clips": "flow/clips",
+  "crop": { "C3": "720:1100:0:90", "C6": "720:1092:0:94" },
+  "zoom": 0.06,
+  "shots": [
+    [ { "clip": "C1", "in": 0.0, "dur": 2.4 }, { "clip": "C1", "in": 3.6, "dur": 2.0 }, { "clip": "C1", "in": 6.0 } ],
+    [ { "clip": "C2", "in": 0.0, "dur": 2.7 }, { "clip": "C2", "in": 4.5 } ],
+    [ { "clip": "C3", "in": 0.3, "dur": 2.5 }, { "clip": "C3", "in": 4.6, "dur": 2.3 }, { "clip": "C4", "in": 0.0, "dur": 2.7 }, { "clip": "C4", "in": 2.9 } ],
+    [ { "clip": "C5", "in": 0.5, "dur": 2.3 }, { "clip": "C5", "in": 3.0, "dur": 2.3 }, { "clip": "C5", "in": 5.4 } ],
+    [ { "clip": "C6", "in": 0.3, "dur": 2.0 }, { "clip": "C6", "in": 4.5 } ],
+    [ { "clip": "C7", "in": 0.0, "dur": 2.4 }, { "clip": "C7b", "in": 0.3, "dur": 2.4 }, { "clip": "C7", "in": 2.6, "dur": 2.4 }, { "clip": "C7b", "in": 2.9, "dur": 2.0 }, { "clip": "C7", "in": 5.2 } ],
+    [ { "clip": "C8", "in": 0.0, "dur": 2.3 }, { "clip": "C8", "in": 2.4, "dur": 2.0 }, { "clip": "C8", "in": 4.5 } ],
+    [ { "clip": "C7b", "in": 5.0 } ]
+  ],
+  "loop": { "fade": 1.0 }
+}

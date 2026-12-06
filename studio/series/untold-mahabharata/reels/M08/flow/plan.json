@@ -1,0 +1,119 @@
+{
+ "style_keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. ",
+ "style_motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. ",
+ "model": "Veo 3.1 Lite (5 credits per 8 s take)",
+ "clips": [
+  {
+   "clip": "C1",
+   "shot": 1,
+   "t": [
+    0.0,
+    7.0
+   ],
+   "line": "Draupadi did not stop Karna... so how did Karna lose the swayamvara?",
+   "must_show": "Karna at the swayamvara holding the great bow, straining",
+   "refs": [
+    "Karna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. A grand swayamvara arena in a palace hall full of seated kings; Karna, in his golden kavacha armour and earrings, grips a huge dark ornate bow standing on its end and tries to bend it, the muscles of his arms straining.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Karna strains to bend the huge bow, it barely moves and trembles; sweat on his brow; slow push-in to his face.",
+   "takes": 2
+  },
+  {
+   "clip": "C2",
+   "shot": 2,
+   "t": [
+    7.0,
+    16.4
+   ],
+   "line": "POPULAR: Draupadi says 'I will not choose a charioteer's son'",
+   "must_show": "POPULAR image: Draupadi on the dais raising her hand to stop Karna; he lowers the bow and looks at the sun",
+   "refs": [
+    "Draupadi",
+    "Karna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. On a raised dais with a garland in her hands, Draupadi raises her palm firmly toward the arena; below, Karna holding the great bow freezes and looks up toward the sunlit window, hurt; seated kings watch.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Draupadi lifts her palm and speaks; Karna lowers the bow slowly and looks up at the sun with a bitter smile; soft dreamlike glow.",
+   "takes": 1
+  },
+  {
+   "clip": "C3",
+   "shot": 3,
+   "t": [
+    16.4,
+    23.3
+   ],
+   "line": "In the Critical Edition, the kings could not even string the bow",
+   "must_show": "king after king failing at the bow, a high target above",
+   "refs": [],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Wide shot of the swayamvara hall: a huge bow lies on a golden stand at the centre; high above hangs a revolving target behind a small opening; a crowned king struggles with the bow while others sit back defeated.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. One king after another fails: the bow springs back and knocks a king to the floor; the crowd gasps; high above, the target keeps turning; camera cranes down.",
+   "takes": 1
+  },
+  {
+   "clip": "C4",
+   "shot": 4,
+   "t": [
+    23.3,
+    34.3
+   ],
+   "line": "The bow that even Karna and Shalya could not bend",
+   "must_show": "Karna straining at the bow and failing; brahmins whispering",
+   "refs": [
+    "Karna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Close-up of Karna's hands and face as the great bow resists him; the string will not reach the tip; behind him, out of focus, the crowd watches.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Karna pulls with all his strength; the bow stays unbent and he lets go, breathing hard, stepping back with dignity.",
+   "takes": 2
+  },
+  {
+   "clip": "C4b",
+   "shot": 4,
+   "t": [
+    23.3,
+    34.3
+   ],
+   "line": "how will this boy string it?",
+   "must_show": "brahmins in the crowd whispering as a young brahmin rises",
+   "refs": [
+    "Arjuna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Among a crowd of brahmins in white with sacred threads, a tall young brahmin rises (Arjuna in disguise: same face as the archer prince, but in simple white dhoti, deerskin over the shoulder, hair tied in a topknot, no crown, no jewellery); brahmins around him whisper and point.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. The young brahmin stands up and walks forward; the brahmins around him whisper to each other, worried, some reach out to stop him; slow tracking shot.",
+   "takes": 1
+  },
+  {
+   "clip": "C5",
+   "shot": 5,
+   "t": [
+    34.3,
+    41.7
+   ],
+   "line": "That boy was Arjuna in a brahmin's guise: in a moment the bow was strung, the target pierced",
+   "must_show": "Arjuna (disguised) strings the bow and shoots through the target; flowers rain",
+   "refs": [
+    "Arjuna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Arjuna in his brahmin disguise (white dhoti, deerskin, topknot, no crown) stands at the centre of the hall holding the strung great bow at full draw, aiming up at the revolving target; the hall watches in awe.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. He releases; the arrow streaks up through the opening and the target drops; flower petals rain down on him; the crowd rises cheering.",
+   "takes": 2
+  },
+  {
+   "clip": "C6",
+   "shot": 6,
+   "t": [
+    41.7,
+    48.2
+   ],
+   "line": "Karna was stopped by the bow, not by a taunt",
+   "must_show": "Draupadi walks with the garland to Arjuna; Karna watches with dignity",
+   "refs": [
+    "Draupadi",
+    "Karna"
+   ],
+   "keyframe": "Photorealistic live-action cinematic film still, epic Indian period drama, costume and set style of classic Indian TV epics, original faces, warm lamplight, volumetric haze, 35mm film look, vertical 9:16 composition, no text, no letters, no logos. Draupadi walks across the hall carrying a white flower garland toward the young brahmin (out of frame); in the foreground Karna, in golden armour, watches her pass with a calm, dignified face.",
+   "motion": "Photorealistic live-action cinematic shot, natural realistic motion, 35mm film look, no text, no subtitles. Draupadi walks past with the garland, smiling softly; Karna's eyes follow her and he looks down with quiet dignity; shallow focus shift from Karna to Draupadi.",
+   "takes": 1
+  }
+ ]
+}

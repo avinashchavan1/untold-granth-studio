@@ -1,0 +1,297 @@
+{
+ "reel": "M09",
+ "title": "Arjuna Forgot the Gita",
+ "series": "untold-mahabharata",
+ "fps": 24,
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40-45 s",
+ "look": "flow",
+ "source": "Mahabharata (Critical Edition, BORI): Ashvamedhika 14.16.1-15; Adi 1.2.66 (Anugita)",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
+  ],
+  "sub": "ASHVAMEDHIKA 16",
+  "edition": "CRITICAL EDITION"
+ },
+ "claims": [
+  {
+   "claim": "After the war, Krishna and Arjuna, having regained the kingdom, were enjoying themselves in the hall",
+   "ref": "MBh 14.16.1-4",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "Arjuna: what you told me then (when the battle was at hand) out of friendship, all of it is lost to me, my mind has lost it; I want to hear it again",
+   "ref": "MBh 14.16.5-7",
+   "quote_sa": "यत्तु तद्भवता प्रोक्तं तदा केशव सौहृदात्। तत्सर्वं पुरुषव्याघ्र नष्टं मे नष्टचेतसः॥",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "Krishna: that you did not grasp it is very unpleasant to me; surely you lack faith",
+   "ref": "MBh 14.16.9-10",
+   "quote_sa": "अबुद्ध्वा यन्न गृह्णीथास्तन्मे सुमहदप्रियम्। नूनमश्रद्दधानोऽसि दुर्मेधाश्चासि पाण्डव॥",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "Krishna: I cannot say it again in full; I spoke the highest Brahman then, united in yoga; I will tell an old story on that subject instead",
+   "ref": "MBh 14.16.11-13",
+   "quote_sa": "न शक्यं तन्मया भूयस्तथा वक्तुमशेषतः॥ परं हि ब्रह्म कथितं योगयुक्तेन तन्मया",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "This section is called the Anugita parva",
+   "ref": "MBh 1.2.66",
+   "quote_sa": "अनुगीता ततः पर्व ज्ञेयमध्यात्मवाचकम्",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "अर्जुन, गीता भूल गए थे! और श्रीकृष्ण, इस पर खुश नहीं थे।",
+   "en": "Arjuna forgot the Gita! And Lord Krishna was not pleased.",
+   "card": [
+    [
+     "ARJUNA",
+     "#ffffff"
+    ],
+    [
+     "FORGOT THE GITA?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "युद्ध के बाद अर्जुन ने कहा: आपकी गीता, मैं भूल गया हूँ।",
+   "en": "After the war Arjuna said: I have forgotten your Gita.",
+   "card": [
+    [
+     "\"I HAVE",
+     "#ffffff"
+    ],
+    [
+     "FORGOTTEN IT\"",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "श्रीकृष्ण ने गीता, दोबारा क्यों नहीं सुनाई?",
+   "en": "Why didn't Lord Krishna tell the Gita a second time?",
+   "card": [
+    [
+     "NO GITA",
+     "#ffffff"
+    ],
+    [
+     "A SECOND TIME?",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "voice": "narrator",
+   "hi": "अर्जुन, गीता भूल गए थे! और श्रीकृष्ण, इस पर खुश नहीं थे।",
+   "units": [
+    "[dramatically] अर्जुन, गीता भूल गए थे!",
+    "[intense] और श्रीकृष्ण, इस पर खुश नहीं थे।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Arjuna forgot the Gita! And Lord Krishna was not pleased.",
+   "card": [
+    [
+     "ARJUNA",
+     "#ffffff"
+    ],
+    [
+     "FORGOT THE GITA?",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true
+  },
+  {
+   "id": 2,
+   "voice": "narrator",
+   "hi": "हम मानते हैं: गीता सुनकर, वो ज्ञान, अर्जुन के मन में हमेशा के लिए बस गया।",
+   "units": [
+    "[storytelling] हम मानते हैं: गीता सुनकर, वो ज्ञान, अर्जुन के मन में हमेशा के लिए बस गया।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "We believe that after hearing the Gita, that wisdom stayed in Arjuna's mind forever."
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "महाभारत कहती है: युद्ध के बाद, एक दिन अर्जुन और श्रीकृष्ण, महल की सभा में थे।",
+   "units": [
+    "[engaged] महाभारत कहती है: युद्ध के बाद, एक दिन अर्जुन और श्रीकृष्ण, महल की सभा में थे।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "The Mahabharata says: after the war, one day Arjuna and Lord Krishna were in the palace hall.",
+   "cite": "MBh 14.16.1-4"
+  },
+  {
+   "id": 4,
+   "voice": "narrator",
+   "hi": "अर्जुन बोले: युद्ध के समय आपने जो बताया था, वो सब मैं भूल गया हूँ। मुझे फिर से सुनाइए।",
+   "units": [
+    "[pause] [dramatically] अर्जुन बोले: युद्ध के समय आपने जो बताया था, वो सब मैं भूल गया हूँ।",
+    "[engaged] मुझे फिर से सुनाइए।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Arjuna said: everything you told me during the war, I have forgotten. Please tell it to me again.",
+   "cite": "MBh 14.16.5-7",
+   "reveal": true,
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "ASHVAMEDHIKA 14.16.6 · CRITICAL EDITION",
+    "lines": [
+     "यत्तु तद्भवता प्रोक्तं तदा केशव सौहृदात्।",
+     "तत्सर्वं पुरुषव्याघ्र नष्टं मे नष्टचेतसः॥"
+    ],
+    "translit": "yat tu tad bhavatā proktaṃ tadā keśava sauhṛdāt, tat sarvaṃ puruṣavyāghra naṣṭaṃ me naṣṭacetasaḥ",
+    "en": "“What you told me then out of friendship, Keshava, all of it is lost to me; my mind has lost it.”",
+    "band": "तत्सर्वं पुरुषव्याघ्र नष्टं मे नष्टचेतसः"
+   }
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "श्रीकृष्ण को ये बहुत बुरा लगा। बोले: तुमने उस ज्ञान को, श्रद्धा से नहीं थामा।",
+   "units": [
+    "[serious] श्रीकृष्ण को ये बहुत बुरा लगा।",
+    "[intense] बोले: तुमने उस ज्ञान को, श्रद्धा से नहीं थामा।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Lord Krishna was deeply displeased. He said: you did not hold on to that wisdom with faith.",
+   "cite": "MBh 14.16.9-10",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "ASHVAMEDHIKA 14.16.10 · CRITICAL EDITION",
+    "lines": [
+     "अबुद्ध्वा यन्न गृह्णीथास्तन्मे सुमहदप्रियम्।",
+     "नूनमश्रद्दधानोऽसि दुर्मेधाश्चासि पाण्डव॥"
+    ],
+    "translit": "abuddhvā yan na gṛhṇīthās tan me sumahad apriyam, nūnam aśraddadhāno 'si durmedhāś cāsi pāṇḍava",
+    "en": "“That you did not grasp it is very unpleasant to me. Surely you lack faith, son of Pandu.”",
+    "band": "तन्मे सुमहदप्रियम्"
+   }
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "वो ज्ञान, मैंने योग में स्थित होकर कहा था। अब उसे, वैसे का वैसा, दोबारा नहीं कह सकता।",
+   "units": [
+    "[intense] वो ज्ञान, मैंने योग में स्थित होकर कहा था।",
+    "[serious] अब उसे, वैसे का वैसा, दोबारा नहीं कह सकता।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "I spoke that wisdom while united in yoga. Now I cannot say it again exactly as it was.",
+   "cite": "MBh 14.16.11-12"
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "hi": "फिर उन्होंने वही ज्ञान, एक पुरानी कथा के रूप में समझाया। उसे अनुगीता कहते हैं।",
+   "units": [
+    "[warmly] फिर उन्होंने वही ज्ञान, एक पुरानी कथा के रूप में समझाया।",
+    "[engaged] उसे अनुगीता कहते हैं।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Then he explained the same wisdom again, as an old story. It is called the Anugita.",
+   "cite": "MBh 14.16.12-13; 1.2.66"
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "4s",
+  "hook": "Arjuna forgot the Gita?",
+  "stamp": "He asked again",
+  "line": "Lord Krishna was not pleased.",
+  "badge": "Mahabharata 14.16.6 · 14.16.10",
+  "zoom": 1.0,
+  "art_shift": 330
+ },
+ "score": {
+  "engine": "library",
+  "style": "devotional_glow",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "mocking Arjuna: 'durmedha' is rendered gently ('you did not hold it with faith'); Arjuna stays a hero",
+  "claiming the Gita was 'lost': Krishna re-teaches the same wisdom as the Anugita"
+ ],
+ "verify_note": "CE read: Ashvamedhika 14.16.1-19 (Arjuna asks, Krishna's reply, start of the brahmin's story); Adi 1.2.66 names the Anugita parva. Research: research/M09_arjuna_forgot_gita.md",
+ "caption": "We think that after hearing the Gita at Kurukshetra, Arjuna held its wisdom forever. The Mahabharata (Critical Edition) has a surprise. After the war, Arjuna tells Lord Krishna: 'What you told me then out of friendship, all of it is lost to me; my mind has lost it' (Ashvamedhika 14.16.6), and asks to hear it again. Lord Krishna is deeply displeased: 'that you did not grasp it is very unpleasant to me; surely you lack faith' (14.16.10). He says he spoke it then united in yoga and cannot say it again in full (14.16.11-12), and teaches the same wisdom again as an old story: the Anugita (14.16.12-13; Adi 1.2.66). Told with devotion; this is what the Critical Edition says.\n\nSources: Mahabharata, Critical Edition (BORI): Ashvamedhika Parva 14.16; Adi Parva 1.2.66.",
+ "youtube_title": "Arjuna Forgot the Gita? Krishna's Reply | Mahabharata #Shorts",
+ "comment_prompt": "Had you heard of the Anugita? 👇 Jai Shri Krishna!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Mahabharata",
+  "#BhagavadGita",
+  "#Anugita",
+  "#Arjuna",
+  "#ShriKrishna",
+  "#Mahabharat",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "devotional_glow",
+  "format": "SHORT40: written for 40-45 s",
+  "score": {
+   "style": "devotional_glow",
+   "track": "devotional_glow_02",
+   "from_s": 3.0
+  }
+ }
+}

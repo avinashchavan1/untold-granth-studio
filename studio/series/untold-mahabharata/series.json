@@ -161,7 +161,13 @@
       "look": "karna_a",
       "desc": "golden natural armour (kavacha) + glowing earrings (Adi 1.104.11), red sash, crowned",
       "approved_by": "user",
-      "date": "Dec 5 2026"
+      "date": "Dec 5 2026",
+      "flow": {
+        "pick": "A",
+        "still": "reels/_cast/flow_looks/mlook_karna_A.webp",
+        "approved_by": "user",
+        "date": "Dec 6 2026"
+      }
     },
     "surya": {
       "look": "surya_a",
@@ -179,7 +185,13 @@
       "look": "arjuna_b",
       "desc": "darker skin (the text calls him dark), royal blue + gold, crowned, Gandiva bow",
       "approved_by": "user",
-      "date": "Dec 5 2026"
+      "date": "Dec 5 2026",
+      "flow": {
+        "pick": "A",
+        "still": "reels/_cast/flow_looks/mlook_arjuna_A.webp",
+        "approved_by": "user",
+        "date": "Dec 6 2026"
+      }
     },
     "draupadi": {
       "look": "draupadi_a",
@@ -191,7 +203,53 @@
       "look": "bhima_a",
       "desc": "crowned prince, maroon + gold, mace (gada)",
       "approved_by": "user",
-      "date": "Dec 5 2026"
+      "date": "Dec 5 2026",
+      "flow": {
+        "pick": "A",
+        "still": "reels/_cast/flow_looks/mlook_bhima_A.webp",
+        "approved_by": "user",
+        "date": "Dec 6 2026"
+      }
+    },
+    "abhimanyu": {
+      "look": "abhimanyu_flow_A",
+      "desc": "teenage warrior prince, wheat-brown skin, long hair tied back, small gold crown, blue + saffron silk under gold armour, bow",
+      "flow": {
+        "pick": "A",
+        "still": "reels/_cast/flow_looks/mlook_abhimanyu_A.webp"
+      },
+      "approved_by": "user",
+      "date": "Dec 6 2026"
+    },
+    "duryodhana": {
+      "look": "duryodhana_flow_A",
+      "desc": "proud crown prince, strong jaw, thick moustache, tall ruby gold crown, maroon + black silk, heavy gold armour, gold mace",
+      "flow": {
+        "pick": "A",
+        "still": "reels/_cast/flow_looks/mlook_duryodhana_A.webp"
+      },
+      "approved_by": "user",
+      "date": "Dec 6 2026"
+    },
+    "yudhishthira": {
+      "look": "yudhishthira_flow_A",
+      "desc": "calm king in his forties, short black beard, simple gold crown, ivory + gold silk, white shawl, rudraksha + pearls, spear",
+      "flow": {
+        "pick": "A",
+        "still": "reels/_cast/flow_looks/mlook_yudhishthira_A.webp"
+      },
+      "approved_by": "user",
+      "date": "Dec 6 2026"
+    },
+    "drona": {
+      "look": "drona_flow_A",
+      "desc": "elderly brahmin warrior, long white beard, white topknot, tilak, saffron dhoti + shawl over silver armour, great bow",
+      "flow": {
+        "pick": "A",
+        "still": "reels/_cast/flow_looks/mlook_drona_A.webp"
+      },
+      "approved_by": "user",
+      "date": "Dec 6 2026"
     }
   },
   "experiments": {},
