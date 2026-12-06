@@ -20,7 +20,7 @@ function paintShot(i, t) {
 }
 // scene -> finished art in ctx (no UI): the classic gouache finish, or the LOOK's (engine/art/looks.js)
 function finishArt(ctx, n, i, t, S) {
-  const { sh, u, post } = S, k = Math.floor(n / 3) % 3;
+  const { sh, u, post } = S, k = Math.floor(n / ((LK && LK.classic && LK.boil) || 3)) % 3;   // the paper boils on threes (a 'classic' look may slow it)
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#05060f'; ctx.fillRect(0, 0, FW, FH);
   const cr = post.crop || CROP;   // window into the world (tall: the whole world)
   // optional camera (a series may define FX_CAM(sh, u, i, t) → { z, dx, dy, rot }: push-ins, drift, punches, whip-ins on the art only)
@@ -32,6 +32,7 @@ function finishArt(ctx, n, i, t, S) {
     if (cam) { ctx.save(); ctx.translate(FW / 2 + (cam.dx || 0), FH / 2 + (cam.dy || 0)); ctx.rotate(cam.rot || 0); ctx.scale(cam.z || 1, cam.z || 1); ctx.translate(-FW / 2, -FH / 2); }
     ctx.filter = `url(#rough${k})` + (post.sat !== 1 ? ` saturate(${post.sat})` : ''); ctx.drawImage(scene, cr.x, cr.y, FW, FH, -10, -18, FW + 20, FH + 36); ctx.filter = 'none';
     if (cam) ctx.restore();
+    if (LK && LK.classic) lookOverlay(ctx, n, t, cam, sh, u);   // a 'classic' look's motion extras (dust motes) under the paper texture
     ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.36; ctx.drawImage(TEX.brush[k], 0, 0);
     ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.34; ctx.drawImage(TEX.grain, -(k * 37 % 40), -(k * 53 % 40), FW + 40, FH + 40);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.drawImage(TEX.vig, 0, 0);
@@ -43,11 +44,11 @@ function renderFrame(n, q) {
   const t = n / FPS; let i = TL.shots.findIndex(s => t < s.start + s.dur - 1e-6); if (i < 0) i = TL.shots.length - 1;
   // LOOK transitions: the first TRANS_D s of a shot blend in from the previous shot's last frame
   if (window.OVERLAY) return overlayFrame(i, t);   // UI layer only, transparent (composited over outside footage, e.g. AI video clips)
-  const tr = LK && i > 0 ? lookCutType(TL, i) : null, u0 = t - TL.shots[i].start, inTr = tr && tr !== 'cut' && u0 < TRANS_D;
+  const tr = LK && i > 0 ? lookCutType(TL, i) : null, u0 = t - TL.shots[i].start, TD = (LK && LK.transD) || TRANS_D, inTr = tr && tr !== 'cut' && u0 < TD;
   if (inTr) { if (!PREV_BUF) PREV_BUF = mk(FW, FH); const pv = TL.shots[i - 1], tp = pv.start + pv.dur - 1 / FPS; const S0 = paintShot(i - 1, tp); finishArt(PREV_BUF.getContext('2d'), n, i - 1, tp, S0); }
   const S = paintShot(i, t), { sh, u, post } = S;
   finishArt(fctx, n, i, t, S);
-  if (inTr) lookTransition(fctx, PREV_BUF, tr, u / TRANS_D, i);
+  if (inTr) lookTransition(fctx, PREV_BUF, tr, u / TD, i);
   // soft cut-in on every shot, fade-in at the very start
   // a series may replace the soft cut with its own transition: FX_CUT(ctx, TL, i, u, t)
   else if (typeof FX_CUT === 'function') FX_CUT(fctx, TL, i, u, t);
@@ -76,7 +77,8 @@ function overlayFrame(i, t) {
 // SHORT40 (owner, Dec 3 2026): a visual change every 2-3 s on the art only (cards and captions stay put): every 2.4 s a quick
 // push-in to the next zoom step (1.00 / 1.07 / 1.14) with a small sideways drift, eased over the first 0.5 s of the beat
 function shortCam(sh, u, i) {
-  const B = 2.4, k = Math.floor(u / B), f = (u - k * B), e = easeOut(clamp(f / 0.5)), step = n => 1 + 0.07 * ((n + i) % 3);
+  const ED = typeof LK !== 'undefined' && LK && LK.camEase;   // a look may ease each beat in AND out over ED s (smoother than the 0.5 s snap)
+  const B = 2.4, k = Math.floor(u / B), f = (u - k * B), e = ED ? sm(clamp(f / ED)) : easeOut(clamp(f / 0.5)), step = n => 1 + 0.07 * ((n + i) % 3);
   const z = k === 0 ? step(0) + 0.015 * (u / B) : lerp(step(k - 1), step(k), e) + 0.012 * (f / B);
   const side = ((k + i) % 2 ? 1 : -1); return { z, dx: side * 16 * (k === 0 ? 0 : e), dy: -8 * (k === 0 ? 0 : e) };
 }

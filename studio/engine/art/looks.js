@@ -7,12 +7,14 @@
 //   comic     comic-book ink: posterized colour, ink edges, halftone, bold figure outlines, panel frame (original art)
 //   cinema    cinematic 2.5D: bloom, volumetric light shafts, depth particles with parallax, teal/amber grade, deeper camera
 //   anime     hand-painted anime-film feel: clean soft edges, lush saturated colour, lifted shadows, soft bloom, drifting petals
-//   smooth    the CLASSIC look unchanged (same gouache finish, boil, grain, colours); only the motion is smoother: figure life
-//             (breathing, weight shift, head + gaze drift, blinks, cloth sway), a gentle camera drift, soft dissolves between shots
+//   smooth    the CLASSIC look unchanged (same gouache finish, grain, colours); only the motion is smoother: the paper boil on sixes
+//             (half the jitter), stronger figure life (breathing, weight shift, head + gaze drift, blinks, cloth sway), eased camera
+//             beats, 0.7 s dissolves between shots, a few dust motes drifting in the light
 // A shot may pick its transition in script.json → shots[].in ('dissolve' | 'glow' | 'flash' | 'whip' | 'paper' | 'ink' | 'iris' | 'cut').
 const LOOK_NAME = (typeof LOOK !== 'undefined' && LOOK) || '';
 const LOOKS = {
-  smooth:    { label: 'Classic, smoother', classic: true, camAmp: 1.0, fig: { outline: 0 }, cuts: ['dissolve', 'dissolve', 'glow'] },
+  smooth:    { label: 'Classic, smoother', classic: true, boil: 6, life: 1.8, camAmp: 1.0, camEase: 1.0, transD: 0.7,
+               motes: { n: 16, col: '#ffe7b0', a: 0.32, size: 2.6 }, fig: { outline: 0 }, cuts: ['dissolve', 'dissolve', 'glow'] },
   paper:     { label: 'Painted paper', rough: 'roughS', boil: 4, brush: 0.30, grain: 0.30, vig: 1, filter: 'saturate(1.12) contrast(1.10)', camAmp: 1.15,
                light: { col: '#ffd59a', a: 0.12, from: -1 }, motes: { n: 34, col: '#ffe7b0', a: 0.55, size: 3.2 }, bloom: 0.10, haze: 0.04,
                fig: { outline: 0 }, cuts: ['paper', 'glow', 'dissolve'] },
@@ -37,16 +39,18 @@ const _lifeSeed = new WeakMap(); let _lifeN = 0;
 function lifePose(ch, p) {
   if (!LK || p.still) return p;
   if (!_lifeSeed.has(ch)) _lifeSeed.set(ch, ++_lifeN * 7.31);
-  const s = _lifeSeed.get(ch), t = NOW_T, q = Object.assign({}, p);
+  const s = _lifeSeed.get(ch), t = NOW_T, q = Object.assign({}, p), A = LK.life || 1;   // A: how much life (smooth = 1.8)
   const breath = Math.sin(t * TAU / 3.6 + s), sway = noise1(t * 0.32 + s * 3);
-  q.lean = p.lean + 0.014 * sway + 0.004 * breath;
-  q.head = p.head + 0.035 * noise1(t * 0.45 + s * 5) + 0.01 * breath;
-  const gz = Math.floor(t / 1.7 + s), gj = [hash(gz * 3.1 + s) - 0.5, hash(gz * 5.7 + s) - 0.5];
-  q.gaze = [p.gaze[0] + gj[0] * 0.22, p.gaze[1] + gj[1] * 0.14];
-  if (p.handN === 'relaxed') q.aN = [p.aN[0] + 0.006 * noise1(t * 0.6 + s), p.aN[1] - 0.005 * breath];
-  if (p.handF === 'relaxed') q.aF = [p.aF[0] + 0.006 * noise1(t * 0.55 + s + 9), p.aF[1] - 0.005 * breath];
-  q.pleat = p.pleat + 0.012 * Math.sin(t * 1.6 + s);
-  if (typeof p.tail === 'number') q.tail = p.tail + 0.25 * Math.sin(t * 1.3 + s);
+  q.lean = p.lean + A * (0.014 * sway + 0.004 * breath);
+  q.head = p.head + A * (0.035 * noise1(t * 0.45 + s * 5) + 0.01 * breath);
+  // gaze: a new target every 1.7 s, reached with a quick eased glance (0.25 s) instead of a jump
+  const gt = t / 1.7 + s, gz = Math.floor(gt), gk = sm(clamp((gt - gz) * 1.7 / 0.25));
+  const gj = i => [hash(i * 3.1 + s) - 0.5, hash(i * 5.7 + s) - 0.5], g0 = gj(gz - 1), g1 = gj(gz);
+  q.gaze = [p.gaze[0] + lerp(g0[0], g1[0], gk) * 0.22 * Math.min(A, 1.3), p.gaze[1] + lerp(g0[1], g1[1], gk) * 0.14 * Math.min(A, 1.3)];
+  if (p.handN === 'relaxed') q.aN = [p.aN[0] + A * 0.006 * noise1(t * 0.6 + s), p.aN[1] - A * 0.005 * breath];
+  if (p.handF === 'relaxed') q.aF = [p.aF[0] + A * 0.006 * noise1(t * 0.55 + s + 9), p.aF[1] - A * 0.005 * breath];
+  q.pleat = p.pleat + A * 0.012 * Math.sin(t * 1.6 + s);
+  if (typeof p.tail === 'number') q.tail = p.tail + A * 0.25 * Math.sin(t * 1.3 + s);
   if (Math.abs(p.eye - 1) < 0.06) {   // natural blink every 3.2–4.8 s (0.16 s), only when the shot did not animate the eyes itself
     const per = 3.2 + 1.6 * hash(s), ph = (t + s * 1.7) % per; if (ph < 0.16) q.eye = p.eye * (0.05 + 0.95 * Math.abs(ph / 0.08 - 1));
   }
@@ -154,7 +158,7 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
   if (LK.brush) { fctx.globalCompositeOperation = 'overlay'; fctx.globalAlpha = LK.brush; fctx.drawImage(TEX.brush[k], 0, 0); }
   if (LK.grain) { fctx.globalCompositeOperation = 'soft-light'; fctx.globalAlpha = LK.grain; fctx.drawImage(TEX.grain, -(k * 37 % 40), -(k * 53 % 40), FW + 40, FH + 40); }
   if (LK.halftone) { fctx.globalCompositeOperation = 'multiply'; fctx.globalAlpha = LK.halftone; fctx.drawImage(LBUF.half, 0, 0); }
-  fctx.globalCompositeOperation = 'source-over'; fctx.globalAlpha = LK.vig; fctx.drawImage(TEX.vig, 0, 0); fctx.globalAlpha = 1;
+  if (LK.vig) { fctx.globalCompositeOperation = 'source-over'; fctx.globalAlpha = LK.vig; fctx.drawImage(TEX.vig, 0, 0); } fctx.globalAlpha = 1;
   if (LK.border) fctx.drawImage(LBUF.border, 0, 0);
   fctx.restore();
 }
