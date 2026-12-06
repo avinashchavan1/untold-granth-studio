@@ -12,13 +12,18 @@
 //             beats, 0.7 s dissolves between shots, a few dust motes drifting in the light; v3: boil on eights, pose springs
 //             (every limb eases into a new pose with a small settle), a slow handheld camera float, a faint warm light breathing;
 //             v4: 2.5D depth (the set's layers drift at their own speed: far hills slow, near trees fast), talking gestures
-//             (a speaking figure nods and moves its hands with the words), low mist drifting through the set
+//             (a speaking figure nods and moves its hands with the words), low mist drifting through the set;
+//             v5 (owner, Dec 6 2026: "do all"): lip-sync to the voice, listeners look at the speaker and nod, focus pulls (far layers
+//             soften on close-ups and reveals), one shared breeze, glints on crowns + firelight flicker, particles that fit the set
+//             (embers / fireflies / petals / snow / dust), speed blur on fast moves, cuts chosen by the beat (glow / whip / dissolve)
 // A shot may pick its transition in script.json → shots[].in ('dissolve' | 'glow' | 'flash' | 'whip' | 'paper' | 'ink' | 'iris' | 'cut').
 const LOOK_NAME = (typeof LOOK !== 'undefined' && LOOK) || 'smooth';   // the default look; LOOK=classic for the old renderer
 const LOOKS = {
   smooth:    { label: 'Classic, smoother', classic: true, boil: 8, life: 1.8, camAmp: 1.0, camEase: 1.0, transD: 0.7,
                spring: { w: 15, z: 0.62 }, float: 6, light: { col: '#ffd59a', a: 0.06, from: -1 },
                parallax: { x: 46, y: 14, zDepth: 0.65 }, talk: 1, mist: { a: 0.07, col: '#e8e0f0' },
+               lipsync: true, listen: true, dof: { base: 0.25, close: 0.45, reveal: 0.35 }, wind: true, glint: true, flicker: true,
+               scene: true, mblur: 0.38, smartCuts: true,
                motes: { n: 16, col: '#ffe7b0', a: 0.32, size: 2.6 }, fig: { outline: 0 }, cuts: ['dissolve', 'dissolve', 'glow'] },
   paper:     { label: 'Painted paper', rough: 'roughS', boil: 4, brush: 0.30, grain: 0.30, vig: 1, filter: 'saturate(1.12) contrast(1.10)', camAmp: 1.15,
                light: { col: '#ffd59a', a: 0.12, from: -1 }, motes: { n: 34, col: '#ffe7b0', a: 0.55, size: 3.2 }, bloom: 0.10, haze: 0.04,
@@ -39,14 +44,33 @@ const LOOKS = {
 const LK = LOOKS[LOOK_NAME] || null;
 let NOW_T = 0;   // current time (s), set by main.js before painting a shot (figures use it for idle life)
 let NOW_SHOT = -1;   // current shot index, set by main.js (pose springs keep their state per shot, so a cut still cuts)
+let NOW_SH = null, NOW_U = 0, SCENE_KIND = '', FIG_SPEED = 0;   // shot + time in shot, the set being drawn (tagged), fastest limb this frame
+
+// ---------- one shared breeze (LOOK.wind): gusts 0..1 and a slowly wandering sideways drift (px), used by cloth, mist, particles ----------
+const WIND = t => 0.55 + 0.45 * noise1(t * 0.22 + 2.1), WINDX = t => 90 * noise1(t * 0.09 + 5.3) + 30 * t * 0.0;
+// ---------- sets tagged by type (LOOK.scene): wraps every build*() so its layers know what place they are ----------
+const SCENE_FX = { Battlefield: 'embers', Forest: 'fireflies', WideRiver: 'fireflies', SnowRange: 'snow', Dawn: 'petals', Hermitage: 'petals',
+  LakeHermitage: 'petals', Shore: 'petals', Palace: 'dust', Court: 'dust', Doorway: 'dust' };
+const FIRE_SCENES = { Palace: 1, Court: 1, Doorway: 1, Battlefield: 1 };
+function tagSets() {
+  if (!LK || !LK.scene || tagSets.done) return; tagSets.done = 1;
+  for (const n of Object.keys(window)) { if (!/^build[A-Z]/.test(n) || typeof window[n] !== 'function') continue;
+    const orig = window[n], kind = n.slice(5);
+    window[n] = function () { const r = orig.apply(this, arguments);
+      if (r && typeof r === 'object') { if (!r.kind) r.kind = kind; const tag = L => { if (L && L.c && typeof L.depth === 'number' && !L.kind) L.kind = r.kind; };
+        Object.values(r).forEach(v => Array.isArray(v) ? v.forEach(tag) : tag(v)); }
+      return r; }; }
+}
 
 // ---------- pose springs (LOOK.spring): a figure's pose follows the shot's pose through a slightly underdamped spring, so a
 // pose change (raise the bow, turn, bow down) eases in with follow-through instead of moving stiffly. State per shot + figure
 // (n-th drawing of the same character in a frame); a jump in time (new chunk, transition frame) just snaps to the pose.
 const _talk = new Map();   // per figure: how much it is talking (0..1), eased over ~0.3 s so gestures start and stop softly
-function talkLevel(id, on) { const st = _talk.get(id) || { t: NOW_T, v: 0 }, dt = NOW_T - st.t;
-  if (dt < 0 || dt > 0.15) { st.v = on ? 1 : 0; } else if (dt > 0) st.v += ((on ? 1 : 0) - st.v) * (1 - Math.exp(-dt / 0.3));
+function talkLevel(id, on) { const st = _talk.get(id) || { t: NOW_T, v: 0, last: -9 }, dt = NOW_T - st.t;
+  if (on) st.last = NOW_T; const want = NOW_T - st.last < 0.4 ? 1 : 0;   // stays 'talking' through the gaps of a mouth loop
+  if (dt < 0 || dt > 0.15) { st.v = want; } else if (dt > 0) st.v += (want - st.v) * (1 - Math.exp(-dt / 0.3));
   st.t = NOW_T; _talk.set(id, st); return st.v; }
+const _speakers = new Map();   // who is talking right now (per shot): figure id → { x, t, shot }
 const SPR_N = ['lean', 'head', 'brow', 'smile', 'bowAng', 'sit', 'elN', 'elF', 'dy', 'pleat'], SPR_A = ['aN', 'aF', 'lN', 'lF', 'gaze'];
 const _spr = new Map(), _sprCount = new Map(); let _sprT = -1;
 function _sprVals(p) { const v = []; for (const k of SPR_N) v.push(+p[k] || 0); for (const k of SPR_A) { const a = p[k] || [0, 0]; v.push(+a[0] || 0, +a[1] || 0); } return v; }
@@ -62,14 +86,14 @@ function springPose(ch, p) {
   if (NOW_T > st.t) {
     const w = LK.spring.w, z = LK.spring.z, N = 4, h = (NOW_T - st.t) / N;
     for (let i = 0; i < tgt.length; i++) for (let k = 0; k < N; k++) { const a = w * w * (tgt[i] - st.x[i]) - 2 * z * w * st.v[i]; st.v[i] += a * h; st.x[i] += st.v[i] * h; }
-    st.t = NOW_T;
+    st.t = NOW_T; for (let i = SPR_N.length; i < SPR_N.length + 8; i++) FIG_SPEED = Math.max(FIG_SPEED, Math.abs(st.v[i]));   // arms + legs
   }
   return _sprPose(p, st.x);
 }
 
 // ---------- figure life: breathing sway, weight shift, head + gaze drift, auto blinks, cloth/tail sway ----------
 const _lifeSeed = new WeakMap(); let _lifeN = 0;
-function lifePose(ch, p) {
+function lifePose(ch, p, pl) {
   if (!LK || p.still) return p;
   if (!_lifeSeed.has(ch)) _lifeSeed.set(ch, ++_lifeN * 7.31);
   const s = _lifeSeed.get(ch), t = NOW_T, q = Object.assign({}, p), A = LK.life || 1;   // A: how much life (smooth = 1.8)
@@ -84,10 +108,23 @@ function lifePose(ch, p) {
   if (p.handF === 'relaxed') q.aF = [p.aF[0] + A * 0.006 * noise1(t * 0.55 + s + 9), p.aF[1] - A * 0.005 * breath];
   q.pleat = p.pleat + A * 0.012 * Math.sin(t * 1.6 + s);
   if (typeof p.tail === 'number') q.tail = p.tail + A * 0.25 * Math.sin(t * 1.3 + s);
+  if (LK.wind) { const w = WIND(t); q.pleat += A * 0.018 * (w - 0.5) + 0.01 * w * Math.sin(t * 4.1 + s); if (typeof p.tail === 'number') q.tail += 0.2 * (w - 0.5); }
+  const speaking = (p.mouth || 0) > 0.03 || !!p.speak;
   if (LK.talk) {   // talking: while the mouth moves, small nods on the words, brows lift, the open hand beats with the speech
-    const tk = talkLevel(s, (p.mouth || 0) > 0.03), b = Math.sin(t * 6.3 + s) * 0.5 + 0.5, nod = Math.sin(t * 3.1 + s);
+    const tk = talkLevel(s, speaking), b = Math.sin(t * 6.3 + s) * 0.5 + 0.5, nod = Math.sin(t * 3.1 + s);
+    if (LK.lipsync && tk > 0.02 && NOW_SH && typeof mouthEnv === 'function') {   // lip-sync: the mouth follows the voice's loudness
+      const e = mouthEnv(NOW_SH, NOW_U), held = (p.mouth || 0) > 0.35 ? p.mouth * 0.7 : 0;   // a held open mouth (a roar) stays open
+      q.mouth = lerp(p.mouth || 0, Math.max(held, 0.03 + 0.85 * e), tk);
+    }
+    if (pl && tk > 0.3) _speakers.set(s, { x: pl.x, t: NOW_T, shot: NOW_SHOT });
     if (tk > 0.01) { q.head += LK.talk * tk * (0.045 * nod + 0.02 * b); q.brow = (q.brow || 0) + LK.talk * tk * 0.18 * b; q.lean += LK.talk * tk * 0.012 * nod;
       for (const [h, a] of [['handN', 'aN'], ['handF', 'aF']]) if (p[h] === 'palm' || p[h] === 'relaxed' || p[h] === 'bless') q[a] = [q[a][0] + LK.talk * tk * 0.03 * b, q[a][1] - LK.talk * tk * 0.025 * b]; }
+  }
+  if (LK.listen && pl && !speaking) {   // listeners: look toward whoever is talking in this shot, with a small nod now and then
+    let sp = null; for (const [k, v] of _speakers) if (k !== s && v.shot === NOW_SHOT && NOW_T - v.t < 0.12 && NOW_T >= v.t) sp = v;
+    const ls = talkLevel('L' + s, !!sp);
+    if (ls > 0.02) { const fs = pl.face < 0 ? -1 : 1, gx = sp ? 0.6 * Math.sign((sp.x - pl.x) * fs || 1) : q.gaze[0];
+      q.gaze = [lerp(q.gaze[0], gx, 0.75 * ls), q.gaze[1]]; q.head += 0.035 * ls * Math.pow(Math.max(0, Math.sin(t * TAU / 2.7 + s)), 6); q.smile = (q.smile || 0) + 0.06 * ls; }
   }
   if (Math.abs(p.eye - 1) < 0.06) {   // natural blink every 3.2–4.8 s (0.16 s), only when the shot did not animate the eyes itself
     const per = 3.2 + 1.6 * hash(s), ph = (t + s * 1.7) % per; if (ph < 0.16) q.eye = p.eye * (0.05 + 0.95 * Math.abs(ph / 0.08 - 1));
@@ -100,6 +137,21 @@ function figOutline(ctx, A, B, w, col) {
   const n = 10; for (let i = 0; i < n; i++) { const a = i / n * TAU; b.drawImage(A, Math.cos(a) * w, Math.sin(a) * w); }
   b.globalCompositeOperation = 'source-in'; b.fillStyle = col; b.fillRect(0, 0, B.width, B.height); b.globalCompositeOperation = 'source-over';
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(B, 0, 0); ctx.restore();
+}
+
+// ---------- focus pulls (LOOK.dof): how soft a set layer is (0 sharp .. 1 fully the blurred copy) ----------
+function dofAmount(depth, cam) {
+  if (!LK || !LK.dof || depth >= 0.6) return 0;
+  const far = clamp((0.6 - depth) / 0.5), close = clamp((((cam && cam.z) || 1) - 1.02) / 0.16), rev = NOW_SH && NOW_SH.reveal ? sm(clamp(NOW_U / 1.2)) : 0;
+  return clamp(far * (LK.dof.base + LK.dof.close * close + LK.dof.reveal * rev), 0, 0.92);
+}
+const _blurC = new WeakMap();
+function blurredLayer(L) { let b = _blurC.get(L); if (!b) { b = mk(L.c.width, L.c.height); const x = b.getContext('2d'); x.filter = 'blur(9px)'; x.drawImage(L.c, 0, 0); x.filter = 'none'; _blurC.set(L, b); } return b; }
+// ---------- glints (LOOK.glint): a small star twinkles on a crown / gold band now and then ----------
+function glint(ctx, x, y, r, a) {
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter'; glow(ctx, x, y, r * 1.6, '#fff0c0', 0.35 * a);
+  ctx.fillStyle = rgba('#fffbe8', a); for (const [w, h] of [[r * 0.13, r], [r, r * 0.13]]) { ctx.beginPath(); ctx.ellipse(x, y, w, h, 0, 0, TAU); ctx.fill(); }
+  ctx.restore();
 }
 
 // ---------- camera: a look scales the shot's camera; reels without one get a slow eased drift ----------
@@ -115,6 +167,7 @@ function lookCam(cam, sh, u, i) {
 const LBUF = {};
 function lbuf(name, w = FW, h = FH) { if (!LBUF[name]) LBUF[name] = mk(w, h); return LBUF[name]; }
 function lookTextures() {
+  tagSets();
   if (!LK || LBUF._tex) return; LBUF._tex = 1;
   if (LK.halftone) {   // halftone dot screen (one tile, repeated)
     const c = lbuf('half', FW, FH), x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, FW, FH); x.fillStyle = '#000000';
@@ -155,6 +208,7 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
   if (!LK) return;
   const k = LK.boil ? Math.floor(n / LK.boil) % 3 : (n >> 3) % 3, cx = cam ? (cam.dx || 0) : 0, cz = cam ? (cam.z || 1) : 1;
   fctx.save(); fctx.setTransform(1, 0, 0, 1, 0, 0);
+  const fx = LK.scene ? (SCENE_FX[SCENE_KIND] || 'dust') : 'dust', wx = LK.wind ? WINDX(t) : 0, wg = LK.wind ? WIND(t) : 0.5;
   if (LK.lift) { fctx.globalCompositeOperation = 'screen'; fctx.globalAlpha = LK.lift.a; fctx.fillStyle = LK.lift.col; fctx.fillRect(0, 0, FW, FH); }
   if (LK.warm) { fctx.globalCompositeOperation = 'soft-light'; fctx.globalAlpha = LK.warm.a * 3; fctx.fillStyle = LK.warm.col; fctx.fillRect(0, 0, FW, FH); }
   if (LK.grade) {   // teal shadows, amber highlights
@@ -169,7 +223,8 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
   }
   if (LK.haze) { const g = fctx.createLinearGradient(0, FH * 0.45, 0, FH); g.addColorStop(0, 'rgba(255,236,200,0)'); g.addColorStop(1, rgba('#ffe2b0', LK.haze)); fctx.globalCompositeOperation = 'screen'; fctx.globalAlpha = 1; fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH); }
   if (LK.light) {   // a soft warm light leak from a top corner, breathing slowly
-    const lx = LK.light.from < 0 ? -FW * 0.1 : FW * 1.1, a = LK.light.a * (0.85 + 0.15 * Math.sin(t * 0.7));
+    const fire = LK.flicker && FIRE_SCENES[SCENE_KIND], lx = LK.light.from < 0 ? -FW * 0.1 : FW * 1.1;
+    const a = fire ? LK.light.a * 1.6 * (0.75 + 0.25 * (0.5 + 0.5 * noise1(t * 7 + 1)) + 0.1 * Math.sin(t * 13)) : LK.light.a * (0.85 + 0.15 * Math.sin(t * 0.7));
     const g = fctx.createRadialGradient(lx, -FH * 0.05, 0, lx, -FH * 0.05, FH * 0.75); g.addColorStop(0, rgba(LK.light.col, a)); g.addColorStop(1, rgba(LK.light.col, 0));
     fctx.globalCompositeOperation = 'screen'; fctx.globalAlpha = 1; fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH);
   }
@@ -182,12 +237,26 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
   fctx.globalCompositeOperation = 'source-over'; fctx.globalAlpha = 1;
   if (LK.mist) {    // low mist: two soft bands drifting across the lower third, at different speeds (near band faster, with parallax)
     for (let j = 0; j < 2; j++) { const y = FH * (0.68 + 0.1 * j) + 30 * Math.sin(t * 0.2 + j * 2), sp = j ? 26 : 12, par = j ? 1.4 : 0.6;
-      for (let i = 0; i < 5; i++) { const x = ((i * 420 + t * sp - cx * par) % (FW + 840) + FW + 840) % (FW + 840) - 420, h1 = hash(i * 5.1 + j * 13);
+      for (let i = 0; i < 5; i++) { const x = ((i * 420 + t * sp + wx * par - cx * par) % (FW + 840) + FW + 840) % (FW + 840) - 420, h1 = hash(i * 5.1 + j * 13);
         fctx.save(); fctx.translate(x, y + 40 * (h1 - 0.5)); fctx.scale(1, 0.28); glow(fctx, 0, 0, 340 + 120 * h1, LK.mist.col, LK.mist.a * (0.6 + 0.4 * Math.sin(t * 0.3 + i + j))); fctx.restore(); } }
+  }
+  if (LK.scene && fx === 'embers') {   // battlefield: embers rising and flickering, blown by the breeze
+    for (let i = 0; i < 30; i++) { const h1 = hash(i * 3.3 + 2), h2 = hash(i * 9.7 + 1), sp = 60 + 90 * h1, y = FH - ((h2 * FH * 1.3 + t * sp) % (FH * 1.3)), x = (h1 * FW + wx * 1.5 * (1 - y / FH) + noise1(t * 0.8 + i) * 40 - cx * 0.8 + FW * 3) % FW;
+      const a = 0.75 * (0.5 + 0.5 * Math.sin(t * 9 + i * 2)) * clamp(y / FH * 1.4); glow(fctx, x, y, 14, '#ff8a2a', a * 0.4); dab(fctx, x, y, 2.6, 2.6, 0, '#ffd27a', a); }
+  } else if (LK.scene && fx === 'fireflies') {   // forest / night river: fireflies wandering and pulsing, low in the frame
+    for (let i = 0; i < 18; i++) { const h1 = hash(i * 5.1 + 3), h2 = hash(i * 2.3 + 8), x = (h1 * FW + noise1(t * 0.25 + i * 3) * 120 + wx * 0.5 - cx * 0.7 + FW * 3) % FW, y = FH * (0.45 + 0.45 * h2) + noise1(t * 0.3 + i * 7) * 80;
+      const a = Math.pow(0.5 + 0.5 * Math.sin(t * (1.4 + h2) + i * 4), 3); glow(fctx, x, y, 26, '#d8ff8a', a * 0.45); dab(fctx, x, y, 3, 3, 0, '#f4ffc8', a * 0.9); }
+  } else if (LK.scene && fx === 'snow') {   // mountains: soft snow, drifting with the wind
+    for (let i = 0; i < 40; i++) { const h1 = hash(i * 7.1 + 4), h2 = hash(i * 1.9 + 6), sp = 40 + 50 * h2, y = (h2 * FH + t * sp) % FH, x = (h1 * FW + wx * (0.6 + h2) + Math.sin(t + i) * 20 - cx * 0.6 + FW * 3) % FW;
+      dab(fctx, x, y, 2.5 + 2.5 * h2, 2.5 + 2.5 * h2, 0, '#ffffff', 0.55 + 0.3 * h1); }
+  } else if (LK.scene && fx === 'petals') {   // dawn / hermitage / shore: a few petals on the breeze, plus the dust below
+    for (let i = 0; i < 7; i++) { const h1 = hash(i * 4.3 + 11), h2 = hash(i * 7.9 + 5), sp = (30 + 40 * h1) * (0.6 + wg), ph = t * sp + h2 * 3000;
+      const x = (ph * 0.9 + h1 * FW + wx - cx + FW * 3) % (FW + 200) - 100, y = (h2 * FH * 0.8 + Math.sin(t * 0.9 + i) * 70 + ph * 0.3) % FH, rr = t * (1 + h1) + i;
+      dab(fctx, x, y, 8 + 4 * h2, 3.5 + 2 * Math.abs(Math.sin(rr * 1.7)), rr, i % 3 ? '#ffc8a8' : '#fff0e0', 0.6); }
   }
   if (LK.motes) {   // dust in the light: tiny warm specks, drifting up
     const m = LK.motes; for (let i = 0; i < m.n; i++) { const h1 = hash(i * 3.7 + 1), h2 = hash(i * 8.1 + 4), sp = 14 + 22 * hash(i * 5.3);
-      const x = (h1 * FW + noise1(t * 0.3 + i) * 50 - cx * 0.6 + FW) % FW, y = FH - ((h2 * FH + t * sp) % FH), a = m.a * (0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * 1.3 + i))) * clamp(1 - y / FH * 0.3);
+      const x = (h1 * FW + noise1(t * 0.3 + i) * 50 + wx * 0.4 - cx * 0.6 + FW * 3) % FW, y = FH - ((h2 * FH + t * sp) % FH), a = m.a * (0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * 1.3 + i))) * clamp(1 - y / FH * 0.3);
       glow(fctx, x, y, m.size * 4, m.col, a * 0.35); dab(fctx, x, y, m.size * (0.6 + h2 * 0.6), m.size * (0.6 + h2 * 0.6), 0, m.col, a); }
   }
   if (LK.depth) {   // near (big, soft, fast parallax) and far (tiny, slow) specks: the 2.5D feel
@@ -212,6 +281,11 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
 const TRANS_D = 0.5;
 function lookCutType(TL, i) {
   const sh = TL.shots[i]; if (sh.in) return sh.in; if (!LK) return null;
+  if (LK.smartCuts) {   // the cut fits the beat: warm glow into a reveal, a quick whip into action, a soft dissolve for the rest
+    if (sh.cta) return 'dissolve'; if (sh.reveal) return 'glow';
+    if (/\b(roar\w*|war|battle|fight\w*|strike|struck|arrows?|attack\w*|kill\w*|slay|slew|charge\w*|chase\w*)\b/i.test(sh.en || '')) return 'whip';
+    return 'dissolve';
+  }
   return LK.cuts[(i - 1) % LK.cuts.length];
 }
 // from = finished last frame of the previous shot, to = this shot's frame (already in fctx); k: 0 → 1 over TRANS_D

@@ -123,3 +123,14 @@ Owner on v2: "too expensive, max budget ~200 credits" and "you say vastra haran 
 - Owner said "not yet" (Dec 6), then **"make v4 default" (Dec 6)**: no LOOK = smooth v4; `LOOK=classic` renders the old way.
   On branch `claude/m04-flow3d-test` (not merged, not template-synced: owner approves every sync to main). Already-uploaded reels keep their files
   until re-rendered.
+
+### v5: "do all" (owner, Dec 6 2026), 11 upgrades on top of v4
+Engine (every reel, `LK` flags in `LOOKS.smooth`):
+1 `lipsync` mouths follow the voice envelope (`mouthEnv`) while a figure speaks. 2 `listen` listeners turn to the speaker, small nods, soft smile.
+3 `dof` far layers soften by depth (`dofAmount`, cached blurred copy), more in close-ups and reveals. 4 `wind` one shared gust (`WIND`/`WINDX`)
+moves pleats, tails, mist, particles together. 5 `glint` crown/jewel star glints every 3–5 s; `flicker` firelight on rim + warm light in palace/court/
+battle sets (`FIRE_SCENES`). 6 `scene` particles by set kind (`SCENE_FX`: embers, fireflies, snow, petals, dust; sets tagged by `tagSets()`).
+7 `mblur` speed blur on fast camera or limb moves (`speedBlur`, same shot only). 8 `smartCuts` CTA dissolve, reveal glow, action words whip.
+Per reel (written in `shots.js`, shown on M05 only): 9 acting by `act()` beats (Bhima walks in, bows, namaste; Hanuman blesses, roars with a fist),
+10 face close-ups (camera pushes to the face on the key line, faces kept above y≈1450 clear of cards), 11 story-timed camera (moves start on
+`sentenceStarts`). Other reels get 9–11 only when their shots are reworked. Review: `reels/M05/out/M05_classic_vs_smooth_v5.mp4`.

@@ -211,7 +211,7 @@ function drawFigure(ctx, ch, pose, pl, light = {}) {
   if (light.shadow !== 0) { ctx.save(); ctx.translate(pl.x, pl.y + S * 0.004); ctx.scale(1, 0.22); glow(ctx, 0, 0, S * 0.24, '#03040f', light.shadow || 0.55); ctx.restore(); }
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.setTransform(T); x.transform(S * f, 0, 0, S, pl.x, pl.y); x.lineJoin = 'round';
   if (typeof springPose === 'function') pose = springPose(ch, pose);   // LOOK: pose springs (follow-through on pose changes)
-  if (typeof lifePose === 'function') pose = lifePose(ch, pose);   // LOOK lab: idle breathing, sway, gaze drift, blinks (looks.js)
+  if (typeof lifePose === 'function') pose = lifePose(ch, pose, pl);   // LOOK lab: idle breathing, sway, gaze drift, blinks (looks.js)
   const info = figureBody(x, ch, pose);
   x.setTransform(1, 0, 0, 1, 0, 0);
   if (light.tint) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = rgba(light.tint, light.tintA === undefined ? 0.25 : light.tintA); x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; }
@@ -219,11 +219,17 @@ function drawFigure(ctx, ch, pose, pl, light = {}) {
     const b = B.getContext('2d'), zs = Math.hypot(T.a, T.b) * S, d = (light.dir || 1), off = clamp(zs * 0.0055, 2, 7);
     b.globalCompositeOperation = 'source-over'; b.clearRect(0, 0, W, H); b.drawImage(A, 0, 0); b.globalCompositeOperation = 'destination-out'; b.drawImage(A, -d * off, off * 0.75);
     b.globalCompositeOperation = 'source-in'; b.fillStyle = light.rim; b.fillRect(0, 0, W, H); b.globalCompositeOperation = 'source-over';
-    x.globalAlpha = light.rimA === undefined ? 0.8 : light.rimA; x.drawImage(B, 0, 0); x.globalAlpha = 1;
+    let rA = light.rimA === undefined ? 0.8 : light.rimA;   // LOOK flicker: in fire-lit sets the warm rim light flickers like lamp flame
+    if (typeof LK !== 'undefined' && LK && LK.flicker && FIRE_SCENES[SCENE_KIND]) rA *= 0.78 + 0.3 * (0.5 + 0.5 * noise1(NOW_T * 8 + pl.x * 0.01));
+    x.globalAlpha = clamp(rA); x.drawImage(B, 0, 0); x.globalAlpha = 1;
   }
   if (typeof LK !== 'undefined' && LK && LK.fig.outline && light.outline !== 0 && (light.alpha === undefined || light.alpha > 0.5)) figOutline(ctx, A, B, LK.fig.outline * clamp(Math.hypot(T.a, T.b) * S / 700, 0.6, 1.6), LK.fig.outlineCol);   // LOOK: ink / miniature line
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = light.alpha === undefined ? 1 : light.alpha; ctx.drawImage(A, 0, 0); ctx.restore();
   const pt = q => [pl.x + S * f * q[0], pl.y + S * q[1]];
+  if (typeof LK !== 'undefined' && LK && LK.glint && (ch.god || ch.crown || ch.band) && (light.alpha === undefined || light.alpha > 0.5)) {   // crown glint
+    const zs = Math.hypot(T.a, T.b) * S, sd = (pl.x * 0.37 + S * 0.11) % 7, per = 3.2 + 1.4 * hash(sd), ph = (NOW_T + sd) % per;
+    if (zs > 260 && ph < 0.5) { const c = pt([info.HC[0] - 0.01, info.HC[1] - 0.075]), m = ctx.getTransform(); glint(ctx, m.a * c[0] + m.c * c[1] + m.e, m.b * c[0] + m.d * c[1] + m.f, zs * 0.045, Math.sin(Math.PI * ph / 0.5) * 0.95); }
+  }
   return { pt, hip: pt(info.hip), N: pt(info.N), HC: pt(info.HC), handN: pt(info.handN), handF: pt(info.handF) };
 }
 function figureBody(x, ch, p) {

@@ -9,7 +9,7 @@ async function init() {
 }
 // paint shot i at time t into the scene canvas (world space); returns what the finish and UI need
 function paintShot(i, t) {
-  const sh = TL.shots[i], u = t - sh.start, p = clamp(u / sh.dur), post = { sat: 1, flash: 0 }; NOW_T = t; NOW_SHOT = i;
+  const sh = TL.shots[i], u = t - sh.start, p = clamp(u / sh.dur), post = { sat: 1, flash: 0 }; NOW_T = t; NOW_SHOT = i; NOW_SH = sh; NOW_U = u; SCENE_KIND = ''; FIG_SPEED = 0;
   sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.globalAlpha = 1; sctx.globalCompositeOperation = 'source-over'; sctx.fillStyle = '#05060f'; sctx.fillRect(0, 0, W, H);
   if (TL.short && sh.cta && TL.cta_over_art && i > 0) ctaOverArt(sctx, u, p, sh, t, post, TL.shots[i - 1]);   // SHORT40: no end card
   else SHOTS[sh.id](sctx, u, p, sh, t, post);
@@ -37,7 +37,19 @@ function finishArt(ctx, n, i, t, S) {
     ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.34; ctx.drawImage(TEX.grain, -(k * 37 % 40), -(k * 53 % 40), FW + 40, FH + 40);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.drawImage(TEX.vig, 0, 0);
   } else lookOverlay(ctx, n, t, cam, sh, u);
+  if (LK && LK.mblur && ctx === fctx) speedBlur(ctx, n, i, u, cam);
   if (post.flash > 0) { ctx.fillStyle = rgba(post.flashCol || '#ffffff', post.flash); ctx.fillRect(0, 0, FW, FH); }
+}
+// LOOK speed blur: when the camera or a limb moves fast, a little of the previous frame stays on (frame blending), so fast moves streak
+let ART_PREV = null, ART_CUR = null, ART_N = -9, ART_SHOT = -1, CAM_PREV = null;
+function speedBlur(ctx, n, i, u, cam) {
+  if (!ART_PREV) { ART_PREV = mk(FW, FH); ART_CUR = mk(FW, FH); }
+  const c0 = cam || { z: 1, dx: 0, dy: 0 }, ok = ART_N === n - 1 && ART_SHOT === i && u > ((LK.transD || TRANS_D) + 0.05);
+  const vc = ok && CAM_PREV ? Math.abs((c0.z || 1) - (CAM_PREV.z || 1)) * FH * 0.5 + Math.hypot((c0.dx || 0) - (CAM_PREV.dx || 0), (c0.dy || 0) - (CAM_PREV.dy || 0)) : 0;
+  const k = Math.min(LK.mblur, clamp((vc - 2.5) / 10) * 0.32 + clamp((FIG_SPEED - 1.0) / 2.5) * 0.3);
+  const cx = ART_CUR.getContext('2d'); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over'; cx.drawImage(ctx.canvas, 0, 0);
+  if (ok && k > 0.02) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.drawImage(ART_PREV, 0, 0); ctx.restore(); }
+  const sw = ART_PREV; ART_PREV = ART_CUR; ART_CUR = sw; ART_N = n; ART_SHOT = i; CAM_PREV = { z: c0.z, dx: c0.dx, dy: c0.dy };
 }
 let PREV_BUF = null;
 function renderFrame(n, q) {

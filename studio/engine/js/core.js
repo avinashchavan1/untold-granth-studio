@@ -118,7 +118,11 @@ function withCam(ctx, cam, depth, fn) {
   if (cam.rot) { ctx.translate(W / 2, H / 2); ctx.rotate(cam.rot); ctx.translate(-W / 2, -H / 2); }
   fn(ctx); ctx.restore();
 }
-function drawLayer(ctx, cam, layer) { withCam(ctx, cam, layer.depth, c => c.drawImage(layer.c, -M, -M)); }
+function drawLayer(ctx, cam, layer) {
+  if (layer.kind && typeof SCENE_KIND !== 'undefined') SCENE_KIND = layer.kind;   // LOOK scene tag: which place is on screen
+  const d = typeof dofAmount === 'function' ? dofAmount(layer.depth, cam) : 0;   // LOOK focus pull: far layers soften (a pre-blurred copy faded in)
+  withCam(ctx, cam, layer.depth, c => { c.drawImage(layer.c, -M, -M); if (d > 0.02) { const a = c.globalAlpha; c.globalAlpha = a * d; c.drawImage(blurredLayer(layer), -M, -M); c.globalAlpha = a; } });
+}
 function newLayer(depth) { const c = mk(W + 2 * M, H + 2 * M), x = c.getContext('2d'); x.translate(M, M); return { c, x, depth }; }
 
 // ---- shared ambient effects ----
