@@ -76,7 +76,7 @@ const SHOTS = {
   5(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), str = ease(u, st[1], st[1] + 0.5), fly = clamp((u - st[1] - 1.4) / 0.5), hit = ease(u, st[1] + 1.9, st[1] + 2.2);
     const cam = { z: lerp(1.04, 1.08, p) + 0.1 * ease(u, 0.3, 2.0) - 0.06 * hit, x: -40 * (1 - hit), y: 60 - 60 * hit }; post.ownCam = true;
-    if (hit > 0 && hit < 1) post.flash = 0.25 * (1 - hit); if (u > st[1] + 1.4 && u < st[1] + 1.5) sfxAt(st[1] + 1.4, 'whoosh', { g: 1 });
+    if (hit > 0 && hit < 1) post.flash = 0.25 * (1 - hit); if (u > st[1] + 1.4 && u < st[1] + 1.5) sfxAt(st[1] + 1.4, 'cut', { cut: 'whip' });
     hall(ctx, cam, t, c => {
       wheelTarget(c, 820, 620, 70, t, hit);
       if (fly > 0 && fly < 1) arrowTrail(c, 560, 1100, 820, 620, fly, t);

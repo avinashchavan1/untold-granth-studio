@@ -40,7 +40,7 @@ const SHOTS = {
   // 2 — the popular telling: he falls, and Draupadi laughs "a blind man's son is blind"; that taunt led to the war
   2(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), fall = 2.6, f = ease(u, fall - 0.3, fall + 0.2), war = ease(u, st[1], st[1] + 1.2);
-    const cam = { z: lerp(1.02, 1.06, p), y: 60 }; post.ownCam = true; if (u > fall - 0.1 && u < fall) sfxAt(fall, 'whoosh', { g: 0.8 });
+    const cam = { z: lerp(1.02, 1.06, p), y: 60 }; post.ownCam = true; sfxAt(fall, 'cut', { cut: 'whip' });
     hall(ctx, cam, t, c => { poolBack(c, t);
       const D = () => { if (f < 1) dury(c, 380, lerp(1640, POOL[1] + 300, f), 720, 1, t, walkPose(u * 5.6, 0.32 * (1 - f), { smile: 0.2, gaze: [0.4, 0] }));
       else dury(c, 380, POOL[1] + 300, 720, 1, t, { brow: 0.9, smile: -0.4, gaze: [0.5, -0.2], aN: [0.2, -0.1], aF: [0.2, -0.05], handN: 'palm', handF: 'palm' }); }; if (f > 0.4) inPool(c, D); else D();
@@ -53,7 +53,7 @@ const SHOTS = {
   // 3 — the text (2.43.3-5): he takes the water for floor, steps on, and falls in, clothes and all
   3(ctx, u, p, sh, t, post) {
     const fall = 5.55, f = ease(u, fall - 0.35, fall + 0.15), x = lerp(120, 470, sm(clamp(u / (fall - 0.3))));
-    const cam = { z: lerp(1.02, 1.08, p) + 0.05 * f, x: 40 * p, y: 60 }; post.ownCam = true; post.shake = u > fall ? 0.5 * Math.exp(-(u - fall) * 4) : 0;
+    const cam = { z: lerp(1.02, 1.08, p) + 0.05 * f, x: 40 * p, y: 60 }; post.ownCam = true; post.shake = u > fall ? 0.5 * Math.exp(-(u - fall) * 4) : 0; sfxAt(fall, 'cut', { cut: 'whip' });
     hall(ctx, cam, t, c => { poolBack(c, t);
       const D = () => { if (f < 1) dury(c, x, lerp(1600, POOL[1] + 330, f), 780, 1, t, Object.assign(walkPose(u * 5.2, 0.34 * (1 - f), { smile: 0.35, gaze: [0.5, -0.2], brow: 0.1 }), f > 0 ? { aN: [0.2, -0.3 * f], aF: [0.2, -0.3 * f], handN: 'palm', handF: 'palm', mouth: 0.4 * f, brow: 0.8 * f } : {}));
       else dury(c, x, POOL[1] + 330, 780, 1, t, { brow: 0.9, smile: -0.5, mouth: 0.25, gaze: [0.4, -0.3], aN: [0.25, -0.05], aF: [0.22, -0.02], handN: 'palm', handF: 'palm' }); }; if (f > 0.4) inPool(c, D); else D();
