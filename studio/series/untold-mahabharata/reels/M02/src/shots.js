@@ -45,7 +45,7 @@ function weddingRide(c, t, x, y, s, light, kansaPose = {}) {
 const SHOTS = {
   // 1 — hook: Kansa in his lamp-lit hall; Mata Devaki behind him; the card from frame 1
   1(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.16, 1.24, p), x: 0, y: 200 };
+    const cam = { z: lerp(1.16, 1.24, p), x: 0, y: 60 };   // QA: heads clear of the hook card
     pal(ctx, cam, t, c => {
       fig(c, 'devaki', { gaze: [-0.4, 0], eye: blink(t, 4), smile: 0.1 }, 790, PF - 20, 520, -1, M2_LAMP);
       fig(c, 'kansa', { gaze: [0.5, -0.05], brow: 0.5, smile: -0.05, eye: blink(t, 5), aN: [0.12, 0.16], aF: [0.1, 0.18] }, 340, PF, 700, 1, M2_LAMP);
