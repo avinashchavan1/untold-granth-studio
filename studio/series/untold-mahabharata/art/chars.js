@@ -151,6 +151,11 @@ Object.assign(CH, {
   arjuna_brahmin: { kind: 'man', plain: true, skin: '#a87a58', skinSh: '#6c4c48', cloth: '#efe6cc', clothSh: '#b4a688', sash: '#d8782a', hair: '#0e0c18' },   // Arjuna in a brahmin's guise (1.179): ivory + saffron, no crown, the approved face colours
   shalya: { kind: 'man', god: true, sage: true, skin: '#c8966e', skinSh: '#8a6450', cloth: '#3a3a7a', clothSh: '#20204a', sash: '#e6b450', hair: '#2a2228' },   // minor (Claude): king of Madra, greying beard, indigo + gold
   suitor: { kind: 'man', god: true, skin: '#c49470', skinSh: '#86624e', cloth: '#7a4a1a', clothSh: '#4a2a0e', sash: '#e6b450', hair: '#0e0c14' },   // minor: a suitor king (bronze + gold)
+  nakula: { kind: 'man', god: true, skin: '#c89a76', skinSh: '#8a6850', cloth: '#2a7a7a', clothSh: '#164a4a', sash: '#e6b450', hair: '#0e0c18' },   // minor (Claude): the twin, teal + gold
+  sahadeva: { kind: 'man', god: true, skin: '#c49672', skinSh: '#86644c', cloth: '#4a7a2a', clothSh: '#2a4a16', sash: '#e6b450', hair: '#0e0c18' },   // minor (Claude): the twin, leaf green + gold
+  servant: { kind: 'man', plain: true, skin: '#a87a58', skinSh: '#6c4c40', cloth: '#e8dcc0', clothSh: '#a89a7e', sash: '#8a5a2a', hair: '#0e0c14' },   // minor: a palace servant
+  maid: { kind: 'woman', plain: true, skin: '#c8987a', skinSh: '#8a6460', cloth: '#d86a86', clothSh: '#9a3e5a', border: '#e6b450', blouse: '#e6b450', hair: '#0d0a16' },   // minor: a lady of the palace
+  dhrita: { kind: 'man', god: true, sage: true, elder: true, skin: '#c8946c', skinSh: '#8a5e52', cloth: '#7a2a4a', clothSh: '#4a1630', sash: '#e6b450', hair: '#ece6dc' },   // the blind king (as M05)
   jayadratha: { kind: 'man', god: true, skin: '#c0926c', skinSh: '#80604c', cloth: '#1e5a3a', clothSh: '#0e3422', sash: '#e6b450', hair: '#0e0c18' },   // minor (Claude): king of Sindhu, dark green + gold
 });
 // a soldier of the formation, small and simple (crowds): body, round shield, spear with a glint
