@@ -9,7 +9,7 @@ async function init() {
 }
 // paint shot i at time t into the scene canvas (world space); returns what the finish and UI need
 function paintShot(i, t) {
-  const sh = TL.shots[i], u = t - sh.start, p = clamp(u / sh.dur), post = { sat: 1, flash: 0 }; NOW_T = t; NOW_SHOT = i; NOW_SH = sh; NOW_U = u; SCENE_KIND = ''; FIG_SPEED = 0;
+  const sh = TL.shots[i], u = t - sh.start, p = clamp(u / sh.dur), post = { sat: 1, flash: 0 }; NOW_T = t; NOW_SHOT = i; NOW_SH = sh; NOW_U = u; SCENE_KIND = ''; FIG_SPEED = 0; FRAME_FIGS = []; LIGHT_DIR = 0; POST_NOW = post; MATCH_PT = null;
   sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.globalAlpha = 1; sctx.globalCompositeOperation = 'source-over'; sctx.fillStyle = '#05060f'; sctx.fillRect(0, 0, W, H);
   if (TL.short && sh.cta && TL.cta_over_art && i > 0) ctaOverArt(sctx, u, p, sh, t, post, TL.shots[i - 1]);   // SHORT40: no end card
   else SHOTS[sh.id](sctx, u, p, sh, t, post);
@@ -24,9 +24,14 @@ function finishArt(ctx, n, i, t, S) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#05060f'; ctx.fillRect(0, 0, FW, FH);
   const cr = post.crop || CROP;   // window into the world (tall: the whole world)
   // optional camera (a series may define FX_CAM(sh, u, i, t) → { z, dx, dy, rot }: push-ins, drift, punches, whip-ins on the art only)
-  let cam = typeof FX_CAM === 'function' ? FX_CAM(sh, u, i, t) : (TL.short && FW <= FH ? shortCam(sh, u, i) : null);
+  const story = LK && LK.storyCam && typeof FX_CAM !== 'function' && TL.short && FW <= FH;
+  if (LK) for (const F of FRAME_FIGS) { F.fx = -10 + (F.x - cr.x) * (FW + 20) / FW; F.fy = -18 + (F.y - cr.y) * (FH + 36) / FH; }   // pre-camera frame px
+  let cam = typeof FX_CAM === 'function' ? FX_CAM(sh, u, i, t) : (TL.short && FW <= FH ? (story ? storyCam(sh, u, i, post) : shortCam(sh, u, i)) : null);
   cam = lookCam(cam, sh, u, i);
-  if (cam && TL.short && i === TL.shots.length - 1) { const lp = ease(u, sh.dur - 1.0, sh.dur - 0.05); cam = { z: lerp(cam.z, 1, lp), dx: lerp(cam.dx || 0, 0, lp), dy: lerp(cam.dy || 0, 0, lp) }; }   // loop: end on the opening framing   // SHORT40: a visual beat every 2.4 s
+  if (cam && TL.short && i === TL.shots.length - 1) { const lp = ease(u, sh.dur - 1.0, sh.dur - 0.05), h = story && LK.hookMotion ? storyCam(TL.shots[0], 0, 0, {}) : { z: 1, dx: 0, dy: 0 };   // loop: end on the opening framing
+    cam = { z: lerp(cam.z, h.z, lp), dx: lerp(cam.dx || 0, h.dx, lp), dy: lerp(cam.dy || 0, h.dy, lp) }; }
+  if (LK && !MATCH_PT && FRAME_FIGS.length) { const F = FRAME_FIGS.slice().sort((a, b) => b.r - a.r)[0]; if (F.fx !== undefined) MATCH_PT = [F.fx, F.fy]; }
+  if (ctx === fctx) LAST_CAM = { cam, cr };   // loop: end on the opening framing   // SHORT40: a visual beat every 2.4 s
   if (!lookFinish(ctx, scene, cr, cam, n, post)) {
     // gouache finish: rough painted edges (boiling on threes), brush drag, paper grain, vignette
     if (cam) { ctx.save(); ctx.translate(FW / 2 + (cam.dx || 0), FH / 2 + (cam.dy || 0)); ctx.rotate(cam.rot || 0); ctx.scale(cam.z || 1, cam.z || 1); ctx.translate(-FW / 2, -FH / 2); }
@@ -41,6 +46,7 @@ function finishArt(ctx, n, i, t, S) {
   if (post.flash > 0) { ctx.fillStyle = rgba(post.flashCol || '#ffffff', post.flash); ctx.fillRect(0, 0, FW, FH); }
 }
 // LOOK speed blur: when the camera or a limb moves fast, a little of the previous frame stays on (frame blending), so fast moves streak
+let LAST_CAM = null, SHOT_KIND = {};
 let ART_PREV = null, ART_CUR = null, ART_N = -9, ART_SHOT = -1, CAM_PREV = null;
 function speedBlur(ctx, n, i, u, cam) {
   if (!ART_PREV) { ART_PREV = mk(FW, FH); ART_CUR = mk(FW, FH); }
@@ -56,10 +62,22 @@ function renderFrame(n, q) {
   const t = n / FPS; let i = TL.shots.findIndex(s => t < s.start + s.dur - 1e-6); if (i < 0) i = TL.shots.length - 1;
   // LOOK transitions: the first TRANS_D s of a shot blend in from the previous shot's last frame
   if (window.OVERLAY) return overlayFrame(i, t);   // UI layer only, transparent (composited over outside footage, e.g. AI video clips)
-  const tr = LK && i > 0 ? lookCutType(TL, i) : null, u0 = t - TL.shots[i].start, TD = (LK && LK.transD) || TRANS_D, inTr = tr && tr !== 'cut' && u0 < TD;
-  if (inTr) { if (!PREV_BUF) PREV_BUF = mk(FW, FH); const pv = TL.shots[i - 1], tp = pv.start + pv.dur - 1 / FPS; const S0 = paintShot(i - 1, tp); finishArt(PREV_BUF.getContext('2d'), n, i - 1, tp, S0); }
+  RENDER_T = t;
+  let tr = LK && i > 0 ? lookCutType(TL, i) : null; const u0 = t - TL.shots[i].start, TD = (LK && LK.transD) || TRANS_D, inTr = tr && tr !== 'cut' && u0 < TD;
+  let kPrev = null;
+  if (inTr) { if (!PREV_BUF) PREV_BUF = mk(FW, FH); const pv = TL.shots[i - 1], tp = pv.start + pv.dur - 1 / FPS; const S0 = paintShot(i - 1, tp); kPrev = SCENE_KIND; finishArt(PREV_BUF.getContext('2d'), n, i - 1, tp, S0); }
   const S = paintShot(i, t), { sh, u, post } = S;
   finishArt(fctx, n, i, t, S);
+  // v6 match cut: a soft cut between two shots in the same place becomes a zoom-through on the main face
+  if (inTr && tr === 'dissolve' && LK.matchCuts && !sh.in && !sh.cta && kPrev && kPrev === SCENE_KIND) tr = 'match';
+  if (LK && i > 0 && u0 < 1 / FPS - 1e-6) ev('cut', { cut: tr || 'cut', shot: i });
+  if (LK && SHOT_KIND.last !== SCENE_KIND + '|' + i) { SHOT_KIND.last = SCENE_KIND + '|' + i; ev('scene', { kind: SCENE_KIND || 'none', shot: i }); }
+  if (LK && i === 0 && u0 < 1 / FPS - 1e-6) ev('hook', {});
+  if (LK && LK.qa && n % 3 === 0 && LAST_CAM) {   // QA telemetry: faces on screen (frame px), whether a caption / verse band / hook card is up
+    const c = LAST_CAM.cam || { z: 1, dx: 0, dy: 0 }, z = c.z || 1, lead = sh.vStart - sh.start, cap = !!sh.en && u >= lead - 0.12 && u <= lead + sh.speech + 0.3;
+    const faces = FRAME_FIGS.filter(F => F.a > 0.5 && F.fx !== undefined).map(F => [Math.round(FW / 2 + (c.dx || 0) + z * (F.fx - FW / 2)), Math.round(FH / 2 + (c.dy || 0) + z * (F.fy - FH / 2)), Math.round(F.r * z), F.name]);
+    ev('qa', { n, shot: i, faces, cap, band: !!post.isBand, hook: i === 0 && !!(sh.card || []).length, cta: !!sh.cta });
+  }
   if (inTr) lookTransition(fctx, PREV_BUF, tr, u / TD, i);
   // soft cut-in on every shot, fade-in at the very start
   // a series may replace the soft cut with its own transition: FX_CUT(ctx, TL, i, u, t)

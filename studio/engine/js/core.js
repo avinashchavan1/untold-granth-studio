@@ -121,7 +121,9 @@ function withCam(ctx, cam, depth, fn) {
 function drawLayer(ctx, cam, layer) {
   if (layer.kind && typeof SCENE_KIND !== 'undefined') SCENE_KIND = layer.kind;   // LOOK scene tag: which place is on screen
   const d = typeof dofAmount === 'function' ? dofAmount(layer.depth, cam) : 0;   // LOOK focus pull: far layers soften (a pre-blurred copy faded in)
-  withCam(ctx, cam, layer.depth, c => { c.drawImage(layer.c, -M, -M); if (d > 0.02) { const a = c.globalAlpha; c.globalAlpha = a * d; c.drawImage(blurredLayer(layer), -M, -M); c.globalAlpha = a; } });
+  const LV = typeof LK !== 'undefined' && LK && LK.live, tt = typeof NOW_T !== 'undefined' ? NOW_T : 0;   // LOOK live sets: the sky drifts, trees sway in the breeze
+  const sky = LV && layer.depth <= 0.12 ? 34 * Math.sin(tt * TAU / 46 + 1.7) : 0, sk = LV && layer.depth >= 0.25 && layer.depth < 1.0 && SWAY_SETS[layer.kind] ? (0.0032 * (WIND(tt) - 0.5) * 2 + 0.0014 * Math.sin(tt * 0.9 + layer.depth * 7)) * (0.6 + 0.4 * layer.depth) : 0;
+  withCam(ctx, cam, layer.depth, c => { if (sky) c.translate(sky, 0); if (sk) c.transform(1, 0, sk, 1, -sk * (H + M), 0); c.drawImage(layer.c, -M, -M); if (d > 0.02) { const a = c.globalAlpha; c.globalAlpha = a * d; c.drawImage(blurredLayer(layer), -M, -M); c.globalAlpha = a; } });
 }
 function newLayer(depth) { const c = mk(W + 2 * M, H + 2 * M), x = c.getContext('2d'); x.translate(M, M); return { c, x, depth }; }
 

@@ -16,6 +16,11 @@
 //             v5 (owner, Dec 6 2026: "do all"): lip-sync to the voice, listeners look at the speaker and nod, focus pulls (far layers
 //             soften on close-ups and reveals), one shared breeze, glints on crowns + firelight flicker, particles that fit the set
 //             (embers / fireflies / petals / snow / dust), speed blur on fast moves, cuts chosen by the beat (glow / whip / dissolve)
+//             v6 (owner, Dec 6 2026: "do all 14"): held props (mace, flute), finger poses, foot shadows + dust on steps + grass at the feet,
+//             faces that follow each line's tag (stern / joy / sad / devout...), a walk with weight, birds + drifting sky + swaying trees +
+//             fluttering flags, trailing scarves + swinging garlands/earrings, mood grade + light from the rim side + god rays on reveals,
+//             divine aura / blessing sparkles, match cuts in the same place, auto-acting (beats on each sentence), story-timed camera with
+//             auto face close-ups, a moving first second, sound events for foley (scripts/foley.py) and QA telemetry (scripts/reel_qa.py)
 // A shot may pick its transition in script.json → shots[].in ('dissolve' | 'glow' | 'flash' | 'whip' | 'paper' | 'ink' | 'iris' | 'cut').
 const LOOK_NAME = (typeof LOOK !== 'undefined' && LOOK) || 'smooth';   // the default look; LOOK=classic for the old renderer
 const LOOKS = {
@@ -24,6 +29,8 @@ const LOOKS = {
                parallax: { x: 46, y: 14, zDepth: 0.65 }, talk: 1, mist: { a: 0.07, col: '#e8e0f0' },
                lipsync: true, listen: true, dof: { base: 0.25, close: 0.45, reveal: 0.35 }, wind: true, glint: true, flicker: true,
                scene: true, mblur: 0.38, smartCuts: true,
+               props: true, hands: true, contact: true, emote: true, gait: true, live: true, secondary: true, mood: true, divine: true,
+               matchCuts: true, autoAct: true, storyCam: true, hookMotion: true, sfx: true, qa: true,
                motes: { n: 16, col: '#ffe7b0', a: 0.32, size: 2.6 }, fig: { outline: 0 }, cuts: ['dissolve', 'dissolve', 'glow'] },
   paper:     { label: 'Painted paper', rough: 'roughS', boil: 4, brush: 0.30, grain: 0.30, vig: 1, filter: 'saturate(1.12) contrast(1.10)', camAmp: 1.15,
                light: { col: '#ffd59a', a: 0.12, from: -1 }, motes: { n: 34, col: '#ffe7b0', a: 0.55, size: 3.2 }, bloom: 0.10, haze: 0.04,
@@ -72,16 +79,16 @@ function talkLevel(id, on) { const st = _talk.get(id) || { t: NOW_T, v: 0, last:
   st.t = NOW_T; _talk.set(id, st); return st.v; }
 const _speakers = new Map();   // who is talking right now (per shot): figure id → { x, t, shot }
 const SPR_N = ['lean', 'head', 'brow', 'smile', 'bowAng', 'sit', 'elN', 'elF', 'dy', 'pleat'], SPR_A = ['aN', 'aF', 'lN', 'lF', 'gaze'];
-const _spr = new Map(), _sprCount = new Map(); let _sprT = -1;
+const _spr = new Map(), _sprCount = new Map(); let _sprT = -1, FIG_KEY = '';
+// one key per figure drawing: shot | character | n-th drawing of that character in this frame (drawFigure sets FIG_KEY)
+function figKey(ch) { if (NOW_T !== _sprT) { _sprT = NOW_T; _sprCount.clear(); } if (!_lifeSeed.has(ch)) _lifeSeed.set(ch, ++_lifeN * 7.31);
+  const c = _sprCount.get(ch) || 0; _sprCount.set(ch, c + 1); return NOW_SHOT + '|' + _lifeSeed.get(ch) + '|' + c; }
 function _sprVals(p) { const v = []; for (const k of SPR_N) v.push(+p[k] || 0); for (const k of SPR_A) { const a = p[k] || [0, 0]; v.push(+a[0] || 0, +a[1] || 0); } return v; }
 function _sprPose(p, x) { const q = Object.assign({}, p); let j = 0; for (const k of SPR_N) { if (typeof p[k] === 'number') q[k] = x[j]; j++; }
   for (const k of SPR_A) { if (Array.isArray(p[k])) q[k] = [x[j], x[j + 1]]; j += 2; } return q; }
 function springPose(ch, p) {
   if (!LK || !LK.spring || p.still) return p;
-  if (NOW_T !== _sprT) { _sprT = NOW_T; _sprCount.clear(); }
-  if (!_lifeSeed.has(ch)) _lifeSeed.set(ch, ++_lifeN * 7.31);
-  const c = _sprCount.get(ch) || 0; _sprCount.set(ch, c + 1);
-  const key = NOW_SHOT + '|' + _lifeSeed.get(ch) + '|' + c, tgt = _sprVals(p); let st = _spr.get(key);
+  const key = FIG_KEY || figKey(ch), tgt = _sprVals(p); let st = _spr.get(key);
   if (!st || NOW_T < st.t || NOW_T - st.t > 0.15) { _spr.set(key, { t: NOW_T, x: tgt.slice(), v: tgt.map(() => 0) }); return p; }
   if (NOW_T > st.t) {
     const w = LK.spring.w, z = LK.spring.z, N = 4, h = (NOW_T - st.t) / N;
@@ -126,6 +133,19 @@ function lifePose(ch, p, pl) {
     if (ls > 0.02) { const fs = pl.face < 0 ? -1 : 1, gx = sp ? 0.6 * Math.sign((sp.x - pl.x) * fs || 1) : q.gaze[0];
       q.gaze = [lerp(q.gaze[0], gx, 0.75 * ls), q.gaze[1]]; q.head += 0.035 * ls * Math.pow(Math.max(0, Math.sin(t * TAU / 2.7 + s)), 6); q.smile = (q.smile || 0) + 0.06 * ls; }
   }
+  if (LK.emote && NOW_SH) {   // faces follow the line: the current sentence's tag (stern / joy / sad / devout...), full on a speaker, half on the rest
+    const o = emoOffsets(NOW_SH, NOW_U), k = speaking ? 1 : 0.5, eyeFree = Math.abs(p.eye - 1) < 0.06;
+    q.brow = (q.brow || 0) + k * o.brow; q.smile = (q.smile || 0) + k * o.smile; q.browUp = (p.browUp || 0) + k * o.browUp; q.head += k * o.head;
+    if (eyeFree) q.eye = p.eye + k * o.eye; if (!speaking && o.mouth) q.mouth = Math.max(q.mouth || 0, k * o.mouth);
+  }
+  if (LK.autoAct && NOW_SH && !p.acted && !p._gait && !p.sit) {   // auto-acting: a beat on every new sentence (nod + the near hand lifts with the word)
+    const n = Math.max(1, (NOW_SH.units || []).length), st = NOW_SH.en ? sentenceStarts(NOW_SH, n) : [];
+    let b = 0; for (const x of st) { const d = NOW_U - x; if (d >= 0 && d < 1.2) b = Math.max(b, Math.sin(Math.PI * clamp(d / 1.1)) * (d < 0.15 ? d / 0.15 : 1)); }
+    if (b > 0.01) { const g = speaking ? 1 : 0.35; q.head += g * 0.05 * b * Math.sin(NOW_U * 7 + s); q.lean += g * 0.012 * b;
+      if (speaking && (p.handN === 'relaxed' || p.handN === 'palm')) q.aN = [q.aN[0] + 0.07 * b, q.aN[1] - 0.13 * b];
+      if (!speaking) q.gaze = [q.gaze[0], q.gaze[1] - 0.15 * b]; }
+  }
+  if (LK.secondary && pl) q.swing = swingOf(pl, s);   // trailing cloth, garland + earrings lag behind moves and drift in the breeze
   if (Math.abs(p.eye - 1) < 0.06) {   // natural blink every 3.2–4.8 s (0.16 s), only when the shot did not animate the eyes itself
     const per = 3.2 + 1.6 * hash(s), ph = (t + s * 1.7) % per; if (ph < 0.16) q.eye = p.eye * (0.05 + 0.95 * Math.abs(ph / 0.08 - 1));
   }
@@ -223,15 +243,21 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
   }
   if (LK.haze) { const g = fctx.createLinearGradient(0, FH * 0.45, 0, FH); g.addColorStop(0, 'rgba(255,236,200,0)'); g.addColorStop(1, rgba('#ffe2b0', LK.haze)); fctx.globalCompositeOperation = 'screen'; fctx.globalAlpha = 1; fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH); }
   if (LK.light) {   // a soft warm light leak from a top corner, breathing slowly
-    const fire = LK.flicker && FIRE_SCENES[SCENE_KIND], lx = LK.light.from < 0 ? -FW * 0.1 : FW * 1.1;
+    const from = LK.mood && LIGHT_DIR ? Math.sign(LIGHT_DIR) : LK.light.from;   // v6: the leak comes from the side the figures are rim-lit from
+    const fire = LK.flicker && FIRE_SCENES[SCENE_KIND], lx = from < 0 ? -FW * 0.1 : FW * 1.1;
     const a = fire ? LK.light.a * 1.6 * (0.75 + 0.25 * (0.5 + 0.5 * noise1(t * 7 + 1)) + 0.1 * Math.sin(t * 13)) : LK.light.a * (0.85 + 0.15 * Math.sin(t * 0.7));
     const g = fctx.createRadialGradient(lx, -FH * 0.05, 0, lx, -FH * 0.05, FH * 0.75); g.addColorStop(0, rgba(LK.light.col, a)); g.addColorStop(1, rgba(LK.light.col, 0));
     fctx.globalCompositeOperation = 'screen'; fctx.globalAlpha = 1; fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH);
   }
-  if (LK.rays) {    // volumetric shafts from above, slowly turning
+  if (LK.mood && sh) {   // mood grade: cooler for sorrow, warmer for devotion and joy, a little red for anger; warmer on a reveal
+    const m = emoOffsets(sh, u).mood; if (m && m.a > 0.003) { fctx.globalCompositeOperation = 'soft-light'; fctx.globalAlpha = 1; fctx.fillStyle = rgba(m.col, m.a); fctx.fillRect(0, 0, FW, FH); }
+  }
+  const divA = LK.divine ? Math.max(sh && sh.reveal ? 0.7 * ease(u, 0.2, 1.4) : 0, (POST_NOW && POST_NOW.divine) || 0) : 0;
+  if (LK.rays || divA > 0.02) {    // volumetric shafts from above, slowly turning (v6: god rays on reveals / divine moments)
+    const RY = LK.rays || { col: '#ffe2a8', a: 0.13 * divA }, side = LIGHT_DIR ? Math.sign(LIGHT_DIR) : -1;
     fctx.globalCompositeOperation = 'screen';
-    for (let i = 0; i < 6; i++) { const h1 = hash(i * 9.1 + 2), x0 = FW * (0.05 + 0.9 * h1) - cx * 0.4, sw = 60 + 120 * hash(i * 3.3), ang = 0.28 + 0.06 * Math.sin(t * 0.15 + i), a = LK.rays.a * (0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.4 + i * 2)));
-      fctx.save(); fctx.translate(x0, -40); fctx.rotate(ang); const g = fctx.createLinearGradient(0, 0, 0, FH * 1.2); g.addColorStop(0, rgba(LK.rays.col, a)); g.addColorStop(1, rgba(LK.rays.col, 0));
+    for (let i = 0; i < 6; i++) { const h1 = hash(i * 9.1 + 2), x0 = LK.rays ? FW * (0.05 + 0.9 * h1) - cx * 0.4 : FW * (side < 0 ? 0.02 + 0.5 * h1 : 0.48 + 0.5 * h1) - cx * 0.4, sw = 60 + 120 * hash(i * 3.3), ang = (LK.rays ? 0.28 : -0.28 * side) + 0.06 * Math.sin(t * 0.15 + i), a = RY.a * (0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.4 + i * 2)));
+      fctx.save(); fctx.translate(x0, -40); fctx.rotate(ang); const g = fctx.createLinearGradient(0, 0, 0, FH * 1.2); g.addColorStop(0, rgba(RY.col, a)); g.addColorStop(1, rgba(RY.col, 0));
       const gx = fctx.createLinearGradient(-sw, 0, sw, 0); fctx.fillStyle = g; fctx.globalAlpha = 1; fctx.beginPath(); fctx.moveTo(-sw * 0.3, 0); fctx.lineTo(sw * 0.3, 0); fctx.lineTo(sw, FH * 1.2); fctx.lineTo(-sw, FH * 1.2); fctx.closePath(); fctx.filter = 'blur(18px)'; fctx.fill(); fctx.filter = 'none'; fctx.restore(); }
   }
   fctx.globalCompositeOperation = 'source-over'; fctx.globalAlpha = 1;
@@ -253,6 +279,12 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
     for (let i = 0; i < 7; i++) { const h1 = hash(i * 4.3 + 11), h2 = hash(i * 7.9 + 5), sp = (30 + 40 * h1) * (0.6 + wg), ph = t * sp + h2 * 3000;
       const x = (ph * 0.9 + h1 * FW + wx - cx + FW * 3) % (FW + 200) - 100, y = (h2 * FH * 0.8 + Math.sin(t * 0.9 + i) * 70 + ph * 0.3) % FH, rr = t * (1 + h1) + i;
       dab(fctx, x, y, 8 + 4 * h2, 3.5 + 2 * Math.abs(Math.sin(rr * 1.7)), rr, i % 3 ? '#ffc8a8' : '#fff0e0', 0.6); }
+  }
+  if (LK.live && BIRD_SETS[SCENE_KIND]) birds(fctx, t, cx);   // v6: a small flock crossing the sky now and then
+  if (LK.hookMotion && NOW_SHOT === 0 && u < 1.3) {   // v6: the first second moves: a soft light sweep across the hook
+    const k = clamp(u / 1.1), x0 = lerp(-FW * 0.6, FW * 1.4, sm(k)), g = fctx.createLinearGradient(x0 - 220, 0, x0 + 220, 0);
+    g.addColorStop(0, 'rgba(255,240,200,0)'); g.addColorStop(0.5, rgba('#fff0c8', 0.16 * Math.sin(Math.PI * k))); g.addColorStop(1, 'rgba(255,240,200,0)');
+    fctx.save(); fctx.globalCompositeOperation = 'screen'; fctx.translate(FW / 2, FH / 2); fctx.rotate(-0.35); fctx.translate(-FW / 2, -FH / 2); fctx.fillStyle = g; fctx.fillRect(-FW, -FH, FW * 3, FH * 3); fctx.restore();
   }
   if (LK.motes) {   // dust in the light: tiny warm specks, drifting up
     const m = LK.motes; for (let i = 0; i < m.n; i++) { const h1 = hash(i * 3.7 + 1), h2 = hash(i * 8.1 + 4), sp = 14 + 22 * hash(i * 5.3);
@@ -295,6 +327,11 @@ function lookTransition(fctx, from, type, k, i) {
     const to = lbuf('to'); to.getContext('2d').drawImage(fctx.canvas, 0, 0); const s = easeIn(clamp(k * 1.6)) * (k < 0.62 ? 1 : 1), off = e * FW * side;
     c.fillStyle = '#000'; c.fillRect(0, 0, FW, FH); const bl = Math.round(28 * Math.sin(Math.PI * k));
     c.filter = `blur(${bl}px)`; c.drawImage(from, -off, 0); c.drawImage(to, FW * side - off, 0); c.filter = 'none'; void s;
+  } else if (type === 'match') {   // v6 match cut (same place): the old frame pushes in and fades while the new one settles from a slight push, about the main face
+    const to = lbuf('to'); to.getContext('2d').drawImage(fctx.canvas, 0, 0); const [px, py] = MATCH_PT || [FW / 2, FH * 0.45];
+    const zt = 1.12 - 0.12 * e, zf = 1 + 0.2 * e; c.fillStyle = '#05060f'; c.fillRect(0, 0, FW, FH);
+    c.save(); c.translate(px, py); c.scale(zt, zt); c.translate(-px, -py); c.drawImage(to, 0, 0); c.restore();
+    c.save(); c.globalAlpha = 1 - e; c.translate(px, py); c.scale(zf, zf); c.translate(-px, -py); c.filter = `blur(${Math.round(6 * e)}px)`; c.drawImage(from, 0, 0); c.filter = 'none'; c.restore();
   } else if (type === 'flash') {   // light flash: quick white-gold bloom over the change
     if (k < 0.35) c.drawImage(from, 0, 0); const a = Math.sin(Math.PI * clamp(k / 0.7)) * 0.85; c.fillStyle = rgba('#fff4dc', a); c.fillRect(0, 0, FW, FH);
   } else if (type === 'glow') {    // dissolve through warm glow
@@ -314,4 +351,184 @@ function lookTransition(fctx, from, type, k, i) {
     c.globalAlpha = 1 - e; c.drawImage(from, 0, 0);
   }
   c.restore();
+}
+
+// =====================================================================================================================
+// v6 (owner, Dec 6 2026: "do all 14"): everything below is used only when the look turns it on (LOOKS.smooth); LOOK=classic is untouched.
+// =====================================================================================================================
+let RENDER_T = -1;               // the frame being rendered (main.js); events fire only while painting THIS frame (not a transition's old shot)
+const EV = [];                   // sound + QA events of this render: render.js writes them next to the chunk (<out>.events.json)
+let FRAME_FIGS = [], LIGHT_DIR = 0, POST_NOW = null, MATCH_PT = null;   // figures drawn this frame (scene px), rim-light side, the shot's post
+function ev(type, o) { if (!LK || !LK.sfx || NOW_T !== RENDER_T || (typeof window !== 'undefined' && window.OVERLAY)) return; EV.push(Object.assign({ t: +NOW_T.toFixed(3), type }, o || {})); }
+// a shot asks for a sound at u = at (fires on exactly one frame): sfxAt(st[1], 'roar', { g: 1 })
+function sfxAt(at, type, o) { if (NOW_U >= at && NOW_U - at < 1 / FPS - 1e-6) ev(type, o); }
+
+// ---------- faces + grade follow the line (LOOK.emote / LOOK.mood): the narration tag of the sentence being spoken ----------
+const EMO_TAG = { intense: 'stern', serious: 'stern', dramatically: 'stern', confident: 'proud', excited: 'joy', curious: 'curious', warmly: 'warm',
+  reverently: 'devout', 'with deep devotion': 'devout', solemnly: 'devout', chanting: 'devout', sad: 'sad', sorrowfully: 'sad', sadly: 'sad', angry: 'angry',
+  angrily: 'angry', shocked: 'surprise', surprised: 'surprise', storytelling: 'calm', engaged: 'calm' };
+const EMO = { calm: {}, stern: { brow: -0.3, smile: -0.18, eye: -0.05 }, angry: { brow: -0.55, smile: -0.35, eye: 0.05 }, proud: { smile: 0.15, head: -0.035, browUp: 0.1 },
+  joy: { smile: 0.32, browUp: 0.35, eye: -0.04 }, curious: { browUp: 0.55, head: 0.035, smile: 0.06 }, warm: { smile: 0.26, eye: -0.08 }, devout: { smile: 0.2, eye: -0.22, head: 0.05 },
+  sad: { brow: 0.55, smile: -0.35, eye: -0.14, head: 0.06 }, surprise: { browUp: 0.8, eye: 0.18, mouth: 0.16 } };
+const MOOD = { stern: ['#8a3a2a', 0.06], angry: ['#9a1e1e', 0.1], joy: ['#ffc870', 0.08], warm: ['#ffc070', 0.08], devout: ['#ffd890', 0.1], sad: ['#3a5a9a', 0.12],
+  surprise: ['#fff4e0', 0.05], proud: ['#ffb050', 0.06], curious: ['#c0d8ff', 0.04] };
+function unitEmo(txt) { const tags = (String(txt).match(/\[([^\]]+)\]/g) || []).map(x => x.slice(1, -1).toLowerCase()); for (const g of tags) if (EMO_TAG[g]) return EMO_TAG[g]; return 'calm'; }
+function emoOffsets(sh, u) {
+  if (!sh._emo) sh._emo = (sh.units || [sh.en || '']).map(unitEmo);
+  const E0 = sh._emo, n = Math.max(1, E0.length), st = sh.en && n > 1 ? sentenceStarts(sh, n) : [0]; let j = 0; for (let i = 0; i < st.length; i++) if (u >= st[i]) j = i;
+  const w = j > 0 ? sm(clamp((u - st[j]) / 0.5)) : sm(clamp(u / 0.4)), A = j > 0 ? E0[j - 1] : 'calm', B = E0[j] || 'calm', a = EMO[A] || {}, b = EMO[B] || {};
+  const o = {}; for (const k of ['brow', 'smile', 'eye', 'head', 'browUp', 'mouth']) o[k] = lerp(a[k] || 0, b[k] || 0, w);
+  const ma = MOOD[A] || ['#ffffff', 0], mb = MOOD[B] || ['#ffffff', 0], rv = sh.reveal ? 0.05 * ease(u, 0.3, 1.5) : 0;
+  o.mood = { col: w < 0.5 ? (ma[1] ? ma[0] : mb[0]) : (mb[1] ? mb[0] : ma[0]), a: lerp(ma[1], mb[1], w) + rv };
+  if (!o.mood.a) o.mood.col = '#ffc070';
+  return o;
+}
+
+// ---------- secondary motion (LOOK.secondary): a lagging swing per figure from its sideways speed + the breeze ----------
+const _mot = new Map();
+function swingOf(pl, s) {
+  const key = FIG_KEY || ('s' + s), st = _mot.get(key), wind = 0.35 * (WIND(NOW_T) - 0.5) + 0.12 * Math.sin(NOW_T * 2.3 + s);
+  if (!st || NOW_T < st.t || NOW_T - st.t > 0.15) { _mot.set(key, { t: NOW_T, x: pl.x, v: 0, sw: wind, w: 0 }); return wind; }
+  const dt = NOW_T - st.t; if (dt <= 0) return st.sw;
+  const vx = (pl.x - st.x) / dt / Math.max(pl.s, 1), tgt = clamp(-vx * 1.4, -1, 1) * (pl.face < 0 ? -1 : 1) + wind;
+  const w = 9, z = 0.45; for (let k = 0; k < 3; k++) { const h = dt / 3, a = w * w * (tgt - st.sw) - 2 * z * w * st.w; st.w += a * h; st.sw += st.w * h; }
+  st.t = NOW_T; st.x = pl.x; return st.sw;
+}
+
+// ---------- a walk with weight (LOOK.gait): the hips dip on each step and rise between, the body leans in, arms swing fuller ----------
+function gaitPose(q, ph, kind) {
+  if (!LK || !LK.gait) return q; const s = Math.sin(ph), c = Math.cos(ph);
+  if (kind === 'walk') { q.dy = (q.dy || 0) + 0.016 * (Math.abs(s) - 0.5); q.lean += 0.03 + 0.012 * Math.abs(s); q.head -= 0.025 * Math.abs(s);
+    q.aN = [q.aN[0] - 0.05 * s, q.aN[1] - 0.05 * Math.max(0, -s)]; q.aF = [q.aF[0] + 0.05 * s, q.aF[1] - 0.05 * Math.max(0, s)]; }
+  else { q.dy = (q.dy || 0) + 0.02 - 0.04 * Math.abs(c); q.head -= 0.04; }
+  q._gait = kind; return q;
+}
+
+// ---------- finger poses (LOOK.hands): relaxed / fist / hold / palm / point, with fingers and a thumb ----------
+function drawHandFine(x, h, el, type, col, colSh) {
+  const a = Math.atan2(h[1] - el[1], h[0] - el[0]); x.save(); x.translate(h[0], h[1]); x.rotate(a);
+  const fw = 0.0075;
+  if (type === 'palm') {   // open hand raised: fingers up, slightly fanned, thumb out
+    x.rotate(-a - 0.15); blob(x, [[-0.024, 0.014], [-0.026, -0.03], [0.026, -0.03], [0.024, 0.014], [0, 0.024]], col);
+    for (let i = 0; i < 4; i++) { const fx = -0.018 + i * 0.012, len = [0.036, 0.044, 0.042, 0.032][i]; limb(x, [fx, -0.026], [fx + (i - 1.5) * 0.004, -0.026 - len], fw, fw * 0.8, col); }
+    limb(x, [0.02, -0.004], [0.042, -0.026], fw * 1.1, fw * 0.85, col); stroke(x, -0.012, -0.02, 0.012, -0.02, 0.003, colSh, 0.5);
+  } else if (type === 'fist' || type === 'hold') {
+    dab(x, 0.014, 0, 0.027, 0.024, 0, col); for (let i = 0; i < 3; i++) dab(x, 0.036, -0.013 + i * 0.012, 0.008, 0.006, 0, colSh, 0.45);
+    stroke(x, 0.004, -0.018, 0.03, -0.008, 0.007, mix(col, colSh, 0.35), 0.9);
+  } else if (type === 'point') {
+    dab(x, 0.012, 0, 0.024, 0.021, 0, col); limb(x, [0.026, -0.008], [0.095, -0.014], fw * 1.2, fw, col); stroke(x, 0.002, -0.016, 0.026, -0.006, 0.006, mix(col, colSh, 0.35), 0.9);
+    dab(x, 0.03, 0.008, 0.01, 0.009, 0, colSh, 0.4);
+  } else if (type === 'none') {
+  } else {   // relaxed: a soft half-curled hand
+    blob(x, [[-0.01, -0.016], [0.03, -0.018], [0.042, -0.006], [0.036, 0.014], [0.0, 0.018], [-0.01, 0.012]], col);
+    for (let i = 0; i < 4; i++) { const y0 = -0.011 + i * 0.008; line(x, [[0.036, y0], [0.058, y0 + 0.003], [0.062, y0 + 0.012]], fw * 0.9, col); }
+    limb(x, [0.006, -0.015], [0.032, -0.026], fw, fw * 0.8, col); stroke(x, 0.03, -0.01, 0.03, 0.012, 0.003, colSh, 0.45);
+  }
+  x.restore();
+}
+
+// ---------- held props (LOOK.props): a mace (ch.mace: Bhima, Hanuman ji) and a flute in the sash (ch.flute: Lord Krishna) ----------
+function drawMace(x, base, dir, len = 0.4) {
+  const [dx, dy] = dir, nx = -dy, ny = dx, top = [base[0] + dx * len, base[1] + dy * len], hd = [base[0] + dx * (len + 0.05), base[1] + dy * (len + 0.05)];
+  limb(x, [base[0] - dx * 0.05, base[1] - dy * 0.05], top, 0.017, 0.022, '#7a5a24'); stroke(x, base[0], base[1], top[0], top[1], 0.004, '#c8a050', 0.5);
+  dab(x, hd[0], hd[1], 0.068, 0.078, Math.atan2(dy, dx) + Math.PI / 2, '#c8962a'); for (let i = -2; i <= 2; i++) stroke(x, hd[0] + nx * i * 0.024 - dx * 0.055, hd[1] + ny * i * 0.024 - dy * 0.055, hd[0] + nx * i * 0.024 + dx * 0.055, hd[1] + ny * i * 0.024 + dy * 0.055, 0.006, '#8a5a14', 0.55);
+  dab(x, hd[0] - nx * 0.02 - dx * 0.01, hd[1] - ny * 0.02 - dy * 0.01, 0.022, 0.03, 0, '#f6dc90', 0.75); dab(x, hd[0] + dx * 0.075, hd[1] + dy * 0.075, 0.018, 0.018, 0, '#e6b450');
+  for (const k of [0.06, 0.3]) dab(x, base[0] + dx * len * k, base[1] + dy * len * k, 0.022, 0.016, Math.atan2(dy, dx), GOLD);
+}
+function drawFlute(x, a, b) {
+  stroke(x, a[0], a[1], b[0], b[1], 0.016, '#6a3a1a'); stroke(x, a[0], a[1] - 0.004, b[0], b[1] - 0.004, 0.005, '#b8783a', 0.6);
+  for (const k of [0.12, 0.88]) dab(x, lerp(a[0], b[0], k), lerp(a[1], b[1], k), 0.011, 0.011, 0, GOLD);
+  line(x, [[lerp(a[0], b[0], 0.88), lerp(a[1], b[1], 0.88)], [lerp(a[0], b[0], 0.9) + 0.01, lerp(a[1], b[1], 0.9) + 0.05], [lerp(a[0], b[0], 0.9) + 0.004, lerp(a[1], b[1], 0.9) + 0.09]], 0.008, '#c41e3a', 0.9);
+}
+
+// ---------- feet on the ground (LOOK.contact): foot shadows, a dust puff + a footstep sound on each step, grass at the feet ----------
+const _feet = new Map(), _puffs = [];
+const GRASSY = { Forest: 1, Hermitage: 1, LakeHermitage: 1, WideRiver: 1 };
+function contactFX(ctx, ch, pose, pl, info, S, f) {
+  const T = ctx.getTransform(), zs = Math.hypot(T.a, T.b) * S, pt = q => [pl.x + S * f * q[0], pl.y + S * q[1]];
+  if (pose.sit >= 0.5 || !info.ftN) return;
+  for (const ft of [info.ftN, info.ftF]) { const up = clamp(-(ft[1] + 0.005) / 0.05), q = pt(ft); if (up >= 1) continue;
+    ctx.save(); ctx.translate(q[0], pl.y + S * 0.006); ctx.scale(1, 0.24); glow(ctx, 0, 0, S * 0.075, '#02030a', 0.55 * (1 - up)); ctx.restore(); }
+  const key = FIG_KEY, d = info.ftN[1] - info.ftF[1], low = d > 0.018 ? 'N' : d < -0.018 ? 'F' : null, st = _feet.get(key);
+  if (!st || NOW_T < st.t || NOW_T - st.t > 0.15) _feet.set(key, { t: NOW_T, low });
+  else { if (low && st.low && low !== st.low && zs > 120) { const q = pt(low === 'N' ? info.ftN : info.ftF);
+      _puffs.push({ key, shot: NOW_SHOT, x: q[0], y: pl.y, s: S, t0: NOW_T }); ev('step', { g: +clamp(zs / 900, 0.3, 1.4).toFixed(2), pan: +clamp(pl.x / W * 2 - 1, -1, 1).toFixed(2) }); }
+    if (low) st.low = low; st.t = NOW_T; }
+  for (const P_ of _puffs) { const a = NOW_T - P_.t0; if (P_.key !== key || P_.shot !== NOW_SHOT || a < 0 || a > 0.8) continue; const k = a / 0.8;
+    for (let i = 0; i < 3; i++) { const ox = (i - 1) * P_.s * 0.05 * (0.6 + k), oy = -P_.s * 0.02 * k - i * P_.s * 0.006;
+      ctx.save(); ctx.translate(P_.x + ox, P_.y + oy); ctx.scale(1, 0.55); glow(ctx, 0, 0, P_.s * (0.035 + 0.05 * k), '#cdbb98', 0.22 * (1 - k)); ctx.restore(); } }
+  while (_puffs.length > 60) _puffs.shift();
+}
+function contactFront(ctx, ch, pose, pl, info, S, f) {   // grass blades in front of the feet; they lean with the breeze and bend away from a foot
+  if (!GRASSY[SCENE_KIND] || pose.sit >= 0.5 || !info.ftN) return;
+  const pt = q => [pl.x + S * f * q[0], pl.y + S * q[1]], seed = (pl.x * 0.13) % 17, feet = [pt(info.ftN), pt(info.ftF)], w = WIND(NOW_T);
+  for (let i = 0; i < 9; i++) { const h1 = hash(i * 3.7 + seed), bx = pl.x + (h1 - 0.5) * S * 0.42, by = pl.y + S * (0.004 + 0.01 * hash(i * 1.3 + seed)), hgt = S * (0.035 + 0.035 * hash(i * 7.1 + seed));
+    let lean = 0.25 * (w - 0.5) + 0.08 * Math.sin(NOW_T * 2.2 + i); for (const fp of feet) { const dx = bx - fp[0]; if (Math.abs(dx) < S * 0.07 && fp[1] > pl.y - S * 0.03) lean += 0.6 * Math.sign(dx || 1) * (1 - Math.abs(dx) / (S * 0.07)); }
+    for (let j = -1; j <= 1; j++) { const tipx = bx + j * S * 0.008 + Math.sin(lean + j * 0.25) * hgt, tipy = by - Math.cos(lean + j * 0.25) * hgt;
+      ctx.strokeStyle = j ? '#1e3a26' : '#2c5236'; ctx.lineWidth = Math.max(1.2, S * 0.0045); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(bx + j * S * 0.006, by); ctx.quadraticCurveTo(bx + j * S * 0.007, by - hgt * 0.5, tipx, tipy); ctx.stroke(); } }
+}
+
+// ---------- living sets (LOOK.live): birds crossing the sky (sky drift, swaying trees + flag flutter live in core.js / templates.js) ----------
+const BIRD_SETS = { Dawn: 1, Battlefield: 1, Hermitage: 1, LakeHermitage: 1, Shore: 1, WideRiver: 0, SnowRange: 1 };
+const SWAY_SETS = { Forest: 1, Hermitage: 1, LakeHermitage: 1 };
+function birds(c, t, cx) {
+  const P = 13, k = Math.floor((t + 4) / P), ph = (t + 4) - k * P, D = 7; if (ph > D) return;
+  if (ph < 1 / FPS) ev('birds', {});
+  const dir = k % 2 ? 1 : -1, y0 = FH * (0.1 + 0.12 * hash(k * 3.1)), sz = 9 + 6 * hash(k * 5.7);
+  for (let i = 0; i < 5; i++) { const lag = i * 0.16 + 0.1 * hash(i + k), xx = dir > 0 ? lerp(-120, FW + 120, (ph - lag) / D) : lerp(FW + 120, -120, (ph - lag) / D), yy = y0 + (i % 2 ? 1 : -1) * i * 14 + 10 * Math.sin(t * 1.3 + i) - cx * 0.2;
+    const fl = Math.sin(t * 11 + i * 1.7), s = sz * (1 - 0.08 * i); c.strokeStyle = 'rgba(26,20,32,0.72)'; c.lineWidth = 2.6; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(xx - s, yy - s * 0.5 * fl); c.quadraticCurveTo(xx - s * 0.4, yy - s * 0.2, xx, yy); c.quadraticCurveTo(xx + s * 0.4, yy - s * 0.2, xx + s, yy - s * 0.5 * fl); c.stroke(); }
+}
+
+// ---------- divine moments (LOOK.divine): an aura behind a figure, sparkles from a blessing hand ----------
+function divineAura(c, x, y, r, t, a) {
+  if (a <= 0.01) return; c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, r, '#ffd27a', 0.3 * a);
+  for (let i = 0; i < 14; i++) { const an = i / 14 * TAU + t * 0.12, al = 0.1 * a * (0.6 + 0.4 * Math.sin(t * 1.8 + i * 1.3)), w = 0.05;
+    c.fillStyle = rgba('#ffe6a8', al); c.beginPath(); c.moveTo(x + Math.cos(an - w) * r * 0.3, y + Math.sin(an - w) * r * 0.3); c.lineTo(x + Math.cos(an) * r * 1.15, y + Math.sin(an) * r * 1.15); c.lineTo(x + Math.cos(an + w) * r * 0.3, y + Math.sin(an + w) * r * 0.3); c.closePath(); c.fill(); }
+  c.strokeStyle = rgba('#fff0c0', 0.35 * a); c.lineWidth = Math.max(2, r * 0.018); c.beginPath(); c.arc(x, y, r * (0.5 + 0.03 * Math.sin(t * 2)), 0, TAU); c.stroke();
+  c.restore();
+}
+function blessFX(c, x, y, s, t, a, dir) {
+  if (a <= 0.02) return; c.save(); c.globalCompositeOperation = 'lighter';
+  glow(c, x, y, s * 0.09, '#ffe6a0', 0.35 * a);
+  for (let i = 0; i < 16; i++) { const h1 = hash(i * 4.1), ph = (t * 0.55 + h1) % 1, px = x + dir * ph * s * 0.45 + Math.sin(t * 2 + i) * s * 0.03, py = y - s * 0.04 + (h1 - 0.5) * s * 0.12 - ph * s * 0.08;
+    const al = a * Math.sin(Math.PI * ph) * 0.9, r = s * (0.006 + 0.008 * hash(i * 2.3)); glow(c, px, py, r * 4, '#fff0b0', al * 0.4); c.fillStyle = rgba('#fffbe8', al);
+    c.beginPath(); c.ellipse(px, py, r * 0.35, r * 1.6, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(px, py, r * 1.6, r * 0.35, 0, 0, TAU); c.fill(); }
+  c.restore();
+}
+
+// ---------- names of the cast (to find who a sentence is about) ----------
+let _names = null;
+function figName(ch) { if (!_names) { _names = new Map(); for (const k of Object.keys(CH)) { const n = k.replace(/_[a-z]$/, ''); if (!_names.has(CH[k]) || n.length < _names.get(CH[k]).length) _names.set(CH[k], n); } } return _names.get(ch) || ''; }
+
+// ---------- story-timed camera (LOOK.storyCam) + auto face close-ups (LOOK.autoAct) + a moving first second (LOOK.hookMotion) ----------
+// beats on each sentence start (and in between, so no beat is longer than 2.6 s); the beat of a key sentence (a reveal's last one, or one
+// that names a character on screen) pushes in to that face; shots that move their own camera set post.ownCam (then only the beats run)
+function storyBeats(sh) {
+  if (sh._beats) return sh._beats; const n = Math.max(1, (sh.units || []).length), st = sh.en ? sentenceStarts(sh, n) : [0], B = [0];
+  for (const x of st) if (x > 0.35 && x < sh.dur - 0.4) B.push(x); B.push(sh.dur); const out = [];
+  for (let j = 0; j < B.length - 1; j++) { const g = B[j + 1] - B[j], m = Math.max(1, Math.ceil(g / 2.6)); for (let q = 0; q < m; q++) out.push({ at: B[j] + g * q / m, sent: j }); }
+  sh._beats = out; return out;
+}
+function keySentence(sh, figs) {
+  const n = Math.max(1, (sh.units || []).length), en = (sh.en || '').toLowerCase(), parts = en.split(/(?<=[.!?:])\s+/);
+  const names = figs.map(F => F.name).filter(Boolean);
+  for (let j = 0; j < Math.min(n, parts.length); j++) for (const nm of names) if (new RegExp('\\b' + nm + '\\b').test(parts.length === n ? parts[j] : en)) return { j: parts.length === n ? j : n - 1, name: nm };
+  return sh.reveal ? { j: n - 1, name: null } : null;
+}
+function storyCam(sh, u, i, post) {
+  const ED = LK.camEase || 0.8, B = storyBeats(sh); let k = 0; for (let j = 0; j < B.length; j++) if (u >= B[j].at) k = j;
+  const f = u - B[k].at, e = sm(clamp(f / ED)), step = j => 1 + 0.07 * ((j + i) % 3);
+  const figs = FRAME_FIGS.filter(F => F.r > 18 && F.a > 0.5), key = !post.ownCam && LK.autoAct ? keySentence(sh, figs) : null;
+  const close = j => key && B[j] && B[j].sent === key.j && B[j].at === B.find(b => b.sent === key.j).at ? 1.24 : 0;
+  const lvl = j => close(j) || step(j);
+  let z = k === 0 ? step(0) + 0.015 * (u / 2.4) : lerp(lvl(k - 1), lvl(k), e) + 0.012 * (f / 2.4);
+  const side = ((k + i) % 2 ? 1 : -1); let dx = side * 16 * (k === 0 ? 0 : e), dy = -8 * (k === 0 ? 0 : e);
+  if (LK.hookMotion && i === 0) { const h = easeOut(clamp(u / 1.3)); z = lerp(1.17, z, h); dx = lerp(26, dx, h); dy = lerp(14, dy, h); }
+  if (key && z > 1.0) {   // aim the push at the face (the face stays put while the frame closes in on it)
+    let F = key.name ? figs.find(q => q.name === key.name) : null; if (!F) F = figs.slice().sort((a, b) => b.r - a.r)[0];
+    if (F) { const fx = F.fx - FW / 2, fy = F.fy - FH / 2, aim = clamp((z - 1) / 0.24); MATCH_PT = [F.fx, F.fy];
+      dx = lerp(dx, clamp((1 - z) * fx, -(z - 1) * FW / 2, (z - 1) * FW / 2), aim); dy = lerp(dy, clamp((1 - z) * fy, -(z - 1) * FH / 2, (z - 1) * FH / 2), aim); }
+  }
+  return { z, dx, dy };
 }

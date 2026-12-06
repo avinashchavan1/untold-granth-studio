@@ -43,7 +43,7 @@ const SHOTS = {
   },
   // 2 — what's said: he sat on the flag and heard the whole Gita (closer on the flag; Lord Krishna teaching below)
   2(ctx, u, p, sh, t, post) {
-    const up = ease(u, 1.6, 3.6), cam = { z: lerp(1.0, 1.05, p) + 0.14 * up, x: -150 * up, y: 30 - 230 * up };   // story camera: up to the flag on "flag"
+    const up = ease(u, 1.6, 3.6), cam = { z: lerp(1.0, 1.05, p) + 0.14 * up, x: -150 * up, y: 30 - 230 * up }; post.ownCam = true;   // story camera: up to the flag on "flag"
     set(ctx, BG.dawn, cam, t, c => { arjunaChariot(c, 560, 1850, 480, t, { kpose: { gaze: [-0.5, -0.3], aN: [0.35, -0.1], handN: 'palm', handF: 'hold', speak: true, mouth: 0.15 }, apose: { gaze: [0.5, 0.2], eye: 0.8 }, hpose: { eye: 0.15 + 0.1 * up, smile: 0.5, gaze: [0.4, 0.5] } }); });
     dim(ctx, 0.15, '#3a3060');
     post.ui = c => label(c, 'THE WHOLE GITA?', 420, ease(u, 0.5, 1.0), C_IVORY, 58);
@@ -51,7 +51,7 @@ const SHOTS = {
   // 3 — a forest: Hanuman ji meets his brother Bhima; both sons of Vayu Dev (3.147; 3.150.6)
   3(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), v = ease(u, st[1] + 0.6, st[1] + 2.2), meet = ease(u, st[1], st[1] + 2.0);
-    const cam = { z: lerp(1.0, 1.04, p) + 0.08 * meet, x: 20 * meet, y: 80 - 40 * meet };   // story camera: wide on the forest, in on the meeting
+    const cam = { z: lerp(1.0, 1.04, p) + 0.08 * meet, x: 20 * meet, y: 80 - 40 * meet }; post.ownCam = true;   // story camera: wide on the forest, in on the meeting
     // acting: Bhima walks in from the right and stops; when they meet, he folds his hands and bows; Hanuman ji raises his hand in blessing
     const arrive = Math.min(2.4, st[1] - 0.2), bx = lerp(1010, 790, sm(clamp(u / arrive))), walking = u < arrive;
     const bpose = walking ? walkPose(u * 6.4, 0.36 * (1 - sm(clamp((u - arrive + 0.5) / 0.5))), { smile: 0.35, gaze: [0.4, 0] })
@@ -67,7 +67,8 @@ const SHOTS = {
   4(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), roar = ease(u, st[1], st[1] + 0.6), cu = ease(u, 0.4, st[1]), hit = Math.exp(-Math.max(0, u - st[1]) * 5) * (u > st[1] ? 1 : 0);
     const cam = { z: lerp(1.06, 1.12, p) + 0.2 * cu + 0.06 * hit, x: -30 * cu, y: 100 - 140 * cu };   // close-up on his face as he promises; punch-in on the roar
-    set(ctx, BG.for, cam, t, c => { glow(c, 520, 900, 560, '#ffd070', 0.2 + 0.25 * roar);
+    post.ownCam = true; post.divine = 0.8 * roar; sfxAt(st[1], 'roar', { g: 1 });   // divine moment: aura + god rays + the roar's sound
+    set(ctx, BG.for, cam, t, c => { glow(c, 520, 900, 560, '#ffd070', 0.2 + 0.25 * roar); divineAura(c, 470, 1150, 640, t, roar);
       if (roar > 0) for (let i = 0; i < 4; i++) { const k = ((t * 0.8 + i / 4) % 1); c.save(); c.globalAlpha = 0.5 * roar * (1 - k); c.strokeStyle = '#ffe8b0'; c.lineWidth = 8; c.beginPath(); c.arc(560, 880, 120 + k * 500, -0.9, 0.9); c.stroke(); c.restore(); }
       hanuman(c, 460, 1660, 980, 1, t, { speak: true, smile: 0.2 * (1 - roar), mouth: 0.1 + 0.5 * roar, brow: 0.1 + 0.3 * roar, gaze: [0.5, -0.1 - 0.1 * roar],
         aN: [lerp(0.14, 0.25, roar), lerp(0.1, -0.38, roar)], handN: roar > 0.5 ? 'fist' : 'palm', aF: [0.15, 0.1], lean: 0.02 - 0.04 * roar }, K_FOR); });
@@ -77,7 +78,7 @@ const SHOTS = {
   // 5 — Gita 1.20: Arjuna is "kapidhvaja", the one whose flag bears the monkey (band)
   5(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), f = ease(u, st[1], st[1] + 0.8), up = ease(u, st[1] - 0.4, st[1] + 2.0);
-    const cam = { z: lerp(1.0, 1.06, p) + 0.12 * up, x: -110 * up, y: 40 - 170 * up };   // story camera: to the monkey on the flag
+    const cam = { z: lerp(1.0, 1.06, p) + 0.12 * up, x: -110 * up, y: 40 - 170 * up }; post.ownCam = true;   // story camera: to the monkey on the flag
     set(ctx, BG.dawn, cam, t, c => { arjunaChariot(c, 520, 1540, 350, t, { apose: { brow: 0.35, aN: [0.2, -0.1] } });
       if (f > 0) { glow(c, 520 - 350 * 0.78, 1540 - 350 * 2.0, 220, '#fff0b0', 0.6 * f); } });
     dim(ctx, 0.05);
@@ -85,7 +86,7 @@ const SHOTS = {
   },
   // 6 — who heard it: Arjuna on the chariot; and Sanjaya, by Vyasa ji's grace, telling it to the blind king (18.74-75, band)
   6(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 2), x = ease(u, st[1] + 0.9, st[1] + 1.5);
+    const st = sentenceStarts(sh, 2), x = ease(u, st[1] + 0.9, st[1] + 1.5); post.ownCam = true;
     if (x < 1) set(ctx, BG.dawn, { z: lerp(1.08, 1.12, p), y: 60 }, t, c => {
       krishna(c, 700, 1660, 900, -1, t, { gaze: [0.5, 0], aN: [0.3, -0.2], handN: 'palm', speak: true, mouth: 0.15 });
       fig(c, 'arjuna', { gaze: [0.5, -0.1], aN: [0.12, 0.12], aF: [0.12, 0.14], handN: 'namaste', handF: 'namaste', eye: blink(t, 5) }, 330, 1660, 900, 1, K_DAWN_R); });
@@ -100,7 +101,7 @@ const SHOTS = {
   // 7 — the payoff: the Gita doesn't say; only that the monkey was on the flag, where he had promised to be
   7(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), m = ease(u, st[1] + 1.2, st[1] + 2.2), up = ease(u, st[1] - 0.3, st[1] + 2.6);
-    const cam = { z: lerp(1.1, 1.16, p) + 0.2 * up, x: -170 * up, y: 120 - 240 * up };   // payoff close-up on Hanuman ji on the flag
+    const cam = { z: lerp(1.1, 1.16, p) + 0.2 * up, x: -170 * up, y: 120 - 240 * up }; post.ownCam = true;   // payoff close-up on Hanuman ji on the flag
     set(ctx, BG.dawn, cam, t, c => arjunaChariot(c, 600, 1700, 440, t, { hpose: { smile: 0.5 + 0.2 * m, eye: 0.85, gaze: [0.2, 0.5 - 0.5 * m] } }));
     dim(ctx, 0.05);
     post.ui = c => label(c, 'WHERE HE PROMISED', 420, m);

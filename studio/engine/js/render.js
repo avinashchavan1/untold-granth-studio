@@ -43,6 +43,8 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '24', ...enc, '-r', '24', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     for (let n = a; n < b; n++) { const buf = await grab(n, 0.95); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); if ((n - a) % 48 === 0) console.log(out, n, '/', b); }
     ff.stdin.end(); await new Promise(r => ff.on('close', r));
+    const evs = await pg.evaluate(() => (typeof EV !== 'undefined' ? EV : []));   // LOOK sound + QA events (scripts/foley.py, scripts/reel_qa.py)
+    if (evs.length) fs.writeFileSync(out + '.events.json', JSON.stringify(evs));
   }
   await br.close(); srv.close();
 })();
