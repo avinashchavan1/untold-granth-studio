@@ -148,6 +148,9 @@ Object.assign(CH, {
   duryodhana: { kind: 'man', god: true, mace: true, skin: '#c0906a', skinSh: '#82604c', cloth: '#6a1424', clothSh: '#3a0a14', sash: '#1a1418', hair: '#0e0c14' },   // approved: crown prince, maroon + black, gold mace
   subhadra: { kind: 'woman', skin: '#dcae8c', skinSh: '#a07a74', cloth: '#e0a030', clothSh: '#a06a1a', border: '#b8261e', blouse: '#b8261e', hair: '#0d0a16' },   // minor (Claude): saffron-gold sari, red border
   kaurava: { kind: 'man', plain: true, skin: '#a87a58', skinSh: '#6c4c40', cloth: '#5a1a22', clothSh: '#340e14', sash: '#8a6a3a', hair: '#0e0c14' },   // minor: a Kaurava soldier (crowds)
+  arjuna_brahmin: { kind: 'man', plain: true, skin: '#a87a58', skinSh: '#6c4c48', cloth: '#efe6cc', clothSh: '#b4a688', sash: '#d8782a', hair: '#0e0c18' },   // Arjuna in a brahmin's guise (1.179): ivory + saffron, no crown, the approved face colours
+  shalya: { kind: 'man', god: true, sage: true, skin: '#c8966e', skinSh: '#8a6450', cloth: '#3a3a7a', clothSh: '#20204a', sash: '#e6b450', hair: '#2a2228' },   // minor (Claude): king of Madra, greying beard, indigo + gold
+  suitor: { kind: 'man', god: true, skin: '#c49470', skinSh: '#86624e', cloth: '#7a4a1a', clothSh: '#4a2a0e', sash: '#e6b450', hair: '#0e0c14' },   // minor: a suitor king (bronze + gold)
   jayadratha: { kind: 'man', god: true, skin: '#c0926c', skinSh: '#80604c', cloth: '#1e5a3a', clothSh: '#0e3422', sash: '#e6b450', hair: '#0e0c18' },   // minor (Claude): king of Sindhu, dark green + gold
 });
 // a soldier of the formation, small and simple (crowds): body, round shield, spear with a glint
