@@ -2,7 +2,7 @@
 
 Short reels (9:16, ~60–75 s) that bust myths and reveal little-known facts from the **Valmiki Ramayana, Critical Edition (CE)**,
 for Instagram **@untoldgranth.official** and YouTube **@untoldgranth**. Hindi narration, English everywhere else.
-The owner reviews and posts from the app: https://untold-granth-studio.avinashchavan.com
+The owner reviews and posts from the app: https://untold-granth-studio-app.netlify.app (until the custom domain https://untold-granth-studio.avinashchavan.com moves to the new Netlify account)
 
 ## Start of every session (do this first, ~1 min)
 1. `bash scripts/bootstrap.sh` (Python deps for the engine; ffmpeg/Playwright are preinstalled).
