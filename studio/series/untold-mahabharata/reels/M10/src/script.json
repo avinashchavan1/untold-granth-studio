@@ -1,0 +1,300 @@
+{
+ "reel": "M10",
+ "title": "Draupadi Never Said 'A Blind Man's Son Is Blind'",
+ "series": "untold-mahabharata",
+ "fps": 24,
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40-45 s",
+ "look": "flow",
+ "source": "Mahabharata (Critical Edition, BORI): Sabha 2.43.1-29; 2.46.22-34",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
+  ],
+  "sub": "SABHA 43 · 46",
+  "edition": "CRITICAL EDITION"
+ },
+ "claims": [
+  {
+   "claim": "In the Maya palace Duryodhana took crystal floor for water and lifted his clothes, then took a crystal-like pond for floor and fell in with his clothes on",
+   "ref": "MBh 2.43.3-5",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "The servants laughed loudly and gave him fresh clothes; Bhima, Arjuna and the twins all laughed",
+   "ref": "MBh 2.43.6-7",
+   "quote_sa": "तथागतं तु तं दृष्ट्वा भीमसेनो महाबलः। अर्जुनश्च यमौ चोभौ सर्वे ते प्राहसंस्तदा॥",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "Later, complaining to Dhritarashtra, Duryodhana says Draupadi too laughed with the women, paining his mind; no words of hers are given",
+   "ref": "MBh 2.46.30",
+   "quote_sa": "द्रौपदी च सह स्त्रीभिर्व्यथयन्ती मनो मम",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "The twins saw him hurt from afar and held him in their arms, grieving; Sahadeva told him: this is the door, king, go this way",
+   "ref": "MBh 2.46.32-34",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "No 'blind man's son' remark in Sabha 2.40-2.52 (searched अन्ध-, and every laughter verse)",
+   "ref": "MBh 2.40-2.52 (absence)",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "Burning at the Pandavas' splendour, an evil resolve arose in Duryodhana",
+   "ref": "MBh 2.43.13-15",
+   "quote_sa": "पाण्डवश्रीप्रतप्तस्य ध्यानग्लानस्य गच्छतः। दुर्योधनस्य नृपतेः पापा मतिरजायत॥",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "अंधे का पुत्र अंधा, द्रौपदी ने ये कभी नहीं कहा। तो मय सभा में, हुआ क्या था?",
+   "en": "'A blind man's son is blind': Draupadi never said it. So what happened in the Maya palace?",
+   "card": [
+    [
+     "\"BLIND MAN'S SON\"?",
+     "#ffffff"
+    ],
+    [
+     "NOT HER WORDS",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "क्या एक ताने से, महाभारत का युद्ध हुआ?",
+   "en": "Did one taunt really start the Mahabharata war?",
+   "card": [
+    [
+     "ONE TAUNT",
+     "#ffffff"
+    ],
+    [
+     "STARTED THE WAR?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "मय सभा में, दुर्योधन पर कौन हँसा था?",
+   "en": "Who laughed at Duryodhana in the Maya palace?",
+   "card": [
+    [
+     "WHO",
+     "#ffffff"
+    ],
+    [
+     "LAUGHED?",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "voice": "narrator",
+   "hi": "अंधे का पुत्र अंधा, द्रौपदी ने ये कभी नहीं कहा। तो मय सभा में, हुआ क्या था?",
+   "units": [
+    "[dramatically] अंधे का पुत्र अंधा, द्रौपदी ने ये कभी नहीं कहा।",
+    "[intense] तो मय सभा में, हुआ क्या था?"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "'A blind man's son is blind': Draupadi never said it. So what happened in the Maya palace?",
+   "card": [
+    [
+     "\"BLIND MAN'S SON\"?",
+     "#ffffff"
+    ],
+    [
+     "NOT HER WORDS",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true
+  },
+  {
+   "id": 2,
+   "voice": "narrator",
+   "hi": "हम सब ने सुना है: दुर्योधन पानी में गिरे, और द्रौपदी हँसकर बोलीं: अंधे का पुत्र अंधा। और इसी ताने से, युद्ध हुआ।",
+   "units": [
+    "[storytelling] हम सब ने सुना है: दुर्योधन पानी में गिरे, और द्रौपदी हँसकर बोलीं: अंधे का पुत्र अंधा।",
+    "[engaged] और इसी ताने से, युद्ध हुआ।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "We've all heard it: Duryodhana fell into the water, and Draupadi laughed: a blind man's son is blind. And that taunt led to the war."
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "महाभारत कहती है: मय सभा में, दुर्योधन पानी को फ़र्श समझकर, कपड़ों समेत गिर पड़े।",
+   "units": [
+    "[engaged] महाभारत कहती है: मय सभा में, दुर्योधन पानी को फ़र्श समझकर, कपड़ों समेत गिर पड़े।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "The Mahabharata says: in the Maya palace, Duryodhana took the water for floor and fell in, clothes and all.",
+   "cite": "MBh 2.43.3-5"
+  },
+  {
+   "id": 4,
+   "voice": "narrator",
+   "hi": "सेवक ज़ोर से हँसे। भीम, अर्जुन, नकुल और सहदेव भी हँसे।",
+   "units": [
+    "[serious] सेवक ज़ोर से हँसे।",
+    "[engaged] भीम, अर्जुन, नकुल और सहदेव भी हँसे।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "The servants laughed loudly. Bhima, Arjuna, Nakula and Sahadeva laughed too.",
+   "cite": "MBh 2.43.6-7",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "SABHA 2.43.7 · CRITICAL EDITION",
+    "lines": [
+     "तथागतं तु तं दृष्ट्वा भीमसेनो महाबलः।",
+     "अर्जुनश्च यमौ चोभौ सर्वे ते प्राहसंस्तदा॥"
+    ],
+    "translit": "tathāgataṃ tu taṃ dṛṣṭvā bhīmaseno mahābalaḥ, arjunaś ca yamau cobhau sarve te prāhasaṃs tadā",
+    "en": "“Seeing him in that state, mighty Bhima, Arjuna and both the twins all laughed.”",
+    "band": "सर्वे ते प्राहसंस्तदा"
+   }
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "बाद में दुर्योधन ने पिता से कहा: द्रौपदी भी, स्त्रियों के साथ हँसी थीं। बस हँसी। अंधे वाली कोई बात, पूरे प्रसंग में नहीं है।",
+   "units": [
+    "[pause] [dramatically] बाद में दुर्योधन ने पिता से कहा: द्रौपदी भी, स्त्रियों के साथ हँसी थीं।",
+    "[serious] बस हँसी। अंधे वाली कोई बात, पूरे प्रसंग में नहीं है।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Later Duryodhana told his father: Draupadi laughed too, with the women. Just laughter. There is no 'blind' line in the whole episode.",
+   "cite": "MBh 2.46.30",
+   "reveal": true,
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "SABHA 2.46.30 · CRITICAL EDITION",
+    "lines": [
+     "द्रौपदी च सह स्त्रीभि-",
+     "र्व्यथयन्ती मनो मम॥"
+    ],
+    "translit": "draupadī ca saha strībhir vyathayantī mano mama",
+    "en": "“And Draupadi with the women, paining my mind.”",
+    "band": "द्रौपदी च सह स्त्रीभिः"
+   }
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "और सहदेव ने तो, प्यार से रास्ता दिखाया: राजन, इधर से जाइए।",
+   "units": [
+    "[intense] और सहदेव ने तो, प्यार से रास्ता दिखाया: राजन, इधर से जाइए।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "And Sahadeva even kindly showed him the way: King, go this way.",
+   "cite": "MBh 2.46.33-34"
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "hi": "असली आग ताना नहीं, जलन थी। पांडवों का वैभव देखकर, दुर्योधन का मन जल उठा।",
+   "units": [
+    "[warmly] असली आग ताना नहीं, जलन थी।",
+    "[intense] पांडवों का वैभव देखकर, दुर्योधन का मन जल उठा।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "The real fire was not a taunt but envy. Seeing the Pandavas' splendour, Duryodhana's heart burned.",
+   "cite": "MBh 2.43.13-15"
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "2s",
+  "hook": "\"A blind man's son\"?",
+  "stamp": "Not her words",
+  "line": "Draupadi never said it.",
+  "badge": "Mahabharata 2.43.7 · 2.46.30",
+  "zoom": 1.0,
+  "art_shift": 0
+ },
+ "score": {
+  "engine": "library",
+  "style": "royal_court",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "blaming or mocking Dhritarashtra's blindness: say only that the line is not in the text",
+  "claiming Draupadi did not laugh: Duryodhana says she laughed (2.46.30); the point is the words",
+  "mocking TV or popular tellings: both are told with devotion"
+ ],
+ "verify_note": "CE read: Sabha 2.43.1-29 (the fall, who laughed, Duryodhana's envy) and 2.46.22-34 (his complaint to Dhritarashtra). Searched 2.40-2.52 for अन्ध-: no blind remark. Research: research/M10_andhe_ka_putra.md",
+ "caption": "We often hear that when Duryodhana fell into the water in the Maya palace, Draupadi laughed: 'a blind man's son is blind', and that taunt started the war. The Mahabharata (Critical Edition) tells it differently. The servants laughed, and Bhima, Arjuna and the twins laughed (Sabha 2.43.6-7). Later Duryodhana told his father that Draupadi too laughed with the women (2.46.30); but no words of hers are given, and there is no 'blind' line in the whole episode. Sahadeva even kindly showed him the door (2.46.34). The real fire was envy: seeing the Pandavas' splendour, an evil resolve arose in Duryodhana (2.43.13). Every telling is told with devotion; this is what the Critical Edition says.\n\nSources: Mahabharata, Critical Edition (BORI): Sabha Parva 2.43, 2.46.",
+ "youtube_title": "Did Draupadi Say 'Andhe Ka Putra Andha'? | Mahabharata #Shorts",
+ "comment_prompt": "Which version had you heard? 👇",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Mahabharata",
+  "#Draupadi",
+  "#Duryodhana",
+  "#MayaSabha",
+  "#SabhaParva",
+  "#Mahabharat",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "royal_court",
+  "format": "SHORT40: written for 40-45 s"
+ }
+}

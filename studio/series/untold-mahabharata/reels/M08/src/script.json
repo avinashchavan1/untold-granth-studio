@@ -1,0 +1,280 @@
+{
+ "reel": "M08",
+ "title": "Draupadi Did Not Stop Karna at the Swayamvara",
+ "series": "untold-mahabharata",
+ "fps": 24,
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40-45 s",
+ "look": "flow",
+ "source": "Mahabharata (Critical Edition, BORI): Adi 1.176-1.181; popular verse: Mahabharata (Gita Press) Adi 1.186.23",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
+  ],
+  "sub": "ADI 178 · 179 · 181",
+  "edition": "CRITICAL EDITION"
+ },
+ "claims": [
+  {
+   "claim": "Popular verse (Gita Press edition, Adi 186.23): seeing Karna, Draupadi said aloud 'I will not choose a suta'; Karna laughed bitterly, looked at the Sun and dropped the bow",
+   "ref": "Mahabharata (Gita Press) 1.186.23",
+   "quote_sa": "दृष्ट्वा तु तं द्रौपदी वाक्यमुच्चैर्जगाद नाहं वरयामि सूतम्। सामर्षहासं प्रसमीक्ष्य सूर्यं तत्याज कर्णः स्फुरितं धनुस्तत्॥",
+   "verified": true,
+   "sources": [
+    "vedapath.app/te/mahabharata-gita-press/adi-parva/186/23 (read Dec 6 2026)"
+   ]
+  },
+  {
+   "claim": "In the CE the line is absent: Adi 1.176-1.181 searched for सूत/कर्ण/राधेय; सूत appears only as bards (1.179.19)",
+   "ref": "MBh 1.176-1.181 (absence)",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "The kings, one after another, could not string the bow even by force",
+   "ref": "MBh 1.178.15-17",
+   "quote_sa": "तत्कार्मुकं संहननोपपन्नं; सज्यं न शेकुस्तरसापि कर्तुम्",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "The brahmins say: the bow that was not bent by Karna, Shalya and other world-famous kings, how can this boy string it?",
+   "ref": "MBh 1.179.4-5",
+   "quote_sa": "यत्कर्णशल्यप्रमुखैः पार्थिवैर्लोकविश्रुतैः। नानतं बलवद्भिर्हि धनुर्वेदपरायणैः॥",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  },
+  {
+   "claim": "Arjuna, in a brahmin's guise, strung the bow in a moment and pierced the target; Draupadi brought him the garland",
+   "ref": "MBh 1.179.1, 1.179.14-22",
+   "verified": true,
+   "sources": [
+    "BORI CE e-text (J. D. Smith, indology.info)"
+   ]
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "द्रौपदी ने कर्ण को, सूतपुत्र कहकर नहीं रोका था। तो कर्ण, स्वयंवर कैसे हारे?",
+   "en": "Draupadi did not stop Karna by calling him a charioteer's son. So how did Karna lose the swayamvara?",
+   "card": [
+    [
+     "SHE DIDN'T",
+     "#ffffff"
+    ],
+    [
+     "STOP KARNA?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "स्वयंवर में कर्ण को किसने रोका? द्रौपदी ने नहीं।",
+   "en": "Who stopped Karna at the swayamvara? Not Draupadi.",
+   "card": [
+    [
+     "WHO STOPPED",
+     "#ffffff"
+    ],
+    [
+     "KARNA?",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "मैं सूत को नहीं वरूँगी। ये लाइन, महाभारत के क्रिटिकल एडिशन में है ही नहीं।",
+   "en": "'I will not choose a charioteer's son.' That line isn't in the Critical Edition at all.",
+   "card": [
+    [
+     "THAT LINE",
+     "#ffffff"
+    ],
+    [
+     "ISN'T THERE",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "voice": "narrator",
+   "hi": "द्रौपदी ने कर्ण को, सूतपुत्र कहकर नहीं रोका था। तो कर्ण, स्वयंवर कैसे हारे?",
+   "units": [
+    "[dramatically] द्रौपदी ने कर्ण को, सूतपुत्र कहकर नहीं रोका था।",
+    "[intense] तो कर्ण, स्वयंवर कैसे हारे?"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Draupadi did not stop Karna by calling him a charioteer's son. So how did Karna lose the swayamvara?",
+   "card": [
+    [
+     "SHE DIDN'T",
+     "#ffffff"
+    ],
+    [
+     "STOP KARNA?",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true
+  },
+  {
+   "id": 2,
+   "voice": "narrator",
+   "hi": "हम सब ने सुना है: कर्ण धनुष उठाते हैं, और द्रौपदी कहती हैं: मैं सूत को नहीं वरूँगी। ये श्लोक, गीता प्रेस के पाठ में है।",
+   "units": [
+    "[storytelling] हम सब ने सुना है: कर्ण धनुष उठाते हैं, और द्रौपदी कहती हैं: मैं सूत को नहीं वरूँगी।",
+    "[engaged] ये श्लोक, गीता प्रेस के पाठ में है।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "We've all heard it: Karna lifts the bow, and Draupadi says: I will not choose a charioteer's son. That verse is in the Gita Press edition.",
+   "cite": "Mahabharata (Gita Press) 1.186.23",
+   "quote": {
+    "source": "THE MAHABHARATA (GITA PRESS)",
+    "ref": "ADI 1.186.23 · POPULAR TEXT",
+    "lines": [
+     "दृष्ट्वा तु तं द्रौपदी वाक्यमुच्चै-",
+     "र्जगाद नाहं वरयामि सूतम्।"
+    ],
+    "translit": "dṛṣṭvā tu taṃ draupadī vākyam uccair jagāda nāhaṃ varayāmi sūtam",
+    "en": "“Seeing him, Draupadi said aloud: I will not choose a suta.”",
+    "band": "जगाद नाहं वरयामि सूतम्"
+   }
+  },
+  {
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर क्रिटिकल एडिशन में, ये श्लोक नहीं है। वहाँ सारे राजा, धनुष पर डोरी तक नहीं चढ़ा पाए।",
+   "units": [
+    "[serious] पर क्रिटिकल एडिशन में, ये श्लोक नहीं है।",
+    "[engaged] वहाँ सारे राजा, धनुष पर डोरी तक नहीं चढ़ा पाए।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "But the Critical Edition does not have this verse. There, the kings could not even string the bow.",
+   "cite": "MBh 1.178.15-17"
+  },
+  {
+   "id": 4,
+   "voice": "narrator",
+   "hi": "फिर ब्राह्मण कहते हैं: जो धनुष, कर्ण और शल्य भी नहीं झुका पाए, उसे ये लड़का कैसे चढ़ाएगा? यानी कर्ण ने कोशिश की, पर धनुष नहीं झुका।",
+   "units": [
+    "[pause] [dramatically] फिर ब्राह्मण कहते हैं: जो धनुष, कर्ण और शल्य भी नहीं झुका पाए, उसे ये लड़का कैसे चढ़ाएगा?",
+    "[serious] यानी कर्ण ने कोशिश की, पर धनुष नहीं झुका।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Then the brahmins say: the bow that even Karna and Shalya could not bend, how will this boy string it? So Karna did try, but the bow did not bend.",
+   "cite": "MBh 1.179.4-5",
+   "reveal": true,
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "ADI 1.179.4 · CRITICAL EDITION",
+    "lines": [
+     "यत्कर्णशल्यप्रमुखैः पार्थिवैर्लोकविश्रुतैः।",
+     "नानतं बलवद्भिर्हि धनुर्वेदपरायणैः॥"
+    ],
+    "translit": "yat karṇaśalyapramukhaiḥ pārthivair lokaviśrutaiḥ, nānataṃ balavadbhir hi dhanurvedaparāyaṇaiḥ",
+    "en": "“The bow that was not bent by Karna, Shalya and other mighty, world-famous kings skilled in archery…”",
+    "band": "यत्कर्णशल्यप्रमुखैः ... नानतं"
+   }
+  },
+  {
+   "id": 5,
+   "voice": "narrator",
+   "hi": "वो लड़का थे, ब्राह्मण के भेस में अर्जुन। पल भर में डोरी चढ़ी, और लक्ष्य भिद गया।",
+   "units": [
+    "[intense] वो लड़का थे, ब्राह्मण के भेस में अर्जुन।",
+    "[dramatically] पल भर में डोरी चढ़ी, और लक्ष्य भिद गया।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "That boy was Arjuna, in a brahmin's guise. In a moment the bow was strung, and the target pierced.",
+   "cite": "MBh 1.179.1, 1.179.16"
+  },
+  {
+   "id": 6,
+   "voice": "narrator",
+   "hi": "कर्ण को ताने ने नहीं, धनुष ने रोका। दोनों कथाएँ, श्रद्धा से कही जाती हैं।",
+   "units": [
+    "[warmly] कर्ण को ताने ने नहीं, धनुष ने रोका।",
+    "[engaged] दोनों कथाएँ, श्रद्धा से कही जाती हैं।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "en": "Karna was stopped by the bow, not by a taunt. Both tellings are told with devotion."
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "2s",
+  "hook": "She stopped Karna?",
+  "stamp": "The bow did",
+  "line": "That line isn't in the Critical Edition.",
+  "badge": "Mahabharata 1.179.4",
+  "zoom": 1.0,
+  "art_shift": 0
+ },
+ "score": {
+  "engine": "library",
+  "style": "heroic_strings",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "mocking the Gita Press text: it is a respected edition; say 'the Critical Edition does not have this verse'",
+  "making Draupadi the villain or Karna a loser: the bow defeated many kings",
+  "caste commentary beyond what the verses say"
+ ],
+ "verify_note": "CE read: Adi 1.176-1.181 (swayamvara: kings fail 1.178.15-17, brahmins' remark 1.179.4-5, Arjuna strings 1.179.16, garland 1.179.22, Karna vs Arjuna 1.181). No 'nāhaṃ varayāmi sūtam' in CE. Popular verse copied from Gita Press 1.186.23 (vedapath.app). Research: research/M08_karna_swayamvara.md",
+ "caption": "A famous verse says that when Karna lifted the bow at Draupadi's swayamvara, she said aloud 'I will not choose a suta' (Mahabharata, Gita Press edition, Adi 1.186.23). The Critical Edition of the Mahabharata does not have this verse. There, the kings one by one could not even string the bow (Adi 1.178.15-17), and the brahmins say: 'the bow that Karna, Shalya and other world-famous kings could not bend, how will this boy string it?' (1.179.4). The boy was Arjuna in a brahmin's guise: he strung it in a moment and pierced the target (1.179.16). Both tellings are told with devotion; this is what the Critical Edition says.\n\nSources: Mahabharata, Critical Edition (BORI): Adi Parva 1.178-1.179; Mahabharata (Gita Press) Adi Parva 1.186.23.",
+ "youtube_title": "Did Draupadi Really Reject Karna? The Swayamvara | Mahabharata #Shorts",
+ "comment_prompt": "Which version had you heard? 👇",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Mahabharata",
+  "#Karna",
+  "#Draupadi",
+  "#Swayamvara",
+  "#Arjuna",
+  "#Mahabharat",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "heroic_strings",
+  "format": "SHORT40: written for 40-45 s"
+ }
+}
