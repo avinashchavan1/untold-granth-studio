@@ -236,13 +236,14 @@
   }
  ],
  "thumbnail": {
-  "frame": "6s",
+  "frame": "2s",
   "hook": "She stopped Karna?",
   "stamp": "The bow did",
   "line": "That line isn't in the Critical Edition.",
   "badge": "Mahabharata 1.179.4",
-  "zoom": 1.0,
-  "art_shift": 380
+  "zoom": 1.2,
+  "focus": [600, 1000],
+  "art_shift": 100
  },
  "score": {
   "engine": "library",
