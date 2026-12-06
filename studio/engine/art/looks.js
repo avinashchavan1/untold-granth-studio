@@ -7,9 +7,12 @@
 //   comic     comic-book ink: posterized colour, ink edges, halftone, bold figure outlines, panel frame (original art)
 //   cinema    cinematic 2.5D: bloom, volumetric light shafts, depth particles with parallax, teal/amber grade, deeper camera
 //   anime     hand-painted anime-film feel: clean soft edges, lush saturated colour, lifted shadows, soft bloom, drifting petals
+//   smooth    the CLASSIC look unchanged (same gouache finish, boil, grain, colours); only the motion is smoother: figure life
+//             (breathing, weight shift, head + gaze drift, blinks, cloth sway), a gentle camera drift, soft dissolves between shots
 // A shot may pick its transition in script.json → shots[].in ('dissolve' | 'glow' | 'flash' | 'whip' | 'paper' | 'ink' | 'iris' | 'cut').
 const LOOK_NAME = (typeof LOOK !== 'undefined' && LOOK) || '';
 const LOOKS = {
+  smooth:    { label: 'Classic, smoother', classic: true, camAmp: 1.0, fig: { outline: 0 }, cuts: ['dissolve', 'dissolve', 'glow'] },
   paper:     { label: 'Painted paper', rough: 'roughS', boil: 4, brush: 0.30, grain: 0.30, vig: 1, filter: 'saturate(1.12) contrast(1.10)', camAmp: 1.15,
                light: { col: '#ffd59a', a: 0.12, from: -1 }, motes: { n: 34, col: '#ffe7b0', a: 0.55, size: 3.2 }, bloom: 0.10, haze: 0.04,
                fig: { outline: 0 }, cuts: ['paper', 'glow', 'dissolve'] },
@@ -95,7 +98,7 @@ function drawBorderTex() {
 }
 // the art pass: scene → frame with the look's grade/edges; returns false to let main.js use the classic finish
 function lookFinish(fctx, scene, cr, cam, n, post) {
-  if (!LK) return false;
+  if (!LK || LK.classic) return false;   // classic finish (main.js); a 'classic' look changes only motion
   const k = LK.boil ? Math.floor(n / LK.boil) % 3 : 0;
   if (cam) { fctx.save(); fctx.translate(FW / 2 + (cam.dx || 0), FH / 2 + (cam.dy || 0)); fctx.rotate(cam.rot || 0); fctx.scale(cam.z || 1, cam.z || 1); fctx.translate(-FW / 2, -FH / 2); }
   const f = [LK.rough ? `url(#${LK.rough}${k})` : '', LK.poster ? `url(#${LK.poster})` : '', LK.filter || '', post && post.sat !== 1 ? `saturate(${post.sat})` : ''].filter(Boolean).join(' ');

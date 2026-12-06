@@ -47,7 +47,7 @@ def grid(reel):
     cuts = [(l, os.path.join(out, f"{rid}_LOOK_{l}.mp4")) for l in ["classic"] + LOOKS]
     cuts = [(l, f) for l, f in cuts if os.path.exists(f)]
     if not cuts: sys.exit("no cuts yet")
-    names = {"classic": "0 NOW", "paper": "1 PAINTED PAPER", "miniature": "2 MINIATURE", "comic": "3 COMIC INK", "cinema": "4 CINEMATIC 2.5D", "anime": "5 ANIME-FILM PAINT"}
+    names = {"classic": "0 NOW", "paper": "1 PAINTED PAPER", "miniature": "2 MINIATURE", "comic": "3 COMIC INK", "cinema": "4 CINEMATIC 2.5D", "anime": "5 ANIME-FILM PAINT", "smooth": "CLASSIC, SMOOTHER"}
     font = os.path.join(HERE, "..", "studio", "engine", "fonts", "Montserrat.ttf")
     inp, fl = [], []
     for i, (l, f) in enumerate(cuts):
