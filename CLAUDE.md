@@ -2,7 +2,7 @@
 
 Short reels (9:16, ~60–75 s) that bust myths and reveal little-known facts from the **Valmiki Ramayana, Critical Edition (CE)**,
 for Instagram **@untoldgranth.official** and YouTube **@untoldgranth**. Hindi narration, English everywhere else.
-The owner reviews and posts from the app: https://untold-granth-studio-app.netlify.app (until the custom domain https://untold-granth-studio.avinashchavan.com moves to the new Netlify account)
+The owner reviews and posts from the app: https://untold-granth-studio-app.vercel.app (Vercel since Dec 11 2026; the custom domain https://untold-granth-studio.avinashchavan.com follows once its DNS CNAME points to Vercel; the old Netlify site stays up until then)
 
 ## Start of every session (do this first, ~1 min)
 1. `bash scripts/bootstrap.sh` (Python deps for the engine; ffmpeg/Playwright are preinstalled).
@@ -101,7 +101,7 @@ The owner reviews and posts from the app: https://untold-granth-studio-app.netli
   are checked by transcribing their last 4 s.
 - **Shot 1 carries the hook card** (the question). Every reel gets a cover (`make_reel.py thumb`); faces must be clear of text.
 - **Never post or publish** to Instagram/YouTube yourself. The owner posts from the app.
-- **Secrets:** never ask for keys in chat. They are network secrets on the cloud environment (ElevenLabs, Netlify,
+- **Secrets:** never ask for keys in chat. They are network secrets on the cloud environment (ElevenLabs, Vercel, Netlify,
   Supabase, Hugging Face); code uses the placeholder `proxy-injected`. No personal info in external requests.
 - **No model IDs** in commits or code. Commit messages end with the session's attribution lines.
 - **Keep everything updated in git (owner, Nov 22 2026):** commit AND push after every meaningful step (research notes, script, art,
@@ -116,7 +116,7 @@ The owner reviews and posts from the app: https://untold-granth-studio-app.netli
   `--state waiting --task "Pick baby Hanuman's look"` when you need the owner.
 
 ## Layout (this repo runs the storyreel-studio template's shared code; the channel lives in channel.json + studio/series/untold-ramayana)
-- `channel.json`: identity, handles, hashtags, base text + verse page (enjoylearningsanskrit.com CE), Supabase/Netlify/HF ids.
+- `channel.json`: identity, handles, hashtags, base text + verse page (enjoylearningsanskrit.com CE), Supabase/Vercel/Netlify/HF ids.
   `calendar.json`: festivals, theme words, weekly days (Hanuman on Tue/Sat) for the posting plan. `PLAYBOOK.md`: the generic rules.
 - `studio/` = the reel engine (the ONLY working copy; render here). `studio/make_reel.py` is the CLI.
   - `engine/js` renderer (Playwright), `engine/py` audio (ElevenLabs TTS + music, take picker, mixing, covers).
@@ -127,7 +127,7 @@ The owner reviews and posts from the app: https://untold-granth-studio-app.netli
   - `series/untold-ramayana/series.json`: cast lock, looks, address rule (`protected_names: ["राम"]`), CTA, cast_meta, locations,
     manuscript verse, experiments. `reels/<ID>/src/{script.json,shots.js,timeline.json}` in git; `audio/` in the HF audio pack.
   - `series/untold-ramayana/cast/{cast.json,looks.json,portraits/}`: voices, portraits, who chose what.
-- `src/` = the studio app (React + Vite + Tailwind; Supabase). Deploy: `bash scripts/deploy.sh` (Netlify).
+- `src/` = the studio app (React + Vite + Tailwind; Supabase). Deploy: `bash scripts/deploy.sh` (Vercel: uploads dist/ + vercel.json via the API; `scripts/deploy_netlify.sh` is the old Netlify path).
 - `supabase/` = migrations and edge functions (studio, job, oauth). Project ref `spsrryrycowxmgiofyxo`. Function secrets APP_URL,
   APP_URL_ALT, GITHUB_REPO, HF_MASTERS_REPO, IG_HANDLE are set. Deploy a function via the Management API; `studio` verify_jwt true, `job` false.
 - `scripts/`: `sync.py`, `media.py` (an approved reel whose preview/cover changes goes back to review), `masters.py`, `audiopack.py`,

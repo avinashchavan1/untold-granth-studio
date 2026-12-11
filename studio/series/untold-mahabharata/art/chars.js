@@ -134,6 +134,9 @@ function gada(c, h, s) {
 Object.assign(CH, { krishna: CH.krishna_a, arjuna: CH.arjuna_b, draupadi: CH.draupadi_a, bhima: CH.bhima_a });
 // props (LOOK smooth v6, owner Dec 6 2026 "do all 14"): Bhima + Hanuman ji carry a mace, Lord Krishna's flute sits in his sash
 ['bhima_a', 'bhima_b', 'bhima_c'].forEach(k => { CH[k].mace = true; }); ['krishna_a', 'krishna_b', 'krishna_c'].forEach(k => { CH[k].flute = true; });   // owner's picks, Dec 5 2026 (M04–M06)
+// the boy Shri Krishna of Vraja (owner's pick, Dec 11 2026, M11 look B): krishna_a's colours and flute, no crown (gold band); draw a peacock
+// feather in the top-knot (peacockFeather at HC + [0, 0.045 s]) and draw him at ~0.84x the grown-ups
+CH.krishna_young = Object.assign({}, CH.krishna_a, { god: false });
 
 // Hanuman ji: the Ramayana series' locked look (A07: crowned, red-orange, red cloth), same figure in the Mahabharata (M05)
 Object.assign(CH, { hanuman: { kind: 'man', vanara: true, crown: true, mace: true, skin: '#c8743a', skinSh: '#86482a', muzzle: '#f2d4a8', cloth: '#b4201c', clothSh: '#6e1420', sash: '#e6b450', hair: '#a85a24' } });
