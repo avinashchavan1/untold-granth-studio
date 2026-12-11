@@ -1,31 +1,68 @@
 #!/usr/bin/env python3
-"""Build the app and deploy it to the channel's Vercel project (channel.json → infra.vercel_project_id, vercel_team_id, app_url).
-Uploads the built files (dist/ + vercel.json) straight to the Vercel API: no Git link needed. The Vercel token is injected by the
-environment proxy (network secret for api.vercel.com); never put it in code."""
-import hashlib, json, os, subprocess, sys, time, urllib.request
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
-C = json.load(open("channel.json")); INF = C["infra"]; TEAM, PRJ = INF["vercel_team_id"], INF["vercel_project_id"]
-API, H = "https://api.vercel.com", {"Authorization": "Bearer proxy-injected"}
-def call(method, path, body=None, headers=None, raw=None):
-    data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
-    h = dict(H, **(headers or {})); h.setdefault("Content-Type", "application/json")
-    rq = urllib.request.Request(f"{API}{path}{'&' if '?' in path else '?'}teamId={TEAM}", data, h, method=method)
-    try: return json.load(urllib.request.urlopen(rq, timeout=120))
-    except urllib.error.HTTPError as e: sys.exit(f"Vercel {method} {path}: {e.code} {e.read().decode()[:400]}")
-if "--no-build" not in sys.argv: subprocess.run(["npm", "run", "build"], check=True)
-files = [(os.path.relpath(os.path.join(r, f), "dist"), os.path.join(r, f)) for r, _, fs in os.walk("dist") for f in fs if f not in ("_redirects", "_headers")]
-files.append(("vercel.json", "vercel.json"))
-listing = []
-for name, path in files:
-    b = open(path, "rb").read(); sha = hashlib.sha1(b).hexdigest()
-    call("POST", "/v2/files", raw=b, headers={"Content-Type": "application/octet-stream", "x-vercel-digest": sha, "Content-Length": str(len(b))})
-    listing.append({"file": name.replace(os.sep, "/"), "sha": sha, "size": len(b)})
-d = call("POST", "/v13/deployments", {"name": INF.get("vercel_project", "app"), "project": PRJ, "target": "production", "files": listing,
-                                      "projectSettings": {"framework": None, "buildCommand": "", "installCommand": "", "outputDirectory": None}})
-did = d["id"]
-for _ in range(60):
-    s = call("GET", f"/v13/deployments/{did}"); st = s.get("readyState")
-    if st in ("READY", "ERROR", "CANCELED"): break
-    time.sleep(3)
-print(f"deploy {did}: {st} → {C['app_url']}  ({len(listing)} files; this build: https://{s.get('url')})")
-sys.exit(0 if st == "READY" else 1)
+"""Deploy the built app (dist/) to the channel's Vercel project as a production static deployment.
+
+channel.json → infra.vercel_project (project name, also gives <name>.vercel.app), optional infra.vercel_team_id.
+The Vercel token is a network secret on the cloud environment (host api.vercel.com, header Authorization);
+code only sends the placeholder "proxy-injected". Fallback: environment variable VERCEL_TOKEN (when the app
+offers no Network secrets section). Usage: python3 scripts/deploy_vercel.py [--no-build]
+"""
+import hashlib, json, os, subprocess, sys, time, urllib.error, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+API = "https://api.vercel.com"
+HDR = {"Authorization": "Bearer " + (os.environ.get("VERCEL_TOKEN") or "proxy-injected")}
+
+
+def call(method, path, body=None, headers=None, team=None):
+    url = API + path + (("&" if "?" in path else "?") + f"teamId={team}" if team else "")
+    data = body if isinstance(body, (bytes, type(None))) else json.dumps(body).encode()
+    h = dict(HDR, **(headers or {}))
+    if body is not None and not isinstance(body, bytes):
+        h["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, method=method, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Vercel {method} {path}: HTTP {e.code} {e.read().decode()[:400]}")
+
+
+def main():
+    ch = json.load(open(os.path.join(ROOT, "channel.json")))
+    infra = ch.get("infra", {})
+    project = infra.get("vercel_project") or ch["id"]
+    team = infra.get("vercel_team_id") or None
+    if "--no-build" not in sys.argv:
+        subprocess.run(["npm", "run", "build"], cwd=ROOT, check=True)
+    dist = os.path.join(ROOT, "dist")
+    # the routing/headers rules travel with the files (static deployment, no build on Vercel)
+    vj = json.load(open(os.path.join(ROOT, "vercel.json")))
+    rules = {k: vj[k] for k in ("rewrites", "headers") if k in vj}
+    blobs = {"vercel.json": json.dumps(rules).encode()}
+    for r, _, fs in os.walk(dist):
+        for f in fs:
+            p = os.path.join(r, f)
+            blobs[os.path.relpath(p, dist).replace(os.sep, "/")] = open(p, "rb").read()
+    files = []
+    for name, data in sorted(blobs.items()):
+        sha = hashlib.sha1(data).hexdigest()
+        call("POST", "/v2/files", data, {"x-vercel-digest": sha, "Content-Type": "application/octet-stream"}, team)
+        files.append({"file": name, "sha": sha, "size": len(data)})
+    print(f"uploaded {len(files)} files")
+    dep = call("POST", "/v13/deployments?skipAutoDetectionConfirmation=1", {
+        "name": project, "project": project, "target": "production", "files": files,
+        "projectSettings": {"framework": None, "buildCommand": None, "installCommand": None, "outputDirectory": None},
+    }, team=team)
+    did = dep["id"]
+    for _ in range(60):
+        st = call("GET", f"/v13/deployments/{did}", team=team).get("readyState")
+        if st in ("READY", "ERROR", "CANCELED"):
+            break
+        time.sleep(4)
+    print(f"deploy {did}: {st} → {ch.get('app_url')}  (this deploy: https://{dep.get('url')})")
+    if st != "READY":
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
