@@ -1,357 +1,366 @@
 {
-  "reel": "M11",
-  "title": "Indra Called Him Govinda",
-  "series": "untold-mahabharata",
-  "fps": 24,
-  "status": "SHORT40 (owner, Dec 3 2026): written for ~40-45 s",
-  "source": "Harivamsha (Critical Edition, ed. P. L. Vaidya): 59.2-59.60; 61.3-61.64; 62.2-62.59",
-  "source_card": {
-    "title": [
-      "THE",
-      "HARIVAMSHA"
-    ],
-    "sub": "CHAPTERS 59 · 61 · 62",
-    "edition": "CRITICAL EDITION"
+ "reel": "M11",
+ "title": "Indra Called Him Govinda",
+ "series": "untold-mahabharata",
+ "fps": 24,
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40-45 s",
+ "source": "Harivamsha (Critical Edition, ed. P. L. Vaidya): 59.2-59.60; 61.3-61.64; 62.2-62.59",
+ "source_card": {
+  "title": [
+   "THE",
+   "HARIVAMSHA"
+  ],
+  "sub": "CHAPTERS 59 · 61 · 62",
+  "edition": "CRITICAL EDITION"
+ },
+ "claims": [
+  {
+   "claim": "In Vraja, Indra's festival (shakramaha) had come and the cowherds were eager for it; Krishna asked what it was",
+   "ref": "HV 59.2-59.3",
+   "quote_sa": "",
+   "verified": true,
+   "sources": [
+    "GRETIL sa_harivaMza (HV CE)"
+   ]
   },
-  "claims": [
-    {
-      "claim": "In Vraja, Indra's festival (shakramaha) had come and the cowherds were eager for it; Krishna asked what it was",
-      "ref": "HV 59.2-59.3",
-      "quote_sa": "",
-      "verified": true,
-      "sources": [
-        "GRETIL sa_harivaMza (HV CE)"
-      ]
-    },
-    {
-      "claim": "Krishna: we are cowherds; the cows are our deity, and the mountains and forests",
-      "ref": "HV 59.20",
-      "quote_sa": "वयं वनचरा गोप गोपा गोधनजीविनः । गावोऽस्मद्दैवतं विद्धि गिरयश्च वनानि च ॥",
-      "verified": true,
-      "sources": [
-        "GRETIL HV CE"
-      ]
-    },
-    {
-      "claim": "Krishna: let Shakra (Indra) be worshipped by the gods, let the mountain be worshipped by us",
-      "ref": "HV 59.59",
-      "quote_sa": "पूज्यन्तां त्रिदशैः शक्रो गिरिरस्माभिरिज्यताम्",
-      "verified": true,
-      "sources": [
-        "GRETIL HV CE"
-      ]
-    },
-    {
-      "claim": "The cowherds call Krishna 'bala' (child) when they accept his idea",
-      "ref": "HV 60.2",
-      "quote_sa": "तवैषा बाल महती गोपानां हर्षवर्धिनी",
-      "verified": true,
-      "sources": [
-        "GRETIL HV CE"
-      ]
-    },
-    {
-      "claim": "Indra, angered that his festival was forbidden, sent a seven-night downpour on the cows",
-      "ref": "HV 61.3-61.5; 62.14",
-      "quote_sa": "प्रतिषिद्धे मम महे मयेयं रुषितेन वै । अतिवृष्टिः कृता कृष्ण गवां वै सप्तरात्रिकी ॥",
-      "verified": true,
-      "sources": [
-        "GRETIL HV CE"
-      ]
-    },
-    {
-      "claim": "Krishna lifted Govardhan (with the left hand) and held it while the cows and cowherds sheltered; after seven nights Indra withdrew the clouds",
-      "ref": "HV 61.30; 61.53-61.61",
-      "quote_sa": "",
-      "verified": true,
-      "sources": [
-        "GRETIL HV CE"
-      ]
-    },
-    {
-      "claim": "Indra came down on Airavata to Krishna on Govardhan, anointed him, and said: I am the Indra of the gods, you have become the Indra of the cows; the world will praise you as Govinda",
-      "ref": "HV 62.2-62.3; 62.42-62.43; 62.58",
-      "quote_sa": "अहं किलेन्द्रो देवानां त्वं गवामिन्द्रतां गतः । गोविन्द इति लोकास्त्वां स्तोष्यन्ति भुवि शाश्वतम् ॥",
-      "verified": true,
-      "sources": [
-        "GRETIL HV CE"
-      ]
-    },
-    {
-      "claim": "Indra: people on earth will honour both of us, Mahendra and Upendra",
-      "ref": "HV 62.56",
-      "quote_sa": "महेन्द्रश्चाप्युपेन्द्रश्च महीयेतां महीतले",
-      "verified": true,
-      "sources": [
-        "GRETIL HV CE"
-      ]
-    }
-  ],
-  "hook_options": [
-    {
-      "hi": "जिन इंद्र देव की पूजा, श्रीकृष्ण ने रुकवाई, उन्हीं ने उन्हें, गोविंद कहा!",
-      "en": "The very Indra whose festival Shri Krishna stopped, called him Govinda!",
-      "card": [
-        [
-          "INDRA CALLED HIM",
-          "#ffffff"
-        ],
-        [
-          "GOVINDA",
-          "#f6c244"
-        ]
-      ],
-      "score": 41,
-      "why": "weak · weakest: stakes (0 tension marker(s) - nothing is at stake in this line)"
-    },
-    {
-      "hi": "श्रीकृष्ण को गोविंद, किसने कहा?",
-      "en": "Who called Shri Krishna Govinda?",
-      "card": [
-        [
-          "WHO CALLED HIM",
-          "#ffffff"
-        ],
-        [
-          "GOVINDA?",
-          "#f6c244"
-        ]
-      ],
-      "score": 42,
-      "why": "weak · weakest: stakes (0 tension marker(s) - nothing is at stake in this line)"
-    },
-    {
-      "hi": "श्रीकृष्ण ने इंद्र की पूजा, क्यों रुकवाई?",
-      "en": "Why did Shri Krishna stop Indra's festival?",
-      "card": [
-        [
-          "WHY STOP",
-          "#ffffff"
-        ],
-        [
-          "INDRA'S FESTIVAL?",
-          "#f6c244"
-        ]
-      ],
-      "score": 59,
-      "why": "ok · weakest: address (third person, nobody in the room)"
-    }
-  ],
-  "shots": [
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 1,
-      "voice": "narrator",
-      "hi": "जिन इंद्र देव की पूजा श्रीकृष्ण ने रुकवाई, उन्हीं ने उन्हें गोविंद कहा!",
-      "units": [
-        "[dramatically] जिन इंद्र देव की पूजा श्रीकृष्ण ने रुकवाई, उन्हीं ने उन्हें गोविंद कहा!"
-      ],
-      "en": "The very Indra whose festival Shri Krishna stopped, called him Govinda!",
-      "card": [
-        [
-          "INDRA CALLED HIM",
-          "#ffffff"
-        ],
-        [
-          "GOVINDA",
-          "#f6c244"
-        ]
-      ],
-      "reveal": true,
-      "min": 3.0
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 2,
-      "voice": "narrator",
-      "hi": "कहते हैं, श्रीकृष्ण ने इंद्र देव का घमंड तोड़ने के लिए पूजा रुकवाई।",
-      "units": [
-        "[storytelling] कहते हैं, श्रीकृष्ण ने इंद्र देव का घमंड तोड़ने के लिए पूजा रुकवाई।"
-      ],
-      "en": "It's said Shri Krishna stopped Indra's worship to break his pride."
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 3,
-      "voice": "narrator",
-      "hi": "पर हरिवंश में वजह कुछ और है। व्रज में इंद्र देव का उत्सव आया, तो बालक श्रीकृष्ण बोले:",
-      "units": [
-        "[engaged] पर हरिवंश में वजह कुछ और है।",
-        "[storytelling] व्रज में इंद्र देव का उत्सव आया, तो बालक श्रीकृष्ण बोले:"
-      ],
-      "en": "But in the Harivamsha the reason is different. When Indra's festival came to Vraja, young Shri Krishna said:",
-      "cite": "HV 59.2-59.3; 60.2"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 4,
-      "voice": "narrator",
-      "hi": "हम ग्वाले हैं। गायें, पर्वत और वन ही हमारे देवता हैं।",
-      "units": [
-        "[warmly] हम ग्वाले हैं। गायें, पर्वत और वन ही हमारे देवता हैं।"
-      ],
-      "en": "We are cowherds. The cows, the mountains and the forests are our gods.",
-      "quote": {
-        "source": "THE HARIVAMSHA",
-        "ref": "HARIVAMSHA 59.20 · CRITICAL EDITION",
-        "lines": [
-          "वयं वनचरा गोप गोपा गोधनजीविनः।",
-          "गावोऽस्मद्दैवतं विद्धि गिरयश्च वनानि च॥"
-        ],
-        "translit": "gāvo 'smaddaivataṃ viddhi girayaś ca vanāni ca",
-        "en": "“Know that the cows are our gods, and the mountains and the forests.”",
-        "band": "गावोऽस्मद्दैवतं विद्धि गिरयश्च वनानि च"
-      },
-      "cite": "HV 59.20"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 5,
-      "voice": "narrator",
-      "hi": "इंद्र देव की पूजा देवता करें, हम पर्वत की पूजा करेंगे।",
-      "units": [
-        "[serious] इंद्र देव की पूजा देवता करें,",
-        "[confident] हम पर्वत की पूजा करेंगे।"
-      ],
-      "en": "Let the gods worship Indra. We will worship the mountain.",
-      "quote": {
-        "source": "THE HARIVAMSHA",
-        "ref": "HARIVAMSHA 59.59 · CRITICAL EDITION",
-        "lines": [
-          "पूज्यन्तां त्रिदशैः शक्रो गिरिरस्माभिरिज्यताम्॥"
-        ],
-        "translit": "pūjyantāṃ tridaśaiḥ śakro girir asmābhir ijyatām",
-        "en": "“Let the gods worship Indra; let us worship the mountain.”",
-        "band": "पूज्यन्तां त्रिदशैः शक्रो गिरिरस्माभिरिज्यताम्"
-      },
-      "cite": "HV 59.59",
-      "reveal": true
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 6,
-      "voice": "narrator",
-      "hi": "क्रोधित इंद्र देव ने भयंकर वर्षा भेजी। श्रीकृष्ण ने गोवर्धन उठाकर सात रात थामे रखा।",
-      "units": [
-        "[intense] क्रोधित इंद्र देव ने भयंकर वर्षा भेजी।",
-        "[dramatically] श्रीकृष्ण ने गोवर्धन उठाकर सात रात थामे रखा।"
-      ],
-      "en": "Angry, Indra sent a terrible storm. Shri Krishna lifted Govardhan and held it up for seven nights.",
-      "cite": "HV 61.3-61.5; 61.30; 61.61; 62.14"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 7,
-      "voice": "narrator",
-      "hi": "फिर इंद्र देव ऐरावत पर आए और बोले: मैं देवताओं का इंद्र, तुम गायों के इंद्र। दुनिया तुम्हें गोविंद कहेगी!",
-      "units": [
-        "[storytelling] फिर इंद्र देव ऐरावत पर आए और बोले:",
-        "[dramatically] मैं देवताओं का इंद्र, तुम गायों के इंद्र। दुनिया तुम्हें गोविंद कहेगी!"
-      ],
-      "en": "Then Indra came on Airavata and said: I am the Indra of the gods, you are the Indra of the cows. The world will call you Govinda!",
-      "quote": {
-        "source": "THE HARIVAMSHA",
-        "ref": "HARIVAMSHA 62.43 · CRITICAL EDITION",
-        "lines": [
-          "अहं किलेन्द्रो देवानां त्वं गवामिन्द्रतां गतः।",
-          "गोविन्द इति लोकास्त्वां स्तोष्यन्ति भुवि शाश्वतम्॥"
-        ],
-        "translit": "ahaṃ kilendro devānāṃ tvaṃ gavām indratāṃ gataḥ",
-        "en": "“I am the Indra of the gods; you have become the Indra of the cows. The world will praise you as Govinda.”",
-        "band": "त्वं गवामिन्द्रतां गतः · गोविन्द इति"
-      },
-      "cite": "HV 62.2; 62.42-62.43; 62.58",
-      "reveal": true
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 8,
-      "voice": "narrator",
-      "hi": "यानी पूजा रुकी, पर बैर नहीं। इंद्र देव ने स्वयं उन्हें गोविंद कहा।",
-      "units": [
-        "[warmly] यानी पूजा रुकी, पर बैर नहीं।",
-        "[engaged] इंद्र देव ने स्वयं उन्हें गोविंद कहा।"
-      ],
-      "en": "So the worship stopped, but there was no enmity. Indra himself called him Govinda.",
-      "cite": "HV 62.43; 62.56"
-    },
-    {
-      "id": 9,
-      "voice": "narrator",
-      "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
-      "en": "",
-      "units": [
-        "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-      ],
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.3,
-      "min": 2.6,
-      "cta": true
-    }
-  ],
-  "thumbnail": {
-    "frame": "30s",
-    "hook": "Who called Krishna Govinda?",
-    "stamp": "Indra did",
-    "line": "After Govardhan.",
-    "badge": "Harivamsha 62.43",
-    "zoom": 1.3,
-    "focus": [
-      540,
-      900
-    ],
-    "art_shift": 80
+  {
+   "claim": "Krishna: we are cowherds; the cows are our deity, and the mountains and forests",
+   "ref": "HV 59.20",
+   "quote_sa": "वयं वनचरा गोप गोपा गोधनजीविनः । गावोऽस्मद्दैवतं विद्धि गिरयश्च वनानि च ॥",
+   "verified": true,
+   "sources": [
+    "GRETIL HV CE"
+   ]
   },
-  "score": {
-    "engine": "library",
-    "style": "devotional_glow",
-    "file": "audio/score.mp3",
-    "gain": 2.3,
-    "duck": 0.6
+  {
+   "claim": "Krishna: let Shakra (Indra) be worshipped by the gods, let the mountain be worshipped by us",
+   "ref": "HV 59.59",
+   "quote_sa": "पूज्यन्तां त्रिदशैः शक्रो गिरिरस्माभिरिज्यताम्",
+   "verified": true,
+   "sources": [
+    "GRETIL HV CE"
+   ]
   },
-  "avoid": [
-    "saying Indra's worship ended forever: Indra himself says both Mahendra and Upendra will be honoured (HV 62.56)",
-    "saying Indra was the first to give the name Govinda: say only that he said the world would call him Govinda (62.43)",
-    "milk vs water for Indra's golden pots (62.42 'payas' is ambiguous): say only 'anointed'",
-    "any mocking of Indra or of the Bhagavata telling ('it is said...'): both are told with devotion",
-    "Krishna's mountain form eating the offerings (60.18-26) and Indra's request about Arjuna (62.74-81): other reels"
-  ],
-  "verify_note": "HV CE read on GRETIL (constituted text): 58.57-62.99, the whole Govardhan episode. Research: series/untold-mahabharata/research/M11_indra_govinda.md",
-  "caption": "It's often said that Shri Krishna stopped Indra's puja to break his pride. The Harivamsha (Critical Edition), the oldest account of Shri Krishna's childhood, gives his own reason. When Indra's festival came round in Vraja, young Shri Krishna said: 'We are cowherds; the cows are our gods, and the mountains and forests' (Harivamsha 59.20), and 'let the gods worship Indra; let us worship the mountain' (59.59). Indra, angered that his festival was stopped, sent a seven-night storm (61.3-5; 62.14); Shri Krishna lifted Govardhan and held it for seven nights (61.30-61). Then Indra came down on Airavata, anointed him and said: 'I am the Indra of the gods; you have become the Indra of the cows. The world will praise you as Govinda' (62.43). He even said people would honour them both, Mahendra and Upendra (62.56). Told with devotion in the Bhagavata and in the Harivamsha. 🙏",
-  "youtube_title": "Who Called Krishna 'Govinda'? Indra Did | Harivamsha #Shorts",
-  "comment_prompt": "Did you know Indra himself called him Govinda? 👇 Jai Shri Krishna!",
-  "hashtags": [
-    "#UntoldGranth",
-    "#Harivamsha",
-    "#ShriKrishna",
-    "#Govardhan",
-    "#Govinda",
-    "#Indra",
-    "#JaiShriKrishna",
-    "#Shorts"
-  ],
-  "short": {
-    "drop": [],
-    "tight": true,
-    "cta_over_art": true,
-    "music": "devotional_glow",
-    "format": "SHORT40: written for 40-45 s"
+  {
+   "claim": "The cowherds call Krishna 'bala' (child) when they accept his idea",
+   "ref": "HV 60.2",
+   "quote_sa": "तवैषा बाल महती गोपानां हर्षवर्धिनी",
+   "verified": true,
+   "sources": [
+    "GRETIL HV CE"
+   ]
+  },
+  {
+   "claim": "Indra, angered that his festival was forbidden, sent a seven-night downpour on the cows",
+   "ref": "HV 61.3-61.5; 62.14",
+   "quote_sa": "प्रतिषिद्धे मम महे मयेयं रुषितेन वै । अतिवृष्टिः कृता कृष्ण गवां वै सप्तरात्रिकी ॥",
+   "verified": true,
+   "sources": [
+    "GRETIL HV CE"
+   ]
+  },
+  {
+   "claim": "Krishna lifted Govardhan (with the left hand) and held it while the cows and cowherds sheltered; after seven nights Indra withdrew the clouds",
+   "ref": "HV 61.30; 61.53-61.61",
+   "quote_sa": "",
+   "verified": true,
+   "sources": [
+    "GRETIL HV CE"
+   ]
+  },
+  {
+   "claim": "Indra came down on Airavata to Krishna on Govardhan, anointed him, and said: I am the Indra of the gods, you have become the Indra of the cows; the world will praise you as Govinda",
+   "ref": "HV 62.2-62.3; 62.42-62.43; 62.58",
+   "quote_sa": "अहं किलेन्द्रो देवानां त्वं गवामिन्द्रतां गतः । गोविन्द इति लोकास्त्वां स्तोष्यन्ति भुवि शाश्वतम् ॥",
+   "verified": true,
+   "sources": [
+    "GRETIL HV CE"
+   ]
+  },
+  {
+   "claim": "Indra: people on earth will honour both of us, Mahendra and Upendra",
+   "ref": "HV 62.56",
+   "quote_sa": "महेन्द्रश्चाप्युपेन्द्रश्च महीयेतां महीतले",
+   "verified": true,
+   "sources": [
+    "GRETIL HV CE"
+   ]
   }
+ ],
+ "hook_options": [
+  {
+   "hi": "जिन इंद्र देव की पूजा, श्रीकृष्ण ने रुकवाई, उन्हीं ने उन्हें, गोविंद कहा!",
+   "en": "The very Indra whose festival Shri Krishna stopped, called him Govinda!",
+   "card": [
+    [
+     "INDRA CALLED HIM",
+     "#ffffff"
+    ],
+    [
+     "GOVINDA",
+     "#f6c244"
+    ]
+   ],
+   "score": 41,
+   "why": "weak · weakest: stakes (0 tension marker(s) - nothing is at stake in this line)"
+  },
+  {
+   "hi": "श्रीकृष्ण को गोविंद, किसने कहा?",
+   "en": "Who called Shri Krishna Govinda?",
+   "card": [
+    [
+     "WHO CALLED HIM",
+     "#ffffff"
+    ],
+    [
+     "GOVINDA?",
+     "#f6c244"
+    ]
+   ],
+   "score": 42,
+   "why": "weak · weakest: stakes (0 tension marker(s) - nothing is at stake in this line)"
+  },
+  {
+   "hi": "श्रीकृष्ण ने इंद्र की पूजा, क्यों रुकवाई?",
+   "en": "Why did Shri Krishna stop Indra's festival?",
+   "card": [
+    [
+     "WHY STOP",
+     "#ffffff"
+    ],
+    [
+     "INDRA'S FESTIVAL?",
+     "#f6c244"
+    ]
+   ],
+   "score": 59,
+   "why": "ok · weakest: address (third person, nobody in the room)"
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "जिन इंद्र देव की पूजा श्रीकृष्ण ने रुकवाई, उन्हीं ने उन्हें गोविंद कहा!",
+   "units": [
+    "[dramatically] जिन इंद्र देव की पूजा श्रीकृष्ण ने रुकवाई, उन्हीं ने उन्हें गोविंद कहा!"
+   ],
+   "en": "The very Indra whose festival Shri Krishna stopped, called him Govinda!",
+   "card": [
+    [
+     "INDRA CALLED HIM",
+     "#ffffff"
+    ],
+    [
+     "GOVINDA",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true,
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "कहते हैं, श्रीकृष्ण ने इंद्र देव का घमंड तोड़ने के लिए पूजा रुकवाई।",
+   "units": [
+    "[storytelling] कहते हैं, श्रीकृष्ण ने इंद्र देव का घमंड तोड़ने के लिए पूजा रुकवाई।"
+   ],
+   "en": "It's said Shri Krishna stopped Indra's worship to break his pride."
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर हरिवंश में वजह कुछ और है। व्रज में इंद्र देव का उत्सव आया, तो बालक श्रीकृष्ण बोले:",
+   "units": [
+    "[engaged] पर हरिवंश में वजह कुछ और है।",
+    "[storytelling] व्रज में इंद्र देव का उत्सव आया, तो बालक श्रीकृष्ण बोले:"
+   ],
+   "en": "But in the Harivamsha the reason is different. When Indra's festival came to Vraja, young Shri Krishna said:",
+   "cite": "HV 59.2-59.3; 60.2"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "हम ग्वाले हैं। गायें, पर्वत और वन ही हमारे देवता हैं।",
+   "units": [
+    "[warmly] हम ग्वाले हैं। गायें, पर्वत और वन ही हमारे देवता हैं।"
+   ],
+   "en": "We are cowherds. The cows, the mountains and the forests are our gods.",
+   "quote": {
+    "source": "THE HARIVAMSHA",
+    "ref": "HARIVAMSHA 59.20 · CRITICAL EDITION",
+    "lines": [
+     "वयं वनचरा गोप गोपा गोधनजीविनः।",
+     "गावोऽस्मद्दैवतं विद्धि गिरयश्च वनानि च॥"
+    ],
+    "translit": "gāvo 'smaddaivataṃ viddhi girayaś ca vanāni ca",
+    "en": "“Know that the cows are our gods, and the mountains and the forests.”",
+    "band": "गावोऽस्मद्दैवतं विद्धि गिरयश्च वनानि च"
+   },
+   "cite": "HV 59.20"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "इंद्र देव की पूजा देवता करें, हम पर्वत की पूजा करेंगे।",
+   "units": [
+    "[serious] इंद्र देव की पूजा देवता करें,",
+    "[confident] हम पर्वत की पूजा करेंगे।"
+   ],
+   "en": "Let the gods worship Indra. We will worship the mountain.",
+   "quote": {
+    "source": "THE HARIVAMSHA",
+    "ref": "HARIVAMSHA 59.59 · CRITICAL EDITION",
+    "lines": [
+     "पूज्यन्तां त्रिदशैः शक्रो गिरिरस्माभिरिज्यताम्॥"
+    ],
+    "translit": "pūjyantāṃ tridaśaiḥ śakro girir asmābhir ijyatām",
+    "en": "“Let the gods worship Indra; let us worship the mountain.”",
+    "band": "पूज्यन्तां त्रिदशैः शक्रो गिरिरस्माभिरिज्यताम्"
+   },
+   "cite": "HV 59.59",
+   "reveal": true
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "क्रोधित इंद्र देव ने भयंकर वर्षा भेजी। श्रीकृष्ण ने गोवर्धन उठाकर सात रात थामे रखा।",
+   "units": [
+    "[intense] क्रोधित इंद्र देव ने भयंकर वर्षा भेजी।",
+    "[dramatically] श्रीकृष्ण ने गोवर्धन उठाकर सात रात थामे रखा।"
+   ],
+   "en": "Angry, Indra sent a terrible storm. Shri Krishna lifted Govardhan and held it up for seven nights.",
+   "cite": "HV 61.3-61.5; 61.30; 61.61; 62.14"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "फिर इंद्र देव ऐरावत पर आए और बोले: मैं देवताओं का इंद्र, तुम गायों के इंद्र। दुनिया तुम्हें गोविंद कहेगी!",
+   "units": [
+    "[storytelling] फिर इंद्र देव ऐरावत पर आए और बोले:",
+    "[dramatically] मैं देवताओं का इंद्र, तुम गायों के इंद्र। दुनिया तुम्हें गोविंद कहेगी!"
+   ],
+   "en": "Then Indra came on Airavata and said: I am the Indra of the gods, you are the Indra of the cows. The world will call you Govinda!",
+   "quote": {
+    "source": "THE HARIVAMSHA",
+    "ref": "HARIVAMSHA 62.43 · CRITICAL EDITION",
+    "lines": [
+     "अहं किलेन्द्रो देवानां त्वं गवामिन्द्रतां गतः।",
+     "गोविन्द इति लोकास्त्वां स्तोष्यन्ति भुवि शाश्वतम्॥"
+    ],
+    "translit": "ahaṃ kilendro devānāṃ tvaṃ gavām indratāṃ gataḥ",
+    "en": "“I am the Indra of the gods; you have become the Indra of the cows. The world will praise you as Govinda.”",
+    "band": "त्वं गवामिन्द्रतां गतः · गोविन्द इति"
+   },
+   "cite": "HV 62.2; 62.42-62.43; 62.58",
+   "reveal": true
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 8,
+   "voice": "narrator",
+   "hi": "यानी पूजा रुकी, पर बैर नहीं। इंद्र देव ने स्वयं उन्हें गोविंद कहा।",
+   "units": [
+    "[warmly] यानी पूजा रुकी, पर बैर नहीं।",
+    "[engaged] इंद्र देव ने स्वयं उन्हें गोविंद कहा।"
+   ],
+   "en": "So the worship stopped, but there was no enmity. Indra himself called him Govinda.",
+   "cite": "HV 62.43; 62.56"
+  },
+  {
+   "id": 9,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "30s",
+  "hook": "Who called Krishna Govinda?",
+  "stamp": "Indra did",
+  "line": "After Govardhan.",
+  "badge": "Harivamsha 62.43",
+  "zoom": 1.3,
+  "focus": [
+   540,
+   900
+  ],
+  "art_shift": 80
+ },
+ "score": {
+  "engine": "library",
+  "style": "devotional_glow",
+  "track": "devotional_glow_01",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6,
+  "take": "library devotional_glow/devotional_glow_01 (150 s) fitted to 55 s",
+  "previous": {
+   "engine": "library",
+   "style": "devotional_glow",
+   "file": "audio/score.mp3",
+   "gain": 2.3,
+   "duck": 0.6
+  }
+ },
+ "avoid": [
+  "saying Indra's worship ended forever: Indra himself says both Mahendra and Upendra will be honoured (HV 62.56)",
+  "saying Indra was the first to give the name Govinda: say only that he said the world would call him Govinda (62.43)",
+  "milk vs water for Indra's golden pots (62.42 'payas' is ambiguous): say only 'anointed'",
+  "any mocking of Indra or of the Bhagavata telling ('it is said...'): both are told with devotion",
+  "Krishna's mountain form eating the offerings (60.18-26) and Indra's request about Arjuna (62.74-81): other reels"
+ ],
+ "verify_note": "HV CE read on GRETIL (constituted text): 58.57-62.99, the whole Govardhan episode. Research: series/untold-mahabharata/research/M11_indra_govinda.md",
+ "caption": "It's often said that Shri Krishna stopped Indra's puja to break his pride. The Harivamsha (Critical Edition), the oldest account of Shri Krishna's childhood, gives his own reason. When Indra's festival came round in Vraja, young Shri Krishna said: 'We are cowherds; the cows are our gods, and the mountains and forests' (Harivamsha 59.20), and 'let the gods worship Indra; let us worship the mountain' (59.59). Indra, angered that his festival was stopped, sent a seven-night storm (61.3-5; 62.14); Shri Krishna lifted Govardhan and held it for seven nights (61.30-61). Then Indra came down on Airavata, anointed him and said: 'I am the Indra of the gods; you have become the Indra of the cows. The world will praise you as Govinda' (62.43). He even said people would honour them both, Mahendra and Upendra (62.56). Told with devotion in the Bhagavata and in the Harivamsha. 🙏",
+ "youtube_title": "Who Called Krishna 'Govinda'? Indra Did | Harivamsha #Shorts",
+ "comment_prompt": "Did you know Indra himself called him Govinda? 👇 Jai Shri Krishna!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Harivamsha",
+  "#ShriKrishna",
+  "#Govardhan",
+  "#Govinda",
+  "#Indra",
+  "#JaiShriKrishna",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "devotional_glow",
+  "format": "SHORT40: written for 40-45 s"
+ }
 }
