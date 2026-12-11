@@ -5,8 +5,10 @@
    Files <= 50 MB go to Supabase Storage (bucket reel-media); bigger masters go to GitHub Releases (scripts/release.py)."""
 import hashlib, json, mimetypes, os, sys, urllib.request, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from channel import C, SID, SUPA, STUDIO, SER, REELS, HF_MASTERS, HANDLES
+from channel import refuse_if_published
 BASE = SUPA; H = {"apikey": os.environ.get("SUPABASE_SECRET", "proxy-injected")}
 code, kind, path = sys.argv[1], sys.argv[2], sys.argv[3]; spec = sys.argv[4] if len(sys.argv) > 4 else None
+refuse_if_published(code, f"{kind} re-upload")   # published reels are frozen (owner, 10 Dec 2026)
 if kind == "preview" and os.path.getsize(path) > 50 * 1024 * 1024:   # long reels (~125 s+): the review copy is re-encoded to fit Storage
     import subprocess; web = path[:-4] + "_web.mp4"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-pix_fmt", "yuv420p",
@@ -21,8 +23,10 @@ def rest(method, q, body=None, prefer="return=representation"):
     b = urllib.request.urlopen(r, timeout=60).read(); return json.loads(b) if b else None
 reel = rest("GET", f"reels?select=id,stage&series_id=eq.{SID}&code=eq.{code}")[0]
 prev = rest("GET", f"files?select=sha256&reel_id=eq.{reel['id']}&kind=eq.{kind}&store=eq.supabase&path=eq.{urllib.parse.quote(key)}") or []
-# owner's rule: an APPROVED reel whose video/cover changes goes back to REVIEW (it must be re-approved before posting)
-if kind in ("preview", "final", "poster", "thumbnail") and reel.get("stage") == "approved" and prev and prev[0].get("sha256") != sha:
+same = rest("GET", f"files?select=sha256&reel_id=eq.{reel['id']}&kind=eq.{kind}&sha256=eq.{sha}") or []   # this exact file was already there (any name)
+# owner's rule: an APPROVED reel whose video/cover changes goes back to REVIEW (it must be re-approved before posting).
+# Compare against ANY earlier file of this kind for the reel, not only one with the same name (11 Dec 2026: a renamed preview slipped through).
+if kind in ("preview", "final", "poster", "thumbnail") and reel.get("stage") == "approved" and not same:
     rest("PATCH", f"reels?id=eq.{reel['id']}", {"stage": "review", "reviewed": False, "reviewed_at": None}, "return=minimal")
     rest("POST", "activity", [{"actor": "claude", "action": "back_to_review", "detail": {"reel": code, "why": f"new {kind} uploaded after approval"}}], "return=minimal")
     print(f"{code}: was approved; the {kind} changed, so it is back in REVIEW")
