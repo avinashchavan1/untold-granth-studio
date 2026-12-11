@@ -100,6 +100,8 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
 - **Endings:** Instagram/Facebook say FOLLOW ("फ़ॉलो करें"); YouTube says SUBSCRIBE ("सब्सक्राइब करें"). Both masters
   are checked by transcribing their last 4 s.
 - **Shot 1 carries the hook card** (the question). Every reel gets a cover (`make_reel.py thumb`); faces must be clear of text.
+- **Hugging Face storage (owner, Dec 11 2026): start clearing as soon as the account reaches 90 GB.** Uploads run `scripts/hf_storage.py check`
+  (deletes old versions of replaced/deleted files at 90 GB; PLAYBOOK rule 46); `python3 scripts/hf_storage.py` shows the space.
 - **Never post or publish** to Instagram/YouTube yourself. The owner posts from the app.
 - **Secrets:** never ask for keys in chat. They are network secrets on the cloud environment (ElevenLabs, Vercel, Netlify,
   Supabase, Hugging Face); code uses the placeholder `proxy-injected`. No personal info in external requests.
