@@ -135,3 +135,7 @@ Each rule has a mechanism in the engine; keep both.
     hook 2, reveal shots 2, śloka/proof 3); `narration api` follows it (`api N` forces N). Music: a LIBRARY, composed once per style
     (`scripts/music_lib.py compose <style>`), fitted to each reel (`music_lib.py use <ID> [style]`: least-used track that is long enough,
     faded at the end, or extended by a crossfaded repeat; 0 credits). Compose a reel-specific score only when the owner asks for one.
+45. **Published reels are frozen (owner, 10 Dec 2026: "don't touch published reels").** Once a reel's stage is `published` in the app,
+    never remake, re-render, re-upload its media/masters/audio or edit its sources: what is live is what the studio keeps.
+    `make_reel.py render`, `scripts/media.py` and `scripts/masters.py` refuse a published reel (`channel.refuse_if_published`);
+    override with `ALLOW_PUBLISHED=1` only when the owner explicitly asks for that reel. Improvements go to unpublished reels and new ones.
