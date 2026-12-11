@@ -127,7 +127,7 @@ The owner reviews and posts from the app: https://untold-granth-studio-app.verce
   - `series/untold-ramayana/series.json`: cast lock, looks, address rule (`protected_names: ["राम"]`), CTA, cast_meta, locations,
     manuscript verse, experiments. `reels/<ID>/src/{script.json,shots.js,timeline.json}` in git; `audio/` in the HF audio pack.
   - `series/untold-ramayana/cast/{cast.json,looks.json,portraits/}`: voices, portraits, who chose what.
-- `src/` = the studio app (React + Vite + Tailwind; Supabase). Deploy: `bash scripts/deploy.sh` (Vercel: uploads dist/ + vercel.json via the API; `scripts/deploy_netlify.sh` is the old Netlify path).
+- `src/` = the studio app (React + Vite + Tailwind; Supabase). Deploy: `bash scripts/deploy.sh` (Vercel, `scripts/deploy_vercel.py`: uploads dist/ + the vercel.json rules via the API; `channel.json → infra.app_host: "netlify"` would switch back).
 - `supabase/` = migrations and edge functions (studio, job, oauth). Project ref `spsrryrycowxmgiofyxo`. Function secrets APP_URL,
   APP_URL_ALT, GITHUB_REPO, HF_MASTERS_REPO, IG_HANDLE are set. Deploy a function via the Management API; `studio` verify_jwt true, `job` false.
 - `scripts/`: `sync.py`, `media.py` (an approved reel whose preview/cover changes goes back to review), `masters.py`, `audiopack.py`,
