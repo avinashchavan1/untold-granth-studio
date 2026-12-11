@@ -136,7 +136,8 @@ Each rule has a mechanism in the engine; keep both.
     (`scripts/music_lib.py compose <style>`), fitted to each reel (`music_lib.py use <ID> [style]`: least-used track that is long enough,
     faded at the end, or extended by a crossfaded repeat; 0 credits). Compose a reel-specific score only when the owner asks for one.
 45. **Published reels are frozen (owner, 10 Dec 2026: "don't touch published reels").** Once a reel's stage is `published` in the app,
-    never remake, re-render, re-upload its media/masters/audio or edit its sources: what is live is what the studio keeps.
+    never remake, re-render, re-upload its media/masters/audio or edit its sources: what is live is what the studio keeps
+    (one exception, rule 47: the weekly cleanup deletes its master files once every platform is posted).
     `make_reel.py render`, `scripts/media.py` and `scripts/masters.py` refuse a published reel (`channel.refuse_if_published`);
     override with `ALLOW_PUBLISHED=1` only when the owner explicitly asks for that reel. Improvements go to unpublished reels and new ones.
 46. **Hugging Face storage: clear at 90 GB (owner, 11 Dec 2026).** Masters and audio packs live in private Hugging Face repos (free limit
@@ -144,3 +145,11 @@ Each rule has a mechanism in the engine; keep both.
     `scripts/audiopack.py push` run `scripts/hf_storage.py check` before every upload: at `channel.json → infra.hf_clean_at_gb` (default 90)
     it deletes the old versions (objects no file points to any more; every file in use stays). If the account is still at the threshold
     with none left, it says so: ask the owner what to remove or whether to upgrade. `python3 scripts/hf_storage.py` reports the space.
+47. **Weekly storage cleanup of published reels (owner, 11 Dec 2026: "a clean up job that runs every week and deletes posts data that
+    have been published").** Every Monday 03:07 IST the job function (`?cron=cleanup`, `_shared/cleanup.ts`, pg_cron `<id>-cleanup`)
+    finds reels that are `published`, whose every publication is posted or skipped (a todo/scheduled/failed Facebook catch-up keeps
+    them) and whose last post is 3+ days old; it deletes their masters and shorts (`master_instagram`, `master_youtube`, `backup`) from
+    the private HF masters dataset in one commit, drops those `files` rows, purges the old versions so the space is really freed, and
+    logs it in Activity. Kept: preview, cover, caption, citations (app storage) and the audio pack (the reel can still be rebuilt).
+    A cleaned reel cannot get a late Facebook catch-up: plan those within 3 days of the last post. Preview the next run with
+    `job?cron=cleanup&dry=1` (lists reels, files, GB; deletes nothing).
