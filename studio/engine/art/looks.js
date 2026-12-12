@@ -55,7 +55,7 @@ const LOOKS = {
 // cross-fades (no warm glow wash into reveals, no blotchy paint bleed on a change of place). Battle embers and smoke stay part of the scene.
 LOOKS.clean = Object.assign({}, LOOKS.smooth, { label: 'Clean, smooth', clean: true, boil: 0, flicker: false, motes: null,
   light: { col: '#ffd59a', a: 0.05, from: -1, still: true }, vig: 0.6, float: 0, calmCam: true, sharpen: 1, calmZ0: 1.06, calmZ: 0.10, calmFrame: 0.37,
-  hifi: { shadow: '#2a1c48', shadowA: 0.38, light: '#fff1d8', lightA: 0.18, limbA: 0.34, setSat: 0.86 }, fig: { outline: 1.3, outlineCol: '#3a2418' }, vfx: Object.assign({}, LOOKS.smooth.vfx, { paint: 0 }) });
+  hifi: { fgSoft: 0.5, shadow: '#2a1c48', shadowA: 0.38, light: '#fff1d8', lightA: 0.18, limbA: 0.34, setSat: 0.86 }, fig: { outline: 1.3, outlineCol: '#3a2418' }, vfx: Object.assign({}, LOOKS.smooth.vfx, { paint: 0 }) });
 LOOKS.clean_steps = Object.assign({}, LOOKS.clean, { calmCam: false, float: LOOKS.smooth.float });
 const LK = LOOKS[LOOK_NAME] || null;
 let NOW_T = 0;   // current time (s), set by main.js before painting a shot (figures use it for idle life)
@@ -170,6 +170,7 @@ function figOutline(ctx, A, B, w, col) {
 
 // ---------- focus pulls (LOOK.dof): how soft a set layer is (0 sharp .. 1 fully the blurred copy) ----------
 function dofAmount(depth, cam) {
+  if (LK && LK.hifi && LK.hifi.fgSoft && depth > 1) return LK.hifi.fgSoft;   // hifi: the near foreground (grass, leaves) sits a little out of focus, so the eye goes to the people
   if (!LK || !LK.dof || depth >= 0.6) return 0;
   const far = clamp((0.6 - depth) / 0.5), close = clamp((((cam && cam.z) || 1) - 1.02) / 0.16), rev = NOW_SH && NOW_SH.reveal ? sm(clamp(NOW_U / 1.2)) : 0;
   return clamp(far * (LK.dof.base + LK.dof.close * close + LK.dof.reveal * rev), 0, 0.92);
@@ -623,7 +624,7 @@ function vfxLight(fctx, t, sh, u, divA) {
 // ---- distance haze: far set layers take on the air's colour (cached per layer) ----
 const _hazeC = new WeakMap();
 function hazedLayer(L) {
-  const col = HAZE_SETS[L.kind]; if (!col || L.depth <= 0.12 || L.depth >= 0.6) return L.c;
+  const col = HAZE_SETS[L.kind] || (typeof hfHazeCol === 'function' ? hfHazeCol(L) : null); if (!col || L.depth <= 0.12 || L.depth >= 0.6) return L.c;   // hifi: every set gets aerial haze, not only the library ones
   let b = _hazeC.get(L); if (b) return b;
   b = mk(L.c.width, L.c.height); const x = b.getContext('2d'); x.drawImage(L.c, 0, 0);
   const k = clamp((0.6 - L.depth) / 0.45), g = x.createLinearGradient(0, M + HORIZON - 520, 0, M + HORIZON + 260);

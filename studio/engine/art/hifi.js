@@ -135,6 +135,16 @@ function hfShade(A, B, T, pl, light) {
 }
 
 // ---------- 3/4 set grade: the world a little softer and warmer than the characters; a palette per reel ----------
+// aerial haze for sets the library has no colour for (reel-made sets): the layer's own colour near the horizon, lifted toward a pale sky
+const HF_HAZE = { dawn: '#e8a890', dusk: '#d89a88', night: '#3a4a78', storm: '#5a6478', sorrow: '#8a94b0', battle: '#b0705a', forest: '#9ab8a8' };
+function hfHazeCol(L) {
+  if (!HIFI()) return null; const p = typeof TL !== 'undefined' && TL && TL.palette; if (p && HF_HAZE[p]) return HF_HAZE[p];
+  try { const y = Math.round(M + HORIZON - 120), d = L.c.getContext('2d').getImageData(0, Math.max(0, y), L.c.width, 160).data; let r = 0, g = 0, b = 0, n = 0;
+    for (let i = 0; i < d.length; i += 64) if (d[i + 3] > 200) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+    if (n < 20) return null; r /= n; g /= n; b /= n; const lum = (0.3 * r + 0.59 * g + 0.11 * b) / 255, k = 0.55 * lum;   // dark (night/storm) sets barely lift
+    const h = v => Math.round(v).toString(16).padStart(2, '0'); return '#' + h(r + (226 - r) * k) + h(g + (232 - g) * k) + h(b + (244 - b) * k);
+  } catch (e) { return null; }
+}
 const HF_PALETTES = {   // script.json "palette" (copied into the timeline): soft-light colour on the set only
   dawn: ['#ffb07a', 0.10], day: ['#fff0d0', 0.05], dusk: ['#e0784a', 0.10], night: ['#3a4a8a', 0.14], devotion: ['#ffd27a', 0.10],
   court: ['#d89a50', 0.08], battle: ['#a0442a', 0.10], forest: ['#6aa07a', 0.08], sorrow: ['#5a6a9a', 0.12], storm: ['#4a5a7a', 0.12] };
