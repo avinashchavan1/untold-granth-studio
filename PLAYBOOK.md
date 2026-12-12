@@ -153,3 +153,7 @@ Each rule has a mechanism in the engine; keep both.
     logs it in Activity. Kept: preview, cover, caption, citations (app storage) and the audio pack (the reel can still be rebuilt).
     A cleaned reel cannot get a late Facebook catch-up: plan those within 3 days of the last post. Preview the next run with
     `job?cron=cleanup&dry=1` (lists reels, files, GB; deletes nothing).
+48. **Clean look by default (owner, 12 Dec 2026: "I don't want that paper burning like effect ... clean and smooth").** `LOOK=clean` is the engine
+    default: the smooth look's acting and motion without the paper finish (no boiling rough edges, brush or grain texture, pulsing light,
+    dust specks, glow-wash or paint-bleed cuts) and a calm camera (one slow push per shot, no 2.4 s zoom steps, no sway). `LOOK=smooth` /
+    `LOOK=clean_steps` (clean finish + the stepped camera) stay available; `scripts/look_lab.py <reel> clean,smooth` renders comparisons.
