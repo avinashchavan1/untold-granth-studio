@@ -218,6 +218,7 @@ function drawFigure(ctx, ch, pose, pl, light = {}) {
   if (typeof lifePose === 'function') pose = lifePose(ch, pose, pl);   // LOOK lab: idle breathing, sway, gaze drift, blinks (looks.js)
   const info = figureBody(x, ch, pose);
   x.setTransform(1, 0, 0, 1, 0, 0);
+  if (typeof hfShade === 'function') hfShade(A, B, T, pl, light);   // hi-fi look: form shadow + lit-side highlight (engine/art/hifi.js)
   if (LKon && LK.contact) contactFX(ctx, ch, pose, pl, info, S, f);   // LOOK: foot shadows + dust on steps (under the figure)
   if (LKon && VX('longShadow')) figLongShadow(ctx, A, T, pl, S, light, pose);   // v7: long shadow from a low sun
   if (light.tint) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = rgba(light.tint, light.tintA === undefined ? 0.25 : light.tintA); x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; }

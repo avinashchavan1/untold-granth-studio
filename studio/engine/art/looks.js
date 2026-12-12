@@ -54,7 +54,8 @@ const LOOKS = {
 // every few frames, no brush or paper-grain texture, a light that holds still instead of pulsing, no dust specks drifting up, and plain
 // cross-fades (no warm glow wash into reveals, no blotchy paint bleed on a change of place). Battle embers and smoke stay part of the scene.
 LOOKS.clean = Object.assign({}, LOOKS.smooth, { label: 'Clean, smooth', clean: true, boil: 0, flicker: false, motes: null,
-  light: { col: '#ffd59a', a: 0.05, from: -1, still: true }, vig: 0.6, float: 0, calmCam: true, vfx: Object.assign({}, LOOKS.smooth.vfx, { paint: 0 }) });
+  light: { col: '#ffd59a', a: 0.05, from: -1, still: true }, vig: 0.6, float: 0, calmCam: true, calmZ0: 1.06, calmZ: 0.10, calmFrame: 0.37,
+  hifi: { shadow: '#2a1c48', shadowA: 0.38, light: '#fff1d8', lightA: 0.18, limbA: 0.34, setSat: 0.86 }, fig: { outline: 1.3, outlineCol: '#3a2418' }, vfx: Object.assign({}, LOOKS.smooth.vfx, { paint: 0 }) });
 LOOKS.clean_steps = Object.assign({}, LOOKS.clean, { calmCam: false, float: LOOKS.smooth.float });
 const LK = LOOKS[LOOK_NAME] || null;
 let NOW_T = 0;   // current time (s), set by main.js before painting a shot (figures use it for idle life)
@@ -245,6 +246,7 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
     fctx.globalCompositeOperation = 'overlay'; fctx.globalAlpha = LK.grade.hiA * 2; fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH);
   }
   if (LK.vfx && LK.vfx.keepFig) figClean(fctx);   // v7: the characters' true colour, before any glow / shafts / glare
+  if (typeof hfSetGrade === 'function') hfSetGrade(fctx);   // hi-fi: the set softer/warmer + the reel's palette; figRestore brings the characters' own colour back
   if (LK.bloom) {   // glow of the bright parts: a small, blurred, contrasty copy screened back
     const b = lbuf('bloom', FW / 6 | 0, FH / 6 | 0), bx = b.getContext('2d'); bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalAlpha = 1; bx.globalCompositeOperation = 'source-over';
     bx.filter = 'brightness(0.7) contrast(2.8) saturate(1.3) blur(5px)'; bx.drawImage(fctx.canvas, 0, 0, b.width, b.height); bx.filter = 'none';
@@ -529,6 +531,7 @@ function keySentence(sh, figs) {
   for (let j = 0; j < Math.min(n, parts.length); j++) for (const nm of names) if (new RegExp('\\b' + nm + '\\b').test(parts.length === n ? parts[j] : en)) return { j: parts.length === n ? j : n - 1, name: nm };
   return sh.reveal ? { j: n - 1, name: null } : null;
 }
+const CALM_PICK = new Map();   // calm camera: the figure each shot frames (picked on its first frame, kept so the camera never jumps between people)
 function storyCam(sh, u, i, post) {
   const ED = LK.camEase || 0.8, B = storyBeats(sh); let k = 0; for (let j = 0; j < B.length; j++) if (u >= B[j].at) k = j;
   const f = u - B[k].at, e = sm(clamp(f / ED)), step = j => 1 + 0.07 * ((j + i) % 3);
@@ -537,7 +540,15 @@ function storyCam(sh, u, i, post) {
   const lvl = j => close(j) || step(j);
   let z = k === 0 ? step(0) + 0.015 * (u / 2.4) : lerp(lvl(k - 1), lvl(k), e) + 0.012 * (f / 2.4);
   const side = ((k + i) % 2 ? 1 : -1); let dx = side * 16 * (k === 0 ? 0 : e), dy = -8 * (k === 0 ? 0 : e);
-  if (LK.calmCam) { z = 1 + 0.09 * sm(clamp(u / (sh.dur || 4))); dx = 0; dy = 0; }   // calm camera: one slow push per shot, no zoom steps in and out
+  if (LK.calmCam) {   // calm camera: one slow push per shot (no zoom steps in and out), framed so the main face sits large in the upper third
+    z = (LK.calmZ0 || 1) + (LK.calmZ || 0.09) * sm(clamp(u / (sh.dur || 4))); dx = 0; dy = 0;
+    const pick = CALM_PICK.get(i), F = (pick !== undefined && figs.find(q => q.name === pick)) || (key && key.name && figs.find(q => q.name === key.name)) || figs.slice().sort((a, b) => b.r - a.r)[0];
+    if (F && LK.calmFrame) { if (pick === undefined) CALM_PICK.set(i, F.name);
+      const tx = FW / 2 + (F.fx - FW / 2) * 0.55, ty = FH * LK.calmFrame; MATCH_PT = [F.fx, F.fy];
+      dx = clamp(tx - FW / 2 - z * (F.fx - FW / 2), -(z - 1) * FW / 2, (z - 1) * FW / 2); dy = clamp(ty - FH / 2 - z * (F.fy - FH / 2), -(z - 1) * FH / 2, (z - 1) * FH / 2); }
+    if (LK.hookMotion && i === 0) { const h = easeOut(clamp(u / 1.3)); z = lerp(Math.max(1.17, z), z, h); }
+    return { z, dx, dy };
+  }
   if (LK.hookMotion && i === 0) { const h = easeOut(clamp(u / 1.3)); z = lerp(1.17, z, h); dx = lerp(26, dx, h); dy = lerp(14, dy, h); }
   if (key && z > 1.0) {   // aim the push at the face (the face stays put while the frame closes in on it)
     let F = key.name ? figs.find(q => q.name === key.name) : null; if (!F) F = figs.slice().sort((a, b) => b.r - a.r)[0];
