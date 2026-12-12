@@ -278,7 +278,7 @@ function figureBody(x, ch, p) {
     limb(x, shd, a.el, 0.052 * armW, 0.042 * armW, c); limb(x, a.el, a.hand, 0.04 * armW, 0.03 * armW, c);
     if (!far) { limb(x, add(shd, [0.004, 0.012]), add(a.el, [0.004, 0.01]), 0.022 * armW, 0.018 * armW, skinSh, 0.45); }
     if (fem) { limb(x, shd, [lerp(shd[0], a.el[0], 0.48), lerp(shd[1], a.el[1], 0.48)], 0.058, 0.052, ch.blouse ? (far ? mix(ch.blouse, '#000000', 0.3) : ch.blouse) : far ? '#7a1c1e' : '#b8261e'); if (!ch.elder && !ch.plain) for (let i = 0; i < 3; i++) { const t = 0.8 + i * 0.07, c2 = [lerp(a.el[0], a.hand[0], t), lerp(a.el[1], a.hand[1], t)]; dab(x, c2[0], c2[1], 0.02, 0.02, 0, i === 1 ? '#c4261e' : GOLD); } }
-    if (man) { const c2 = [lerp(shd[0], a.el[0], 0.45), lerp(shd[1], a.el[1], 0.45)]; const an = Math.atan2(a.el[1] - shd[1], a.el[0] - shd[0]); x.save(); x.translate(c2[0], c2[1]); x.rotate(an); x.fillStyle = GOLD; x.fillRect(-0.012, -0.027, 0.024, 0.054); x.fillStyle = GOLDSH; x.fillRect(-0.012, 0.008, 0.024, 0.019); x.restore(); }
+    if (man) { const c2 = [lerp(shd[0], a.el[0], 0.45), lerp(shd[1], a.el[1], 0.45)]; const an = Math.atan2(a.el[1] - shd[1], a.el[0] - shd[0]); x.save(); x.translate(c2[0], c2[1]); x.rotate(an); x.fillStyle = GOLD; x.fillRect(-0.012, -0.027, 0.024, 0.054); x.fillStyle = GOLDSH; x.fillRect(-0.012, 0.008, 0.024, 0.019); if (typeof hfGlint === 'function') hfGlint(x, -0.004, -0.016, 0.0065); x.restore(); }
     if (dem) { const c2 = [lerp(a.el[0], a.hand[0], 0.82), lerp(a.el[1], a.hand[1], 0.82)]; dab(x, c2[0], c2[1], 0.03, 0.03, 0, GOLDSH); }
     if (handType !== 'namaste') drawHand(x, a.hand, a.el, handType, c, skinSh);
   };
@@ -309,7 +309,7 @@ function figureBody(x, ch, p) {
     if (man || dem) {
       const lw = dem ? 1.45 : 1;
       limb(x, L.kn, L.ft, 0.058 * lw, 0.04 * lw, s);
-      if (man) { limb(x, h, L.kn, 0.11, 0.085, c); limb(x, L.kn, [lerp(L.kn[0], L.ft[0], 0.5), lerp(L.kn[1], L.ft[1], 0.5)], 0.085, 0.072, c); }
+      if (man) { limb(x, h, L.kn, 0.11, 0.085, c); limb(x, L.kn, [lerp(L.kn[0], L.ft[0], 0.5), lerp(L.kn[1], L.ft[1], 0.5)], 0.085, 0.072, c); if (typeof hfLegFolds === 'function') hfLegFolds(x, h, L, c, far ? mix(clothSh, '#000000', 0.2) : clothSh); }
       else { limb(x, h, L.kn, 0.115 * lw, 0.08 * lw, s); }
     } else if (monk) { limb(x, h, L.kn, 0.13, 0.115, c); limb(x, L.kn, add(L.ft, [0, -0.03]), 0.115, 0.1, c); }
     if (!fem) { const an = p.lN[0] - p.lN[1]; blob(x, [[L.ft[0] - 0.03, L.ft[1] - 0.012], [L.ft[0] + 0.03, L.ft[1] - 0.014], [L.ft[0] + 0.075, L.ft[1] + 0.012], [L.ft[0] + 0.06, L.ft[1] + 0.024], [L.ft[0] - 0.03, L.ft[1] + 0.022]], s); }
@@ -323,6 +323,7 @@ function figureBody(x, ch, p) {
     blob(x, [[-0.078, hipY - 0.02], [-0.1, hipY + 0.2], [-0.125 + sw, hem - 0.05], [-0.13 + sw, hem], [0.0 + sw, hem + 0.008], [0.145 + sw, hem], [0.135 + sw, hem - 0.06], [0.1, hipY + 0.2], [0.075, hipY - 0.02]], cloth, 1, 0.35);
     blob(x, [[-0.078, hipY - 0.02], [-0.1, hipY + 0.2], [-0.125 + sw, hem - 0.05], [-0.13 + sw, hem], [-0.04 + sw, hem + 0.004], [-0.03, hipY + 0.2], [-0.02, hipY]], clothSh, 0.7, 0.35);
     for (let i = 0; i < 5; i++) stroke(x, 0.045 + i * 0.004, hipY + 0.02, 0.02 + i * 0.03 + sw, hem - 0.03, 0.006, clothSh, 0.7, 0.04);
+    if (typeof hfSkirtFolds === 'function') hfSkirtFolds(x, hipY, hem, sw, cloth, clothSh);
     line(x, [[-0.128 + sw, hem - 0.018], [0.0 + sw, hem - 0.008], [0.142 + sw, hem - 0.018]], 0.034, ch.border); if (!ch.elder && !ch.plain) line(x, [[-0.126 + sw, hem - 0.044], [0.0 + sw, hem - 0.034], [0.14 + sw, hem - 0.044]], 0.008, GOLD, 0.9);
     dab(x, 0.07 + sw, hem + 0.004, 0.035, 0.012, 0, skin); dab(x, -0.02 + sw, hem + 0.004, 0.03, 0.011, 0, mix(skin, skinSh, 0.5));
   }
@@ -344,6 +345,7 @@ function figureBody(x, ch, p) {
       blob(x, tp([[-0.09, -0.035], [-0.088, 0.07], [0, 0.1], [0.09, 0.065], [0.085, -0.04], [0, -0.055]]), cloth, 1, 0.4);
       blob(x, [add(hip, [0.02, -0.02]), add(hip, [0.075, 0.02]), add(hip, [0.07 + p.pleat, 0.27]), add(hip, [0.0 + p.pleat, 0.285])], mix(cloth, '#ffffff', 0.12), 1, 0.2);
       for (let i = 0; i < 3; i++) stroke(x, hip[0] + 0.035 + i * 0.012, hip[1] + 0.0, hip[0] + 0.012 + i * 0.022 + p.pleat, hip[1] + 0.27, 0.006, clothSh, 0.7);
+      if (typeof hfWrapFolds === 'function') hfWrapFolds(x, hip, tp, p, cloth, clothSh);
       line(x, tp([[-0.088, -0.03], [0, -0.012], [0.088, -0.035]]), 0.026, ch.sash); line(x, tp([[-0.088, -0.038], [0, -0.02], [0.088, -0.043]]), 0.006, GOLD, 0.8);
     } else {
       blob(x, tp([[-0.085, -0.04], [-0.09, 0.08], [-0.03, 0.16], [0.05, 0.15], [0.09, 0.07], [0.085, -0.04], [0, -0.05]]), cloth, 1, 0.3);
@@ -356,12 +358,14 @@ function figureBody(x, ch, p) {
     blob(x, tp([[-0.086, 0.05], [0.082, 0.05], [0.072, -0.1], [0.098, -0.21], [0.086, -0.3], [0.03, -0.318], [-0.02, -0.22], [-0.075, -0.1]]), cloth, 1, 0.3);
     line(x, tp([[-0.078, -0.1], [-0.02, -0.22], [0.03, -0.318]]), 0.022, ch.border); if (!ch.elder && !ch.plain) line(x, tp([[-0.064, -0.09], [-0.006, -0.212], [0.044, -0.31]]), 0.006, GOLD, 0.9);
     for (let i = 0; i < 3; i++) line(x, tp([[-0.03 + i * 0.03, -0.01], [0.02 + i * 0.022, -0.14], [0.05 + i * 0.012, -0.29]]), 0.005, clothSh, 0.6);
+    if (typeof hfDrapeLights === 'function') hfDrapeLights(x, tp, cloth);
     line(x, tp([[-0.03, -0.305], [0.01, -0.262], [0.055, -0.3]]), 0.012, ch.elder || ch.plain ? '#5a2e1c' : GOLD);
   } else if (monk) {
     blob(x, tp([[-0.08, 0.0], [-0.085, -0.1], [-0.092, -0.24], [-0.078, -0.3], [-0.02, -0.315], [0.045, -0.31], [0.085, -0.29], [0.1, -0.2], [0.1, -0.08], [0.08, 0.0], [0, 0.03]]), skin, 1, 0.4);
     blob(x, tp([[-0.086, 0.02], [0.086, 0.02], [0.104, -0.1], [0.1, -0.21], [0.086, -0.3], [0.03, -0.318], [-0.03, -0.2], [-0.09, -0.1]]), cloth, 1, 0.3);
     blob(x, tp([[-0.086, 0.02], [-0.02, 0.02], [-0.03, -0.1], [-0.03, -0.2], [-0.09, -0.1]]), clothSh, 0.6, 0.3);
     for (let i = 0; i < 3; i++) line(x, tp([[-0.02 + i * 0.03, 0.0], [0.03 + i * 0.02, -0.14], [0.05 + i * 0.012, -0.29]]), 0.006, clothSh, 0.7);
+    if (typeof hfDrapeLights === 'function') hfDrapeLights(x, tp, cloth);
     for (let i = 0; i < 13; i++) { const t = i / 12, q = add(hip, rot([lerp(-0.03, 0.07, t) * bw, -0.3 + Math.sin(t * Math.PI) * 0.15], lean)); dab(x, q[0], q[1], 0.0085, 0.0085, 0, '#2c1610'); }
   }
   if (typeof LK !== 'undefined' && LK && LK.props && ch.flute && p.flute !== 0) drawFlute(x, add(hip, rot([0.075, -0.075], lean)), add(hip, rot([-0.07, 0.03], lean)));   // LOOK: Lord Krishna's flute in the sash
