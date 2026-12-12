@@ -54,7 +54,7 @@ const LOOKS = {
 // every few frames, no brush or paper-grain texture, a light that holds still instead of pulsing, no dust specks drifting up, and plain
 // cross-fades (no warm glow wash into reveals, no blotchy paint bleed on a change of place). Battle embers and smoke stay part of the scene.
 LOOKS.clean = Object.assign({}, LOOKS.smooth, { label: 'Clean, smooth', clean: true, boil: 0, flicker: false, motes: null,
-  light: { col: '#ffd59a', a: 0.05, from: -1, still: true }, vig: 0.6, float: 0, calmCam: true, calmZ0: 1.06, calmZ: 0.10, calmFrame: 0.37,
+  light: { col: '#ffd59a', a: 0.05, from: -1, still: true }, vig: 0.6, float: 0, calmCam: true, sharpen: 1, calmZ0: 1.06, calmZ: 0.10, calmFrame: 0.37,
   hifi: { shadow: '#2a1c48', shadowA: 0.38, light: '#fff1d8', lightA: 0.18, limbA: 0.34, setSat: 0.86 }, fig: { outline: 1.3, outlineCol: '#3a2418' }, vfx: Object.assign({}, LOOKS.smooth.vfx, { paint: 0 }) });
 LOOKS.clean_steps = Object.assign({}, LOOKS.clean, { calmCam: false, float: LOOKS.smooth.float });
 const LK = LOOKS[LOOK_NAME] || null;
