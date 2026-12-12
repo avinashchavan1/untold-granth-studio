@@ -47,13 +47,44 @@ drawEye = function (x, e, w, h, p, iris, fem, lash) {
 
 // ---------- 1 face extras: blush, nose shadow, lips (drawn in head space, after the head) ----------
 const _drawHead0 = drawHead;
+// ready faces a shot can name: pose { expr: 'joy' } (or expr + exprK 0..1 for a softer one); added on top of the pose and the line's mood
+const HF_EXPR = {
+  joy:      { smile: 0.85, browUp: 0.35, eye: -0.2 },
+  anger:    { brow: -0.95, smile: -0.45, eye: -0.12, mouth: 0.08, wid: 0.4 },
+  sorrow:   { brow: 0.9, smile: -0.5, eye: -0.36, gaze: [0, 0.45] },
+  surprise: { browUp: 1, eye: 0.28, mouth: 0.5, smile: -0.05, rnd: 0.75 },
+  devotion: { smile: 0.35, eye: -0.55, browUp: 0.1 },
+  fear:     { brow: 0.75, browUp: 0.7, eye: 0.26, mouth: 0.25, smile: -0.3, wid: 0.5 },
+  resolve:  { brow: -0.45, smile: -0.1, eye: -0.08 },
+};
+function hfExpr(p) {
+  const E = p.expr && HF_EXPR[p.expr]; if (!E) return p; const k = p.exprK === undefined ? 1 : p.exprK, q = Object.assign({}, p);
+  for (const key in E) { if (key === 'gaze') q.gaze = [(p.gaze || [0, 0])[0] + E.gaze[0] * k, (p.gaze || [0, 0])[1] + E.gaze[1] * k]; else q[key] = (p[key] || 0) + E[key] * k; }
+  if (E.eye) q.eye = (p.eye === undefined ? 1 : p.eye) + E.eye * k; return q;
+}
+// the small signs that make a mood read on a phone: cheeks lift the lower lids in a smile, a frown crease, worry lines
+function hfMoodMarks(x, ch, p) {
+  const sk = ch.skinSh, sm_ = clamp(((p.smile || 0) - 0.4) / 0.4), fr = clamp((-(p.brow || 0) - 0.3) / 0.5), wo = clamp(((p.brow || 0) - 0.4) / 0.4);
+  if (sm_ > 0.02 && (p.eye === undefined || p.eye > 0.2)) for (const [ex, ey, ew] of [[0.125, -0.055, 0.12], [0.35, -0.062, 0.071]]) {   // smiling eyes
+    x.fillStyle = ch.skin; x.globalAlpha = sm_; x.beginPath(); x.moveTo(ex - ew * 1.05, ey + 0.05); x.quadraticCurveTo(ex, ey - 0.005, ex + ew * 1.05, ey + 0.04);
+    x.lineTo(ex + ew * 1.05, ey + 0.08); x.lineTo(ex - ew * 1.05, ey + 0.08); x.closePath(); x.fill(); x.globalAlpha = 1;
+    x.strokeStyle = rgba(sk, 0.55 * sm_); x.lineWidth = 0.009; x.beginPath(); x.moveTo(ex - ew * 0.8, ey + 0.05); x.quadraticCurveTo(ex, ey + 0.012, ex + ew * 0.85, ey + 0.042); x.stroke(); }
+  if (sm_ > 0.02) { x.strokeStyle = rgba(sk, 0.65 * sm_); x.lineWidth = 0.01; x.lineCap = 'round';   // smile line at the near corner of the mouth
+    x.beginPath(); x.moveTo(0.19, 0.2); x.quadraticCurveTo(0.17, 0.27, 0.2, 0.32); x.stroke(); }
+  if (fr > 0.02) { x.strokeStyle = rgba(sk, 0.6 * fr); x.lineWidth = 0.011; x.lineCap = 'round';   // frown: two short creases between the brows
+    x.beginPath(); x.moveTo(0.248, -0.215); x.lineTo(0.258, -0.15); x.moveTo(0.275, -0.21); x.lineTo(0.28, -0.155); x.stroke(); }
+  if (wo > 0.02) { x.strokeStyle = rgba(sk, 0.45 * wo); x.lineWidth = 0.008;   // worry: soft lines on the forehead
+    for (const y of [-0.34, -0.3]) { x.beginPath(); x.moveTo(0.1, y + 0.01); x.quadraticCurveTo(0.2, y - 0.02, 0.32, y + 0.01); x.stroke(); } }
+}
 drawHead = function (x, ch, p) {
   HF_CH = ch;
   if (!HIFI()) return _drawHead0(x, ch, p);
   const dem = ch.kind === 'demon', fem = ch.kind === 'woman';
+  p = hfExpr(p);
   _drawHead0(x, ch, p);
   if (dem || ch.vanara) { HF_CH = null; return; }
   x.save(); x.beginPath(); curve(x, FACE, true); x.clip();
+  hfMoodMarks(x, ch, p);
   const blush = mix(ch.skin, fem ? '#e2505e' : '#c8505a', ch.skin && rgb(ch.skin)[2] > rgb(ch.skin)[0] ? 0.32 : 0.45);   // blue skin: a softer rose
   glow(x, 0.24, 0.13, 0.13, blush, fem ? 0.42 : 0.28);                              // cheek
   glow(x, 0.395, 0.215, 0.045, ch.skinSh, 0.55);                                     // under the nose

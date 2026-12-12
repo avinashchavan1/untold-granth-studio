@@ -37,7 +37,7 @@ const ACT = {
   kneel: { sit: 0.8, lN: [0.9, 1.6], lF: [0.3, 1.2], lean: 0.08, aN: [0.1, 0.12], aF: [0.11, 0.12], handN: 'namaste', handF: 'namaste' },
   weep: { lean: 0.12, head: 0.22, aN: [0.05, -0.03], aF: [0.07, -0.02], handN: 'palm', handF: 'palm', eye: 0.35, brow: 0.8, tear: 1, smile: -0.4 },
   embrace: { lean: 0.1, aN: [0.24, 0.08], aF: [0.26, 0.06], handN: 'palm', handF: 'palm', smile: 0.5, eye: 0.7 },
-  strike: { lean: 0.22, aN: [0.36, -0.2], handN: 'fist', aF: [-0.08, 0.2], brow: 0.8, mouth: 0.4, smile: -0.3, lN: [0.35, 0.1], lF: [-0.3, 0.05] },
+  strike: { lean: 0.22, aN: [0.36, -0.2], handN: 'fist', aF: [-0.08, 0.2], brow: -0.8, mouth: 0.4, smile: -0.3, lN: [0.35, 0.1], lF: [-0.3, 0.05] },
   turn: { head: 0.25, gaze: [0.7, 0], lean: -0.03 },
   // more gestures (Dec 12 2026, hi-fi pass): talking hands for narration beats
   explain: { aN: [0.24, 0.02], handN: 'palm', head: -0.02, brow: 0.25, smile: 0.25 },                 // one open palm forward: "listen to this"
@@ -167,10 +167,11 @@ function drawHead(x, ch, p) {
     line(x, [[0.16, 0.25], [0.3, 0.215], [0.46, 0.25]], 0.05, ch.hair);                                     // moustache
   }
   // mouth
-  const m = [0.3, 0.3], o = clamp(p.mouth, 0, 1.2), s = p.smile, wN = dem ? 0.13 : 0.088, wF = dem ? 0.075 : 0.055;
+  const rd = clamp(p.rnd || 0), wd = clamp(p.wid || 0), vf = (1 - 0.4 * rd + 0.22 * wd) * ((typeof LK !== 'undefined' && LK && LK.hifi && LK.hifi.mouthK) || 1);   // vowel shape (lip-sync): round 'o/oo' narrows, 'ee' widens
+  const m = [0.3, 0.3], o = clamp(p.mouth, 0, 1.2), s = p.smile, wN = (dem ? 0.13 : 0.088) * vf, wF = (dem ? 0.075 : 0.055) * vf;
   const L = [m[0] - wN, m[1] - s * 0.035 + 0.004], R = [m[0] + wF, m[1] - s * 0.03 - 0.004], lip = fem ? (ch.elder ? '#7e4a48' : '#a6303a') : mix(ch.skinSh, '#5a1e28', 0.5);
   if (o > 0.06) {
-    const up = m[1] - 0.012 - o * 0.02, dn = m[1] + 0.02 + o * (dem ? 0.2 : 0.13);
+    const up = m[1] - 0.012 - o * 0.02 * (1 + 0.5 * rd), dn = m[1] + 0.02 + o * (dem ? 0.2 : 0.13) * (1 + 0.45 * rd - 0.4 * wd);
     x.save(); x.beginPath(); x.moveTo(L[0], L[1]); x.quadraticCurveTo(m[0], up - 0.015, R[0], R[1]); x.quadraticCurveTo(m[0] + 0.01, dn + (dn - m[1]) * 0.9, L[0], L[1]); x.closePath(); x.fillStyle = '#2c0a12'; x.fill(); x.clip();
     if (o > 0.25) { x.fillStyle = '#efe8dc'; x.fillRect(L[0], up - 0.03, wN + wF, 0.045); dab(x, m[0] - 0.01, dn + 0.03, 0.07, 0.05, 0, '#b0404a', 0.9); }
     x.restore();
