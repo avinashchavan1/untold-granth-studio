@@ -25,12 +25,17 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   on the Dashboard after 48 h: avg % viewed, % still watching at 0:05 / 0:15, views, shares. Every other rule still applies.
   **The owner approved all 9 SHORT40 improvements (Dec 3 2026), built into the engine for short cuts (`timeline_short.json`):**
   1 loop: the last half-second dissolves into the hook's opening art (the spoken FOLLOW/SUBSCRIBE stays, per the endings rule);
-  new scripts also write the last story line so it leads back into the hook. 2 a camera beat every 2.4 s on the art (`shortCam`).
+  new scripts also write the last story line so it leads back into the hook. 2 a camera beat every 2.4 s on the art (`shortCam`; REPLACED Dec 12 2026 by the clean look's calm camera, see below).
   3 one library track (`short.music`, `music_lib.py short`). 4 big 2–4-word captions (`chunkSub`). 5 covers: question + a 3-word
   stamp, faces large (`thumbnail.zoom` + `focus` + `art_shift`), faces clear of text. 6 pinned first comment carries every verse ref.
   7 topics: bust a belief everyone holds about a famous figure (idea bank "fit"). 8 re-cut unposted reels with `make_reel.py short`
   (script.json `short`: drop / units / en / tight / cta_over_art / music); upload with `masters.py <ID> --short`. 9 Dashboard
   "SHORT40 test" (`series.json → experiments.short40`).
+- **CLEAN LOOK (owner, Dec 12 2026: "I don't want that paper burning like effect ... the shots are like burning/breathing ... I was expecting
+  characters and environment to look clean and smooth"; picked option 3 of a 3-way M11 test):** every new render uses `LOOK=clean` (the engine default,
+  `engine/art/looks.js`): no rough painted edges or brush/paper-grain texture (nothing redrawn every few frames), a still light (no pulsing),
+  no drifting dust specks, plain cross-fades (no warm glow wash, no paint-bleed), and a CALM camera: one slow push per shot toward the main
+  face, no zoom steps in and out, no handheld sway. Posted reels keep their look; `LOOK=smooth` renders the old painted-paper finish.
 - **CLARITY THUMB RULE (owner, Dec 3 2026: "the script should be easy to understand and clear"), every script, every reel:**
   a first-time viewer must understand the story from ONE listen, with no prior knowledge. Before recording, check the script:
   (1) who is who: name each person with the respectful form the first time (माता सीता, श्रीराम) and say what they are to each other;
