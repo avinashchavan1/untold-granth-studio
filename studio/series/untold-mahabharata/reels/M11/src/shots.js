@@ -147,7 +147,7 @@ const SHOTS = {
   1(ctx, u, p, sh, t, post) {
     if (LOOK_TEST) return lookTest(ctx, u, p, sh, t, post);
     const cam = { z: lerp(1.04, 1.1, p), y: 40 };
-    set(ctx, BG.clear, cam, t, c => { indraOnAiravata(c, 760, 860, 230, t, { glow: 1, pose: { aN: [0.3, -0.12], handN: 'palm', bless: 0.6, gaze: [0.5, 0.4] } });
+    set(ctx, BG.clear, cam, t, c => { indraOnAiravata(c, 770, 1060, 210, t, { glow: 1, pose: { aN: [0.3, -0.12], handN: 'palm', bless: 0.6, gaze: [0.5, 0.4] } });
       herd(c, t, [[150, 1540, 260, 1, 1, 1], [900, 1600, 280, -1, 0, 0]]);
       krishna(c, 430, 1720, 980, 1, t, { gaze: [0.5, -0.6], smile: 0.55, aN: [0.12, 0.12], aF: [0.12, 0.14], handN: 'namaste', handF: 'namaste' }, K_GOLD); });
     dim(ctx, 0.12);

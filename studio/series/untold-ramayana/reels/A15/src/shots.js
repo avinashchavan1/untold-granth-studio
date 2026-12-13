@@ -21,7 +21,7 @@ function buildScenes() { BG.pal = buildPalace(); BG.forest = buildForest(); BG.d
 const L_LAMP15 = { rim: '#ffc878', rimA: 0.9, dir: 1, tint: '#3a1830', tintA: 0.14 };
 const L_COLD15 = { rim: '#c8d0ff', rimA: 0.7, dir: -1, tint: '#141a3a', tintA: 0.3 };
 const L_WARM15 = { rim: '#ffe0a0', rimA: 1.0, dir: 1, tint: '#5a3010', tintA: 0.06 };
-const MEMORY = { tint: '#c89a5a', tintA: 0.5, rim: '#ffe0a0', rimA: 0.7, dir: 1, shadow: 0.3 };
+const MEMORY = { tint: '#ffd9a0', tintA: 0.08, rim: '#ffe0a0', rimA: 0.7, dir: 1, shadow: 0.3 };
 const L_DAWN15 = { rim: '#ffd8a0', rimA: 0.9, dir: 1, tint: '#4a2a3a', tintA: 0.1 };
 const PF = PAL_FLOOR, RS = 640, SS = 560;
 const dim = (ctx, a = 0.3) => { ctx.fillStyle = rgba('#05061a', a); ctx.fillRect(0, 0, W, H); };

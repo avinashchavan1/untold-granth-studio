@@ -1,7 +1,7 @@
 // ===== Untold Ramayana: this series' cast, on top of the shared art library (studio/engine/art/rigs.js → CH, drawFigure, parashu…) =====
 // Locked looks (owner's picks are recorded in series.json → character_looks).
 Object.assign(CH, {
-  rama:    { kind: 'man',   skin: '#d9ae90', skinSh: '#9c7886', cloth: '#e6cc9e', clothSh: '#a98a74', sash: '#dba24c', hair: '#0e0c18', bow: true },
+  rama:    { kind: 'man',   skin: '#d9ae90', skinSh: '#9c7886', cloth: '#e8b02a', clothSh: '#a8741a', sash: '#b8261e', hair: '#0e0c18', bow: true },   // owner Dec 13: yellow pitambar + red sash (was cream, nearly his skin)
   lak:     { kind: 'man',   skin: '#c99d7c', skinSh: '#8c6a78', cloth: '#236a50', clothSh: '#123c3a', sash: '#3a8a68', hair: '#0e0c18', bow: true },
   sita:    { kind: 'woman', skin: '#dfb699', skinSh: '#a67e8a', cloth: '#dc8a2c', clothSh: '#9c5a36', border: '#b8261e', hair: '#0d0a16' },
   shabari: { kind: 'woman', elder: true, skin: '#a97a5c', skinSh: '#6c4a4c', cloth: '#8d6a44', clothSh: '#56402c', border: '#6a4a2c', blouse: '#6e5034', hair: '#dcd6cc' },   // A02: aged ascetic, bark-coloured robe, no jewellery
@@ -13,7 +13,7 @@ Object.assign(CH, {
   vanara:  { kind: 'man', vanara: true, skin: '#8a6038', skinSh: '#553a24', muzzle: '#dcbc96', cloth: '#5a3a22', clothSh: '#3a2416', sash: '#8a5a2a', hair: '#5a3a1e' },     // generic monkey of the army
   vanara2: { kind: 'man', vanara: true, skin: '#b08a5a', skinSh: '#76583a', muzzle: '#eedcbc', cloth: '#6a4a2a', clothSh: '#42301c', sash: '#a07040', hair: '#806040' },
   sagara:  { kind: 'man', god: true, skin: '#3f78b4', skinSh: '#22487a', cloth: '#b4201c', clothSh: '#6e1420', sash: '#e6b450', hair: '#0e1a34' },   // A04: the Ocean — lapis-blue, gold, red garlands and garments (CE 6.15.2)
-  guha:    { kind: 'man', skin: '#8e5e40', skinSh: '#5a3a30', cloth: '#7a5232', clothSh: '#4a321e', sash: '#a8302a', hair: '#0e0c18', bow: true },   // A06: king of the Nishadas, forest hunter-chief
+  guha:    { kind: 'man', skin: '#8e5e40', skinSh: '#5a3a30', cloth: '#2e5a3a', clothSh: '#183420', sash: '#b8261e', hair: '#0e0c18', bow: true },   // A06: king of the Nishadas, forest hunter-chief
   boatman: { kind: 'man', skin: '#9a6a48', skinSh: '#62423a', cloth: '#d8ccb4', clothSh: '#988c76', sash: '#7a6a52', hair: '#14101c' },
   hanuman: { kind: 'man', vanara: true, crown: true, skin: '#c8743a', skinSh: '#86482a', muzzle: '#f2d4a8', cloth: '#b4201c', clothSh: '#6e1420', sash: '#e6b450', hair: '#a85a24' },   // A07: crowned, red-orange, red cloth
   mandodari: { kind: 'woman', skin: '#ecc8a0', skinSh: '#b08a86', cloth: '#7a1e4a', clothSh: '#4a1030', border: '#e6b450', blouse: '#a8304a', hair: '#0d0a16' },     // A07: Ravana's chief queen, 'radiant like gold'
@@ -29,7 +29,7 @@ Object.assign(CH, {
   vali: { kind: 'man', vanara: true, crown: true, garland: 'gold', skin: '#c08a3a', skinSh: '#7e5426', muzzle: '#f2dcb0', cloth: '#a8301e', clothSh: '#661c14', sash: '#e6b450', hair: '#9a6224' },   // LF01 (owner's pick, Nov 22 2026): golden-brown, crowned, red; Indra's golden garland (4.17.5)
   sugriva: { kind: 'man', vanara: true, skin: '#c08a3a', skinSh: '#7e5426', muzzle: '#f2dcb0', cloth: '#a8301e', clothSh: '#661c14', sash: '#e6b450', hair: '#9a6224' },   // LF01: same look as Vali (4.12.30-31); P({garland:'flowers'}) from 4.12.36, crown after the consecration (4.25.33), gold garland from 4.22.18
   tara: { kind: 'woman', skin: '#dcb088', skinSh: '#a6807a', cloth: '#1e5a6a', clothSh: '#10343e', border: '#e6b450', blouse: '#2a7a8a', hair: '#0d0a16' },   // LF01 (owner's pick): Vali's queen, fully human, teal and gold
-  angada: { kind: 'man', vanara: true, band: true, skin: '#c69044', skinSh: '#82582a', muzzle: '#f4e2bc', cloth: '#d88a1e', clothSh: '#9a5a14', sash: '#b8261e', hair: '#a06a2a' },   // LF01 (owner's pick): young prince, gold band, saffron, golden armlets (4.18.46)
+  angada: { kind: 'man', vanara: true, band: true, skin: '#c69044', skinSh: '#82582a', muzzle: '#f4e2bc', cloth: '#a8241c', clothSh: '#641410', sash: '#e8b030', hair: '#a06a2a' },   // LF01 (owner's pick): young prince, gold band, saffron, golden armlets (4.18.46)
 });
 // the library's end card and generic scenes use hero / heroine / brother: here they are Rama, Sita and Lakshmana
 Object.assign(CH, { hero: CH.rama, heroine: CH.sita, brother: CH.lak, monkey: CH.vanara, demon: CH.maricha });
@@ -121,6 +121,7 @@ function drawBabyHanuman(ctx, cx, cy, s, t, o = {}) {
   const sm = o.smile === undefined ? 0.6 : o.smile; line(x, [[hx, hy + 0.13], [hx + 0.09, hy + 0.13 + 0.05 * sm], [hx + 0.18, hy + 0.12]], 0.022, '#5a2a1a');
   if (o.mouthO) dab(x, hx + 0.09, hy + 0.16, 0.04, 0.05 * o.mouthO, 0, '#7a2a2a');
   dab(x, hx - 0.14, hy + 0.06, 0.05, 0.03, 0, '#e86a5a', 0.4);
+  if (typeof regFig === 'function') regFig(x, 0.04, -0.5, 0.33, 'babyhanuman');   // the camera keeps this child in frame
   x.restore();
 }
 // ---- A89: Rahu, who "retains only his head" (7.35.41): a huge dark smoky head with glowing eyes
@@ -185,6 +186,7 @@ function drawBalHanuman(ctx, cx, cy, s, t, o = {}) {
   arms.forEach(A => { line(x, A, 0.095, sh); line(x, A, 0.075, skin); dab(x, A[2][0], A[2][1], 0.055, 0.06, 0, skin); const m = [lerp(A[1][0], A[2][0], .7), lerp(A[1][1], A[2][1], .7)]; dab(x, m[0], m[1], 0.04, 0.03, 0, GOLD_); });
   // head: a child's head (human shape) with a monkey muzzle
   const hx = 0.03, hy = -0.56;
+  if (typeof regFig === 'function') regFig(x, hx, hy, 0.29, 'balhanuman');   // the camera keeps this child in frame (every style)
   dab(x, hx - 0.01, hy + 0.22, 0.07, 0.06, 0, skin);   // neck
   if (st === 'f') [-1, 1].forEach(k => { dab(x, hx + k * 0.265, hy + 0.03, 0.045, 0.07, 0, skin); dab(x, hx + k * 0.27, hy + 0.03, 0.022, 0.042, 0, sh, 0.5); });   // human ears
   else if (st === 'g') [-1, 1].forEach(k => { dab(x, hx + k * 0.27, hy + 0.0, 0.06, 0.08, 0, sh); dab(x, hx + k * 0.27, hy + 0.0, 0.035, 0.05, 0, '#e8b896'); });   // slightly monkey ears

@@ -35,7 +35,8 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   characters and environment to look clean and smooth"; picked option 3 of a 3-way M11 test):** every new render uses `LOOK=clean` (the engine default,
   `engine/art/looks.js`): no rough painted edges or brush/paper-grain texture (nothing redrawn every few frames), a still light (no pulsing),
   no drifting dust specks, plain cross-fades (no warm glow wash, no paint-bleed), and a CALM camera: one slow push per shot toward the main
-  face, no zoom steps in and out, no handheld sway. Posted reels keep their look; `LOOK=smooth` renders the old painted-paper finish.
+  face, no zoom steps in and out, no handheld sway. **Vibrant characters, always (owner, Dec 13 2026: "I always want characters to look good and vibrant"):** skin, clothes and
+  hair clearly different colours, rich costume colours, no heavy tint/"memory" wash over figures (STYLE_GUIDE 5a; `make_reel.py check` 🎨 lines). Posted reels keep their look; `LOOK=smooth` renders the old painted-paper finish.
   **Hi-fi pass (owner, Dec 12 2026: "do all 1-7"):** detailed eyes/hands, soft shading + warm outline, haze on sets, faces framed large in the
   upper third, a light sharpen; new reels set script.json `"fps": 30` and a mood `"palette"`. Drawing rules: `studio/STYLE_GUIDE.md` 5a (PLAYBOOK rule 49).
 - **CLARITY THUMB RULE (owner, Dec 3 2026: "the script should be easy to understand and clear"), every script, every reel:**

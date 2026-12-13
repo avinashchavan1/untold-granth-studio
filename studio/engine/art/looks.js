@@ -54,8 +54,8 @@ const LOOKS = {
 // every few frames, no brush or paper-grain texture, a light that holds still instead of pulsing, no dust specks drifting up, and plain
 // cross-fades (no warm glow wash into reveals, no blotchy paint bleed on a change of place). Battle embers and smoke stay part of the scene.
 LOOKS.clean = Object.assign({}, LOOKS.smooth, { label: 'Clean, smooth', clean: true, boil: 0, flicker: false, motes: null,
-  light: { col: '#ffd59a', a: 0.05, from: -1, still: true }, vig: 0.6, float: 0, calmCam: true, sharpen: 1, calmZ0: 1.06, calmZ: 0.10, calmFrame: 0.37,
-  hifi: { mouthK: 1.18, fgSoft: 0.5, shadow: '#2a1c48', shadowA: 0.38, light: '#fff1d8', lightA: 0.18, limbA: 0.34, setSat: 0.86 }, fig: { outline: 1.3, outlineCol: '#3a2418' }, vfx: Object.assign({}, LOOKS.smooth.vfx, { paint: 0 }) });
+  light: { col: '#ffd59a', a: 0.05, from: -1, still: true }, vig: 0.6, float: 0, calmCam: true, sharpen: 1, calmZ0: 1.06, calmZ: 0.10, calmFrame: 0.37, calmFaceR: 72, calmMaxZ: 1.45,
+  hifi: { mouthK: 1.18, nightK: 0.45, faceLight: '#ffd6a0', faceLightA: 0.26, fgSoft: 0.5, shadow: '#2a1c48', shadowA: 0.38, light: '#fff1d8', lightA: 0.18, limbA: 0.34, setSat: 0.86 }, fig: { outline: 1.3, outlineCol: '#3a2418' }, vfx: Object.assign({}, LOOKS.smooth.vfx, { paint: 0 }) });
 LOOKS.clean_steps = Object.assign({}, LOOKS.clean, { calmCam: false, float: LOOKS.smooth.float });
 const LK = LOOKS[LOOK_NAME] || null;
 let NOW_T = 0;   // current time (s), set by main.js before painting a shot (figures use it for idle life)
@@ -537,14 +537,26 @@ const CALM_PICK = new Map();   // calm camera: the figure each shot frames (pick
 function storyCam(sh, u, i, post) {
   const ED = LK.camEase || 0.8, B = storyBeats(sh); let k = 0; for (let j = 0; j < B.length; j++) if (u >= B[j].at) k = j;
   const f = u - B[k].at, e = sm(clamp(f / ED)), step = j => 1 + 0.07 * ((j + i) % 3);
-  const figs = FRAME_FIGS.filter(F => F.r > 18 && F.a > 0.5), key = !post.ownCam && LK.autoAct ? keySentence(sh, figs) : null;
+  const seen = FRAME_FIGS.filter(F => F.r > 18 && F.a > 0.5), figs = seen.filter(F => !F.extra), key = !post.ownCam && LK.autoAct ? keySentence(sh, figs) : null;
   const close = j => key && B[j] && B[j].sent === key.j && B[j].at === B.find(b => b.sent === key.j).at ? 1.24 : 0;
   const lvl = j => close(j) || step(j);
   let z = k === 0 ? step(0) + 0.015 * (u / 2.4) : lerp(lvl(k - 1), lvl(k), e) + 0.012 * (f / 2.4);
   const side = ((k + i) % 2 ? 1 : -1); let dx = side * 16 * (k === 0 ? 0 : e), dy = -8 * (k === 0 ? 0 : e);
   if (LK.calmCam) {   // calm camera: one slow push per shot (no zoom steps in and out), framed so the main face sits large in the upper third
-    z = (LK.calmZ0 || 1) + (LK.calmZ || 0.09) * sm(clamp(u / (sh.dur || 4))); dx = 0; dy = 0;
     const pick = CALM_PICK.get(i), F = (pick !== undefined && figs.find(q => q.name === pick)) || (key && key.name && figs.find(q => q.name === key.name)) || figs.slice().sort((a, b) => b.r - a.r)[0];
+    // owner Dec 13: bigger characters. The calm framing is unchanged (the main face pulled 55% toward centre, in the upper third); when the
+    // main face is small the push starts closer, but only as far as every person already in the frame stays inside it (face and shoulders)
+    // and no face lower in the frame (sitting, lying) reaches the caption line. Worked out each frame from the figures (continuous, so it
+    // cannot jump at a render chunk boundary); never closer than calmMaxZ, never wider than the old framing.
+    const ZP = LK.calmZ || 0.09; let z0 = LK.calmZ0 || 1;
+    if (F && LK.calmFaceR && LK.calmFrame && !sh.wide) {
+      const tx = FW / 2 + (F.fx - FW / 2) * 0.55, ty = FH * LK.calmFrame, capTop = FH * 0.727; let zC = LK.calmMaxZ || 1.45;
+      for (const q of seen) { if (q === F || q.r < F.r * 0.3 || q.fx < 0 || q.fx > FW) continue; const m = q.r * 2.0;
+        if (q.fx > F.fx) zC = Math.min(zC, (FW - tx) / (q.fx - F.fx + m)); else zC = Math.min(zC, tx / (F.fx - q.fx + m));
+        if (q.fy > F.fy) zC = Math.min(zC, (capTop - ty) / (q.fy - F.fy + q.r * 1.1)); }
+      z0 = Math.max(z0, Math.min(LK.calmFaceR / F.r - ZP * 0.5, zC - ZP));
+    }
+    z = z0 + ZP * sm(clamp(u / (sh.dur || 4))); dx = 0; dy = 0;
     if (F && LK.calmFrame) { if (pick === undefined) CALM_PICK.set(i, F.name);
       const tx = FW / 2 + (F.fx - FW / 2) * 0.55, ty = FH * LK.calmFrame; MATCH_PT = [F.fx, F.fy];
       dx = clamp(tx - FW / 2 - z * (F.fx - FW / 2), -(z - 1) * FW / 2, (z - 1) * FW / 2); dy = clamp(ty - FH / 2 - z * (F.fy - FH / 2), -(z - 1) * FH / 2, (z - 1) * FH / 2); }

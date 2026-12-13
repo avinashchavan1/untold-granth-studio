@@ -10,7 +10,7 @@ const MANAS = { source: 'RAMCHARITMANAS', ref: 'TULSIDAS · KISHKINDHA KAND · A
   translit: 'kahai rīchhapati sunu hanumānā, kā chup sādhi rahehu balavānā', en: '“Said the king of bears: listen, Hanuman, O mighty one, why do you sit silent?”' };
 Object.assign(CH, {
   agastya: { kind: 'monk', sage: true, skin: '#8a5a3c', skinSh: '#54362a', cloth: '#c46a24', clothSh: '#80421a', hair: '#e8e2d6' },   // short, dark, white jata + beard, saffron
-  bhrigu:  { kind: 'monk', sage: true, skin: '#a87a5a', skinSh: '#6a4a4a', cloth: '#9a6a3a', clothSh: '#5e4026', hair: '#d8d2c6' },
+  bhrigu:  { kind: 'monk', sage: true, skin: '#a87a5a', skinSh: '#6a4a4a', cloth: '#c2581c', clothSh: '#7a3010', hair: '#d8d2c6' },
   angiras: { kind: 'monk', sage: true, skin: '#9c6c4c', skinSh: '#5e4040', cloth: '#d8c4a0', clothSh: '#988468', hair: '#b4aca0' },
 });
 const RAMA_K = Object.assign({}, CH.rama, { crown: true, bow: false });    // Uttara: the crowned king in court

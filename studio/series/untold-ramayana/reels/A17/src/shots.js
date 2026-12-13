@@ -13,7 +13,7 @@ Object.assign(CH, { urmila: { kind: 'woman', skin: '#ddb294', skinSh: '#a47a86',
 function buildScenes() { BG.gn = buildGanga('night'); BG.gd = buildGanga('dawn'); BG.forest = buildForest(); BG.pal = buildPalace(); BG.ms = buildManuscript(); }
 const L_DAWN = { rim: '#ffc890', rimA: 0.9, dir: -1, tint: '#40284a', tintA: 0.12 };
 const L_GROVE = { rim: '#e0b0ff', rimA: 0.8, dir: 1, tint: '#1a1450', tintA: 0.3 };
-const MEMORY = { tint: '#c89a5a', tintA: 0.5, rim: '#ffe0a0', rimA: 0.7, dir: 1, shadow: 0.3 };
+const MEMORY = { tint: '#ffd9a0', tintA: 0.08, rim: '#ffd49a', rimA: 0.8, dir: 1, shadow: 0.3 };   // owner Dec 13: full colour, only a light warm glow (was a 50% ochre wash)
 const dim = (ctx, a = 0.3) => { ctx.fillStyle = rgba('#05061a', a); ctx.fillRect(0, 0, W, H); };
 const label = (c, s, y, q, col = C_GOLD, size = 110) => { if (q > 0) text(c, s, 540, y + (1 - q) * 18, { size, weight: 900, color: col, ls: 10, alpha: q, stroke: 10, shadow: 32 }); };
 const cards = (c, sh, u, st, y0 = 560, gap = 124, size = 104) => (sh.card || []).forEach(([s, col], i) => { const at = st[Math.min(i, st.length - 1)]; const q = ease(u, at - 0.05, at + 0.35); if (q > 0) textFit(c, s, 540, y0 + i * gap + (1 - q) * 22, { size, weight: 900, color: col || C_IVORY, ls: 6, alpha: q, stroke: 10, shadow: 34 }); });
@@ -27,7 +27,7 @@ const VAL7021 = { source: 'VALMIKI RAMAYANA', ref: 'BALA KANDA 1.70.21 · CRITIC
   en: '“I give Sita to Rama, and Urmila to Lakshmana. May good fortune be yours!”' };
 
 const L_LAMPLIT = { rim: '#ffc878', rimA: 0.9, dir: 1, tint: '#3a1830', tintA: 0.16 };
-const memWash = (ctx, a = 0.16) => { ctx.fillStyle = rgba('#c89a5a', a); ctx.fillRect(0, 0, W, H); };
+const memWash = (ctx, a = 0.16) => { ctx.fillStyle = rgba('#ffcf8a', a * 0.3); ctx.fillRect(0, 0, W, H); };   // owner Dec 13: a light warm glow, not a gold film
 function urmilaAsleep(c, bg, t, light, a = 1) {
   const [cx, cy] = bg.couch;
   c.save(); c.globalAlpha = a;
@@ -43,7 +43,7 @@ const SHOTS = {
   1(ctx, u, p, sh, t, post) {
     const bg = BG.pal, cam = { z: lerp(1.15, 1.34, sm(p)), x: lerp(40, 90, sm(p)), y: lerp(120, 170, sm(p)) };   // v7: a slow push onto the sleeping Urmila
     palace(ctx, bg, cam, t, c => urmilaAsleep(c, bg, t, MEMORY)); drawLayer(ctx, cam, bg.fg);
-    memWash(ctx); dim(ctx, 0.3);
+    memWash(ctx); dim(ctx, 0.12);
     post.ui = c => (sh.card || []).forEach(([s, col], i) => { const q = TL.short ? 1 : ease(u, 0.15 + i * 0.25, 0.55 + i * 0.25); if (q > 0) textFit(c, s, 540, 560 + i * 124 + (1 - q) * 22, { size: 104, weight: 900, color: col || C_IVORY, ls: 6, alpha: q, stroke: 10, shadow: 34 }); });
   },
   2(ctx, u, p, sh, t, post) {
@@ -55,10 +55,10 @@ const SHOTS = {
         lying(c, CH.sita, 470, GANGA_BANK + 130, 380, {}, MEMORY); lying(c, CH.rama, 540, GANGA_BANK + 180, 400, { bow: 0, quiver: 0 }, MEMORY);
         drawFigure(c, CH.lak, P({ bow: 'N', aN: [0.08, 0.2], bowAng: 0.05, eye: blink(t, 2), gaze: [0.4, -0.5], brow: 0.3, head: -0.06 }), { x: 860, y: GANGA_BANK + 230, s: 600, face: -1 }, MEMORY);
       });
-      drawLayer(ctx, cam, bg.fg); memWash(ctx, 0.18); dim(ctx, 0.15);
+      drawLayer(ctx, cam, bg.fg); memWash(ctx, 0.18); dim(ctx, 0.06);
     }
     if (x > 0) { ctx.save(); ctx.globalAlpha = x; const bg = BG.pal, cam = { z: lerp(1.2, 1.28, ease(u, st[3], sh.dur)), x: 40, y: 140 };
-      palace(ctx, bg, cam, t, c => urmilaAsleep(c, bg, t, MEMORY)); drawLayer(ctx, cam, bg.fg); memWash(ctx); dim(ctx, 0.2); ctx.restore(); }
+      palace(ctx, bg, cam, t, c => urmilaAsleep(c, bg, t, MEMORY)); drawLayer(ctx, cam, bg.fg); memWash(ctx); dim(ctx, 0.08); ctx.restore(); }
     post.ui = c => { const q = ease(u, 0.2, 0.6); if (q > 0) { text(c, 'A LATER TELLING', 540, 470 + (1 - q) * 18, { size: 76, weight: 900, color: C_GOLD, ls: 8, alpha: q, stroke: 9, shadow: 28 }); } };
   },
   // 3 — Urmila named only at her wedding: verse band (1.70.21) over the sleeping Urmila (backdrop 101)
@@ -99,7 +99,7 @@ const SHOTS = {
   101(ctx, u, p, sh, t, post) {
     const bg = BG.pal, cam = { z: lerp(1.15, 1.25, p), x: 40, y: 120 };
     palace(ctx, bg, cam, t, c => urmilaAsleep(c, bg, t, MEMORY)); drawLayer(ctx, cam, bg.fg);
-    memWash(ctx); dim(ctx, 0.3);
+    memWash(ctx); dim(ctx, 0.12);
     post.ui = c => (sh.card || []).forEach(([s, col], i) => { const q = TL.short ? 1 : ease(u, 0.15 + i * 0.25, 0.55 + i * 0.25); if (q > 0) textFit(c, s, 540, 560 + i * 124 + (1 - q) * 22, { size: 104, weight: 900, color: col || C_IVORY, ls: 6, alpha: q, stroke: 10, shadow: 34 }); });
   },
 };
