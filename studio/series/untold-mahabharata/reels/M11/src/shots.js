@@ -207,7 +207,7 @@ const SHOTS = {
     set(ctx, BG.clear, cam, t, c => { divineAura(c, 420, 1300, 600, t, g);
       herd(c, t, [[120, 1500, 240, 1, 0, 0], [960, 1540, 250, -1, 3, 1]]);
       const kf = krishna(c, 320, 1780, 1000, 1, t, { gaze: [0.5, -0.5], smile: 0.55, aN: [0.12, 0.12], aF: [0.12, 0.14], handN: 'namaste', handF: 'namaste', eye: lerp(1, 0.75, an) }, K_GOLD);
-      const f = indraOnAiravata(c, 840, lerp(480, 960, sm(d)), 220, t, { glow: 1, pose: { speak: u > st[1], mouth: 0.15, smile: 0.5, gaze: [-0.5, 0.4], aN: [0.34, -0.1], handN: 'hold' } });
+      const f = indraOnAiravata(c, 760, lerp(560, 960, sm(d)), 220, t, { glow: 1, pose: { speak: u > st[1], mouth: 0.15, smile: 0.5, gaze: [-0.5, 0.4], aN: [0.34, -0.1], handN: 'hold' } });
       abhisheka(c, f.handN[0] - 20, f.handN[1], kf.HC[0] + 10, kf.HC[1] - 60, t, an * (1 - g * 0.6)); });
     post.ui = c => { label(c, 'INDRA OF THE COWS', 420, ease(u, st[1] + 1.0, st[1] + 1.4) * (1 - g)); label(c, 'GOVINDA', 420, g, C_GOLD, 110); };
   },
