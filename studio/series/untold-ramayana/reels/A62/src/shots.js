@@ -63,8 +63,8 @@ const SHOTS = {
     for (let k = 0.3; k < sh.dur - 0.3; k += 0.75) sfxAt(k, 'step', { g: 0.6 });
     hermitage(ctx, bg, cam, t, c => {
       const wp = walkPose(u * 2.4, 0.25, { eye: blink(t, 4), smile: 0.2, aN: [0.42, -0.34], aF: [0.42, -0.34] });
-      stroke(c, x - 330, RB - 520, x + 330, RB - 520, 12, '#8a6a3a', 1);                                   // the pole across his shoulders
-      [-1, 1].forEach(sd => { const bx = x + sd * 300; stroke(c, bx - 60, RB - 520, bx - 75, RB - 330, 3, '#6a4a2a', 0.9); stroke(c, bx + 60, RB - 520, bx + 75, RB - 330, 3, '#6a4a2a', 0.9);
+      stroke(c, x - 330, RB - 462, x + 330, RB - 462, 12, '#8a6a3a', 1);                                   // the pole across his shoulders
+      [-1, 1].forEach(sd => { const bx = x + sd * 300; stroke(c, bx - 60, RB - 462, bx - 75, RB - 330, 3, '#6a4a2a', 0.9); stroke(c, bx + 60, RB - 462, bx + 75, RB - 330, 3, '#6a4a2a', 0.9);
         fig(c, sd < 0 ? 'andhamata' : 'andhamuni', { sit: 1, eye: 0.02, smile: 0.2 }, bx, RB - 300, 330, -sd, MEMORY);
         blob(c, [[bx - 115, RB - 370], [bx + 115, RB - 370], [bx + 95, RB - 270], [bx - 95, RB - 270]], '#7c4c22', 1, 0.2);   // woven basket: brown with weave lines and a lit rim
         for (let k = 1; k < 4; k++) stroke(c, bx - 113 + k * 5, RB - 370 + k * 25, bx + 113 - k * 5, RB - 370 + k * 25, 3, '#4e2c12', 0.7);

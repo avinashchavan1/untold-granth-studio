@@ -5,7 +5,7 @@
 // Locked looks: hanuman, sita (series.json → character_looks). Set: the forest at night as the Ashoka grove + a shimshapa tree drawn here.
 
 function buildScenes() {
-  BG.forest = buildForest();
+  BG.forest = buildForest({ frame: false });   // owner Dec 13: the dark front trunks crossed Hanuman ji
   const tr = newLayer(0.95), r = rng(808);                                  // the shimshapa tree Hanuman ji hides in (left of frame)
   paintTree(tr.x, r, 300, 1700, 1900, 520, { dark: '#0c1a26', mid: '#173a3a', lit: '#2f6a5a', hi: '#6aa088', litDir: 1, n: 380 });
   BG.tree = tr;

@@ -330,7 +330,7 @@ function lookCutType(TL, i) {
   const sh = TL.shots[i]; if (sh.in) return sh.in; if (!LK) return null;
   if (LK.smartCuts) {   // the cut fits the beat: warm glow into a reveal, a quick whip into action, a soft dissolve for the rest
     if (sh.cta) return 'dissolve'; if (sh.reveal) return LK.clean ? 'dissolve' : 'glow';
-    if (/\b(roar\w*|war|battle|fight\w*|strike|struck|arrows?|attack\w*|kill\w*|slay|slew|charge\w*|chase\w*)\b/i.test(sh.en || '')) return 'whip';
+    if (/\b(roar\w*|war|battle|fight\w*|strike|struck|arrows?|attack\w*|kill\w*|slay|slew|charge\w*|chase\w*)\b/i.test(sh.en || '')) return LK.clean ? 'dissolve' : 'whip';   // clean: plain cross-fades only (the whip read as a blurry glitch, M07 21 s, Dec 13)
     return 'dissolve';
   }
   return LK.cuts[(i - 1) % LK.cuts.length];
@@ -744,7 +744,7 @@ function vfxOcclude(c, t, cx) {
   const type = OCC_SETS[SCENE_KIND]; if (!type) return; const s = occluderSprite(type), sw = WIND(t) - 0.5, par = -cx * 2.4;
   c.save(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 0.95;
   c.translate(FW - 470 + par + 10 * Math.sin(t * 0.6), -150 + 6 * Math.sin(t * 0.8)); c.translate(280, 280); c.rotate(0.05 + 0.05 * sw); c.translate(-280, -280); c.drawImage(s, 0, 0); c.restore();
-  if (type === 'leaves' && SCENE_KIND === 'Forest') {   // a tree trunk right at the left edge, passing with the camera
+  if (type === 'leaves' && SCENE_KIND === 'Forest' && !LK.clean) {   // a tree trunk right at the left edge, passing with the camera (not in the clean look: owner Dec 13, it slid across Hanuman ji in A08 as a dark stripe)
     c.save(); c.globalAlpha = 0.9; c.filter = 'blur(10px)'; c.fillStyle = '#060a08'; c.beginPath(); const x0 = -70 + par * 1.2; c.moveTo(x0, -20); c.lineTo(x0 + 90, -20); c.lineTo(x0 + 70, FH + 20); c.lineTo(x0 - 20, FH + 20); c.closePath(); c.fill(); c.filter = 'none'; c.restore();
   }
 }

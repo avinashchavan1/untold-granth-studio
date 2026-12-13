@@ -328,12 +328,14 @@ function figureBody(x, ch, p) {
     blob(x, [add(N, rot([0.06, 0.0], lean)), add(N, rot([-0.03, 0.0], lean)), add(N, rot([-0.095, 0.05], lean)), add(hip, [-0.118 + p.pleat, 0.04]), add(hip, [-0.07 + p.pleat, 0.06]), add(N, rot([-0.06, 0.12], lean))], clothSh);
     line(x, [add(hip, [-0.12 + p.pleat, 0.04]), add(hip, [-0.07 + p.pleat, 0.062])], 0.02, ch.border);
     const hem = -0.012, sw = p.pleat;
+    if (p.sit < 0.5) {   // standing sari (seated: the lap covers it; its hem drawn under a raised hip poked out as thin spikes, owner Dec 13)
     blob(x, [[-0.078, hipY - 0.02], [-0.1, hipY + 0.2], [-0.125 + sw, hem - 0.05], [-0.13 + sw, hem], [0.0 + sw, hem + 0.008], [0.145 + sw, hem], [0.135 + sw, hem - 0.06], [0.1, hipY + 0.2], [0.075, hipY - 0.02]], cloth, 1, 0.35);
     blob(x, [[-0.078, hipY - 0.02], [-0.1, hipY + 0.2], [-0.125 + sw, hem - 0.05], [-0.13 + sw, hem], [-0.04 + sw, hem + 0.004], [-0.03, hipY + 0.2], [-0.02, hipY]], clothSh, 0.7, 0.35);
     for (let i = 0; i < 5; i++) stroke(x, 0.045 + i * 0.004, hipY + 0.02, 0.02 + i * 0.03 + sw, hem - 0.03, 0.006, clothSh, 0.7, 0.04);
     if (typeof hfSkirtFolds === 'function') hfSkirtFolds(x, hipY, hem, sw, cloth, clothSh);
     line(x, [[-0.128 + sw, hem - 0.018], [0.0 + sw, hem - 0.008], [0.142 + sw, hem - 0.018]], 0.034, ch.border); if (!ch.elder && !ch.plain) line(x, [[-0.126 + sw, hem - 0.044], [0.0 + sw, hem - 0.034], [0.14 + sw, hem - 0.044]], 0.008, GOLD, 0.9);
     dab(x, 0.07 + sw, hem + 0.004, 0.035, 0.012, 0, skin); dab(x, -0.02 + sw, hem + 0.004, 0.03, 0.011, 0, mix(skin, skinSh, 0.5));
+    }
   }
   // --- seated lap (monk)
   if (p.sit >= 0.5) { blob(x, [[-0.16, hipY - 0.02], [-0.21, hipY + 0.06], [-0.1, hipY + 0.092], [0.14, hipY + 0.092], [0.27, hipY + 0.07], [0.25, hipY + 0.0], [0.1, hipY - 0.05]], cloth, 1, 0.4); blob(x, [[-0.16, hipY + 0.02], [-0.2, hipY + 0.07], [0.05, hipY + 0.092], [0.02, hipY + 0.04]], clothSh, 0.7); dab(x, 0.2, hipY + 0.078, 0.05, 0.016, 0, skin); }
@@ -351,8 +353,9 @@ function figureBody(x, ch, p) {
       if (ch.god) { for (let i = 0; i < 9; i++) { const t = i / 8, q = add(hip, rot([lerp(-0.06, 0.07, t) * bw, -0.3 + Math.sin(t * Math.PI) * 0.17], lean)); dab(x, q[0], q[1], 0.016, 0.016, 0, i % 2 ? '#d42a2a' : '#f0503a'); } } dab(x, add(hip, rot([0.02, -0.248], lean))[0], add(hip, rot([0.02, -0.248], lean))[1], 0.014, 0.016, 0, '#c4261e');
       // hip wrap + pleats
       blob(x, tp([[-0.09, -0.035], [-0.088, 0.07], [0, 0.1], [0.09, 0.065], [0.085, -0.04], [0, -0.055]]), cloth, 1, 0.4);
-      blob(x, [add(hip, [0.02, -0.02]), add(hip, [0.075, 0.02]), add(hip, [0.07 + p.pleat, 0.27]), add(hip, [0.0 + p.pleat, 0.285])], mix(cloth, '#ffffff', 0.12), 1, 0.2);
-      for (let i = 0; i < 3; i++) stroke(x, hip[0] + 0.035 + i * 0.012, hip[1] + 0.0, hip[0] + 0.012 + i * 0.022 + p.pleat, hip[1] + 0.27, 0.006, clothSh, 0.7);
+      const pl = lerp(0.27, 0.075, Math.min(1, Math.max(0, p.sit * 2 - 0.4)));   // front pleats end at the lap when seated (they hung below it as a strip, owner Dec 13)
+      blob(x, [add(hip, [0.02, -0.02]), add(hip, [0.075, 0.02]), add(hip, [0.07 + p.pleat, pl]), add(hip, [0.0 + p.pleat, pl + 0.015])], mix(cloth, '#ffffff', 0.12), 1, 0.2);
+      for (let i = 0; i < 3; i++) stroke(x, hip[0] + 0.035 + i * 0.012, hip[1] + 0.0, hip[0] + 0.012 + i * 0.022 + p.pleat, hip[1] + pl, 0.006, clothSh, 0.7);
       if (typeof hfWrapFolds === 'function') hfWrapFolds(x, hip, tp, p, cloth, clothSh);
       line(x, tp([[-0.088, -0.03], [0, -0.012], [0.088, -0.035]]), 0.026, ch.sash); line(x, tp([[-0.088, -0.038], [0, -0.02], [0.088, -0.043]]), 0.006, GOLD, 0.8);
     } else {
