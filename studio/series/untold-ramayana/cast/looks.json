@@ -19,6 +19,20 @@
   "look_chosen": "claude",
   "note": "Indra's white elephant (Uttara 7.35)."
  },
+ "angada": {
+  "portrait": "untold-ramayana/cast/angada.jpg",
+  "appears_in": [
+   "A103",
+   "A104",
+   "A34",
+   "A35",
+   "A36",
+   "LF01"
+  ],
+  "posted_in": [],
+  "look_chosen": "user",
+  "note": null
+ },
  "boatman": {
   "portrait": "untold-ramayana/cast/boatman.jpg",
   "appears_in": [
@@ -48,14 +62,7 @@
   ],
   "posted_in": [],
   "look_chosen": "claude",
-  "note": null,
-  "voice_sample": "untold-ramayana/cast/voice_guha.mp3",
-  "voice_line": {
-   "reel": "A102",
-   "shot": 6,
-   "hi": "राजकुमार, ये शय्या आपके लिए है, आराम से सोइए। हम रात भर पहरा देंगे।",
-   "en": "\"Prince, this bed is for you. Sleep in comfort. We will keep watch all night.\""
-  }
+  "note": null
  },
  "hanuman": {
   "portrait": "untold-ramayana/cast/hanuman.jpg",
@@ -75,14 +82,7 @@
   ],
   "posted_in": [],
   "look_chosen": "claude",
-  "note": null,
-  "voice_sample": "untold-ramayana/cast/voice_hanuman.mp3",
-  "voice_line": {
-   "reel": "A101",
-   "shot": 7,
-   "hi": "मैं उन औषधियों को पहचानता नहीं। इसलिए, पूरा शिखर ही ले आया हूँ।",
-   "en": "\"I don't know those herbs. So I have brought the whole peak.\""
-  }
+  "note": null
  },
  "hanuman_child": {
   "portrait": "untold-ramayana/cast/hanuman_child.jpg",
@@ -101,6 +101,26 @@
   ],
   "posted_in": [],
   "look_chosen": "claude",
+  "note": null
+ },
+ "jambavan": {
+  "portrait": "untold-ramayana/cast/jambavan.jpg",
+  "appears_in": [
+   "A101",
+   "A23",
+   "A38"
+  ],
+  "posted_in": [],
+  "look_chosen": "claude",
+  "note": null
+ },
+ "janaka": {
+  "portrait": "untold-ramayana/cast/janaka.jpg",
+  "appears_in": [
+   "A18"
+  ],
+  "posted_in": [],
+  "look_chosen": "user",
   "note": null
  },
  "lakshmana": {
@@ -129,14 +149,7 @@
    "A03"
   ],
   "look_chosen": "seen",
-  "note": null,
-  "voice_sample": "untold-ramayana/cast/voice_lakshmana.mp3",
-  "voice_line": {
-   "reel": "A102",
-   "shot": 7,
-   "hi": "जब भैया, माता सीता के साथ, धरती पर सो रहे हैं, तो मुझे नींद कैसे आए? जीवन, या सुख भी कैसे?",
-   "en": "\"While my brother lies on the bare ground with Sita, how could I sleep? How could I live, or know any comfort?\""
-  }
+  "note": null
  },
  "mandodari": {
   "portrait": "untold-ramayana/cast/mandodari.jpg",
@@ -183,6 +196,13 @@
   "look_chosen": "claude",
   "note": null
  },
+ "parashurama": {
+  "portrait": "untold-ramayana/cast/parashurama.jpg",
+  "appears_in": [],
+  "posted_in": [],
+  "look_chosen": "user",
+  "note": null
+ },
  "rahu": {
   "portrait": "untold-ramayana/cast/rahu.jpg",
   "appears_in": [
@@ -222,15 +242,8 @@
    "A02",
    "A03"
   ],
-  "look_chosen": "seen",
-  "note": null,
-  "voice_sample": "untold-ramayana/cast/voice_rama.mp3",
-  "voice_line": {
-   "reel": "A102",
-   "shot": 9,
-   "hi": "लक्ष्मण, आज से रातों में, हम दोनों को जागना होगा। सीता की रक्षा, हम दोनों पर है।",
-   "en": "\"Lakshmana, from today, we two must stay awake at night. Sita's safety rests on us both.\""
-  }
+  "look_chosen": "user",
+  "note": null
  },
  "ravana": {
   "portrait": "untold-ramayana/cast/ravana.jpg",
@@ -284,14 +297,7 @@
    "A01"
   ],
   "look_chosen": "seen",
-  "note": null,
-  "voice_sample": "untold-ramayana/cast/voice_sita.mp3",
-  "voice_line": {
-   "reel": "A106",
-   "shot": 4,
-   "hi": "स्वामी, ये क्या है? आज तो पुष्य नक्षत्र है, फिर आप उदास क्यों?",
-   "en": "\"My lord, what is this? Today is the Pushya star. Why are you so sad?\""
-  }
+  "note": null
  },
  "vanara": {
   "portrait": "untold-ramayana/cast/vanara.jpg",
@@ -371,83 +377,6 @@
    "A89",
    "A92",
    "LF01"
-  ]
- },
- "jambavan": {
-  "voice_sample": "untold-ramayana/cast/voice_jambavan.mp3",
-  "voice_line": {
-   "reel": "A23",
-   "shot": 6,
-   "hi": "क्या वानरश्रेष्ठ हनुमान, कहीं जीवित है?",
-   "en": "\"Does Hanuman, the best of the vanaras, still live?\""
-  },
-  "appears_in": [
-   "A23"
-  ]
- },
- "vali": {
-  "voice_sample": "untold-ramayana/cast/voice_vali.mp3",
-  "voice_line": {
-   "reel": "A103",
-   "shot": 10,
-   "hi": "मैं बार-बार पुकारता रहा, सुग्रीव! सुग्रीव! कोई उत्तर नहीं आया। लातें मार-मारकर, मैंने वो चट्टान तोड़ी।",
-   "en": "\"I called again and again, 'Sugriva! Sugriva!' No answer came. I kicked that rock until it broke.\""
-  },
-  "appears_in": [
-   "A103",
-   "A35",
-   "A36",
-   "LF01"
-  ]
- },
- "sugriva": {
-  "voice_sample": "untold-ramayana/cast/voice_sugriva.mp3",
-  "voice_line": {
-   "reel": "A34",
-   "shot": 3,
-   "hi": "प्रभु, आज ही, उस बाली को मारिए, जो भाई के वेश में, मेरा शत्रु है।",
-   "en": "\"My lord, today itself, kill Vali, my enemy in the form of a brother.\""
-  },
-  "appears_in": [
-   "A34",
-   "LF01"
-  ]
- },
- "tara": {
-  "voice_sample": "untold-ramayana/cast/voice_tara.mp3",
-  "voice_line": {
-   "reel": "A36",
-   "shot": 5,
-   "hi": "जो भाई, हारकर भागा था, वो इतनी जल्दी, फिर गरज रहा है। वो अकेला नहीं आया है।",
-   "en": "\"The brother who fled in defeat is roaring again so soon. He has not come alone.\""
-  },
-  "appears_in": [
-   "A36",
-   "LF01"
-  ]
- },
- "angada": {
-  "voice_sample": "untold-ramayana/cast/voice_angada.mp3",
-  "voice_line": {
-   "reel": "LF01",
-   "shot": 87,
-   "hi": "पिताजी... मैं अंगद हूँ।",
-   "en": "\"Father... I am Angada.\""
-  },
-  "appears_in": [
-   "LF01"
-  ]
- },
- "andhamuni": {
-  "voice_sample": "untold-ramayana/cast/voice_andhamuni.mp3",
-  "voice_line": {
-   "reel": "A105",
-   "shot": 6,
-   "hi": "बेटा, इतनी देर क्यों? पानी जल्दी लाओ। तुम ही तो, हम अंधों की आँखें हो।",
-   "en": "\"Son, why so late? Bring the water quickly. You are the eyes of us blind ones.\""
-  },
-  "appears_in": [
-   "A105"
   ]
  }
 }
