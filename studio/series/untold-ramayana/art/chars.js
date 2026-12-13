@@ -121,6 +121,7 @@ function drawBabyHanuman(ctx, cx, cy, s, t, o = {}) {
   const sm = o.smile === undefined ? 0.6 : o.smile; line(x, [[hx, hy + 0.13], [hx + 0.09, hy + 0.13 + 0.05 * sm], [hx + 0.18, hy + 0.12]], 0.022, '#5a2a1a');
   if (o.mouthO) dab(x, hx + 0.09, hy + 0.16, 0.04, 0.05 * o.mouthO, 0, '#7a2a2a');
   dab(x, hx - 0.14, hy + 0.06, 0.05, 0.03, 0, '#e86a5a', 0.4);
+  if (typeof regFig === 'function') regFig(x, 0.04, -0.5, 0.33, 'babyhanuman');   // the camera keeps this child in frame
   x.restore();
 }
 // ---- A89: Rahu, who "retains only his head" (7.35.41): a huge dark smoky head with glowing eyes
@@ -185,6 +186,7 @@ function drawBalHanuman(ctx, cx, cy, s, t, o = {}) {
   arms.forEach(A => { line(x, A, 0.095, sh); line(x, A, 0.075, skin); dab(x, A[2][0], A[2][1], 0.055, 0.06, 0, skin); const m = [lerp(A[1][0], A[2][0], .7), lerp(A[1][1], A[2][1], .7)]; dab(x, m[0], m[1], 0.04, 0.03, 0, GOLD_); });
   // head: a child's head (human shape) with a monkey muzzle
   const hx = 0.03, hy = -0.56;
+  if (typeof regFig === 'function') regFig(x, hx, hy, 0.29, 'balhanuman');   // the camera keeps this child in frame (every style)
   dab(x, hx - 0.01, hy + 0.22, 0.07, 0.06, 0, skin);   // neck
   if (st === 'f') [-1, 1].forEach(k => { dab(x, hx + k * 0.265, hy + 0.03, 0.045, 0.07, 0, skin); dab(x, hx + k * 0.27, hy + 0.03, 0.022, 0.042, 0, sh, 0.5); });   // human ears
   else if (st === 'g') [-1, 1].forEach(k => { dab(x, hx + k * 0.27, hy + 0.0, 0.06, 0.08, 0, sh); dab(x, hx + k * 0.27, hy + 0.0, 0.035, 0.05, 0, '#e8b896'); });   // slightly monkey ears
