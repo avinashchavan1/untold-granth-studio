@@ -1,0 +1,317 @@
+{
+ "reel": "P02",
+ "title": "Ganesha's Head: Not Lord Shiva's Trident, but Shani's Glance",
+ "series": "untold-puranas",
+ "fps": 30,
+ "palette": "devotion",
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40-45 s; hook rules (Dec 17 2026)",
+ "source": "Shiva Purana, Rudra Samhita, Kumara Khanda 16-17; Brahmavaivarta Purana, Ganapati Khanda 11-12 (Sanskrit, sa.wikisource, vulgate numbering; read whole)",
+ "source_card": {
+  "title": [
+   "BRAHMAVAIVARTA",
+   "PURANA"
+  ],
+  "sub": "GANAPATI KHANDA · 11–12",
+  "edition": "SANSKRIT TEXT"
+ },
+ "hook_broad": "Ganesha ji's elephant head, and the belief everyone holds: Lord Shiva cut off his head with his trident",
+ "claims": [
+  {
+   "claim": "In the Shiva Purana, Lord Shiva cut off the boy's head with his trident",
+   "ref": "Shiva Purana 2.4.16.34",
+   "quote_sa": "आगत्य च त्रिशूलेन तच्छिरो निरकृंतत",
+   "verified": true,
+   "sources": [
+    "sa.wikisource शिवपुराणम्/संहिता २ (रुद्रसंहिता)/खण्डः ४ (कुमारखण्डः)/अध्यायः १६"
+   ]
+  },
+  {
+   "claim": "In the Brahmavaivarta, Shani keeps his eyes down because his wife cursed him: whatever he looks at is destroyed",
+   "ref": "Brahmavaivarta 3.11.31, 3.11.33",
+   "quote_sa": "त्वया दृष्टं च यद्वस्तु मूढ सर्वं विनश्यति",
+   "verified": true,
+   "sources": [
+    "sa.wikisource ब्रह्मवैवर्तपुराणम्/खण्डः ३ (गणपतिखण्डः)/अध्यायः ११"
+   ]
+  },
+  {
+   "claim": "Mata Parvati asked him to look at her child",
+   "ref": "Brahmavaivarta 3.12.2",
+   "quote_sa": "पश्य मां मच्छिशुमिति",
+   "verified": true,
+   "sources": [
+    "sa.wikisource गणपतिखण्डः/अध्यायः १२"
+   ]
+  },
+  {
+   "claim": "He looked with the corner of his left eye; at his mere glance the head was severed",
+   "ref": "Brahmavaivarta 3.12.5-6",
+   "quote_sa": "शनेश्च दृष्टिमात्रेण चिच्छिदे मस्तकं मुने",
+   "verified": true,
+   "sources": [
+    "sa.wikisource गणपतिखण्डः/अध्यायः १२"
+   ]
+  },
+  {
+   "claim": "Lord Vishnu went north on Garuda and brought the head of a sleeping elephant by a river",
+   "ref": "Brahmavaivarta 3.12.10-13",
+   "quote_sa": "पुष्पभद्रानदीतीरे ह्यपश्यत्कानने स्थितम् । गजेन्द्रं निद्रितं",
+   "verified": true,
+   "sources": [
+    "sa.wikisource गणपतिखण्डः/अध्यायः १२"
+   ]
+  },
+  {
+   "claim": "He joined the head to the child and revived him",
+   "ref": "Brahmavaivarta 3.12.20-21",
+   "quote_sa": "रुचिरं तच्छिरस्सम्यग्योजयामास बालके",
+   "verified": true,
+   "sources": [
+    "sa.wikisource गणपतिखण्डः/अध्यायः १२"
+   ]
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "गणेश जी का सिर, भगवान शिव ने नहीं काटा था! ब्रह्मवैवर्त पुराण में, एक नज़र ने काटा।",
+   "en": "Lord Shiva did not cut Ganesha ji's head. In the Brahmavaivarta Purana, a glance did.",
+   "card": [
+    [
+     "NOT A TRIDENT",
+     "#ffffff"
+    ],
+    [
+     "A GLANCE",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "एक पुराण में, गणेश जी का सिर शनिदेव की नज़र से कटा था!",
+   "en": "In one Purana, Ganesha ji lost his head to Shani Dev's glance.",
+   "card": [
+    [
+     "SHANI DEV'S",
+     "#ffffff"
+    ],
+    [
+     "GLANCE",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "गणेश जी का सिर, भगवान शिव ने नहीं काटा था! ब्रह्मवैवर्त पुराण में, एक नज़र ने काटा।",
+   "units": [
+    "[dramatically] गणेश जी का सिर, भगवान शिव ने नहीं काटा था!",
+    "[intense] ब्रह्मवैवर्त पुराण में, एक नज़र ने काटा।"
+   ],
+   "en": "Lord Shiva did not cut Ganesha ji's head. In the Brahmavaivarta Purana, a glance did.",
+   "card": [
+    [
+     "NOT A TRIDENT",
+     "#ffffff"
+    ],
+    [
+     "A GLANCE",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true,
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "हम सब जानते हैं: भगवान शिव ने त्रिशूल से, गणेश जी का सिर काटा। ये शिव पुराण की कथा है।",
+   "units": [
+    "[storytelling] हम सब जानते हैं: भगवान शिव ने त्रिशूल से, गणेश जी का सिर काटा।",
+    "[engaged] ये शिव पुराण की कथा है।"
+   ],
+   "en": "We all know it: Lord Shiva cut off Ganesha ji's head with his trident. That is the Shiva Purana's story.",
+   "quote": {
+    "source": "SHIVA PURANA",
+    "ref": "SHIVA PURANA 2.4.16.34",
+    "lines": [
+     "आगत्य च त्रिशूलेन तच्छिरो निरकृंतत।"
+    ],
+    "translit": "āgatya ca triśūlena tacchiro nirakṛṃtata",
+    "en": "“Coming up, he cut off his head with the trident.”",
+    "band": "आगत्य च त्रिशूलेन तच्छिरो निरकृंतत"
+   },
+   "cite": "Shiva Purana 2.4.16.34"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर ब्रह्मवैवर्त पुराण में, गणेश जी के जन्म पर, सब बालक को देखने आए। शनिदेव भी आए, पर सिर झुकाए रहे।",
+   "units": [
+    "[engaged] पर ब्रह्मवैवर्त पुराण में, गणेश जी के जन्म पर, सब बालक को देखने आए।",
+    "[curious] शनिदेव भी आए, पर सिर झुकाए रहे।"
+   ],
+   "en": "But in the Brahmavaivarta Purana, when Ganesha ji was born, everyone came to see the child. Shani Dev came too, but kept his head bowed."
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "क्यों? पत्नी का श्राप था: तुम जिसे देखोगे, वो नष्ट हो जाएगा।",
+   "units": [
+    "[curious] क्यों?",
+    "[serious] पत्नी का श्राप था: तुम जिसे देखोगे, वो नष्ट हो जाएगा।"
+   ],
+   "en": "Why? His wife had cursed him: whatever you look at will be destroyed.",
+   "quote": {
+    "source": "BRAHMAVAIVARTA PURANA",
+    "ref": "BRAHMAVAIVARTA 3.11.31",
+    "lines": [
+     "त्वया दृष्टं च यद्वस्तु मूढ सर्वं विनश्यति।"
+    ],
+    "translit": "tvayā dṛṣṭaṃ ca yadvastu mūḍha sarvaṃ vinaśyati",
+    "en": "“Whatever you look at will all be destroyed.”",
+    "band": "त्वया दृष्टं च यद्वस्तु सर्वं विनश्यति"
+   },
+   "cite": "Brahmavaivarta 3.11.31"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "माता पार्वती ने कहा, मेरे बालक को देखो। शनिदेव ने बाईं आँख के कोने से, बस एक बार देखा, और बालक का सिर कट गया!",
+   "units": [
+    "[storytelling] माता पार्वती ने कहा, मेरे बालक को देखो।",
+    "[intense] शनिदेव ने बाईं आँख के कोने से, बस एक बार देखा,",
+    "[dramatically] और बालक का सिर कट गया!"
+   ],
+   "en": "Mata Parvati said: look at my child. Shani Dev looked just once, from the corner of his left eye, and the child's head was cut off.",
+   "quote": {
+    "source": "BRAHMAVAIVARTA PURANA",
+    "ref": "BRAHMAVAIVARTA 3.12.6",
+    "lines": [
+     "शनेश्च दृष्टिमात्रेण चिच्छिदे मस्तकं मुने।"
+    ],
+    "translit": "śaneśca dṛṣṭimātreṇa cicchide mastakaṃ mune",
+    "en": "“At Shani's mere glance, the head was severed.”",
+    "band": "शनेश्च दृष्टिमात्रेण चिच्छिदे मस्तकं"
+   },
+   "cite": "Brahmavaivarta 3.12.6",
+   "reveal": true
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "तब भगवान विष्णु, गरुड़ पर उत्तर दिशा में गए, एक सोए हाथी का सिर लाए, और गणेश जी को जीवित किया!",
+   "units": [
+    "[storytelling] तब भगवान विष्णु, गरुड़ पर उत्तर दिशा में गए,",
+    "[engaged] एक सोए हाथी का सिर लाए,",
+    "[excited] और गणेश जी को जीवित किया!"
+   ],
+   "en": "Then Lord Vishnu flew north on Garuda, brought the head of a sleeping elephant, and brought Ganesha ji back to life.",
+   "quote": {
+    "source": "BRAHMAVAIVARTA PURANA",
+    "ref": "BRAHMAVAIVARTA 3.12.20",
+    "lines": [
+     "रुचिरं तच्छिरस्सम्यग्योजयामास बालके।"
+    ],
+    "translit": "ruciraṃ tacchiras samyag yojayāmāsa bālake",
+    "en": "“He joined that beautiful head well onto the child.”",
+    "band": "रुचिरं तच्छिरस्सम्यग्योजयामास बालके"
+   },
+   "cite": "Brahmavaivarta 3.12.20"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "तो एक पुराण में त्रिशूल, और दूसरे में, बस एक नज़र।",
+   "units": [
+    "[confident] तो एक पुराण में त्रिशूल, और दूसरे में, बस एक नज़र।"
+   ],
+   "en": "So in one Purana it was a trident; in the other, just one glance."
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "22s",
+  "hook": "Did Lord Shiva cut his head?",
+  "stamp": "One glance did",
+  "line": "Brahmavaivarta 3.12.6",
+  "badge": "Brahmavaivarta 3.12.6",
+  "zoom": 1.3,
+  "focus": [
+   540,
+   820
+  ],
+  "art_shift": 0
+ },
+ "score": {
+  "engine": "library",
+  "style": "night_mystery",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "saying Lord Shiva never cut the head anywhere: the Shiva Purana says he did (2.4.16.34); say 'in the Brahmavaivarta'",
+  "mocking Shani Dev or his wife: say what happened, plainly",
+  "the head entering Shri Krishna in Goloka (3.12.7): true but confusing in 40 s",
+  "Mata Parvati's curse on Shani (3.12.42): off the main story",
+  "two tusks: the Shiva Purana's elephant was one-tusked (2.4.17.49); draw one tusk"
+ ],
+ "verify_note": "Shiva Purana Kumara Khanda 13, 16, 17, 18 and Brahmavaivarta Ganapati Khanda 11, 12 read whole (sa.wikisource). Research: series/untold-puranas/research/P02_ganesha_head.md",
+ "caption": "We all know how Ganesha ji got his elephant head: he guarded Mata Parvati's door, and Lord Shiva cut off his head with his trident. That is the Shiva Purana (Rudra Samhita, Kumara Khanda 16.34: आगत्य च त्रिशूलेन तच्छिरो निरकृंतत), where the gods then bring the head of a one-tusked elephant from the north (17.47-49). The Brahmavaivarta Purana tells it differently. Shani Dev came to see the newborn child with his head bowed, because his wife had cursed him: whatever you look at will be destroyed (Ganapati Khanda 11.31). Mata Parvati asked him to look at her child (12.2); he looked once, from the corner of his left eye (12.5), and at that mere glance the child's head was severed (12.6: शनेश्च दृष्टिमात्रेण चिच्छिदे मस्तकं). Lord Vishnu rode Garuda north to the Pushpabhadra river, brought the head of a sleeping elephant (12.10-13), gave that elephant another head and revived it (12.17-18), and joined the head to the child (12.20). Two Puranas, two tellings, both told with devotion. 🙏",
+ "youtube_title": "Who Really Cut Ganesha's Head? Shiva Purana vs Brahmavaivarta #Shorts",
+ "comment_prompt": "Which version had you heard? 👇 Ganpati Bappa Morya!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Ganesha",
+  "#GanpatiBappa",
+  "#ShaniDev",
+  "#LordShiva",
+  "#BrahmavaivartaPurana",
+  "#ShivaPurana",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "night_mystery",
+  "format": "SHORT40: written for 40-45 s"
+ }
+}
