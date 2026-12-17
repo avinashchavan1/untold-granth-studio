@@ -48,6 +48,10 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   (5) never build a reel by stitching fragments of an old recording: a short is WRITTEN as a short (fresh 40 s script, recorded new);
   (6) read it aloud start to finish as a stranger would hear it; if any line needs the previous video to make sense, rewrite it;
   (7) after any quoted verse or striking line, say in plain words what it MEANS (owner: "what did Mata Sita mean?").
+- **HOOK RULES (owner, Dec 17 2026, from "The Instagram Hook Guide" + our own views): state the myth-bust as a FLAT CLAIM, not a yes/no question**
+  ("Kansa was not Mata Devaki's own brother." 1,915 IG views vs "Did Mata Sita really have a swayamvara?" 340), and BROADEN it: line 1 names a figure
+  almost everyone knows + a belief everyone holds; the narrow detail after 3 s (narrow hooks like Sugriva's cave year got 177). script.json `hook_broad`
+  says who + which belief; `make_reel.py check` prints 🪝 warnings. Details: STYLE_GUIDE 3a.
 - **Accuracy first.** Every claim cites CE kanda.sarga.verse, read in the text itself (enjoylearningsanskrit.com
   book-N/chapter-M is the CE source we use). Absence claims ("not in Valmiki") need the whole episode read. When unsure, drop the claim.
   Name later sources with respect (Tulsidas's Ramcharitmanas, Hanuman Chalisa): "both are told with devotion", never mockery.
