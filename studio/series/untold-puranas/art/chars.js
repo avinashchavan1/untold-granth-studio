@@ -248,3 +248,78 @@ function bigLotus(c, cx, y, U) {
     c.save(); c.translate(px, py); c.rotate(a * 0.9); _shape(c, [[0, U * 0.2], [-U * 0.28, -U * 0.1], [0, -U * (0.85 - ring * 0.1)], [U * 0.28, -U * 0.1]], _grad(c, 0, -U * 0.8, 0, U * 0.2, [[0, '#fff0f4'], [0.6, ring === 2 ? '#f6a8c0' : '#ec88a8'], [1, '#b84a78']])); c.restore(); }
 }
 Object.assign(CH, { shiva: CH.shiva_a, vishnu: CH.vishnu_a, brahma: CH.brahma_a });   // owner's picks, Dec 5 2026 (P01)
+
+// ===== P02 audition (Brahmavaivarta 3.12 / Shiva Purana 2.4.16-17): child Ganesha and Mata Parvati. Owner picks; options stay until then. =====
+// Ganesha: a round little boy with an elephant's head (one tusk: Shiva Purana 2.4.17.49 "हस्ती चाप्येकदंतकः"). s = full height in px, face ±1.
+const GANESHA_LOOKS = {
+  ganesha_a: { skin: '#e8823e', skinSh: '#a8501e', ear: '#f0a070', cloth: '#f2c22a', clothSh: '#b0861a', sash: '#c41e1e', name: 'A: vermilion (sindoor) skin, yellow dhoti, red sash' },
+  ganesha_b: { skin: '#f2b49a', skinSh: '#c07a6a', ear: '#f8cbb8', cloth: '#f2c22a', clothSh: '#b0861a', sash: '#2a8a5a', name: 'B: rosy-pink skin, yellow dhoti, green sash' },
+  ganesha_c: { skin: '#9aa4b8', skinSh: '#5e6880', ear: '#c8a8b0', cloth: '#c41e1e', clothSh: '#7a1010', sash: '#f0c040', name: 'C: elephant grey, red dhoti, gold sash' },
+};
+// o: { look, human (the boy before: a child's own head), sit, smile, eye, aN/aF arm targets ('up'|'bless'|'down'), headless, glow }
+function drawGanesha(ctx, cx, base, s, face, t, o = {}) {
+  const L = GANESHA_LOOKS[o.look || 'ganesha_a'], x = ctx, GOLD = '#f0c040', GSH = '#b8862a', DK = '#2a1418';
+  x.save(); x.translate(cx, base); x.scale(s * face / 1.0, s);   // local units: height 1.0, feet at y=0, head top ≈ -1.0
+  if (o.glow) glow(x, 0, -0.55, 0.9, '#ffe6a0', 0.45 * o.glow);
+  const sit = o.sit || 0, br = Math.sin(t * 1.6) * 0.004;
+  // legs
+  if (sit) { [[-1, 0.14], [1, 0.0]].forEach(([k, dy]) => { line(x, [[k * 0.06, -0.3], [k * 0.2, -0.16 + dy * 0.2], [k * 0.02, -0.06]], 0.13, L.skinSh); line(x, [[k * 0.06, -0.3], [k * 0.2, -0.16 + dy * 0.2], [k * 0.02, -0.06]], 0.1, L.skin); }); }
+  else [-1, 1].forEach(k => { limb(x, [k * 0.08, -0.32], [k * 0.09, -0.03], 0.075, 0.06, L.skinSh); limb(x, [k * 0.08, -0.32], [k * 0.09, -0.04], 0.065, 0.05, L.skin); dab(x, k * 0.1, -0.02, 0.065, 0.03, 0, L.skinSh); dab(x, k * 0.09, -0.06, 0.045, 0.012, 0, GOLD); });
+  // dhoti
+  blob(x, [[-0.2, -0.42], [0.2, -0.42], [0.22, -0.22], [0.12, -0.14 - (sit ? 0 : 0.04)], [0, -0.2], [-0.12, -0.14], [-0.22, -0.22]], L.cloth, 1, 0.35);
+  line(x, [[-0.2, -0.24], [-0.08, -0.17], [0.04, -0.22]], 0.012, L.clothSh, 0.7); line(x, [[0.0, -0.4], [0.02, -0.22]], 0.012, L.clothSh, 0.6);
+  // round belly + chest
+  dab(x, 0, -0.52, 0.22, 0.2 + br, 0, L.skin); dab(x, 0.04, -0.47, 0.13, 0.11, 0, L.ear, 0.35); dab(x, -0.1, -0.6, 0.08, 0.1, 0, L.skinSh, 0.25);
+  dab(x, 0.02, -0.48, 0.012, 0.014, 0, L.skinSh);   // navel
+  // sash across the waist + a sacred thread (yajnopavita) with a snake-belt? keep it gentle: a plain gold thread
+  blob(x, [[-0.22, -0.42], [0.22, -0.42], [0.22, -0.37], [-0.22, -0.37]], L.sash, 1, 0.2); dab(x, 0.18, -0.36, 0.035, 0.07, 0.3, L.sash);
+  line(x, [[-0.14, -0.72], [0.02, -0.56], [0.16, -0.4]], 0.01, '#f8f0d8', 0.9);
+  // necklace
+  line(x, [[-0.13, -0.7], [0, -0.62], [0.13, -0.7]], 0.02, GOLD); dab(x, 0, -0.615, 0.022, 0.026, 0, '#c41e1e');
+  // arms (shoulders at ±0.18, -0.68)
+  const arm = (k, tgt) => { const sh0 = [k * 0.17, -0.68], tg = { up: [k * 0.26, -0.86], bless: [k * 0.27, -0.66], down: [k * 0.25, -0.44], hold: [k * 0.14, -0.5] }[tgt || 'down'];
+    const el = [k * 0.27, lerp(sh0[1], tg[1], 0.5) + 0.05]; line(x, [sh0, el, tg], 0.085, L.skinSh); line(x, [sh0, el, tg], 0.065, L.skin);
+    dab(x, tg[0], tg[1], 0.045, 0.045, 0, L.skin); dab(x, lerp(el[0], tg[0], 0.6), lerp(el[1], tg[1], 0.6), 0.04, 0.016, 0.3, GOLD);
+    if (tgt === 'bless') { blob(x, [[tg[0] - 0.035, tg[1]], [tg[0] - 0.03, tg[1] - 0.07], [tg[0] + 0.03, tg[1] - 0.07], [tg[0] + 0.035, tg[1]]], L.skin, 1, 0.3); dab(x, tg[0], tg[1] - 0.03, 0.01, 0.01, 0, '#c41e1e'); } };
+  arm(-1, o.aF || 'hold'); arm(1, o.aN || 'bless');
+  if ((o.aF || 'hold') === 'hold') { dab(x, -0.13, -0.52, 0.05, 0.045, 0, '#f6d27a'); dab(x, -0.13, -0.535, 0.035, 0.025, 0, '#ffe6a8'); }   // a modak
+  if (o.headless) { dab(x, 0, -0.76, 0.07, 0.03, 0, L.skinSh); x.restore(); return { HC: [cx, base - 0.85 * s] }; }
+  const hy = -0.86, eye = o.eye === undefined ? 1 : o.eye;
+  if (o.human) {   // the boy before: a child's own face, black hair, small crown
+    dab(x, 0, hy, 0.13, 0.15, 0, L.skin); blob(x, [[-0.14, hy - 0.02], [-0.12, hy - 0.14], [0, hy - 0.18], [0.12, hy - 0.14], [0.14, hy - 0.02], [0.08, hy - 0.1], [-0.08, hy - 0.1]], '#1a1018', 1, 0.4);
+    [-0.05, 0.05].forEach(ex => { dab(x, ex, hy + 0.0, 0.022, 0.026 * eye, 0, DK); dab(x, ex + 0.006, hy - 0.008, 0.007, 0.007, 0, '#fff'); });
+    line(x, [[-0.035, hy + 0.07], [0, hy + 0.085 + 0.02 * (o.smile ?? 0.5)], [0.035, hy + 0.07]], 0.012, '#7a2a2a'); dab(x, 0, hy - 0.08, 0.008, 0.018, 0, '#c41e1e');
+    blob(x, [[-0.09, hy - 0.15], [-0.06, hy - 0.27], [0, hy - 0.32], [0.06, hy - 0.27], [0.09, hy - 0.15]], GOLD, 1, 0.3);
+    x.restore(); return { HC: [cx, base + hy * s] };
+  }
+  // the elephant head: ears, dome, trunk, one tusk, crown
+  const flap = Math.sin(t * 2.2) * 0.012;
+  [-1, 1].forEach(k => { blob(x, [[k * 0.1, hy - 0.12], [k * (0.3 + flap), hy - 0.16], [k * (0.36 + flap), hy + 0.02], [k * (0.3 + flap), hy + 0.16], [k * 0.14, hy + 0.12]], L.skinSh, 1, 0.45);
+    blob(x, [[k * 0.13, hy - 0.09], [k * (0.28 + flap), hy - 0.12], [k * (0.32 + flap), hy + 0.02], [k * (0.27 + flap), hy + 0.12], [k * 0.15, hy + 0.08]], L.ear, 1, 0.45);
+    for (let i = 0; i < 3; i++) dab(x, k * (0.22 + i * 0.03 + flap), hy - 0.04 + i * 0.05, 0.012, 0.012, 0, i % 2 ? '#c41e1e' : GOLD, 0.8); });
+  dab(x, 0, hy - 0.02, 0.17, 0.17, 0, L.skin); dab(x, -0.07, hy - 0.11, 0.08, 0.06, 0, L.skin); dab(x, 0.07, hy - 0.11, 0.08, 0.06, 0, L.skin);
+  dab(x, -0.05, hy - 0.08, 0.06, 0.05, 0, '#ffffff', 0.12);
+  // trunk: from between the eyes, down, curling to the left (toward his left hand, the modak)
+  const sw = Math.sin(t * 1.3) * 0.015, tr = [[0, hy + 0.03], [0.02, hy + 0.14], [-0.02, hy + 0.25 + sw], [-0.09, hy + 0.31], [-0.14, hy + 0.27], [-0.13, hy + 0.22]];
+  line(x, tr, 0.085, L.skinSh); line(x, tr, 0.068, L.skin); for (let i = 1; i < 5; i++) { const q = tr[i]; line(x, [[q[0] - 0.025, q[1]], [q[0] + 0.025, q[1] + 0.005]], 0.006, L.skinSh, 0.6); }
+  // one tusk (his right side, which is screen +x before the face flip), the other broken short
+  blob(x, [[0.06, hy + 0.08], [0.1, hy + 0.1], [0.13, hy + 0.2], [0.115, hy + 0.21], [0.07, hy + 0.13]], '#fbf4e2', 1, 0.3); dab(x, -0.065, hy + 0.1, 0.02, 0.016, 0, '#efe6d0');
+  // eyes (small, kind), brows, tilak
+  [-0.065, 0.065].forEach(ex => { dab(x, ex, hy - 0.01, 0.028, 0.022 * Math.max(0.15, eye), 0, '#fffaf0'); dab(x, ex + 0.004, hy - 0.008, 0.016, 0.017 * Math.max(0.15, eye), 0, DK); dab(x, ex + 0.009, hy - 0.016, 0.005, 0.005, 0, '#fff');
+    line(x, [[ex - 0.03, hy - 0.045], [ex, hy - 0.055], [ex + 0.03, hy - 0.045]], 0.008, L.skinSh); });
+  line(x, [[-0.06, hy - 0.1], [0.06, hy - 0.1]], 0.009, '#f8f0e0', 0.9); line(x, [[-0.06, hy - 0.08], [0.06, hy - 0.08]], 0.009, '#f8f0e0', 0.9); dab(x, 0, hy - 0.09, 0.012, 0.022, 0, '#c41e1e');
+  if ((o.smile ?? 0.6) > 0) line(x, [[0.02, hy + 0.1], [0.05, hy + 0.12], [0.08, hy + 0.105]], 0.008, '#7a2a2a', 0.8);
+  // crown (mukuta)
+  blob(x, [[-0.12, hy - 0.14], [-0.1, hy - 0.3], [-0.04, hy - 0.4], [0, hy - 0.46], [0.04, hy - 0.4], [0.1, hy - 0.3], [0.12, hy - 0.14]], GOLD, 1, 0.3);
+  blob(x, [[-0.08, hy - 0.16], [-0.06, hy - 0.3], [0, hy - 0.38], [0.02, hy - 0.16]], GSH, 0.5, 0.3); stroke(x, -0.13, hy - 0.14, 0.13, hy - 0.14, 0.03, GOLD, 1, 0.1);
+  dab(x, 0, hy - 0.25, 0.025, 0.032, 0, '#c41e1e'); dab(x, -0.06, hy - 0.18, 0.014, 0.016, 0, '#2a8a5a'); dab(x, 0.06, hy - 0.18, 0.014, 0.016, 0, '#2a8a5a');
+  if (typeof regFig === 'function') regFig(x, 0, hy, 0.3, 'ganesha');
+  x.restore(); return { HC: [cx, base + hy * s] };
+}
+// Mata Parvati options (two-armed, crowned; drawn with the engine's woman figure)
+Object.assign(CH, {
+  parvati_a: { kind: 'woman', god: true, skin: '#f0c8a0', skinSh: '#b48a7a', cloth: '#c41e2a', clothSh: '#7a1018', border: '#f0c040', blouse: '#a8182a', hair: '#0d0a16' },   // A: red sari, gold border
+  parvati_b: { kind: 'woman', god: true, skin: '#f0c8a0', skinSh: '#b48a7a', cloth: '#1e8a5a', clothSh: '#0e5a38', border: '#c41e2a', blouse: '#c41e2a', hair: '#0d0a16' },   // B: green sari, red border
+  parvati_c: { kind: 'woman', god: true, skin: '#f0c8a0', skinSh: '#b48a7a', cloth: '#c42a7a', clothSh: '#7a1450', border: '#f0c040', blouse: '#e6a020', hair: '#0d0a16' },   // C: deep pink sari, gold border
+});
+Object.assign(CH, { parvati: CH.parvati_a });   // owner's picks, Dec 17 2026 (P02): Ganesha A (vermilion), Mata Parvati A (red sari)

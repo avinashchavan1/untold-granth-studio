@@ -6,3 +6,4 @@ Shiva Purana text: sa.wikisource 'शिवपुराणम्' (vulgate; no c
 | Code | Title | Kind | Source | Art | Note |
 |---|---|---|---|---|---|
 | P01 | Shiva gave the Ketaki flower a place above him | M | Shiva Purana, Vidyeshvara Samhita 6–8 | ●● pillar of fire, swan + boar, Kailasa | idea bank pur-ketaki-brahma-lie. SHORT40. Post Wed Dec 16 |
+| P02 | Ganesha's head: Shani's glance, not Lord Shiva's trident (Brahmavaivarta) | M | Shiva Purana 2.4.16-17; Brahmavaivarta Ganapati Khanda 11-12 | ●● Kailasa, hermitage night, sky + Garuda, river + elephant | idea bank pur-ganesha-head. SHORT40. Owner's picks: Ganesha A (vermilion), Mata Parvati A (red sari), Dec 17 2026 |
