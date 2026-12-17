@@ -1,0 +1,298 @@
+{
+ "reel": "P03",
+ "title": "Mata Parvati Never Held Lord Shiva's Throat: Neelkanth in the Bhagavata",
+ "series": "untold-puranas",
+ "fps": 30,
+ "palette": "night",
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~45 s; hook rules (Dec 17 2026)",
+ "source": "Bhagavata Purana 8.7.17-46 (Sanskrit, vedabase.io advanced view, cross-checked with GRETIL; standard = Gita Press numbering; read whole)",
+ "source_card": {
+  "title": [
+   "BHAGAVATA",
+   "PURANA"
+  ],
+  "sub": "SKANDHA 8 · CHAPTER 7",
+  "edition": "SANSKRIT TEXT"
+ },
+ "hook_broad": "Lord Shiva's blue throat (Neelkanth), and the belief everyone holds: Mata Parvati pressed his throat so the poison would not go down",
+ "claims": [
+  {
+   "claim": "The churning of the ocean first brought up the Halahala poison",
+   "ref": "Bhagavata 8.7.18",
+   "quote_sa": "निर्मथ्यमानादुदधेरभूद्विषं महोल्बणं हालाहलाह्वमग्रतः",
+   "verified": true,
+   "sources": [
+    "vedabase.io sb/8/7 (Text 18)",
+    "GRETIL BhP 8.7 (its numbering +1)"
+   ]
+  },
+  {
+   "claim": "It was burning the three worlds; the gods went to Lord Shiva for shelter",
+   "ref": "Bhagavata 8.7.19, 8.7.21",
+   "quote_sa": "त्राहि नः शरणापन्नांस्त्रैलोक्यदहनाद् विषात्",
+   "verified": true,
+   "sources": [
+    "vedabase.io sb/8/7"
+   ]
+  },
+  {
+   "claim": "Lord Shiva told Bhavani: protecting the helpless is a master's purpose; I will eat this poison",
+   "ref": "Bhagavata 8.7.38, 8.7.40",
+   "quote_sa": "एतावान्हि प्रभोरर्थो यद् दीनपरिपालनम् ... तस्मादिदं गरं भुञ्जे प्रजानां स्वस्तिरस्तु मे",
+   "verified": true,
+   "sources": [
+    "vedabase.io sb/8/7"
+   ]
+  },
+  {
+   "claim": "She, knowing his power, agreed (no one holds his throat in the episode)",
+   "ref": "Bhagavata 8.7.41",
+   "quote_sa": "तद्विषं जग्धुमारेभे प्रभावज्ञान्वमोदत",
+   "verified": true,
+   "sources": [
+    "vedabase.io sb/8/7",
+    "GRETIL BhP 8.7.42 (its numbering)"
+   ]
+  },
+  {
+   "claim": "He took the poison in his palm and drank it",
+   "ref": "Bhagavata 8.7.42",
+   "quote_sa": "ततः करतलीकृत्य व्यापि हालाहलं विषम् । अभक्षयन्महादेवः",
+   "verified": true,
+   "sources": [
+    "vedabase.io sb/8/7"
+   ]
+  },
+  {
+   "claim": "The poison made his throat blue, and that became his ornament",
+   "ref": "Bhagavata 8.7.43",
+   "quote_sa": "यच्चकार गले नीलं तच्च साधोर्विभूषणम्",
+   "verified": true,
+   "sources": [
+    "vedabase.io sb/8/7",
+    "GRETIL BhP 8.7.44 (its numbering)"
+   ]
+  },
+  {
+   "claim": "Bhavani/Dakshayani is Mata Parvati: Sati was born again as Himavat's daughter",
+   "ref": "Bhagavata 4.7.58",
+   "quote_sa": "एवं दाक्षायणी हित्वा सती पूर्वकलेवरम् । जज्ञे हिमवतः क्षेत्रे मेनायामिति शुश्रुम",
+   "verified": true,
+   "sources": [
+    "vedabase.io sb/4/7 (Text 58)"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "भगवान शिव का गला, माता पार्वती ने नहीं पकड़ा था! भागवत पुराण कुछ और कहता है।",
+   "units": [
+    "[dramatically] भगवान शिव का गला, माता पार्वती ने नहीं पकड़ा था!",
+    "[intense] भागवत पुराण कुछ और कहता है।"
+   ],
+   "en": "Mata Parvati did not hold Lord Shiva's throat. The Bhagavata Purana tells it differently.",
+   "card": [
+    [
+     "SHE NEVER HELD",
+     "#ffffff"
+    ],
+    [
+     "HIS THROAT",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true,
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "कहते हैं, भगवान शिव ने विष पिया, तो माता पार्वती ने गला दबाकर विष रोका।",
+   "units": [
+    "[storytelling] कहते हैं, भगवान शिव ने विष पिया,",
+    "[engaged] तो माता पार्वती ने गला दबाकर विष रोका।"
+   ],
+   "en": "They say: Lord Shiva drank poison, and Mata Parvati stopped it by pressing his throat."
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर भागवत में, समुद्र मंथन से निकला हालाहल विष, तीनों लोक जलाने लगा।",
+   "units": [
+    "[engaged] पर भागवत में, समुद्र मंथन से निकला हालाहल विष,",
+    "[intense] तीनों लोक जलाने लगा।"
+   ],
+   "en": "But in the Bhagavata, the Halahala poison that rose from the churning of the ocean began to burn the three worlds.",
+   "quote": {
+    "source": "BHAGAVATA PURANA",
+    "ref": "BHAGAVATA 8.7.18",
+    "lines": [
+     "निर्मथ्यमानादुदधेरभूद्विषं महोल्बणं।"
+    ],
+    "translit": "nirmathyamānād udadher abhūd viṣaṃ maholbaṇaṃ",
+    "en": "“From the ocean being churned rose a terrible poison.”",
+    "band": "निर्मथ्यमानादुदधेरभूद्विषं महोल्बणं"
+   },
+   "cite": "Bhagavata 8.7.18-21"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "भगवान शिव ने माता पार्वती से कहा: दुखियों की रक्षा ही समर्थ का धर्म है, मैं विष पियूँगा।",
+   "units": [
+    "[serious] भगवान शिव ने माता पार्वती से कहा:",
+    "[confident] दुखियों की रक्षा ही समर्थ का धर्म है, मैं विष पियूँगा।"
+   ],
+   "en": "Lord Shiva said to Mata Parvati: protecting the helpless is the duty of the one who can. I will drink the poison.",
+   "quote": {
+    "source": "BHAGAVATA PURANA",
+    "ref": "BHAGAVATA 8.7.38",
+    "lines": [
+     "एतावान्हि प्रभोरर्थो यद् दीनपरिपालनम्।"
+    ],
+    "translit": "etāvān hi prabhor artho yad dīna-paripālanam",
+    "en": "“This alone is a master's purpose: to protect the helpless.”",
+    "band": "एतावान्हि प्रभोरर्थो यद् दीनपरिपालनम्"
+   },
+   "cite": "Bhagavata 8.7.37-40"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "और माता पार्वती? उन्होंने हाँ कहा! वो उनकी शक्ति जानती थीं।",
+   "units": [
+    "[curious] और माता पार्वती?",
+    "[dramatically] उन्होंने हाँ कहा! वो उनकी शक्ति जानती थीं।"
+   ],
+   "en": "And Mata Parvati? She said yes. She knew his power.",
+   "quote": {
+    "source": "BHAGAVATA PURANA",
+    "ref": "BHAGAVATA 8.7.41",
+    "lines": [
+     "तद्विषं जग्धुमारेभे प्रभावज्ञान्वमोदत।"
+    ],
+    "translit": "tad viṣaṃ jagdhum ārebhe prabhāva-jñānvamodata",
+    "en": "“He began to drink the poison; she, who knew his power, agreed.”",
+    "band": "तद्विषं जग्धुमारेभे प्रभावज्ञान्वमोदत"
+   },
+   "cite": "Bhagavata 8.7.41",
+   "reveal": true
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "भगवान शिव ने विष हथेली में लेकर पी लिया, और गला बस नीला हो गया!",
+   "units": [
+    "[storytelling] भगवान शिव ने विष हथेली में लेकर पी लिया,",
+    "[intense] और गला बस नीला हो गया!"
+   ],
+   "en": "Lord Shiva took the poison in his palm and drank it, and his throat only turned blue.",
+   "cite": "Bhagavata 8.7.42-43",
+   "reveal": true
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "भागवत कहता है, दूसरों को बचाने का ये निशान, उनका गहना बन गया!",
+   "units": [
+    "[confident] भागवत कहता है, दूसरों को बचाने का ये निशान, उनका गहना बन गया!"
+   ],
+   "en": "The Bhagavata says this mark of saving others became his ornament.",
+   "quote": {
+    "source": "BHAGAVATA PURANA",
+    "ref": "BHAGAVATA 8.7.43",
+    "lines": [
+     "यच्चकार गले नीलं तच्च साधोर्विभूषणम्।"
+    ],
+    "translit": "yac cakāra gale nīlaṃ tac ca sādhor vibhūṣaṇam",
+    "en": "“It made his throat blue, and that became the good one's ornament.”",
+    "band": "यच्चकार गले नीलं तच्च साधोर्विभूषणम्"
+   },
+   "cite": "Bhagavata 8.7.43"
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "",
+  "hook": "Who held Lord Shiva's throat?",
+  "stamp": "No one did",
+  "line": "Bhagavata Purana",
+  "badge": "Bhagavata 8.7.41",
+  "zoom": 1.0,
+  "focus": [
+   540,
+   900
+  ],
+  "art_shift": 0
+ },
+ "score": {
+  "engine": "library",
+  "style": "heroic_strings",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "saying no text anywhere has Mata Parvati holding his throat: say 'in the Bhagavata Purana'",
+  "citing the Mahabharata or the Valmiki Ramayana: their critical editions do not have the Halahala story (research note)",
+  "pain or gore on Lord Shiva's face: he drinks calmly, out of compassion (8.7.42 कृपया)",
+  "the scorpions and snakes (8.7.46): caption only"
+ ],
+ "verify_note": "Bhagavata 8.7.17-46 read whole (vedabase advanced view + GRETIL), 4.7.58 read. Research: series/untold-puranas/research/P03_neelkanth.md",
+ "caption": "We all know why Lord Shiva is Neelkanth: when he drank the poison, Mata Parvati pressed his throat so it would not go down. The Bhagavata Purana tells it differently (Skandha 8, chapter 7). The churning of the ocean first brought up the Halahala poison (8.7.18), and it began burning the three worlds (8.7.21). Lord Shiva said to Bhavani, Mata Parvati: “This alone is a master's purpose: to protect the helpless” (8.7.38: एतावान्हि प्रभोरर्थो यद् दीनपरिपालनम्) and “so I will eat this poison; may the beings be well” (8.7.40). She did not stop him: “He began to drink the poison; she, who knew his power, agreed” (8.7.41: तद्विषं जग्धुमारेभे प्रभावज्ञान्वमोदत). He took the poison in his palm and drank it (8.7.42). Even on him it showed its power: it made his throat blue, “and that became the ornament of the good one” (8.7.43: यच्चकार गले नीलं तच्च साधोर्विभूषणम्). Good people suffer for the world's suffering, and that is the highest worship (8.7.44). The few drops that fell from his hand were taken by scorpions and cobras (8.7.46). In this chapter no one holds his throat. The Bhagavata calls her Bhavani and Dakshayani; Sati, Daksha's daughter, was born again as Himavat's daughter (4.7.58). Verse numbers follow the standard (Gita Press) Bhagavata. Har Har Mahadev.",
+ "youtube_title": "Mata Parvati Never Held Lord Shiva's Throat: Neelkanth in the Bhagavata #Shorts",
+ "comment_prompt": "Which version had you heard? 👇 Har Har Mahadev!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Neelkanth",
+  "#LordShiva",
+  "#MahaShivratri",
+  "#MataParvati",
+  "#SamudraManthan",
+  "#BhagavataPurana",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "heroic_strings",
+  "format": "SHORT40: written for ~45 s"
+ }
+}
