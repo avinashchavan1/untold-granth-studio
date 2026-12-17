@@ -275,7 +275,7 @@
  },
  "score": {
   "engine": "library",
-  "style": "devotional_glow",
+  "style": "tender_sorrow",
   "file": "audio/score.mp3",
   "gain": 2.3,
   "duck": 0.6
@@ -306,7 +306,12 @@
   "drop": [],
   "tight": true,
   "cta_over_art": true,
-  "music": "devotional_glow",
-  "format": "SHORT40: written for 40-45 s"
+  "music": "tender_sorrow",
+  "format": "SHORT40: written for 40-45 s",
+  "score": {
+   "style": "tender_sorrow",
+   "track": "tender_sorrow_01",
+   "from_s": 1.0
+  }
  }
 }
