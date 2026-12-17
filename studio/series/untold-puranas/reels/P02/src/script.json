@@ -312,6 +312,11 @@
   "tight": true,
   "cta_over_art": true,
   "music": "night_mystery",
-  "format": "SHORT40: written for 40-45 s"
+  "format": "SHORT40: written for 40-45 s",
+  "score": {
+   "style": "night_mystery",
+   "track": "night_mystery_01",
+   "from_s": 6.0
+  }
  }
 }
