@@ -52,6 +52,12 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   ("Kansa was not Mata Devaki's own brother." 1,915 IG views vs "Did Mata Sita really have a swayamvara?" 340), and BROADEN it: line 1 names a figure
   almost everyone knows + a belief everyone holds; the narrow detail after 3 s (narrow hooks like Sugriva's cave year got 177). script.json `hook_broad`
   says who + which belief; `make_reel.py check` prints 🪝 warnings. Details: STYLE_GUIDE 3a.
+- **SAFE ZONE + BUILD-UP MUSIC (owner, Dec 17 2026, from a creator's retention video; approved after a NOW vs PROPOSED test on P02):** the verse
+  band moved up out of Instagram's username/caption zone (it sat under them), just above the captions; captions lifted to 1450 and kept clear
+  of the like/comment rail; the band's reference always names the text once + the verse number (A107 had shipped without numbers: fixed).
+  Short cuts' music builds into the reveal (soft and dark, rising, a breath, the peak, settle) on a track section whose own swell lands there.
+  New reels + A107/P02; the reels already scheduled keep their old layout. Skipped from the same video: a countdown timer (bait in a story
+  reel) and "comment X for a DM" (needs an auto-DM bot). Zooms: already calm since the clean look. PLAYBOOK rules 52-53.
 - **Accuracy first.** Every claim cites CE kanda.sarga.verse, read in the text itself (enjoylearningsanskrit.com
   book-N/chapter-M is the CE source we use). Absence claims ("not in Valmiki") need the whole episode read. When unsure, drop the claim.
   Name later sources with respect (Tulsidas's Ramcharitmanas, Hanuman Chalisa): "both are told with devotion", never mockery.
