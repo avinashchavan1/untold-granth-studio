@@ -59,17 +59,41 @@ function yogi(c, x, y, s, t, pose = {}, aura = 0.35) {
 }
 // the foot he holds forward (where Jara's arrow strikes): the near knee's end, in front of him on the ground
 const footOf = (x, y, s) => [x + s * 0.2, y - s * 0.007];   // the rig's seated lap draws the near foot at (0.2, hipY + 0.078) = (0.2, -0.007)
-// Jara drawing his bow (facing left): bow in the near hand, the string hand at his cheek, an arrow on the string
-function aimer(c, key, x, y, s, face, t, pose = {}, light = L_WOOD, draw = 1) {
-  const f = fig(c, key, Object.assign({ bow: 'N', bowAng: 0, aN: [0.3, -0.06], aF: [lerp(0.2, 0.03, draw), -0.08], handF: 'fist', gaze: [0.8, 0], brow: 0.45, eye: 0.85, lean: -0.02 }, pose), x, y, s, face, light);
-  if (draw > 0) nocked(c, f, s);
-  return f;
+// an archer at the bow: the draw to the ear (as in M16). The bow in the FAR hand, toward the target; the string hand (near arm) at the
+// ear with the elbow high behind the head, so the face stays clear (the old pose crossed the face like a long nose). A hidden pass finds
+// the hands; bow, string and arrow go UNDER the figure. draw 0..1 = string hand from the bow to the ear; loose > 0 = released (hand
+// opens by the ear, string shivers). pose.up raises (or, negative, lowers) the aim. Returns the figure with .bowH for the arrow's flight.
+function aimer(c, key, x, y, s, face, t, pose = {}, light = L_WOOD, draw = 1, loose = 0) {
+  const up = pose.up || 0, ear = [-0.026, -0.078 - Math.max(up, 0) * 0.4 - Math.min(up, 0) * 0.12], rest = [0.262, -0.06 - up], ft = [ear[0] - 0.04, ear[1] - 0.005];
+  const P = Object.assign({ bow: 0, aF: [0.3, -0.06 - up], handF: 'fist', elN: draw > 0.02 || loose > 0 ? -1 : 1, handN: loose > 0 ? 'relaxed' : 'fist',
+    aN: loose > 0 ? ft : [lerp(rest[0], ear[0], draw), lerp(rest[1], ear[1], draw)], gaze: [0.8, 0], brow: 0.45, eye: 0.85, lean: -0.02 }, pose);
+  delete P.up;
+  c.save(); c.beginPath(); c.rect(-9, -9, 1, 1); c.clip(); const g = fig(c, key, P, x, y, s, face, light); c.restore();
+  const B = g.handF, S = loose > 0 || draw <= 0.02 ? null : g.handN;
+  bowAt(c, B, S, s, face, t, loose);
+  if (S) arrowOn(c, S, B, s);
+  const f = fig(c, key, P, x, y, s, face, light);
+  f.bowH = [B[0] + face * s * 0.09, B[1]]; return f;
 }
-function nocked(c, f, s) {
-  const [x0, y0] = f.handF, [x1, y1] = f.handN, ang = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0) + s * 0.08;
-  c.save(); c.translate(x0, y0); c.rotate(ang); stroke(c, -s * 0.01, 0, L, 0, s * 0.005, '#6a4a2a', 1);
-  c.fillStyle = '#d8dce4'; c.beginPath(); c.moveTo(L + s * 0.025, 0); c.lineTo(L - s * 0.004, -s * 0.009); c.lineTo(L - s * 0.004, s * 0.009); c.closePath(); c.fill();
-  for (const g of [-1, 1]) { c.fillStyle = '#b83a2a'; c.beginPath(); c.moveTo(s * 0.03, 0); c.lineTo(-s * 0.005, g * s * 0.012); c.lineTo(s * 0.04, g * s * 0.003); c.closePath(); c.fill(); }
+// the bow held upright at B, the string pulled to the hand S (or straight, shivering after the shot)
+function bowAt(c, B, S, s, face, t, loose = 0) {
+  const Q = (u, v) => [B[0] + u * s * face, B[1] + v * s];
+  line(c, [[-0.035, -0.34], [0.0, -0.3], [0.05, -0.16], [0.0, 0], [0.05, 0.16], [0.0, 0.3], [-0.035, 0.34]].map(q => Q(q[0], q[1])), 0.02 * s, '#6e4a2c');
+  line(c, [Q(0.03, -0.2), Q(0.05, -0.16), Q(0.02, -0.06)], 0.008 * s, '#c9955a', 0.7);
+  const T0 = Q(-0.035, -0.34), T1 = Q(-0.035, 0.34);
+  c.save(); c.globalAlpha = 0.85; c.strokeStyle = '#e8e0d0'; c.lineWidth = Math.max(2, 0.005 * s); c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(T0[0], T0[1]);
+  if (S) { c.lineTo(S[0], S[1]); c.lineTo(T1[0], T1[1]); }
+  else { const v = loose > 0 ? Math.sin(t * 95) * 0.016 * s * (1 - loose) : 0; c.quadraticCurveTo((T0[0] + T1[0]) / 2 + v, (T0[1] + T1[1]) / 2, T1[0], T1[1]); }
+  c.stroke(); c.restore();
+  const g0 = Q(0, -0.035), g1 = Q(0, 0.035), a0 = Q(0.012, -0.33), a1 = Q(-0.03, -0.345), b0 = Q(0.012, 0.33), b1 = Q(-0.03, 0.345);
+  stroke(c, g0[0], g0[1], g1[0], g1[1], 0.03 * s, '#b07a2a'); stroke(c, a0[0], a0[1], a1[0], a1[1], 0.014 * s, '#f0c060'); stroke(c, b0[0], b0[1], b1[0], b1[1], 0.014 * s, '#f0c060');
+}
+// the arrow on the string, from the nock at S through the bow hand B: cream feathers, a steel head (drawn under the figure)
+function arrowOn(c, S, B, s) {
+  const ang = Math.atan2(B[1] - S[1], B[0] - S[0]), L = Math.hypot(B[0] - S[0], B[1] - S[1]) + s * 0.09;
+  c.save(); c.translate(S[0], S[1]); c.rotate(ang); stroke(c, -s * 0.008, 0, L, 0, Math.max(2.5, s * 0.0055), '#7a5430', 1);
+  c.fillStyle = '#d8dce4'; c.beginPath(); c.moveTo(L + s * 0.026, 0); c.lineTo(L - s * 0.004, -s * 0.0095); c.lineTo(L - s * 0.004, s * 0.0095); c.closePath(); c.fill();
+  for (const g of [-1, 1]) { c.fillStyle = '#efe6d2'; c.beginPath(); c.moveTo(s * 0.045, 0); c.lineTo(s * 0.004, g * s * 0.013); c.lineTo(s * 0.05, g * s * 0.003); c.closePath(); c.fill(); }
   c.restore();
 }
 // the popular telling: Vali's form, faint and red-gold, behind the hunter (drawn offscreen and laid over at alpha a)
@@ -83,7 +107,7 @@ const SHOTS = {
     const cam = { z: lerp(1.03, 1.08, p), x: -30 * p, y: 30 - 30 * p }; post.ownCam = true;
     set(ctx, BG.wood, cam, c => {
       yogi(c, 300, 1500, 1000, t);
-      aimer(c, 'jara', 800, 1660, 900, -1, t, { aN: [0.27, 0.1], gaze: [0.8, 0.3], head: 0.05, eye: blink(t + 0.7, 3.4) * 0.85 });
+      aimer(c, 'jara', 800, 1660, 900, -1, t, { up: -0.14, gaze: [0.8, 0.3], head: 0.05, eye: blink(t + 0.7, 3.4) * 0.85 });
       for (let i = 0; i < 9; i++) { const bx = 640 + i * 60, by = 1620 + (i % 3) * 30; dab(c, bx, by - 40, 110, 70, 0, i % 2 ? '#2a5a30' : '#336a36', 1); dab(c, bx + 20, by - 80, 60, 34, 0, '#6aa84e', 0.9); }   // the bush he hides behind
     });
     post.ui = c => cards(c, sh, u, TL.short ? [-1, -1] : [0.15, 0.45]);
@@ -96,13 +120,12 @@ const SHOTS = {
       const cam = { z: lerp(1.02, 1.06, Math.min(1, u / st[1])), x: 20 * Math.min(1, u / st[1]), y: 20 };
       set(ctx, BG.kish, cam, c => {
         const v = fig(c, 'vali', { aN: [0.3, -0.12], aF: [0.16, 0.02], handN: 'fist', handF: 'fist', brow: hit > 0 ? 0.9 : -0.6, mouth: hit > 0 ? 0.5 : 0.25, smile: -0.3, eye: hit > 0 ? 1.15 : 1, lean: hit > 0 ? -0.12 * ease(hit, 0, 0.4) : 0.05, gaze: [0.6, 0] }, 830, 1400, 640, -1, L_KISH);
-        const r = fig(c, 'rama', { bow: 'N', bowAng: 0, aN: [0.3, -0.04], aF: [fly > 0 ? 0.03 : 0.05, -0.08], handF: fly > 0 ? 'palm' : 'fist', gaze: [0.8, 0.08], brow: 0.3, smile: 0, eye: 0.9 }, 270, 1650, 920, 1, L_KISH);
-        if (fly <= 0) nocked(c, r, 920);
+        const r = aimer(c, 'rama', 270, 1650, 920, 1, t, { gaze: [0.8, 0.08], brow: 0.3, smile: 0, eye: 0.9 }, L_KISH, 1, fly > 0 ? Math.max(0.02, ease(u, 1.1, 1.9)) : 0);
         // he stands behind a tree and a bush (Valmiki 4.16): the trunk hides his back, leaves hide his legs
         c.fillStyle = '#3a2618'; c.beginPath(); c.moveTo(-60, 1760); c.quadraticCurveTo(60, 1000, 20, -M); c.lineTo(170, -M); c.quadraticCurveTo(190, 1000, 200, 1760); c.closePath(); c.fill(); stroke(c, 175, 1700, 150, 200, 12, '#6a4628', 0.6);
         for (let i = 0; i < 10; i++) { const bx = 60 + i * 52, by = 1560 + (i % 3) * 40; dab(c, bx, by, 100, 64, 0, i % 2 ? '#2e4a26' : '#3a5a2c', 1); dab(c, bx + 18, by - 40, 54, 30, 0, '#6a8a3e', 0.9); }
         const tx = v.N[0] - 640 * 0.02, ty = v.N[1] + 640 * 0.06;
-        if (fly > 0 && fly < 1) arrowTrail(c, r.handN[0], r.handN[1] - 10, tx, ty, fly, t, { s: 1.1 });
+        if (fly > 0 && fly < 1) arrowTrail(c, r.bowH[0], r.bowH[1], tx, ty, fly, t, { s: 1.1 });
         if (hit > 0) { glow(c, tx, ty, 160, '#ffe0a0', 0.6 * (1 - ease(hit, 0.2, 1.2))); sparks(c, tx, ty, hit, 7, 22, 0.8); }
       });
     }
@@ -126,18 +149,20 @@ const SHOTS = {
   },
   // 4 — 16.5.19-20 (band): Jara comes looking for deer, sees a shape through the leaves, takes it for a deer and shoots: the arrow strikes the sole
   4(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 2), walk = 1 - ease(u, 0, st[1] - 0.2), draw = ease(u, st[1] + 0.4, st[1] + 1.4), rel = st[1] + 2.3, fly = ease(u, rel, rel + 0.35), hit = u - (rel + 0.35);
+    const st = sentenceStarts(sh, 2), walk = 1 - ease(u, 0, st[1] - 0.2), raise = ease(u, st[1] + 0.3, st[1] + 0.75), draw = ease(u, st[1] + 0.85, st[1] + 1.2), rel = st[1] + 2.3, fly = ease(u, rel, rel + 0.35), hit = u - (rel + 0.35);
     const cam = { z: lerp(1.03, 1.07, p), x: -20 * p, y: 30 }; post.ownCam = true;
     set(ctx, BG.wood, cam, c => {
       const kx = 250, ky = 1300, ks = 820, ft = footOf(kx, ky, ks);
       yogi(c, kx, ky, ks, t, {}, 0.3 + (hit > 0 ? 0.4 * (1 - ease(hit, 0.3, 1.4)) : 0));
       const jx = 760 + 200 * walk, jy = 1250, js = 720;
       let f;
-      if (draw <= 0) f = fig(c, 'jara', { bow: 'N', bowAng: 0.15, aN: [0.1, 0.22], aF: [0.08, 0.26], gaze: [Math.sin(t * 1.3) * 0.6 + 0.2, 0.05], head: 0.04 * Math.sin(t * 1.3), brow: 0.35, eye: blink(t, 3), lN: [0.1 + 0.08 * Math.sin(t * 6) * walk, 0.03], lF: [-0.11 - 0.08 * Math.sin(t * 6) * walk, 0.03] }, jx, jy, js, -1);
-      else f = aimer(c, 'jara', jx, jy, js, -1, t, { aN: [0.3, 0.03], gaze: [0.8, 0.2], eye: 0.85 }, L_WOOD, fly > 0 ? 0 : draw);
+      const lo = 1 - raise;   // walking with the bow low in the far hand, then raising it and a quick draw (the hand crosses his face only briefly)
+      f = aimer(c, 'jara', jx, jy, js, -1, t, Object.assign({ up: -0.09, gaze: lo > 0 ? [Math.sin(t * 1.3) * 0.6 + 0.2, 0.05] : [0.8, 0.2], head: 0.04 * Math.sin(t * 1.3) * lo, eye: lo > 0.5 ? blink(t, 3) : 0.85 },
+        lo > 0 ? { aF: [lerp(0.3, 0.03, lo), lerp(0.03, 0.34, lo)], aN: [lerp(0.262, 0.1, lo), lerp(0.03, 0.22, lo)], handN: 'relaxed', lN: [0.1 + 0.08 * Math.sin(t * 6) * walk, 0.03], lF: [-0.11 - 0.08 * Math.sin(t * 6) * walk, 0.03] } : {}),
+        L_WOOD, draw, u >= rel ? Math.max(0.02, ease(u, rel, rel + 0.8)) : 0);
       for (let i = 0; i < 7; i++) { const bx = 700 + i * 60, by = 1260 + (i % 2) * 24; dab(c, bx, by - 40, 110, 70, 0, i % 2 ? '#2a5a30' : '#336a36', 1); dab(c, bx + 20, by - 80, 60, 34, 0, '#6aa84e', 0.9); }
-      if (fly > 0 && fly < 1) arrowTrail(c, f.handN[0], f.handN[1], ft[0], ft[1], fly, t, { s: 1 });
-      if (hit > 0) { const an = Math.atan2(ft[1] - f.handN[1], ft[0] - f.handN[0]); c.save(); c.translate(ft[0], ft[1]); c.rotate(an); stroke(c, -120, 0, 0, 0, 5, '#5a3a1a', 1); for (const g of [-1, 1]) { c.fillStyle = '#c84a3a'; c.beginPath(); c.moveTo(-110, 0); c.lineTo(-132, g * 13); c.lineTo(-98, g * 2); c.closePath(); c.fill(); } c.restore();   // the arrow stays at the sole
+      if (fly > 0 && fly < 1) arrowTrail(c, f.bowH[0], f.bowH[1], ft[0], ft[1], fly, t, { s: 1 });
+      if (hit > 0) { const an = Math.atan2(ft[1] - f.bowH[1], ft[0] - f.bowH[0]); c.save(); c.translate(ft[0], ft[1]); c.rotate(an); stroke(c, -120, 0, 0, 0, 5, '#5a3a1a', 1); for (const g of [-1, 1]) { c.fillStyle = '#c84a3a'; c.beginPath(); c.moveTo(-110, 0); c.lineTo(-132, g * 13); c.lineTo(-98, g * 2); c.closePath(); c.fill(); } c.restore();   // the arrow stays at the sole
         c.save(); c.globalCompositeOperation = 'lighter'; glow(c, ft[0], ft[1], 170, '#ffe6a0', 0.45 + 0.35 * (1 - ease(hit, 0.2, 1.0))); c.restore(); sparks(c, ft[0], ft[1], hit, 11, 16, 0.7); }   // a golden light, no blood
     });
   },
