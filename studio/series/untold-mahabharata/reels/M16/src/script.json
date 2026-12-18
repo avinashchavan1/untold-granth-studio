@@ -1,0 +1,307 @@
+{
+  "reel": "M16",
+  "title": "Ekalavya Never Gave Up the Bow",
+  "series": "untold-mahabharata",
+  "fps": 30,
+  "palette": "forest",
+  "status": "SHORT40 (owner, Dec 3 2026): written for ~48 s; hook rules (Dec 17 2026)",
+  "source": "Mahabharata Critical Edition, Adi Parva 1.123.1-56 (read whole) and Drona Parva 7.156.1-30 (Lord Krishna on Ekalavya); John Smith's CE e-text; MBh01/06/07/16 grepped for एकलव्य / नैषादि. Vulgate checked in Ganguli's translation (Adi CXXXIV, Drona CLXXXI): the same account",
+  "source_card": {
+    "title": [
+      "THE",
+      "MAHABHARATA"
+    ],
+    "sub": "ADI PARVA · CHAPTER 123",
+    "edition": "CRITICAL EDITION"
+  },
+  "hook_broad": "Ekalavya (every school child knows him) and the belief everyone holds: once he gave Guru Drona his thumb, his archery was over",
+  "claims": [
+    {
+      "claim": "Drona did not take Ekalavya, son of the Nishada king Hiranyadhanus, as his pupil in archery",
+      "ref": "Mahabharata 1.123.10-11 (CE)",
+      "quote_sa": "न स तं प्रतिजग्राह नैषादिरिति चिन्तयन् । शिष्यं धनुषि धर्मज्ञस्तेषामेवान्ववेक्षया",
+      "verified": true,
+      "sources": [
+        "indology.info MBh01.txt 01123010-01123011"
+      ]
+    },
+    {
+      "claim": "Ekalavya made a Drona of clay in the forest and practised before it",
+      "ref": "Mahabharata 1.123.12-14 (CE)",
+      "quote_sa": "स तु द्रोणस्य शिरसा पादौ गृह्य परंतपः । अरण्यमनुसंप्राप्तः कृत्वा द्रोणं महीमयम्",
+      "verified": true,
+      "sources": [
+        "indology.info MBh01.txt 01123012-01123014"
+      ]
+    },
+    {
+      "claim": "He loosed seven arrows into the mouth of the princes' barking dog, as if all at once",
+      "ref": "Mahabharata 1.123.16-20 (CE)",
+      "quote_sa": "तदा तस्याथ भषतः शुनः सप्त शरान्मुखे । लाघवं दर्शयन्नस्त्रे मुमोच युगपद्यथा",
+      "verified": true,
+      "sources": [
+        "indology.info MBh01.txt 01123016-01123020"
+      ]
+    },
+    {
+      "claim": "Arjuna reminded Drona of his word that no pupil would be better than him (Drona's promise: no archer will equal you)",
+      "ref": "Mahabharata 1.123.6, 1.123.26-28 (CE)",
+      "quote_sa": "नन्वहं परिरभ्यैकः प्रीतिपूर्वमिदं वचः । भवतोक्तो न मे शिष्यस्त्वद्विशिष्टो भविष्यति",
+      "verified": true,
+      "sources": [
+        "indology.info MBh01.txt 01123006, 01123026-01123028"
+      ]
+    },
+    {
+      "claim": "Drona asked for his right thumb as his fee",
+      "ref": "Mahabharata 1.123.33-35 (CE)",
+      "quote_sa": "न हि किंचिददेयं मे गुरवे ब्रह्मवित्तम । तमब्रवीत्त्वयाङ्गुष्ठो दक्षिणो दीयतां मम",
+      "verified": true,
+      "sources": [
+        "indology.info MBh01.txt 01123033-01123035"
+      ]
+    },
+    {
+      "claim": "With a happy face and an unpained heart, he cut it off and gave it",
+      "ref": "Mahabharata 1.123.36-37 (CE)",
+      "quote_sa": "तथैव हृष्टवदनस्तथैवादीनमानसः । छित्त्वाविचार्य तं प्रादाद्द्रोणायाङ्गुष्ठमात्मनः",
+      "verified": true,
+      "sources": [
+        "indology.info MBh01.txt 01123036-01123037"
+      ]
+    },
+    {
+      "claim": "From then on he drew the bow with his fingers, but was not as quick as before",
+      "ref": "Mahabharata 1.123.38 (CE)",
+      "quote_sa": "ततः परं तु नैषादिरङ्गुलीभिर्व्यकर्षत । न तथा स तु शीघ्रोऽभूद्यथा पूर्वं नराधिप",
+      "verified": true,
+      "sources": [
+        "indology.info MBh01.txt 01123038",
+        "Project Gutenberg 15474 (Ganguli, Adi CXXXIV)"
+      ]
+    },
+    {
+      "claim": "Lord Krishna to Arjuna: with finger-guards he still shone, shooting alone; with his thumb no gods or danavas could have beaten him",
+      "ref": "Mahabharata 7.156.17-19 (CE)",
+      "quote_sa": "एकलव्यं हि साङ्गुष्ठमशक्ता देवदानवाः । सराक्षसोरगाः पार्थ विजेतुं युधि कर्हिचित्",
+      "verified": true,
+      "sources": [
+        "indology.info MBh07.txt 07156017-07156019",
+        "Project Gutenberg 15475 (Ganguli, Drona CLXXXI)"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 1,
+      "voice": "narrator",
+      "hi": "एकलव्य ने अंगूठा देकर भी, धनुष नहीं छोड़ा!",
+      "units": [
+        "[dramatically] एकलव्य ने अंगूठा देकर भी, धनुष नहीं छोड़ा!"
+      ],
+      "en": "Ekalavya gave up his thumb, but never his bow!",
+      "card": [
+        [
+          "EKALAVYA",
+          "#ffffff"
+        ],
+        [
+          "KEPT SHOOTING",
+          "#f6c244"
+        ]
+      ],
+      "reveal": true,
+      "min": 3.0
+    },
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 2,
+      "voice": "narrator",
+      "hi": "कहते हैं, उनकी तीरंदाज़ी वहीं खत्म हो गई।",
+      "units": [
+        "[storytelling] कहते हैं, उनकी तीरंदाज़ी वहीं खत्म हो गई।"
+      ],
+      "en": "People say his archery ended right there.",
+      "cite": "the popular telling; the Mahabharata goes on (1.123.38; 7.156.17-19)"
+    },
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 3,
+      "voice": "narrator",
+      "hi": "गुरु द्रोण ने निषाद एकलव्य को शिष्य नहीं बनाया, तो उन्होंने मिट्टी के द्रोण बनाकर अभ्यास किया।",
+      "units": [
+        "[engaged] गुरु द्रोण ने निषाद एकलव्य को शिष्य नहीं बनाया, तो उन्होंने मिट्टी के द्रोण बनाकर अभ्यास किया।"
+      ],
+      "en": "Guru Drona would not take Ekalavya, a Nishada, as his pupil. So he made a Drona of clay, and practised before it.",
+      "cite": "Mahabharata 1.123.10-14 (CE)"
+    },
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 4,
+      "voice": "narrator",
+      "hi": "एक दिन, उन्होंने पांडवों के कुत्ते के मुँह में, एक साथ सात तीर भर दिए!",
+      "units": [
+        "[excited] एक दिन, उन्होंने पांडवों के कुत्ते के मुँह में, एक साथ सात तीर भर दिए!"
+      ],
+      "en": "One day, he filled the Pandavas' dog's mouth with seven arrows, all at once!",
+      "quote": {
+        "source": "THE MAHABHARATA",
+        "ref": "ADI 1.123.19 · CRITICAL EDITION",
+        "lines": [
+          "तदा तस्याथ भषतः शुनः सप्त शरान्मुखे।",
+          "लाघवं दर्शयन्नस्त्रे मुमोच युगपद्यथा॥"
+        ],
+        "translit": "tadā tasyātha bhaṣataḥ śunaḥ sapta śarān mukhe, lāghavaṃ darśayann astre mumoca yugapad yathā",
+        "en": "“Then, showing his speed with weapons, he loosed seven arrows into the barking dog's mouth, as if all at once.”",
+        "band": "तदा तस्याथ भषतः शुनः सप्त शरान्मुखे"
+      },
+      "cite": "Mahabharata 1.123.15-21 (CE)"
+    },
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 5,
+      "voice": "narrator",
+      "hi": "अर्जुन बोले: गुरुदेव, आपने कहा था, मुझसे बड़ा कोई धनुर्धर नहीं होगा! तो द्रोण ने गुरु-दक्षिणा में दाहिना अंगूठा माँगा, और एकलव्य ने मुस्कुराकर दे दिया!",
+      "units": [
+        "[serious] अर्जुन बोले: गुरुदेव, आपने कहा था, मुझसे बड़ा कोई धनुर्धर नहीं होगा!",
+        "[intense] तो द्रोण ने गुरु-दक्षिणा में दाहिना अंगूठा माँगा, और एकलव्य ने मुस्कुराकर दे दिया!"
+      ],
+      "en": "Arjuna said: “Gurudev, you told me no archer would be greater than me!” So Drona asked for his right thumb as his teacher's fee, and Ekalavya gave it with a smile.",
+      "quote": {
+        "source": "THE MAHABHARATA",
+        "ref": "ADI 1.123.35 · CRITICAL EDITION",
+        "lines": [
+          "न हि किंचिददेयं मे गुरवे ब्रह्मवित्तम।",
+          "तमब्रवीत्त्वयाङ्गुष्ठो दक्षिणो दीयतां मम॥"
+        ],
+        "translit": "na hi kiṃcid adeyaṃ me gurave brahmavittama, tam abravīt tvayāṅguṣṭho dakṣiṇo dīyatāṃ mama",
+        "en": "“There is nothing I would not give my teacher.” He told him: “Give me your right thumb.”",
+        "band": "तमब्रवीत्त्वयाङ्गुष्ठो दक्षिणो दीयतां मम"
+      },
+      "cite": "Mahabharata 1.123.6, 1.123.26-37 (CE)"
+    },
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 7,
+      "voice": "narrator",
+      "hi": "पर उसके बाद भी, वो उँगलियों से तीर चलाते रहे, बस पहले जितनी तेज़ी से नहीं।",
+      "units": [
+        "[dramatically] पर उसके बाद भी, वो उँगलियों से तीर चलाते रहे, बस पहले जितनी तेज़ी से नहीं।"
+      ],
+      "en": "But even after that, he kept shooting, drawing the bow with his fingers. Only not as fast as before.",
+      "quote": {
+        "source": "THE MAHABHARATA",
+        "ref": "ADI 1.123.38 · CRITICAL EDITION",
+        "lines": [
+          "ततः परं तु नैषादिरङ्गुलीभिर्व्यकर्षत।",
+          "न तथा स तु शीघ्रोऽभूद्यथा पूर्वं नराधिप॥"
+        ],
+        "translit": "tataḥ paraṃ tu naiṣādir aṅgulībhir vyakarṣata, na tathā sa tu śīghro 'bhūd yathā pūrvaṃ narādhipa",
+        "en": "“From then on the Nishada drew the bow with his fingers; but he was not as quick as before.”",
+        "band": "ततः परं तु नैषादिरङ्गुलीभिर्व्यकर्षत"
+      },
+      "reveal": true,
+      "cite": "Mahabharata 1.123.38 (CE)"
+    },
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 8,
+      "voice": "narrator",
+      "hi": "सालों बाद, खुद श्रीकृष्ण ने कहा: अगर उनका अंगूठा होता, तो देवता और दानव भी, एकलव्य को नहीं हरा सकते थे!",
+      "units": [
+        "[confident] सालों बाद, खुद श्रीकृष्ण ने कहा:",
+        "[dramatically] अगर उनका अंगूठा होता, तो देवता और दानव भी, एकलव्य को नहीं हरा सकते थे!"
+      ],
+      "en": "Years later, Lord Krishna himself said: “With his thumb, not even gods and demons could have beaten Ekalavya!”",
+      "quote": {
+        "source": "THE MAHABHARATA",
+        "ref": "DRONA 7.156.19 · CRITICAL EDITION",
+        "lines": [
+          "एकलव्यं हि साङ्गुष्ठमशक्ता देवदानवाः।",
+          "सराक्षसोरगाः पार्थ विजेतुं युधि कर्हिचित्॥"
+        ],
+        "translit": "ekalavyaṃ hi sāṅguṣṭham aśaktā devadānavāḥ, sarākṣasoragāḥ pārtha vijetuṃ yudhi karhicit",
+        "en": "“With his thumb, Partha, Ekalavya could never have been beaten in battle by gods or demons, rakshasas or nagas.”",
+        "band": "एकलव्यं हि साङ्गुष्ठमशक्ता देवदानवाः"
+      },
+      "reveal": true,
+      "cite": "Mahabharata 7.156.17-19 (CE)"
+    },
+    {
+      "id": 9,
+      "voice": "narrator",
+      "en": "",
+      "units": [
+        "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+      ],
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.3,
+      "min": 2.6,
+      "cta": true,
+      "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+    }
+  ],
+  "thumbnail": {
+    "frame": "35.0s",
+    "hook": "Did Ekalavya quit the bow?",
+    "stamp": "He never did",
+    "line": "Mahabharata",
+    "badge": "Adi 1.123.38",
+    "zoom": 1.15,
+    "focus": [
+      520,
+      720
+    ],
+    "art_shift": 200
+  },
+  "score": {
+    "engine": "library",
+    "style": "heroic_strings",
+    "file": "audio/score.mp3",
+    "gain": 2.3,
+    "duck": 0.6
+  },
+  "avoid": [
+    "saying he was as good as before: 1.123.38 says he was not as quick",
+    "saying in the narration that Drona refused him 'because of caste': the text says 'thinking he is a Nishada, out of regard for the princes'; the caption quotes the verse",
+    "mocking Drona or Arjuna: 'harsh words' (1.123.36) and 'by a trick' (7.156.17) are the text's own words, quoted in the caption",
+    "the 'another Rama' line (7.156.18) in the narration: which Rama is meant is unclear; caption only",
+    "blood or a wound: the gift is a kneeling offering with a smile; finger-guards afterwards",
+    "drawing Ashwatthama, Bhishma or other princes' faces (no approved looks): the hunting party is seen from afar"
+  ],
+  "verify_note": "MBh CE Adi 1.123.1-56 read; Drona 7.156.1-30 read; MBh01/06/07/16 grepped for एकलव्य / नैषादि; Ganguli's vulgate translation (Adi CXXXIV, Drona CLXXXI) matches. Research: series/untold-mahabharata/research/M16_ekalavya.md",
+  "caption": "Everyone knows Ekalavya's story: Guru Drona asked for his thumb, and that was the end of his archery. The Mahabharata says more (Critical Edition, Adi Parva, chapter 123). Ekalavya, son of Hiranyadhanus, king of the Nishadas, came to Drona to learn archery. Drona did not take him, “thinking: he is a Nishada”, out of regard for the Kuru princes (1.123.10-11). Ekalavya touched his feet, went to the forest, made a Drona of clay and practised before it with deep faith, until he was wonderfully fast (1.123.12-14). One day the princes went hunting; their dog barked at him, and he loosed seven arrows into its mouth, as if all at once (1.123.19: तदा तस्याथ भषतः शुनः सप्त शरान्मुखे). Arjuna reminded Drona: “You told me no pupil of yours would be better than me” (1.123.27-28). Drona went to Ekalavya and asked for his fee: his right thumb (1.123.35: तमब्रवीत्त्वयाङ्गुष्ठो दक्षिणो दीयतां मम). Hearing these harsh words, Ekalavya, with a happy face and an unpained heart, cut it off and gave it (1.123.36-37). “From then on the Nishada drew the bow with his fingers; but he was not as quick as before” (1.123.38: ततः परं तु नैषादिरङ्गुलीभिर्व्यकर्षत). Years later, at Kurukshetra, Lord Krishna told Arjuna: with finger-guards bound on, Ekalavya still shone, shooting alone in the forest “like another Rama” (Drona Parva 7.156.18), and “with his thumb, not even gods and danavas, rakshasas or nagas could ever have beaten him in battle” (7.156.19: एकलव्यं हि साङ्गुष्ठमशक्ता देवदानवाः). Lord Krishna adds that Ekalavya later fell in battle at his own hands, for Arjuna's good (7.156.21). The older vulgate tells it the same way (Ganguli: Adi CXXXIV, Drona CLXXXI). 🙏",
+  "youtube_title": "Ekalavya Never Gave Up the Bow: What the Mahabharata Says #Shorts",
+  "comment_prompt": "Did you think Ekalavya's archery ended with his thumb? 👇",
+  "hashtags": [
+    "#UntoldGranth",
+    "#Mahabharata",
+    "#Ekalavya",
+    "#Dronacharya",
+    "#Arjuna",
+    "#Krishna",
+    "#Shorts"
+  ],
+  "short": {
+    "tight": true,
+    "cta_over_art": true,
+    "music": "heroic_strings",
+    "format": "SHORT40: written for ~49 s as a short; nothing dropped (the smile is in shot 5's second line)"
+  }
+}
