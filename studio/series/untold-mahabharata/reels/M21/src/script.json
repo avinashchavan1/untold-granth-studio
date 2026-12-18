@@ -62,11 +62,12 @@
       "tail": 0.12,
       "id": 1,
       "voice": "narrator",
-      "hi": "कर्ण, कुंती के कान से पैदा नहीं हुए थे!",
+      "hi": "कर्ण, कुंती के कान से पैदा नहीं हुए थे! और उनका नाम भी, जन्म से नहीं, एक दान से मिला।",
       "units": [
-        "[dramatically] कर्ण, कुंती के कान से पैदा नहीं हुए थे!"
+        "[dramatically] कर्ण, कुंती के कान से पैदा नहीं हुए थे!",
+        "[intense] और उनका नाम भी, जन्म से नहीं, एक दान से मिला।"
       ],
-      "en": "Karna was not born from Kunti's ear!",
+      "en": "Karna was not born from Kunti's ear. Even his name came from a gift, not from his birth.",
       "card": [
         [
           "KARNA",
@@ -254,5 +255,6 @@
     "claiming an etymology beyond the text: the CE says only 'by that deed he became Vaikartana, Karna'",
     "explicit detail of the conception: 'called the Sun god ... became pregnant'"
   ],
-  "verify_note": "MBh CE 1.104.1-21 and 3.290-3.294 read (indology.info MBh01, MBh03). Research: series/untold-mahabharata/research/M21_karna_birth.md"
+  "verify_note": "MBh CE 1.104.1-21 and 3.290-3.294 read (indology.info MBh01, MBh03). Research: series/untold-mahabharata/research/M21_karna_birth.md",
+  "hook_shape": "turn + stake (STYLE_GUIDE 3a rule 5, Dec 18 2026)"
 }
