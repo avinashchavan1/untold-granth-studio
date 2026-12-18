@@ -243,12 +243,12 @@
   "stamp": "The Kuru court",
   "line": "Mahabharata",
   "badge": "Udyoga 5.129.13",
-  "zoom": 1.05,
+  "zoom": 1.15,
   "focus": [
    560,
    800
   ],
-  "art_shift": 150
+  "art_shift": 0
  },
  "score": {
   "engine": "library",

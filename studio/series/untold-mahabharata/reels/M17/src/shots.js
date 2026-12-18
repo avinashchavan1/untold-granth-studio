@@ -156,7 +156,7 @@ function throneSeat(c, x, y, s) {
 function rope(c, x, y, s) { for (let i = 0; i < 4; i++) { c.save(); c.strokeStyle = i % 2 ? '#c8a060' : '#a8803e'; c.lineWidth = s * 0.008; c.beginPath(); c.ellipse(x + i * s * 0.006, y + s * 0.05, s * 0.045, s * 0.07, 0.2, 0, TAU); c.stroke(); c.restore(); } line(c, [[x, y + s * 0.12], [x - s * 0.02, y + s * 0.2], [x + s * 0.01, y + s * 0.27]], s * 0.008, '#a8803e'); }
 // background kings at the hall's sides (small, seated; they react: 0 = calm, 1 = eyes shut in fear, palms up; 2 = bowing)
 function kingsRow(c, t, mood = 0, k = 1) {
-  const R = [['king_g', 120, 1560, 470, 1], ['suitor', 250, 1590, 500, 1], ['king_b', 960, 1560, 470, -1], ['kaurava', 830, 1590, 500, -1]];
+  const R = [['king_g', 110, 1830, 470, 1], ['suitor', 245, 1860, 500, 1], ['king_b', 970, 1830, 470, -1], ['kaurava', 835, 1860, 500, -1]];   // faces below the band + caption zones (QA, Dec 18)
   R.forEach(([key, x, y, s, face], i) => {
     const fear = mood === 1 ? k : 0, bowk = mood === 2 ? k : 0;
     fig(c, key, Object.assign({ sit: 1, aN: [lerp(0.1, 0.24, fear), lerp(0.18, -0.12, fear)], handN: fear > 0.3 ? 'palm' : (bowk > 0.3 ? 'namaste' : 'relaxed'), aF: [0.1, lerp(0.2, 0.12, bowk)], handF: bowk > 0.3 ? 'namaste' : 'relaxed',
