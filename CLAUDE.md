@@ -124,6 +124,8 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   posted (3+ days after the last post) and frees the space; previews, covers and audio packs stay (PLAYBOOK rule 47). A late Facebook catch-up
   needs the master, so schedule those within 3 days of the last post.
 - **Never post or publish** to Instagram/YouTube yourself. The owner posts from the app.
+- **ElevenLabs key = the one saved in the app (owner, Dec 18 2026):** cloud sessions call ElevenLabs through the app's relay
+  (`supabase/functions/eleven`, `localenv.eleven(path)` in every script), which adds the key from Connections → Voices; a new key needs no session change.
 - **Secrets:** never ask for keys in chat. They are network secrets on the cloud environment (ElevenLabs, Vercel, Netlify,
   Supabase, Hugging Face); code uses the placeholder `proxy-injected`. No personal info in external requests.
 - **No model IDs** in commits or code. Commit messages end with the session's attribution lines.
