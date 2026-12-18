@@ -1,0 +1,292 @@
+{
+ "reel": "M13",
+ "title": "Arjuna Did Not Put Down His Bow Out of Fear",
+ "series": "untold-mahabharata",
+ "fps": 30,
+ "palette": "dawn",
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~45 s; hook rules (Dec 17 2026)",
+ "source": "Bhagavad Gita 1.20-1.47, 2.1-2.9, 2.31-2.37 = Mahabharata Critical Edition, Bhishma Parva 6.23.20-47, 6.24.1-9, 6.24.31-37 (John Smith's CE e-text, read whole); numbering = Gita Press = CE",
+ "source_card": {
+  "title": [
+   "THE BHAGAVAD",
+   "GITA"
+  ],
+  "sub": "CHAPTERS 1-2 · MAHABHARATA 6.23-24",
+  "edition": "CRITICAL EDITION"
+ },
+ "hook_broad": "Arjuna (everyone knows him from the Gita), and the belief everyone holds: at Kurukshetra he got scared of the war and put down his bow",
+ "claims": [
+  {
+   "claim": "Lord Krishna placed the chariot in front of Bhishma and Drona; Arjuna saw fathers, grandfathers, teachers, uncles, brothers, sons, grandsons and friends",
+   "ref": "Gita 1.25-1.26 (MBh CE 6.23.25-26)",
+   "quote_sa": "भीष्मद्रोणप्रमुखतः ... तत्रापश्यत्स्थितान्पार्थः पितॄनथ पितामहान् । आचार्यान्मातुलान्भ्रातॄन्पुत्रान्पौत्रान्सखींस्तथा",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06023025-06023026"
+   ]
+  },
+  {
+   "claim": "He was filled with deep compassion and sank in sorrow",
+   "ref": "Gita 1.28 (MBh CE 6.23.28); also 2.1 (6.24.1) कृपयाविष्टम्",
+   "quote_sa": "कृपया परयाविष्टो विषीदन्निदमब्रवीत्",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06023028, 06024001",
+    "vedabase.io bg/1/27 (ISKCON numbering one lower)"
+   ]
+  },
+  {
+   "claim": "His body trembled and the Gandiva slipped from his hand",
+   "ref": "Gita 1.29-1.30 (MBh CE 6.23.29-30)",
+   "quote_sa": "वेपथुश्च शरीरे मे रोमहर्षश्च जायते । गाण्डीवं स्रंसते हस्तात्",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06023029-06023030"
+   ]
+  },
+  {
+   "claim": "He said it would be better for him if the Kauravas killed him unarmed and not fighting back",
+   "ref": "Gita 1.46 (MBh CE 6.23.46); also 1.35",
+   "quote_sa": "यदि मामप्रतीकारमशस्त्रं शस्त्रपाणयः । धार्तराष्ट्रा रणे हन्युस्तन्मे क्षेमतरं भवेत्",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06023046",
+    "vedabase.io bg/1/45 (ISKCON numbering)"
+   ]
+  },
+  {
+   "claim": "He sat down and cast aside his bow and arrows, his mind shaken by grief",
+   "ref": "Gita 1.47 (MBh CE 6.23.47)",
+   "quote_sa": "विसृज्य सशरं चापं शोकसंविग्नमानसः",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06023047"
+   ]
+  },
+  {
+   "claim": "Lord Krishna rebuked it as a petty weakness of heart and unmanliness (not praise)",
+   "ref": "Gita 2.2-2.3 (MBh CE 6.24.2-3)",
+   "quote_sa": "क्लैब्यं मा स्म गमः पार्थ ... क्षुद्रं हृदयदौर्बल्यं त्यक्त्वोत्तिष्ठ परंतप",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06024002-06024003"
+   ]
+  },
+  {
+   "claim": "Lord Krishna said the great warriors will think he withdrew from the battle out of fear",
+   "ref": "Gita 2.35 (MBh CE 6.24.35)",
+   "quote_sa": "भयाद्रणादुपरतं मंस्यन्ते त्वां महारथाः",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06024035",
+    "vedabase.io bg/2/35"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "अर्जुन ने डर से धनुष नहीं छोड़ा था! गीता कुछ और कहती है।",
+   "units": [
+    "[dramatically] अर्जुन ने डर से धनुष नहीं छोड़ा था!",
+    "[intense] गीता कुछ और कहती है।"
+   ],
+   "en": "Arjuna did not put down his bow out of fear. The Gita says something else.",
+   "card": [
+    [
+     "ARJUNA WAS",
+     "#ffffff"
+    ],
+    [
+     "NOT AFRAID",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true,
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "कहते हैं, कुरुक्षेत्र में अर्जुन डर गए थे, इसलिए धनुष रख दिया।",
+   "units": [
+    "[storytelling] कहते हैं, कुरुक्षेत्र में अर्जुन डर गए थे,",
+    "[engaged] इसलिए धनुष रख दिया।"
+   ],
+   "en": "People say Arjuna got scared at Kurukshetra, so he put down his bow."
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर गीता में, अर्जुन ने सामने अपने ही लोग देखे: भीष्म पितामह, गुरु द्रोण, भाई, बेटे।",
+   "units": [
+    "[engaged] पर गीता में, अर्जुन ने सामने अपने ही लोग देखे:",
+    "[serious] भीष्म पितामह, गुरु द्रोण, भाई, बेटे।"
+   ],
+   "en": "But in the Gita, Arjuna saw his own people facing him: grandfather Bhishma, his teacher Drona, brothers, sons.",
+   "quote": {
+    "source": "BHAGAVAD GITA",
+    "ref": "GITA 1.26 · MAHABHARATA 6.23.26",
+    "lines": [
+     "तत्रापश्यत्स्थितान्पार्थः पितॄनथ पितामहान्।"
+    ],
+    "translit": "tatrāpaśyat sthitān pārthaḥ pitṝn atha pitāmahān",
+    "en": "“There Partha saw, standing, fathers and grandfathers.”",
+    "band": "तत्रापश्यत्स्थितान्पार्थः पितॄनथ पितामहान्"
+   },
+   "cite": "Gita 1.25-1.26 (MBh CE 6.23.25-26)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "अर्जुन के मन में डर नहीं, गहरी करुणा उठी। शरीर काँपा, गांडीव हाथ से फिसलने लगा।",
+   "units": [
+    "[serious] अर्जुन के मन में डर नहीं, गहरी करुणा उठी।",
+    "[intense] शरीर काँपा, गांडीव हाथ से फिसलने लगा।"
+   ],
+   "en": "Not fear: deep compassion rose in Arjuna's heart. His body trembled, and the Gandiva began to slip from his hand.",
+   "quote": {
+    "source": "BHAGAVAD GITA",
+    "ref": "GITA 1.28 · MAHABHARATA 6.23.28",
+    "lines": [
+     "कृपया परयाविष्टो विषीदन्निदमब्रवीत्।"
+    ],
+    "translit": "kṛpayā parayāviṣṭo viṣīdann idam abravīt",
+    "en": "“Filled with deep compassion, sinking in sorrow, he said this.”",
+    "band": "कृपया परयाविष्टो विषीदन्निदमब्रवीत्"
+   },
+   "cite": "Gita 1.28-1.30 (MBh CE 6.23.28-30)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "फिर अर्जुन बोले: कौरव मुझे निहत्था मार दें, तो वो मेरे लिए बेहतर है! यानी मरने का डर नहीं, अपनों को मारने का दुख था।",
+   "units": [
+    "[curious] फिर अर्जुन बोले:",
+    "[dramatically] कौरव मुझे निहत्था मार दें, तो वो मेरे लिए बेहतर है!",
+    "[confident] यानी मरने का डर नहीं, अपनों को मारने का दुख था।"
+   ],
+   "en": "Then Arjuna said: “If the Kauravas kill me unarmed, that is better for me.” So it was not the fear of dying; it was the grief of killing his own.",
+   "quote": {
+    "source": "BHAGAVAD GITA",
+    "ref": "GITA 1.46 · MAHABHARATA 6.23.46",
+    "lines": [
+     "यदि मामप्रतीकारमशस्त्रं शस्त्रपाणयः।",
+     "धार्तराष्ट्रा रणे हन्युस्तन्मे क्षेमतरं भवेत्॥"
+    ],
+    "translit": "yadi mām apratīkāram aśastraṃ śastrapāṇayaḥ, dhārtarāṣṭrā raṇe hanyus tan me kṣemataraṃ bhavet",
+    "en": "“If Dhritarashtra's sons, weapons in hand, kill me unarmed in battle, that would be better for me.”",
+    "band": "धार्तराष्ट्रा रणे हन्युस्तन्मे क्षेमतरं भवेत्"
+   },
+   "reveal": true,
+   "cite": "Gita 1.46-1.47 (MBh CE 6.23.46-47)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "श्रीकृष्ण ने कहा: बड़े योद्धा सोचेंगे, तुम डर से पीछे हटे। और आज, हम सब यही मानते हैं!",
+   "units": [
+    "[intense] श्रीकृष्ण ने कहा: बड़े योद्धा सोचेंगे, तुम डर से पीछे हटे।",
+    "[dramatically] और आज, हम सब यही मानते हैं!"
+   ],
+   "en": "Lord Krishna said: “The great warriors will think you withdrew out of fear.” And today, that is exactly what we all believe.",
+   "quote": {
+    "source": "BHAGAVAD GITA",
+    "ref": "GITA 2.35 · MAHABHARATA 6.24.35",
+    "lines": [
+     "भयाद्रणादुपरतं मंस्यन्ते त्वां महारथाः।"
+    ],
+    "translit": "bhayād raṇād uparataṃ maṃsyante tvāṃ mahārathāḥ",
+    "en": "“The great warriors will think you withdrew from the battle out of fear.”",
+    "band": "भयाद्रणादुपरतं मंस्यन्ते त्वां महारथाः"
+   },
+   "reveal": true,
+   "cite": "Gita 2.35 (MBh CE 6.24.35)"
+  },
+  {
+   "id": 7,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "21.5s",
+  "hook": "Why did Arjuna put down his bow?",
+  "stamp": "Not from fear",
+  "line": "Bhagavad Gita",
+  "badge": "Gita 1.28 · 1.46",
+  "zoom": 1.2,
+  "focus": [
+   560,
+   700
+  ],
+  "art_shift": 220
+ },
+ "score": {
+  "engine": "library",
+  "style": "epic_pulse",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "saying Arjuna was never shaken: he trembled and his bow slipped (1.29-30); say why",
+  "hiding Lord Krishna's rebuke (2.2-3): it goes in the caption",
+  "drawing Bhishma (major character, no approved look): named in the narration only",
+  "ISKCON verse numbers on screen (chapter 1 is one lower there from 1.27): mention them in the pinned comment"
+ ],
+ "verify_note": "MBh CE 6.23.20-47 and 6.24.1-10, 6.24.31-37 read in John Smith's CE e-text (MBh06.txt); vedabase.io bg 1.27, 1.45, 1.46, 2.35 checked for ISKCON numbering. Research: series/untold-mahabharata/research/M13_arjuna_not_afraid.md",
+ "caption": "We often hear that at Kurukshetra Arjuna got scared of the war and put down his bow. The Bhagavad Gita (Mahabharata, Bhishma Parva) tells it differently. Lord Krishna set the chariot in front of Bhishma and Drona (1.25), and Arjuna saw, standing there, fathers and grandfathers, teachers, uncles, brothers, sons, grandsons and friends (1.26: तत्रापश्यत्स्थितान्पार्थः पितॄनथ पितामहान्). “Filled with deep compassion, sinking in sorrow, he said” (1.28: कृपया परयाविष्टो विषीदन्निदमब्रवीत्): his body trembles and the Gandiva slips from his hand (1.29-30). He does not want victory or a kingdom (1.32), and would not kill them even if they killed him (1.35). “If Dhritarashtra's sons, weapons in hand, kill me unarmed and not fighting back, that would be better for me” (1.46: धार्तराष्ट्रा रणे हन्युस्तन्मे क्षेमतरं भवेत्). Then he cast aside his bow and arrows, his mind shaken by grief (1.47: विसृज्य सशरं चापं शोकसंविग्नमानसः). Lord Krishna does rebuke him: “Do not yield to unmanliness; cast off this petty weakness of heart and rise” (2.3). And he warns: “The great warriors will think you withdrew from the battle out of fear” (2.35: भयाद्रणादुपरतं मंस्यन्ते त्वां महारथाः). It was not the fear of dying; it was the grief of killing his own. Verse numbers follow the Gita Press Gita = Mahabharata Critical Edition 6.23-6.24.",
+ "youtube_title": "Arjuna Was Not Afraid at Kurukshetra: What the Gita Really Says #Shorts",
+ "comment_prompt": "What had you heard about Arjuna at Kurukshetra? 👇 Jai Shri Krishna!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#BhagavadGita",
+  "#Arjuna",
+  "#Krishna",
+  "#Kurukshetra",
+  "#Mahabharata",
+  "#Gita",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "epic_pulse",
+  "format": "SHORT40: written for ~45 s",
+  "score": {
+   "style": "epic_pulse",
+   "track": "epic_pulse_01",
+   "from_s": 57.0
+  }
+ }
+}

@@ -187,3 +187,8 @@ Each rule has a mechanism in the engine; keep both.
     before it, holds through the reveal shot, then settles for the payoff and the CTA (`build_audio.py`, SHORT=1). The peak is the last shot
     after the hook marked `"reveal": true` (else the last story shot); `music_lib.py short` picks the track section whose own swell lands
     there. script.json `short.build: false` turns it off, `{"peak": <shot id>}` picks the shot. No credits: library tracks only.
+54. **Never tell the owner a reel is ready unless the app shows it in For you (owner, 18 Dec 2026: "why did you tell me to review ...
+    this issue has happened 100 times").** For you lists only reels whose stage is `review`. Uploading the preview now sets `review`
+    in code (`scripts/media.py`, read back and checked; it exits with an error if the stage did not change), so no separate step can be
+    forgotten. Before any message that says "ready for review" / "in review", query the app (`reels.stage` for those codes) and name
+    only the reels that are really in review; anything else is "uploading" or "rendering", said as such.

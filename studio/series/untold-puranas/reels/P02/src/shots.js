@@ -115,7 +115,9 @@ const SHOTS = {
   4(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), k = ease(u, st[1], st[1] + 0.8), cam = { z: lerp(1.04, 1.1, p), y: 50 }; post.ownCam = true;
     set(ctx, BG.her, cam, t, c => {
-      fig(c, 'shani', { sit: 1, eye: 0.05, smile: 0.1, aN: [0.1, 0.18], aF: [0.11, 0.18], handN: 'palm', handF: 'palm' }, 330, 1800, 1000, 1, G_NIGHT);
+      // safe zone (Dec 17 2026): he meditates on a rock, so his face sits above the verse band (it covered his face at y 1800)
+      blob(c, [[40, 1880], [70, 1700], [200, 1630], [460, 1625], [600, 1700], [640, 1880]], '#3a3448', 1, 0.4); blob(c, [[110, 1690], [220, 1640], [440, 1636], [560, 1690], [420, 1670], [220, 1672]], '#5a5270', 0.8, 0.4);
+      fig(c, 'shani', { sit: 1, eye: 0.05, smile: 0.1, aN: [0.1, 0.18], aF: [0.11, 0.18], handN: 'palm', handF: 'palm' }, 330, 1660, 1050, 1, G_NIGHT);
       fig(c, 'shani_wife', { gaze: [0.5, 0.4], brow: 0.8 * k, smile: -0.4 * k, speak: k > 0, mouth: 0.15, aN: [lerp(0.12, 0.42, k), lerp(0.14, -0.18, k)], handN: k > 0.5 ? 'point' : 'palm', aF: [0.12, 0.14] }, 790, 1800, 980, -1, G_NIGHTL); });
     post.ui = c => { label(c, 'WHY?', 400, ease(u, 0.1, 0.4) * (1 - ease(u, st[1] - 0.3, st[1])), C_GOLD, 120); label(c, "HIS WIFE'S CURSE", 400, ease(u, st[1] + 0.4, st[1] + 0.8), C_GOLD, 68); };
   },
