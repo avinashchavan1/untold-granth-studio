@@ -323,3 +323,16 @@ Object.assign(CH, {
   parvati_c: { kind: 'woman', god: true, skin: '#f0c8a0', skinSh: '#b48a7a', cloth: '#c42a7a', clothSh: '#7a1450', border: '#f0c040', blouse: '#e6a020', hair: '#0d0a16' },   // C: deep pink sari, gold border
 });
 Object.assign(CH, { parvati: CH.parvati_a });   // owner's picks, Dec 17 2026 (P02): Ganesha A (vermilion), Mata Parvati A (red sari)
+// Shri Krishna in the Puranas: the SAME look the owner locked for the Mahabharata series (krishna_a, Dec 5 2026): deep blue, yellow pitambara,
+// red sash, gold crown + peacock feather, flute in the sash. Keep the two series identical.
+Object.assign(CH, { krishna_a: { kind: 'man', god: true, flute: true, skin: '#3a4a8a', skinSh: '#22285a', cloth: '#e6b02a', clothSh: '#a0741a', sash: '#c41e3a', hair: '#0a0a14' } });
+Object.assign(CH, { krishna: CH.krishna_a });
+// Krishna's peacock feather in the crown, over a figure's head centre HC (as the Mahabharata series)
+function peacockFeather(c, HC, s, t = 0) {
+  const [x, y] = HC, sw = Math.sin(t * 1.4) * 0.04, bx = x + s * 0.012, by = y - s * 0.095;
+  c.save(); c.translate(bx, by); c.rotate(0.28 + sw);
+  stroke(c, 0, 0, 0, -s * 0.12, s * 0.004, '#3a6a3a');
+  for (let i = 0; i < 9; i++) { const yy = -s * 0.02 - i * s * 0.011; stroke(c, 0, yy, -s * 0.026, yy - s * 0.01, s * 0.003, '#4a8a4a', 0.8); stroke(c, 0, yy, s * 0.026, yy - s * 0.01, s * 0.003, '#4a8a4a', 0.8); }
+  dab(c, 0, -s * 0.115, s * 0.026, s * 0.034, 0, '#1a6a5a'); dab(c, 0, -s * 0.112, s * 0.017, s * 0.023, 0, '#e6b02a'); dab(c, 0, -s * 0.11, s * 0.011, s * 0.015, 0, '#1a3a8a'); dab(c, 0, -s * 0.108, s * 0.005, s * 0.007, 0, '#0a0a20');
+  c.restore();
+}
