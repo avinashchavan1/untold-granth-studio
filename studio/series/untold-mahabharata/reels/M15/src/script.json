@@ -307,6 +307,11 @@
   "tight": true,
   "cta_over_art": true,
   "music": "night_mystery",
-  "format": "SHORT40: written for ~47 s; Arjuna's line (shot 7, 7.167.35) dropped from the cut to stay under 50 s, kept in the caption"
+  "format": "SHORT40: written for ~47 s; Arjuna's line (shot 7, 7.167.35) dropped from the cut to stay under 50 s, kept in the caption",
+  "score": {
+   "style": "night_mystery",
+   "track": "night_mystery_01",
+   "from_s": 54.0
+  }
  }
 }
