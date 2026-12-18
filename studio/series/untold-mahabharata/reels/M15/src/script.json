@@ -261,17 +261,17 @@
   }
  ],
  "thumbnail": {
-  "frame": "31.6s",
+  "frame": "45.0s",
   "hook": "Even Yudhishthira lied once",
   "stamp": "The earth saw it",
   "line": "Mahabharata",
   "badge": "Drona 7.164.106",
-  "zoom": 1.15,
+  "zoom": 1.6,
   "focus": [
-   560,
-   560
+   520,
+   620
   ],
-  "art_shift": 200
+  "art_shift": -20
  },
  "score": {
   "engine": "library",
