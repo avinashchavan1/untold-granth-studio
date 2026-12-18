@@ -1,248 +1,253 @@
 {
-  "reel": "M18",
-  "title": "Lord Krishna's Most Famous Verse Has a Missing Half",
-  "series": "untold-mahabharata",
-  "fps": 30,
-  "palette": "dawn",
-  "status": "SHORT40 (owner, Dec 3 2026): written for ~45 s; hook rules (Dec 17 2026)",
-  "source": "Mahabharata Critical Edition, Bhishma Parva 6.23.47 and 6.24.45-53 (= Bhagavad Gita 1.47, 2.45-2.53), John Smith's CE e-text (indology.info MBh06)",
-  "source_card": {
-    "title": [
-      "THE BHAGAVAD",
-      "GITA"
-    ],
-    "sub": "CHAPTER 2 · MAHABHARATA 6.24",
-    "edition": "CRITICAL EDITION"
-  },
-  "hook_broad": "Lord Krishna and the Gita's most famous verse (every viewer knows 'karmanye vadhikaraste'), and the belief everyone holds: it only says 'do your work, don't wish for the fruit'",
-  "claims": [
-    {
-      "claim": "Arjuna had cast aside his bow and arrows and sat down in the chariot, his mind shaken by grief",
-      "ref": "Gita 1.47 = Mahabharata 6.23.47 (CE)",
-      "quote_sa": "एवमुक्त्वार्जुनः संख्ये रथोपस्थ उपाविशत् । विसृज्य सशरं चापं शोकसंविग्नमानसः",
-      "verified": true,
-      "sources": [
-        "indology.info MBh06.txt 06023047"
-      ]
-    },
-    {
-      "claim": "Your right is to the action alone, never to its fruits; do not make the fruit your motive; let there be no attachment to inaction",
-      "ref": "Gita 2.47 = Mahabharata 6.24.47 (CE)",
-      "quote_sa": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि",
-      "verified": true,
-      "sources": [
-        "indology.info MBh06.txt 06024047"
-      ]
-    },
-    {
-      "claim": "Do your work steady in yoga, the same in success and failure: that evenness is yoga",
-      "ref": "Gita 2.48 = Mahabharata 6.24.48 (CE)",
-      "quote_sa": "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनंजय । सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते",
-      "verified": true,
-      "sources": [
-        "indology.info MBh06.txt 06024048"
-      ]
-    }
+ "reel": "M18",
+ "title": "Lord Krishna's Most Famous Verse Has a Missing Half",
+ "series": "untold-mahabharata",
+ "fps": 30,
+ "palette": "dawn",
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~45 s; hook rules (Dec 17 2026)",
+ "source": "Mahabharata Critical Edition, Bhishma Parva 6.23.47 and 6.24.45-53 (= Bhagavad Gita 1.47, 2.45-2.53), John Smith's CE e-text (indology.info MBh06)",
+ "source_card": {
+  "title": [
+   "THE BHAGAVAD",
+   "GITA"
   ],
-  "shots": [
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 1,
-      "voice": "narrator",
-      "hi": "श्रीकृष्ण का सबसे मशहूर श्लोक, अक्सर आधा ही सुनाया जाता है!",
-      "units": [
-        "[dramatically] श्रीकृष्ण का सबसे मशहूर श्लोक, अक्सर आधा ही सुनाया जाता है!"
-      ],
-      "en": "Lord Krishna's most famous verse is usually quoted only halfway!",
-      "card": [
-        [
-          "GITA 2.47",
-          "#ffffff"
-        ],
-        [
-          "HALF IS MISSING",
-          "#f6c244"
-        ]
-      ],
-      "reveal": true,
-      "min": 3.0
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 2,
-      "voice": "narrator",
-      "hi": "सब कहते हैं: कर्म करो, फल की इच्छा मत करो। बस।",
-      "units": [
-        "[storytelling] सब कहते हैं: कर्म करो, फल की इच्छा मत करो। बस।"
-      ],
-      "en": "Everyone says: do your work, don't wish for the fruit. That's all.",
-      "cite": "the popular explanation of Gita 2.47 (first line only)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 3,
-      "voice": "narrator",
-      "hi": "पर ये बात कुरुक्षेत्र में कही गई, जब अर्जुन धनुष छोड़कर, रथ में बैठ गए थे।",
-      "units": [
-        "[engaged] पर ये बात कुरुक्षेत्र में कही गई, जब अर्जुन धनुष छोड़कर, रथ में बैठ गए थे।"
-      ],
-      "en": "But it was said at Kurukshetra, when Arjuna had put down his bow and sat down in the chariot.",
-      "cite": "Gita 1.47 = Mahabharata 6.23.47 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 4,
-      "voice": "narrator",
-      "hi": "श्रीकृष्ण बोले: तुम्हारा अधिकार सिर्फ़ कर्म पर है, फल पर कभी नहीं। फल को अपना मकसद मत बनाओ।",
-      "units": [
-        "[serious] श्रीकृष्ण बोले: तुम्हारा अधिकार सिर्फ़ कर्म पर है, फल पर कभी नहीं।",
-        "[confident] फल को अपना मकसद मत बनाओ।"
-      ],
-      "en": "Lord Krishna said: your right is only to the action, never to its fruit. Don't make the fruit your motive.",
-      "quote": {
-        "source": "THE BHAGAVAD GITA",
-        "ref": "GITA 2.47 · MAHABHARATA 6.24.47",
-        "lines": [
-          "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
-          "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥"
-        ],
-        "translit": "karmaṇy evādhikāras te mā phaleṣu kadācana, mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi",
-        "en": "“Your right is to the action alone, never to its fruits. Do not make the fruit your motive, and let there be no attachment in you to inaction.”",
-        "band": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन"
-      },
-      "cite": "Gita 2.47 = Mahabharata 6.24.47 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 5,
-      "voice": "narrator",
-      "hi": "और फिर आख़िरी बात, जो अक्सर छूट जाती है: काम न करने से भी, तुम्हारा लगाव न हो!",
-      "units": [
-        "[dramatically] और फिर आख़िरी बात, जो अक्सर छूट जाती है:",
-        "[intense] काम न करने से भी, तुम्हारा लगाव न हो!"
-      ],
-      "en": "And then the last part, the one that usually gets left out: don't get attached to not acting either!",
-      "quote": {
-        "source": "THE BHAGAVAD GITA",
-        "ref": "GITA 2.47 · MAHABHARATA 6.24.47",
-        "lines": [
-          "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
-          "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥"
-        ],
-        "translit": "karmaṇy evādhikāras te mā phaleṣu kadācana, mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi",
-        "en": "“Your right is to the action alone, never to its fruits. Do not make the fruit your motive, and let there be no attachment in you to inaction.”",
-        "band": "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि"
-      },
-      "reveal": true,
-      "cite": "Gita 2.47 = Mahabharata 6.24.47 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 6,
-      "voice": "narrator",
-      "hi": "यानी, फल की चिंता छोड़ो, पर काम मत छोड़ो। अगले ही श्लोक में: जीत हो या हार, एक जैसे रहकर कर्म करो।",
-      "units": [
-        "[confident] यानी, फल की चिंता छोड़ो, पर काम मत छोड़ो।",
-        "[storytelling] अगले ही श्लोक में: जीत हो या हार, एक जैसे रहकर कर्म करो।"
-      ],
-      "en": "In other words: let go of worrying about the result, but never let go of the work. The very next verse: win or lose, stay the same and do your work.",
-      "quote": {
-        "source": "THE BHAGAVAD GITA",
-        "ref": "GITA 2.48 · MAHABHARATA 6.24.48",
-        "lines": [
-          "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनंजय।",
-          "सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥"
-        ],
-        "translit": "yoga-sthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanaṃjaya, siddhy-asiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate",
-        "en": "“Steady in yoga, do your work, Dhananjaya, giving up attachment; be the same in success and failure: that evenness is called yoga.”",
-        "band": "सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते"
-      },
-      "cite": "Gita 2.47-2.48 = Mahabharata 6.24.47-48 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 7,
-      "voice": "narrator",
-      "hi": "यानी हार मानकर बैठ जाना, गीता नहीं सिखाती!",
-      "units": [
-        "[dramatically] यानी हार मानकर बैठ जाना, गीता नहीं सिखाती!"
-      ],
-      "en": "So giving up and sitting down is not what the Gita teaches!",
-      "reveal": true,
-      "cite": "Gita 2.47 (second line) in the setting of 1.47"
-    },
-    {
-      "id": 8,
-      "voice": "narrator",
-      "en": "",
-      "units": [
-        "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-      ],
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.3,
-      "min": 2.6,
-      "cta": true,
-      "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-    }
-  ],
-  "thumbnail": {
-    "frame": "7.0s",
-    "hook": "Do your work, and...?",
-    "stamp": "The missing half",
-    "line": "Bhagavad Gita",
-    "badge": "Gita 2.47",
-    "zoom": 1.05,
-    "focus": [
-      480,
-      720
-    ],
-    "art_shift": 260
+  "sub": "CHAPTER 2 · MAHABHARATA 6.24",
+  "edition": "CRITICAL EDITION"
+ },
+ "hook_broad": "Lord Krishna and the Gita's most famous verse (every viewer knows 'karmanye vadhikaraste'), and the belief everyone holds: it only says 'do your work, don't wish for the fruit'",
+ "claims": [
+  {
+   "claim": "Arjuna had cast aside his bow and arrows and sat down in the chariot, his mind shaken by grief",
+   "ref": "Gita 1.47 = Mahabharata 6.23.47 (CE)",
+   "quote_sa": "एवमुक्त्वार्जुनः संख्ये रथोपस्थ उपाविशत् । विसृज्य सशरं चापं शोकसंविग्नमानसः",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06023047"
+   ]
   },
+  {
+   "claim": "Your right is to the action alone, never to its fruits; do not make the fruit your motive; let there be no attachment to inaction",
+   "ref": "Gita 2.47 = Mahabharata 6.24.47 (CE)",
+   "quote_sa": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06024047"
+   ]
+  },
+  {
+   "claim": "Do your work steady in yoga, the same in success and failure: that evenness is yoga",
+   "ref": "Gita 2.48 = Mahabharata 6.24.48 (CE)",
+   "quote_sa": "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनंजय । सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06024048"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "श्रीकृष्ण का सबसे मशहूर श्लोक, अक्सर आधा ही सुनाया जाता है!",
+   "units": [
+    "[dramatically] श्रीकृष्ण का सबसे मशहूर श्लोक, अक्सर आधा ही सुनाया जाता है!"
+   ],
+   "en": "Lord Krishna's most famous verse is usually quoted only halfway!",
+   "card": [
+    [
+     "GITA 2.47",
+     "#ffffff"
+    ],
+    [
+     "HALF IS MISSING",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true,
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "सब कहते हैं: कर्म करो, फल की इच्छा मत करो। बस।",
+   "units": [
+    "[storytelling] सब कहते हैं: कर्म करो, फल की इच्छा मत करो। बस।"
+   ],
+   "en": "Everyone says: do your work, don't wish for the fruit. That's all.",
+   "cite": "the popular explanation of Gita 2.47 (first line only)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर ये बात कुरुक्षेत्र में कही गई, जब अर्जुन धनुष छोड़कर, रथ में बैठ गए थे।",
+   "units": [
+    "[engaged] पर ये बात कुरुक्षेत्र में कही गई, जब अर्जुन धनुष छोड़कर, रथ में बैठ गए थे।"
+   ],
+   "en": "But it was said at Kurukshetra, when Arjuna had put down his bow and sat down in the chariot.",
+   "cite": "Gita 1.47 = Mahabharata 6.23.47 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "श्रीकृष्ण बोले: तुम्हारा अधिकार सिर्फ़ कर्म पर है, फल पर कभी नहीं। फल को अपना मकसद मत बनाओ।",
+   "units": [
+    "[serious] श्रीकृष्ण बोले: तुम्हारा अधिकार सिर्फ़ कर्म पर है, फल पर कभी नहीं।",
+    "[confident] फल को अपना मकसद मत बनाओ।"
+   ],
+   "en": "Lord Krishna said: your right is only to the action, never to its fruit. Don't make the fruit your motive.",
+   "quote": {
+    "source": "THE BHAGAVAD GITA",
+    "ref": "GITA 2.47 · MAHABHARATA 6.24.47",
+    "lines": [
+     "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
+     "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥"
+    ],
+    "translit": "karmaṇy evādhikāras te mā phaleṣu kadācana, mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi",
+    "en": "“Your right is to the action alone, never to its fruits. Do not make the fruit your motive, and let there be no attachment in you to inaction.”",
+    "band": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन"
+   },
+   "cite": "Gita 2.47 = Mahabharata 6.24.47 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "और फिर आख़िरी बात, जो अक्सर छूट जाती है: काम न करने से भी, तुम्हारा लगाव न हो!",
+   "units": [
+    "[dramatically] और फिर आख़िरी बात, जो अक्सर छूट जाती है:",
+    "[intense] काम न करने से भी, तुम्हारा लगाव न हो!"
+   ],
+   "en": "And then the last part, the one that usually gets left out: don't get attached to not acting either!",
+   "quote": {
+    "source": "THE BHAGAVAD GITA",
+    "ref": "GITA 2.47 · MAHABHARATA 6.24.47",
+    "lines": [
+     "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
+     "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥"
+    ],
+    "translit": "karmaṇy evādhikāras te mā phaleṣu kadācana, mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi",
+    "en": "“Your right is to the action alone, never to its fruits. Do not make the fruit your motive, and let there be no attachment in you to inaction.”",
+    "band": "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि"
+   },
+   "reveal": true,
+   "cite": "Gita 2.47 = Mahabharata 6.24.47 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "यानी, फल की चिंता छोड़ो, पर काम मत छोड़ो। अगले ही श्लोक में: जीत हो या हार, एक जैसे रहकर कर्म करो।",
+   "units": [
+    "[confident] यानी, फल की चिंता छोड़ो, पर काम मत छोड़ो।",
+    "[storytelling] अगले ही श्लोक में: जीत हो या हार, एक जैसे रहकर कर्म करो।"
+   ],
+   "en": "In other words: let go of worrying about the result, but never let go of the work. The very next verse: win or lose, stay the same and do your work.",
+   "quote": {
+    "source": "THE BHAGAVAD GITA",
+    "ref": "GITA 2.48 · MAHABHARATA 6.24.48",
+    "lines": [
+     "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनंजय।",
+     "सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥"
+    ],
+    "translit": "yoga-sthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanaṃjaya, siddhy-asiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate",
+    "en": "“Steady in yoga, do your work, Dhananjaya, giving up attachment; be the same in success and failure: that evenness is called yoga.”",
+    "band": "सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते"
+   },
+   "cite": "Gita 2.47-2.48 = Mahabharata 6.24.47-48 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "यानी हार मानकर बैठ जाना, गीता नहीं सिखाती!",
+   "units": [
+    "[dramatically] यानी हार मानकर बैठ जाना, गीता नहीं सिखाती!"
+   ],
+   "en": "So giving up and sitting down is not what the Gita teaches!",
+   "reveal": true,
+   "cite": "Gita 2.47 (second line) in the setting of 1.47"
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true,
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+  }
+ ],
+ "thumbnail": {
+  "frame": "7.0s",
+  "hook": "Do your work, and...?",
+  "stamp": "The missing half",
+  "line": "Bhagavad Gita",
+  "badge": "Gita 2.47",
+  "zoom": 1.05,
+  "focus": [
+   480,
+   720
+  ],
+  "art_shift": 260
+ },
+ "score": {
+  "engine": "library",
+  "style": "devotional_glow",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "short": {
+  "tight": true,
+  "cta_over_art": true,
+  "music": "devotional_glow",
+  "format": "SHORT40: written for ~45 s as a short; nothing dropped",
   "score": {
-    "engine": "library",
-    "style": "devotional_glow",
-    "file": "audio/score.mp3",
-    "gain": 2.3,
-    "duck": 0.6
-  },
-  "short": {
-    "tight": true,
-    "cta_over_art": true,
-    "music": "devotional_glow",
-    "format": "SHORT40: written for ~45 s as a short; nothing dropped"
-  },
-  "caption": "“Karmanye vadhikaraste ma phaleshu kadachana” is the most quoted line of the Bhagavad Gita, usually explained as “do your work, don't wish for the fruit.” That is the first half of the verse. The whole of Gita 2.47 (Mahabharata Critical Edition 6.24.47) says: “Your right is to the action alone, never to its fruits. Do not make the fruit your motive, and let there be no attachment in you to inaction” (मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि). Lord Krishna said it to Arjuna, who had cast aside his bow and arrows and sat down in the chariot, his mind shaken by grief (Gita 1.47 = 6.23.47). So the verse ends with: don't give up acting. The very next verse says: “Steady in yoga, do your work, giving up attachment; be the same in success and failure: that evenness is called yoga” (Gita 2.48 = 6.24.48). Let go of worry about the result, never of the work.",
-  "youtube_title": "Gita 2.47: the half nobody quotes #Shorts",
-  "comment_prompt": "Had you heard the second line of Gita 2.47 before? 👇",
-  "hashtags": [
-    "#UntoldGranth",
-    "#BhagavadGita",
-    "#Gita",
-    "#Krishna",
-    "#Karma",
-    "#Mahabharata",
-    "#Shorts"
-  ],
-  "avoid": [
-    "saying the Gita forbids goals or hopes: 2.47 is about the right to and the motive of the fruit",
-    "saying 'nobody' quotes the second line: 'often/usually' (some do)",
-    "saying Arjuna picked up his bow right after 2.47 (he says करिष्ये वचनं तव only at 18.73)",
-    "mocking the popular explanation: it is half right; the reel adds the missing half"
-  ],
-  "verify_note": "MBh CE Bhishma 6.23.47 and 6.24.45-53 read (indology.info MBh06). Research: series/untold-mahabharata/research/M18_gita_247.md"
+   "style": "devotional_glow",
+   "track": "devotional_glow_02",
+   "from_s": 17.0
+  }
+ },
+ "caption": "“Karmanye vadhikaraste ma phaleshu kadachana” is the most quoted line of the Bhagavad Gita, usually explained as “do your work, don't wish for the fruit.” That is the first half of the verse. The whole of Gita 2.47 (Mahabharata Critical Edition 6.24.47) says: “Your right is to the action alone, never to its fruits. Do not make the fruit your motive, and let there be no attachment in you to inaction” (मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि). Lord Krishna said it to Arjuna, who had cast aside his bow and arrows and sat down in the chariot, his mind shaken by grief (Gita 1.47 = 6.23.47). So the verse ends with: don't give up acting. The very next verse says: “Steady in yoga, do your work, giving up attachment; be the same in success and failure: that evenness is called yoga” (Gita 2.48 = 6.24.48). Let go of worry about the result, never of the work.",
+ "youtube_title": "Gita 2.47: the half nobody quotes #Shorts",
+ "comment_prompt": "Had you heard the second line of Gita 2.47 before? 👇",
+ "hashtags": [
+  "#UntoldGranth",
+  "#BhagavadGita",
+  "#Gita",
+  "#Krishna",
+  "#Karma",
+  "#Mahabharata",
+  "#Shorts"
+ ],
+ "avoid": [
+  "saying the Gita forbids goals or hopes: 2.47 is about the right to and the motive of the fruit",
+  "saying 'nobody' quotes the second line: 'often/usually' (some do)",
+  "saying Arjuna picked up his bow right after 2.47 (he says करिष्ये वचनं तव only at 18.73)",
+  "mocking the popular explanation: it is half right; the reel adds the missing half"
+ ],
+ "verify_note": "MBh CE Bhishma 6.23.47 and 6.24.45-53 read (indology.info MBh06). Research: series/untold-mahabharata/research/M18_gita_247.md"
 }
