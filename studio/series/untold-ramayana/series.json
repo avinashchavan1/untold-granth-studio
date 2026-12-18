@@ -270,6 +270,51 @@
     "A35": "full"
    },
    "compare": "at 48 h on the Dashboard: avg % viewed, watching at 0:05 / 0:15, views, shares"
+  },
+  "engage_prompt": {
+   "started": "2026-12-19",
+   "owner": "approved (Dec 19 2026): one spoken interaction prompt per reel, at the end before FOLLOW/SUBSCRIBE; caption + pinned comment carry the rest",
+   "question": "Which end prompt gets the most comments, shares and saves per 1,000 views?",
+   "rotation": [
+    "question",
+    "comment_word",
+    "debate",
+    "share",
+    "save"
+   ],
+   "examples": {
+    "question": {
+     "hi": "क्या आप ये जानते थे? कमेंट में बताइए।",
+     "en": "Did you know this? Tell us in the comments 👇"
+    },
+    "comment_word": {
+     "hi": "अगर आज कुछ नया जाना, तो कमेंट में लिखिए, जय श्री राम।",
+     "en": "Learned something new? Comment JAI SHRI RAM 🙏"
+    },
+    "debate": {
+     "hi": "आपके हिसाब से कौन सही था? कमेंट में बताइए।",
+     "en": "Who was right? Choose a side in the comments 👇"
+    },
+    "share": {
+     "hi": "ये उस दोस्त को भेजिए, जो अब तक दूसरी कहानी मानता है।",
+     "en": "Send this to the friend who still believes the other version 📤"
+    },
+    "save": {
+     "hi": "इसे सेव कर लीजिए, ताकि अगली बार सबको सही बात बता सकें।",
+     "en": "Save this, so you can tell everyone the real story next time 🔖"
+    },
+    "reply": {
+     "hi": "आपने पूछा था, तो ये रहा जवाब। अगला सवाल कमेंट में।",
+     "en": "You asked, here's the answer. Next question in the comments 👇"
+    }
+   },
+   "rules": [
+    "ONE spoken prompt per reel, in the CTA shot, before the FOLLOW/SUBSCRIBE line (≤ 3 s)",
+    "debate prompts are fair and grounded in the text, never mocking any tradition or devotee",
+    "take turns down 'rotation'; the bank idea's prompt wins when it fits the story better",
+    "script.json engage = {prompt, hi, en}; en leads the pinned comment and ends the caption"
+   ],
+   "compare": "Dashboard → Engagement: likes, comments, shares, saves per 1,000 views by prompt type, at 48 h"
   }
  },
  "source_title": "Valmiki Ramayana",

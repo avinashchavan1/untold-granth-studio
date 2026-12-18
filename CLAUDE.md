@@ -156,6 +156,16 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
 - A bank ref is a lead: read the whole episode in the text before scripting. A new scripture needs its own series folder
   (series.json, cast, verse source) before its first reel; ask the owner about any MAJOR character's look/voice as usual.
 
+## All scriptures + engagement (owner, Dec 19 2026)
+- One channel for every scripture (no separate accounts). Puranas: top 6 first (Bhagavata, Shiva, Vishnu, Skanda, Markandeya/Devi Mahatmya,
+  Garuda) + Upapuranas. The idea bank grows every session (100+ and on); an idea enters only with a readable verse online, else `needs-source.json`.
+- Every idea gets an ENGAGE score (debate, share, save, comment) beside virality; priority = 0.6 score + 0.4 engage (`studio/ideas/README.md`).
+- Every new reel ends with ONE spoken interaction prompt before FOLLOW/SUBSCRIBE (script.json `engage`; types rotate:
+  question, comment_word, debate, share, save, reply); caption + pinned comment carry it. Also: numbered parts, festival greeting reels
+  people forward, and the best viewer questions turned into reels. Compare on the Dashboard → Engagement at 48 h.
+- Session start: `python3 scripts/idea_bank.py inbox` (the owner's "Add story" notes): verify, then accept into the bank or drop with a reason.
+- Owner said "All auto" for this work: commit, push, merge, deploy without asking (major character looks/voices: still ask).
+
 ## English version (owner, Dec 3 2026: "Okay" to the plan)
 - Hindi stays the main channel. NOT separate English posts on the same accounts (duplicates split reach). Once SHORT40 is locked:
   pilot an ENGLISH AUDIO TRACK on YouTube (one video, a second language track) for 3 shorts; ask the owner to pick the English
