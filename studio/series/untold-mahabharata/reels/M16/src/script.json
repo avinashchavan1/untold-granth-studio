@@ -263,12 +263,12 @@
   "stamp": "He never did",
   "line": "Mahabharata",
   "badge": "Adi 1.123.38",
-  "zoom": 1.15,
+  "zoom": 1.3,
   "focus": [
    520,
    720
   ],
-  "art_shift": 200
+  "art_shift": 0
  },
  "score": {
   "engine": "library",
