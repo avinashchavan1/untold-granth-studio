@@ -114,6 +114,7 @@ const SIMPLE: Record<string, string[]> = {
   telegram: ["bot_token"],                   // Telegram alerts: a bot from @BotFather
   google_app: ["client_id", "client_secret"],// Google Cloud OAuth client (Web)
   meta_app: ["app_id", "app_secret", "config_id"], // Meta app (App settings → Basic) + Unified-login configuration ID
+  elevenlabs: ["token"],                     // ElevenLabs API key: every voice; the Mac scripts read it from here (studio/engine/py/localenv.py)
 };
 
 Deno.serve(async (req) => {
@@ -157,6 +158,12 @@ Deno.serve(async (req) => {
           if (!r.ok) return json({ error: `Hugging Face refused this token (${r.status}).` }, 400);
           values.login = (await r.json()).name;
         }
+        if (body.provider === "elevenlabs") {
+          const r = await fetch("https://api.elevenlabs.io/v1/user/subscription", { headers: { "xi-api-key": values.token } });
+          if (!r.ok) return json({ error: `ElevenLabs refused this key (${r.status}). Copy it again from ElevenLabs → Developers → API keys (it needs Text to Speech + User read).` }, 400);
+          const sub = await r.json();
+          values.login = `${sub.tier ?? "plan"} · ${Math.max(0, (sub.character_limit ?? 0) - (sub.character_count ?? 0)).toLocaleString("en-IN")} characters left`;
+        }
         await setIntegration(body.provider, values, true);
         await admin.from("activity").insert({ actor: email, action: `connected ${body.provider}` });
         return json({ ok: true });
@@ -174,6 +181,19 @@ Deno.serve(async (req) => {
       case "facebook_page": {      // find (or re-find) the Facebook Page from the Instagram/Meta login
         try { const pg = await facebookPage(true); await admin.from("activity").insert({ actor: email, action: "connected facebook page", detail: { page: pg.page_name } }); return json({ ok: true, page: pg.page_name }); }
         catch (e) { return json({ error: e instanceof Error ? e.message : String(e) }, 400); }
+      }
+      case "voice_budget": {         // the refresh button by the ElevenLabs bar: ask ElevenLabs now with the key saved on Connections
+        const key = (await getIntegration("elevenlabs"))?.token;
+        if (!key) return json({ error: "Save your ElevenLabs key on Connections → Voices first." }, 400);
+        const r = await fetch("https://api.elevenlabs.io/v1/user/subscription", { headers: { "xi-api-key": key } });
+        if (!r.ok) return json({ error: `ElevenLabs refused the saved key (${r.status}). Save a new one on Connections → Voices.` }, 400);
+        const d = await r.json();
+        const vb = { used: d.character_count, limit: d.character_limit, tier: d.tier ?? null, at: new Date().toISOString(),
+          reset: d.next_character_count_reset_unix ? new Date(d.next_character_count_reset_unix * 1000).toISOString() : null };
+        const { data: ws } = await admin.from("work_status").select("info").eq("lane", "main").maybeSingle();
+        const { error } = await admin.from("work_status").update({ info: { ...((ws?.info as Record<string, unknown>) ?? {}), voice_budget: vb } }).eq("lane", "main");
+        if (error) return json({ error: error.message }, 500);
+        return json({ ok: true, voice_budget: vb });
       }
       case "disconnect": {
         await admin.from("integrations").delete().eq("provider", body.provider);
