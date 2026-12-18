@@ -1,0 +1,50 @@
+{
+ "note": "Leads NOT in the bank: no readable Sanskrit verse online yet (owner rule Dec 19 2026), or the claim failed the check. Never pushed.",
+ "leads": [
+  {
+   "lead": "Yugas: 12,000 divine years; 1,000 maha-yugas = a day of Brahma",
+   "ref": "Vishnu Purana 1.3",
+   "status": "Wilson English supports it; Sanskrit not found online yet"
+  },
+  {
+   "lead": "Signs of the Kali age (wealth gives rank, short lives)",
+   "ref": "Vishnu Purana 6.1",
+   "status": "Wilson English partly supports; no 'pseudo-prophecy' framing; Sanskrit not found"
+  },
+  {
+   "lead": "No Holika in the Vishnu Purana's Prahlada story either",
+   "ref": "Vishnu Purana 1.17-1.20",
+   "status": "Wilson English: Holika NOT named in 1.17-1.20 (all read). Fire ordeal is in 1.17. Sanskrit not online yet; pairs with pur-holika-not-bhagavata"
+  },
+  {
+   "lead": "Narasimha at dusk, at the hall's entrance",
+   "ref": "Narasimha Purana 44.12-29",
+   "status": "English partly supports (entrance, not threshold); Sanskrit not found"
+  },
+  {
+   "lead": "Vaitarani river on the soul's year-long journey",
+   "ref": "Garuda Purana (Wood) ch. 2",
+   "status": "Abridged English only; full Sanskrit not found"
+  },
+  {
+   "lead": "Kamakhya: where Sati's yoni fell",
+   "ref": "Kalika Purana",
+   "status": "no readable text found"
+  },
+  {
+   "lead": "Ganesha's eight avatars",
+   "ref": "Mudgala Purana",
+   "status": "no readable text found"
+  },
+  {
+   "lead": "DROPPED: Madalasa's 'shuddho'si buddho'si' lullaby",
+   "ref": "Markandeya Purana 25-26 (Pargiter)",
+   "status": "line not in Pargiter's text; may be in another recension; do not use without the Sanskrit"
+  },
+  {
+   "lead": "DROPPED: Harishchandra asked his wife for the cremation fee",
+   "ref": "Markandeya Purana 7-8",
+   "status": "not in the read text; the queen offered her own sale for Vishvamitra's fee (that part is true)"
+  }
+ ]
+}

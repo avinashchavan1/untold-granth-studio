@@ -16,6 +16,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 5
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "festival",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to your family before Holi 📤"
    }
   },
   {
@@ -31,6 +42,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 5
+   },
+   "engage": {
+    "debate": 3,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to someone who thought Kansa was her brother 📤"
    }
   },
   {
@@ -46,6 +68,17 @@
     "proof": 4,
     "festival": 3,
     "fit": 5
+   },
+   "engage": {
+    "debate": 3,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know this? 👇"
    }
   },
   {
@@ -61,6 +94,17 @@
     "proof": 4,
     "festival": 4,
     "fit": 3
+   },
+   "engage": {
+    "debate": 5,
+    "share": 4,
+    "save": 3,
+    "comment": 5
+   },
+   "type": "two_texts",
+   "prompt": {
+    "type": "debate",
+    "en": "Both are told with devotion. Which version do you know? 👇"
    }
   },
   {
@@ -76,6 +120,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 4,
+    "comment": 4
+   },
+   "type": "two_texts",
+   "prompt": {
+    "type": "debate",
+    "en": "Which version did you grow up with? 👇"
    }
   },
   {
@@ -91,6 +146,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 5,
+    "save": 4,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "save",
+    "en": "Save this before your next Shiva puja 🔖"
    }
   },
   {
@@ -106,6 +172,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "comment_word",
+    "en": "Comment HAR HAR MAHADEV 🙏"
    }
   },
   {
@@ -121,6 +198,17 @@
     "proof": 4,
     "festival": 3,
     "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "villain_side",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know where Putana went? 👇"
    }
   },
   {
@@ -136,6 +224,17 @@
     "proof": 4,
     "festival": 4,
     "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 3,
+    "comment": 5
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to anyone who jokes about it 📤"
    }
   },
   {
@@ -151,6 +250,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "festival",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to your family for Onam 📤"
    }
   },
   {
@@ -166,6 +276,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 4,
+    "comment": 4
+   },
+   "type": "numbers",
+   "prompt": {
+    "type": "save",
+    "en": "Save this for Govardhan Puja 🔖"
    }
   },
   {
@@ -181,6 +302,17 @@
     "proof": 3,
     "festival": 5,
     "fit": 3
+   },
+   "engage": {
+    "debate": 4,
+    "share": 4,
+    "save": 5,
+    "comment": 4
+   },
+   "type": "two_texts",
+   "prompt": {
+    "type": "save",
+    "en": "Save this: which text says it 🔖"
    }
   },
   {
@@ -196,6 +328,17 @@
     "proof": 3,
     "festival": 4,
     "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 5,
+    "save": 3,
+    "comment": 5
+   },
+   "type": "character",
+   "prompt": {
+    "type": "comment_word",
+    "en": "Comment HAR HAR MAHADEV 🙏"
    }
   },
   {
@@ -211,6 +354,17 @@
     "proof": 4,
     "festival": 1,
     "fit": 3
+   },
+   "engage": {
+    "debate": 2,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "character",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to a child in your family 📤"
    }
   },
   {
@@ -226,6 +380,17 @@
     "proof": 4,
     "festival": 1,
     "fit": 3
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know this? 👇"
    }
   },
   {
@@ -241,7 +406,298 @@
     "proof": 3,
     "festival": 3,
     "fit": 3
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know Kama came back? 👇"
    }
+  },
+  {
+   "slug": "pur-avatars-22-countless",
+   "title": "Not 10 avatars: the Bhagavata names 22, then says they are countless",
+   "hook": "Does Lord Vishnu have only 10 avatars?",
+   "ref": "Bhagavata 1.3.6-1.3.26",
+   "why": "Everyone knows the Dashavatara; the Bhagavata's own list has 22 and ends 'countless'. Save-worthy list.",
+   "verse": "अवतारा ह्यसङ्ख्येया हरे: सत्त्वनिधेर्द्विजा: (1.3.26)",
+   "type": "numbers",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 3,
+    "proof": 5,
+    "festival": 3,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 3,
+    "share": 5,
+    "save": 5,
+    "comment": 4
+   },
+   "prompt": {
+    "type": "save",
+    "en": "Save this list of all 22 avatars 🔖"
+   },
+   "checked": "2026-12-19 vedabase.io"
+  },
+  {
+   "slug": "pur-krishna-11-years-vraja",
+   "title": "Shri Krishna lived in Vraja for only eleven years",
+   "hook": "How old was Shri Krishna when he left Vrindavan?",
+   "ref": "Bhagavata 3.2.26",
+   "why": "The Vrindavan years feel like a lifetime in bhajans; the text says eleven. Huge surprise, Janmashtami.",
+   "verse": "एकादश समास्तत्र गूढार्चि: सबलोऽवसत् (3.2.26)",
+   "type": "numbers",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 5,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 4,
+    "comment": 5
+   },
+   "prompt": {
+    "type": "question",
+    "en": "Did you know he was only 11? 👇"
+   },
+   "checked": "2026-12-19 vedabase.io"
+  },
+  {
+   "slug": "pur-kunti-asked-suffering",
+   "title": "Kunti asked Shri Krishna for more troubles",
+   "hook": "Who prays for MORE suffering?",
+   "ref": "Bhagavata 1.8.25",
+   "why": "A prayer that flips what everyone asks God for; deeply shareable on hard days.",
+   "verse": "विपद: सन्तु ता: शश्वत्तत्र तत्र जगद्गुरो (1.8.25)",
+   "type": "women",
+   "parts": {
+    "surprise": 5,
+    "fame": 4,
+    "emotion": 5,
+    "proof": 5,
+    "festival": 2,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 5,
+    "comment": 4
+   },
+   "prompt": {
+    "type": "share",
+    "en": "Send this to someone going through a hard time 📤"
+   },
+   "checked": "2026-12-19 vedabase.io"
+  },
+  {
+   "slug": "pur-ajamila-one-name",
+   "title": "A sinner called his son 'Narayana' and was saved",
+   "hook": "Can one name, said by accident, save a soul?",
+   "ref": "Bhagavata 6.1.27; 6.2.14",
+   "why": "Ajamila's story + the verse that even a joking or indirect name counts. Natural debate.",
+   "verse": "साङ्केत्यं पारिहास्यं वा स्तोभं हेलनमेव वा (6.2.14)",
+   "type": "little_known",
+   "parts": {
+    "surprise": 4,
+    "fame": 4,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 2,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 5,
+    "share": 4,
+    "save": 3,
+    "comment": 5
+   },
+   "prompt": {
+    "type": "debate",
+    "en": "Is it fair that one name saved him? Tell us 👇"
+   },
+   "checked": "2026-12-19 vedabase.io"
+  },
+  {
+   "slug": "pur-hiranyakashipu-boon",
+   "title": "Hiranyakashipu's 'perfect' boon, word by word",
+   "hook": "How do you kill someone who can't be killed?",
+   "ref": "Bhagavata 7.3.35-7.3.38",
+   "why": "The villain's own wish list, then how Lord Narasimha met every condition. Holi / Narasimha Jayanti.",
+   "verse": "न भूमौ नाम्बरे मृत्युर्न नरैर्न मृगैरपि (7.3.36)",
+   "type": "villain_side",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 5,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 5,
+    "comment": 4
+   },
+   "prompt": {
+    "type": "question",
+    "en": "Which loophole surprised you most? 👇"
+   },
+   "checked": "2026-12-19 vedabase.io"
+  },
+  {
+   "slug": "pur-bharata-deer",
+   "title": "A king became a deer because he loved a fawn",
+   "hook": "Why was a great king reborn as a deer?",
+   "ref": "Bhagavata 5.8.8; 5.8.27",
+   "why": "Jada Bharata: attachment at the last moment decides the next life. Little known, gentle lesson.",
+   "verse": "मृग एवाभिनिवेशितमना ... मृगशरीरमवाप (5.8.27)",
+   "type": "little_known",
+   "parts": {
+    "surprise": 5,
+    "fame": 3,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 1,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 4,
+    "comment": 4
+   },
+   "prompt": {
+    "type": "question",
+    "en": "What would you be thinking of at the end? 👇"
+   },
+   "checked": "2026-12-19 vedabase.io"
+  },
+  {
+   "slug": "pur-vritrasura-prayer",
+   "title": "The demon who prayed in the middle of battle",
+   "hook": "Can a demon be a devotee?",
+   "ref": "Bhagavata 6.11.24",
+   "why": "Vritrasura, facing Indra, sings one of the most loved prayers in the Bhagavata. Villain's side.",
+   "verse": "अहं हरे तव पादैकमूल- दासानुदासो भवितास्मि भूय: (6.11.24)",
+   "type": "villain_side",
+   "parts": {
+    "surprise": 5,
+    "fame": 3,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 1,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 5,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "prompt": {
+    "type": "debate",
+    "en": "Hero or villain: what do you think of Vritrasura? 👇"
+   },
+   "checked": "2026-12-19 vedabase.io"
+  },
+  {
+   "slug": "pur-kaliya-wives",
+   "title": "Kaliya's wives thanked Shri Krishna for punishing him",
+   "hook": "What did the serpent's wives say to Shri Krishna?",
+   "ref": "Bhagavata 10.16.33-10.16.34; 10.16.64",
+   "why": "Everyone remembers the dance on the hoods; few know the wives called the punishment a mercy.",
+   "verse": "न्याय्यो हि दण्ड: कृतकिल्बिषेऽस्मिं- (10.16.33)",
+   "type": "women",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 4,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "prompt": {
+    "type": "question",
+    "en": "Did you know this part of the story? 👇"
+   },
+   "checked": "2026-12-19 vedabase.io"
+  },
+  {
+   "slug": "pur-parikshit-7-days",
+   "title": "Parikshit had exactly seven days to live, and he chose to listen",
+   "hook": "What would you do with 7 days left?",
+   "ref": "Bhagavata 1.18.37",
+   "why": "Why the Bhagavata is told in seven days (saptah). Shareable, reflective.",
+   "verse": "इति लङ्घितमर्यादं तक्षक: सप्तमेऽहनि (1.18.37)",
+   "type": "numbers",
+   "parts": {
+    "surprise": 3,
+    "fame": 4,
+    "emotion": 5,
+    "proof": 5,
+    "festival": 3,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 4,
+    "comment": 5
+   },
+   "prompt": {
+    "type": "question",
+    "en": "What would you do with 7 days left? 👇"
+   },
+   "checked": "2026-12-19 vedabase.io"
+  },
+  {
+   "slug": "pur-28-hells",
+   "title": "The Bhagavata names 28 hells",
+   "hook": "How many hells does the Bhagavata name?",
+   "ref": "Bhagavata 5.26.7 and the chapter",
+   "why": "Top search topic; the text names all 28 and the deed that leads to each. Save-worthy, keep it calm, no fear-mongering.",
+   "verse": "नरकानेकविंशतिं गणयन्ति ... अष्टाविंशतिर्नरका (5.26.7)",
+   "type": "numbers",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 3,
+    "proof": 5,
+    "festival": 1,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 5,
+    "save": 5,
+    "comment": 4
+   },
+   "prompt": {
+    "type": "save",
+    "en": "Save this list 🔖"
+   },
+   "checked": "2026-12-19 vedabase.io"
   }
  ]
 }

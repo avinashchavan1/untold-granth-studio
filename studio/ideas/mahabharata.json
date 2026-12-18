@@ -16,6 +16,17 @@
     "proof": 4,
     "festival": 1,
     "fit": 5
+   },
+   "engage": {
+    "debate": 5,
+    "share": 5,
+    "save": 3,
+    "comment": 5
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to the friend who still quotes that line 📤"
    }
   },
   {
@@ -31,6 +42,17 @@
     "proof": 3,
     "festival": 1,
     "fit": 5
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to the friend who believes the bones story 📤"
    }
   },
   {
@@ -46,6 +68,17 @@
     "proof": 3,
     "festival": 2,
     "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "two_texts",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know Barbarik isn't in Vyasa's text? 👇"
    }
   },
   {
@@ -61,6 +94,17 @@
     "proof": 4,
     "festival": 1,
     "fit": 5
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to the friend who believes the womb story 📤"
    }
   },
   {
@@ -76,6 +120,17 @@
     "proof": 4,
     "festival": 1,
     "fit": 5
+   },
+   "engage": {
+    "debate": 3,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to someone who believes the ear story 📤"
    }
   },
   {
@@ -91,6 +146,17 @@
     "proof": 4,
     "festival": 1,
     "fit": 5
+   },
+   "engage": {
+    "debate": 5,
+    "share": 4,
+    "save": 3,
+    "comment": 5
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "debate",
+    "en": "Did Draupadi refuse Karna? What did you believe? 👇"
    }
   },
   {
@@ -106,6 +172,17 @@
     "proof": 5,
     "festival": 1,
     "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 3,
+    "comment": 5
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "question",
+    "en": "Who did you think saved her? 👇"
    }
   },
   {
@@ -121,6 +198,17 @@
     "proof": 5,
     "festival": 1,
     "fit": 4
+   },
+   "engage": {
+    "debate": 5,
+    "share": 4,
+    "save": 4,
+    "comment": 4
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "debate",
+    "en": "Was Yudhishthira's half-truth a lie? Choose a side 👇"
    }
   },
   {
@@ -136,6 +224,17 @@
     "proof": 5,
     "festival": 1,
     "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 3,
+    "comment": 5
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "question",
+    "en": "Do you believe he is still alive? 👇"
    }
   },
   {
@@ -151,6 +250,17 @@
     "proof": 3,
     "festival": 1,
     "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 3,
+    "comment": 3
+   },
+   "type": "two_texts",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know this? 👇"
    }
   },
   {
@@ -166,6 +276,17 @@
     "proof": 4,
     "festival": 1,
     "fit": 4
+   },
+   "engage": {
+    "debate": 5,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "women",
+   "prompt": {
+    "type": "debate",
+    "en": "Was it fair to Draupadi? Tell us, respectfully 👇"
    }
   },
   {
@@ -181,6 +302,17 @@
     "proof": 4,
     "festival": 1,
     "fit": 4
+   },
+   "engage": {
+    "debate": 5,
+    "share": 5,
+    "save": 3,
+    "comment": 5
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "debate",
+    "en": "Was Drona right or wrong? Choose a side 👇"
    }
   },
   {
@@ -196,6 +328,17 @@
     "proof": 4,
     "festival": 2,
     "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know this? 👇"
    }
   },
   {
@@ -211,6 +354,17 @@
     "proof": 2,
     "festival": 1,
     "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 2,
+    "comment": 4
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to the Karna fan in your life 📤"
    }
   },
   {
@@ -226,6 +380,17 @@
     "proof": 4,
     "festival": 1,
     "fit": 4
+   },
+   "engage": {
+    "debate": 5,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "women",
+   "prompt": {
+    "type": "debate",
+    "en": "Devotion or a mistake: what do you think? 👇"
    }
   },
   {
@@ -241,6 +406,17 @@
     "proof": 4,
     "festival": 4,
     "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 5,
+    "comment": 4
+   },
+   "type": "numbers",
+   "prompt": {
+    "type": "save",
+    "en": "Save this number 🔖"
    }
   },
   {
@@ -256,6 +432,17 @@
     "proof": 4,
     "festival": 1,
     "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to someone who thinks Sanjaya was 'live TV' 📤"
    }
   },
   {
@@ -271,6 +458,17 @@
     "proof": 5,
     "festival": 2,
     "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know Arjuna forgot it? 👇"
    }
   },
   {
@@ -286,6 +484,17 @@
     "proof": 4,
     "festival": 2,
     "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "character",
+   "prompt": {
+    "type": "comment_word",
+    "en": "Comment JAI SHRI KRISHNA 🙏"
    }
   },
   {
@@ -301,6 +510,17 @@
     "proof": 4,
     "festival": 1,
     "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 5,
+    "save": 4,
+    "comment": 4
+   },
+   "type": "character",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to every dog lover you know 📤"
    }
   }
  ]

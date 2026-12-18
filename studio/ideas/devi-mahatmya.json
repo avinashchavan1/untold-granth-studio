@@ -16,6 +16,17 @@
     "proof": 5,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 3,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know this verse? 👇"
    }
   },
   {
@@ -31,6 +42,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "question",
+    "en": "Which form surprised you most? 👇"
    }
   },
   {
@@ -46,6 +68,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 5,
+    "save": 5,
+    "comment": 4
+   },
+   "type": "festival",
+   "prompt": {
+    "type": "save",
+    "en": "Save this for Navratri: who gave Maa Durga which weapon 🔖"
    }
   },
   {
@@ -61,6 +94,17 @@
     "proof": 5,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 2,
+    "comment": 4
+   },
+   "type": "villain_side",
+   "prompt": {
+    "type": "question",
+    "en": "What would you have answered him? 👇"
    }
   },
   {
@@ -76,6 +120,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "comment_word",
+    "en": "Comment JAI MAA DURGA 🙏"
    }
   },
   {
@@ -91,6 +146,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "comment_word",
+    "en": "Comment JAI MAA KALI 🙏"
    }
   },
   {
@@ -106,6 +172,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "character",
+   "prompt": {
+    "type": "comment_word",
+    "en": "Comment JAI MAA KALI 🙏"
    }
   },
   {
@@ -121,6 +198,17 @@
     "proof": 4,
     "festival": 4,
     "fit": 3
+   },
+   "engage": {
+    "debate": 2,
+    "share": 5,
+    "save": 4,
+    "comment": 3
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to someone going through a hard time 📤"
    }
   },
   {
@@ -136,6 +224,17 @@
     "proof": 4,
     "festival": 4,
     "fit": 3
+   },
+   "engage": {
+    "debate": 3,
+    "share": 3,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "villain_side",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know the demons offered Vishnu a boon? 👇"
    }
   }
  ]
