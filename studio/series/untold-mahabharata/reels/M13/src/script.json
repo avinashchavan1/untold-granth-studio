@@ -238,17 +238,17 @@
   }
  ],
  "thumbnail": {
-  "frame": "",
+  "frame": "21.5s",
   "hook": "Why did Arjuna put down his bow?",
   "stamp": "Not from fear",
   "line": "Bhagavad Gita",
   "badge": "Gita 1.28 · 1.46",
-  "zoom": 1.0,
+  "zoom": 1.2,
   "focus": [
-   540,
-   900
+   560,
+   700
   ],
-  "art_shift": 0
+  "art_shift": 220
  },
  "score": {
   "engine": "library",
@@ -282,6 +282,11 @@
   "tight": true,
   "cta_over_art": true,
   "music": "epic_pulse",
-  "format": "SHORT40: written for ~45 s"
+  "format": "SHORT40: written for ~45 s",
+  "score": {
+   "style": "epic_pulse",
+   "track": "epic_pulse_01",
+   "from_s": 57.0
+  }
  }
 }

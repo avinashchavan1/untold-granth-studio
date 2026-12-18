@@ -111,7 +111,7 @@ const SHOTS = {
     const cam = { z: lerp(1.05, 1.12, p), x: 50 * p, y: 50 - 60 * p }; post.ownCam = true;
     set(ctx, BG.kuru, cam, t, c => {
       army(c, t);
-      arjuna(c, 280, 1720, 1000, 1, t, { sit: 1, head: 0.2, gaze: [0.4, 0.5 - 0.3 * l2], brow: 0.7, smile: -0.2, eye: 0.5 + 0.2 * l2, aN: [0.1, 0.3], aF: [0.08, 0.3] });
+      arjuna(c, 290, 1590, 930, 1, t, { sit: 1, head: 0.2, gaze: [0.4, 0.5 - 0.3 * l2], brow: 0.7, smile: -0.2, eye: 0.5 + 0.2 * l2, aN: [0.1, 0.3], aF: [0.08, 0.3] });
       krishna(c, 760, 1770, 1020, -1, t, Object.assign({}, ACT.explain, { speak: u < st[1], aN: [lerp(0.24, 0.1, l2), lerp(0.02, 0.2, l2)], gaze: [lerp(-0.5, 0.1, l2), lerp(0.2, 0, l2)], brow: lerp(0.45, 0.1, l2), smile: lerp(0.05, 0.4, l2) })); });
     dim(ctx, 0.05);
   },

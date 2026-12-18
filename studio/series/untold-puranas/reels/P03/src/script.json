@@ -249,17 +249,17 @@
   }
  ],
  "thumbnail": {
-  "frame": "",
+  "frame": "43.5s",
   "hook": "Who held Lord Shiva's throat?",
   "stamp": "No one did",
   "line": "Bhagavata Purana",
   "badge": "Bhagavata 8.7.41",
-  "zoom": 1.0,
+  "zoom": 1.2,
   "focus": [
-   540,
-   900
+   560,
+   800
   ],
-  "art_shift": 0
+  "art_shift": 220
  },
  "score": {
   "engine": "library",
@@ -293,6 +293,11 @@
   "tight": true,
   "cta_over_art": true,
   "music": "heroic_strings",
-  "format": "SHORT40: written for ~45 s"
+  "format": "SHORT40: written for ~45 s",
+  "score": {
+   "style": "heroic_strings",
+   "track": "a104_alt",
+   "from_s": 29.0
+  }
  }
 }

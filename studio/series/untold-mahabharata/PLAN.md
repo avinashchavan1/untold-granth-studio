@@ -11,3 +11,12 @@ Made in score order. Codes M01, M02... (unique across the channel).
 | M04 | Lord Krishna was not in the dice hall (Draupadi's "Govinda") | M | Sabha 2.60–2.61; Udyoga 5.58.21 | ●● Draupadi, Dushasana, Krishna | idea bank mbh-draupadi-krishna-sari. SHORT40, post Fri Dec 18 2026 |
 | M05 | Did Hanuman ji hear the Gita? (the promise to Bhima) | M | Vana 3.147–3.150; Gita 1.20, 18.74–75 | ●● Hanuman ji, Bhima, Arjuna's chariot, Sanjaya | idea bank gita-hanuman-flag. SHORT40, post Sat Dec 19 2026 (Hanuman's day) |
 | M06 | Yada yada: the question behind it, and the verse after | M | Gita 4.1–4.9 (6.26) | ●● Krishna, Arjuna, Surya Dev | idea bank gita-yada-yada. SHORT40, post Sun Dec 20 2026 (Gita Jayanti) |
+| M07 | Abhimanyu Did Not Learn the Chakravyuha in the Womb | M | Adi 1.213.58-67; Drona 7.33-7.35, 7.41, 7.48 | ●● Abhimanyu, Subhadra, the vyuha | SHORT40 |
+| M08 | Draupadi Did Not Stop Karna at the Swayamvara | M | Adi 1.176-1.181 | ●● Draupadi, Karna, the suitors | SHORT40 |
+| M09 | Arjuna Forgot the Gita | M | Ashvamedhika 14.16.1-15 (Anugita) | ●● Krishna, Arjuna | SHORT40 |
+| M10 | Draupadi Never Said 'A Blind Man's Son Is Blind' | M | Sabha 2.43.1-29; 2.46.22-34 | ●● Duryodhana, the hall of illusions | SHORT40 |
+| M11 | Indra Called Him Govinda | M | Harivamsha 59-62 | ●● Krishna, Govardhana, Indra | SHORT40 |
+| M12 | Krishna's Friend Is Never Called Sudama | M | Bhagavata 10.80-10.81 | ●● Krishna, the brahmin friend | SHORT40, hook rules |
+| M13 | Arjuna Did Not Put Down His Bow Out of Fear | M | Gita 1.25-2.35 = Bhishma 6.23-6.24 (CE) | ●● Krishna, Arjuna, Drona, Duryodhana, Kurukshetra at dawn | SHORT40, hook rules |
+| M14 | The Hunter Who Shot Shri Krishna Was Not Vali | M | Mausala 16.5.16-21 (CE); Bhagavata 11.30.33-40 | ●● Krishna in yoga, Jara (Claude's pick: saffron dhoti), Rama + Vali memory | SHORT40, hook rules |
+| M15 | Yudhishthira Never Said 'Naro Va Kunjaro Va' | M | Drona 7.164.71-108, 7.165.113-116, 7.167.33-35 (CE) | ●● Yudhishthira's hovering chariot, Bhima + the elephant Ashwatthama, Drona | idea bank mbh-ashwatthama-naro-kunjaro. SHORT40, hook rules; Arjuna's line (7.167.35) in the caption only |
