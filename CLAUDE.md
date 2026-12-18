@@ -52,6 +52,8 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   ("Kansa was not Mata Devaki's own brother." 1,915 IG views vs "Did Mata Sita really have a swayamvara?" 340), and BROADEN it: line 1 names a figure
   almost everyone knows + a belief everyone holds; the narrow detail after 3 s (narrow hooks like Sugriva's cave year got 177). script.json `hook_broad`
   says who + which belief; `make_reel.py check` prints 🪝 warnings. Details: STYLE_GUIDE 3a.
+  **Default hook shape (owner, Dec 18 2026, liked M15):** line 1 turns the figure's best-known quality into a flat surprise ("धर्मराज युधिष्ठिर ने भी,
+  एक बार झूठ बोला था!"), line 2 adds a strange stake the story pays off ("और धरती ने, उसी पल गवाही दी।"). Never a Sanskrit phrase as the hook. STYLE_GUIDE 3a rule 5.
 - **SAFE ZONE + BUILD-UP MUSIC (owner, Dec 17 2026, from a creator's retention video; approved after a NOW vs PROPOSED test on P02):** the verse
   band moved up out of Instagram's username/caption zone (it sat under them), just above the captions; captions lifted to 1450 and kept clear
   of the like/comment rail; the band's reference always names the text once + the verse number (A107 had shipped without numbers: fixed).
