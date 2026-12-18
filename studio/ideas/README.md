@@ -17,6 +17,29 @@ One file per scripture: `<slug>.json` = `{"scripture", "source", "series", "idea
 Calibration (Dec 2 2026, total views): A53 How Ravana died 2986 · A02 Shabari's berries 2312 · A01 No Lakshmana Rekha 2199 ·
 A35 Vali, his own answer 2003 · A07 Hanuman thought Mandodari was Sita 1698 · A03 Ahalya never stone 1257. Household myth + famous figure wins.
 
+## Engage score (0–100, owner Dec 19 2026): will people INTERACT? each 0–5
+| part | weight | what it means |
+|---|---|---|
+| debate | 30 | a fair two-sided question people want to argue in the comments (who was right, what would you do) |
+| share | 30 | "send this to the friend who believes X": busts a belief people repeat to each other; festival forwards |
+| save | 20 | worth keeping: a list, numbers, a verse to remember, a fact to tell others later |
+| comment | 20 | an easy one-word or yes/no reply ("Did you know?", "Comment JAI SHRI RAM") |
+
+**priority = 0.6 × score + 0.4 × engage** decides what is made next (`idea_bank.py approved`).
+Each idea also carries `type` (myth_buster, little_known, festival, character, two_texts, numbers, villain_side, women),
+`prompt` (the ONE end prompt: question, comment_word, debate, save, share, reply, with `en` + `hi`) and `verse` (the proving line as read online).
+
+## Owner's stories (Ideas page → "Add story")
+The owner's notes arrive as `review = pending`. At session start: `python3 scripts/idea_bank.py inbox`; read the text for each; good ones
+become bank ideas (push), then `idea_bank.py accept <id> <slug>`; otherwise `idea_bank.py drop <id> "why"` (the owner sees the reason).
+
+## Sources (owner Dec 19 2026: an idea enters the bank only with a readable verse online, Sanskrit + chapter.verse)
+No readable text → `needs-source.json` (leads only, never pushed). Scope: all scriptures on the same channel; Puranas top 6 first
+(Bhagavata, Shiva, Vishnu, Skanda, Markandeya/Devi Mahatmya, Garuda) + Upapuranas (Ganesha, Narasimha, Devi Bhagavata, Kalika...).
+Story types to keep varied: myth-busters, little-known facts, festival tie-ins, character deep-dives, one story in two texts,
+numbers in the texts (yugas, distances; no pseudo-science), the villain's side in his own words, women of the texts.
+The bank keeps growing every session (target 100+ and on).
+
 ## Rules
 - A ref in the bank is a LEAD. Before a script, read the whole episode in the text (CLAUDE.md: accuracy first). If the text does not
   support the idea, drop it and say so.

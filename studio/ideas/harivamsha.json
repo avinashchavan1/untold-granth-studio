@@ -16,6 +16,17 @@
     "proof": 3,
     "festival": 4,
     "fit": 3
+   },
+   "engage": {
+    "debate": 5,
+    "share": 4,
+    "save": 3,
+    "comment": 5
+   },
+   "type": "two_texts",
+   "prompt": {
+    "type": "debate",
+    "en": "Both are told with devotion. Which version did you grow up with? 👇"
    }
   },
   {
@@ -31,6 +42,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know where she went? 👇"
    }
   },
   {
@@ -46,6 +68,17 @@
     "proof": 3,
     "festival": 2,
     "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "debate",
+    "en": "Was leaving Mathura wise or weak? Tell us 👇"
    }
   },
   {
@@ -61,6 +94,17 @@
     "proof": 4,
     "festival": 4,
     "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know this? 👇"
    }
   },
   {
@@ -76,6 +120,17 @@
     "proof": 4,
     "festival": 5,
     "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 3,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "festival",
+   "prompt": {
+    "type": "question",
+    "en": "Do you celebrate Govardhan Puja? 👇"
    }
   },
   {
@@ -91,6 +146,17 @@
     "proof": 3,
     "festival": 2,
     "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "question",
+    "en": "Krishna vs Shiva: did you know this battle? 👇"
    }
   },
   {
@@ -106,6 +172,17 @@
     "proof": 3,
     "festival": 1,
     "fit": 3
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know this story? 👇"
    }
   }
  ]

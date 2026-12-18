@@ -1,0 +1,119 @@
+{
+ "scripture": "Devi Bhagavata",
+ "source": "Devi Bhagavata Purana, Sanskrit at sanskritdocuments.org (devIbhAgavatam<book>.html), English: Vijnanananda on wisdomlib. Cite 'in the Devi Bhagavata'.",
+ "series": "untold-devi",
+ "ideas": [
+  {
+   "slug": "dbp-manidvipa",
+   "title": "The Devi's home is above Kailasa, Vaikuntha and Goloka",
+   "hook": "Where does Maa Durga live?",
+   "ref": "Devi Bhagavata 12.10.3-12.10.4",
+   "why": "Manidvipa: a world above every heaven people know. Two-texts debate, Navratri.",
+   "verse": "कैलासादधिको लोको वैकुण्ठादपि चोत्तमः (12.10.3)",
+   "type": "two_texts",
+   "parts": {
+    "surprise": 5,
+    "fame": 4,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 5,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 5,
+    "share": 4,
+    "save": 4,
+    "comment": 4
+   },
+   "prompt": {
+    "type": "question",
+    "en": "Had you heard of Manidvipa? 👇"
+   },
+   "checked": "2026-12-19 sanskritdocuments.org devIbhAgavatam"
+  },
+  {
+   "slug": "dbp-mahisha-proposal",
+   "title": "Mahishasura asked Maa Durga to marry him",
+   "hook": "What did Maa Durga say to Mahishasura's proposal?",
+   "ref": "Devi Bhagavata 5.10.55; 5.10.60",
+   "why": "The proposal and her famous refusal, in her own words. Navratri.",
+   "verse": "का मूढा कामिनी लोके महिषं वै पतिं भजेत् (5.10.60)",
+   "type": "villain_side",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 5,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 3,
+    "comment": 5
+   },
+   "prompt": {
+    "type": "comment_word",
+    "en": "Comment JAI MAA DURGA 🙏"
+   },
+   "checked": "2026-12-19 sanskritdocuments.org devIbhAgavatam"
+  },
+  {
+   "slug": "dbp-satyavrata-ai",
+   "title": "One syllable, said by accident, made a fool a great poet",
+   "hook": "Can one sound change your life?",
+   "ref": "Devi Bhagavata 3.9.48; 3.11.26-3.11.39",
+   "why": "Satyavrata says 'Ai' (Maa Saraswati's seed sound) out of pity, becomes a poet like Valmiki. Vasant Panchami.",
+   "verse": "ऐकारोच्चारणाद्देवी तुष्टा भगवती तदा (3.9.48)",
+   "type": "little_known",
+   "parts": {
+    "surprise": 5,
+    "fame": 3,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 4,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 5,
+    "save": 4,
+    "comment": 4
+   },
+   "prompt": {
+    "type": "share",
+    "en": "Send this to a student before exams 📤"
+   },
+   "checked": "2026-12-19 sanskritdocuments.org devIbhAgavatam"
+  },
+  {
+   "slug": "dbp-banyan-leaf",
+   "title": "Baby Vishnu on a banyan leaf heard one half-verse",
+   "hook": "Who taught Lord Vishnu as a baby?",
+   "ref": "Devi Bhagavata 1.15.50-1.15.52",
+   "why": "'All this is I alone': the Devi's half-verse to baby Vishnu. A two-texts surprise; respectful framing.",
+   "verse": "सर्वं खल्विदमेवाहं नान्यदस्ति सनातनम् (1.15.52)",
+   "type": "two_texts",
+   "parts": {
+    "surprise": 5,
+    "fame": 4,
+    "emotion": 3,
+    "proof": 5,
+    "festival": 3,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 5,
+    "share": 4,
+    "save": 4,
+    "comment": 3
+   },
+   "prompt": {
+    "type": "debate",
+    "en": "Both are told with devotion. Which version do you know? 👇"
+   },
+   "checked": "2026-12-19 sanskritdocuments.org devIbhAgavatam"
+  }
+ ]
+}

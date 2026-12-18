@@ -16,6 +16,17 @@
     "proof": 5,
     "festival": 2,
     "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 5,
+    "comment": 3
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "save",
+    "en": "Save this: Gita 2.47, the real meaning 🔖"
    }
   },
   {
@@ -31,6 +42,17 @@
     "proof": 5,
     "festival": 4,
     "fit": 3
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 5,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "save",
+    "en": "Save the full promise of Gita 4.7–8 🔖"
    }
   },
   {
@@ -46,6 +68,17 @@
     "proof": 4,
     "festival": 2,
     "fit": 5
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "two_texts",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know Hanuman ji was on Arjuna's flag? 👇"
    }
   },
   {
@@ -61,6 +94,17 @@
     "proof": 5,
     "festival": 2,
     "fit": 3
+   },
+   "engage": {
+    "debate": 1,
+    "share": 4,
+    "save": 4,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "comment_word",
+    "en": "Learned something new? Comment JAI SHRI KRISHNA 🙏"
    }
   },
   {
@@ -76,6 +120,17 @@
     "proof": 5,
     "festival": 1,
     "fit": 4
+   },
+   "engage": {
+    "debate": 5,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "debate",
+    "en": "Fear or compassion: why did Arjuna drop his bow? 👇"
    }
   },
   {
@@ -91,6 +146,17 @@
     "proof": 5,
     "festival": 2,
     "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know Sanjaya saw it too? 👇"
    }
   },
   {
@@ -106,6 +172,17 @@
     "proof": 5,
     "festival": 1,
     "fit": 3
+   },
+   "engage": {
+    "debate": 2,
+    "share": 5,
+    "save": 5,
+    "comment": 3
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to someone who needs it today 📤"
    }
   },
   {
@@ -121,6 +198,17 @@
     "proof": 3,
     "festival": 2,
     "fit": 3
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 5,
+    "comment": 4
+   },
+   "type": "numbers",
+   "prompt": {
+    "type": "save",
+    "en": "Save these numbers 🔖"
    }
   }
  ]

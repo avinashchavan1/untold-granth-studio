@@ -1,0 +1,175 @@
+{
+ "scripture": "Shiva Purana",
+ "source": "Shiva Purana (Gita Press recension), English: J. L. Shastri on wisdomlib; Sanskrit: wisdomlib shiva-purana-sanskrit. Cite 'in the Shiva Purana', samhita.chapter.verse.",
+ "series": "untold-puranas",
+ "ideas": [
+  {
+   "slug": "shiv-hanuman-avatar",
+   "title": "The Shiva Purana says Hanuman ji is Lord Shiva's avatar",
+   "hook": "Was Hanuman ji Lord Shiva himself?",
+   "ref": "Shiva Purana, Shatarudra 20.7-20.9; 20.37",
+   "why": "Huge Hanuman ji audience; Valmiki calls him Vayu's son, the Shiva Purana Shiva's avatar. Both told with devotion. Tue/Sat.",
+   "verse": "Sanskrit: wisdomlib doc377733 (copy before script); English 20.37 'the Incarnation of Śiva'",
+   "type": "two_texts",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 4,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 3,
+    "comment": 5
+   },
+   "prompt": {
+    "type": "comment_word",
+    "en": "Comment JAI HANUMAN, HAR HAR MAHADEV 🙏"
+   },
+   "checked": "2026-12-19 wisdomlib Shiva Purana (Shastri English); Sanskrit on wisdomlib shiva-purana-sanskrit: copy before scripting"
+  },
+  {
+   "slug": "shiv-12-jyotirlingas",
+   "title": "The 12 jyotirlingas, as the Shiva Purana lists them",
+   "hook": "Can you name all 12 jyotirlingas?",
+   "ref": "Shiva Purana, Koti Rudra 1.21-1.24",
+   "why": "The list itself, in the text's own order. Maha Shivratri, Sawan; very save-worthy.",
+   "verse": "Sanskrit: wisdomlib doc377756 (the 'saurashtre somanatham' verses; copy before script)",
+   "type": "festival",
+   "parts": {
+    "surprise": 3,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 5,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 5,
+    "save": 5,
+    "comment": 5
+   },
+   "prompt": {
+    "type": "save",
+    "en": "Save this list for your next yatra 🔖"
+   },
+   "checked": "2026-12-19 wisdomlib Shiva Purana (Shastri English); Sanskrit on wisdomlib shiva-purana-sanskrit: copy before scripting"
+  },
+  {
+   "slug": "shiv-rudraksha-tears",
+   "title": "Rudraksha grew from Lord Shiva's tears",
+   "hook": "Where did rudraksha come from?",
+   "ref": "Shiva Purana, Vidyeshvara 25.5-25.7",
+   "why": "Everyone wears it, few know its story. Shivratri.",
+   "verse": "Sanskrit: wisdomlib doc377515 (copy before script)",
+   "type": "little_known",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 5,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 5,
+    "save": 4,
+    "comment": 4
+   },
+   "prompt": {
+    "type": "share",
+    "en": "Send this to someone who wears a rudraksha 📤"
+   },
+   "checked": "2026-12-19 wisdomlib Shiva Purana (Shastri English); Sanskrit on wisdomlib shiva-purana-sanskrit: copy before scripting"
+  },
+  {
+   "slug": "shiv-ardhanarishvara-why",
+   "title": "Why Lord Shiva became half woman",
+   "hook": "Why is Lord Shiva half Mata Parvati?",
+   "ref": "Shiva Purana, Shatarudra 3.3-3.8; 3.23-3.29",
+   "why": "Creation was stuck; Ardhanarishvara opened it. A respectful, little-known 'why'.",
+   "verse": "Sanskrit: wisdomlib doc377716 (copy before script)",
+   "type": "little_known",
+   "parts": {
+    "surprise": 4,
+    "fame": 4,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 4,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "prompt": {
+    "type": "question",
+    "en": "Did you know why? 👇"
+   },
+   "checked": "2026-12-19 wisdomlib Shiva Purana (Shastri English); Sanskrit on wisdomlib shiva-purana-sanskrit: copy before scripting"
+  },
+  {
+   "slug": "shiv-ravana-vaidyanath",
+   "title": "Ravana cut off nine of his heads for Lord Shiva",
+   "hook": "How far did Ravana go to please Lord Shiva?",
+   "ref": "Shiva Purana, Koti Rudra 28.7-28.21; 28.57",
+   "why": "The villain as devotee: nine heads, then the linga that would not move (Vaidyanath). Shivratri.",
+   "verse": "Sanskrit: wisdomlib doc377783 (copy before script)",
+   "type": "villain_side",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 4,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 5,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "prompt": {
+    "type": "debate",
+    "en": "Devotee or villain: what do you think of Ravana? 👇"
+   },
+   "checked": "2026-12-19 wisdomlib Shiva Purana (Shastri English); Sanskrit on wisdomlib shiva-purana-sanskrit: copy before scripting"
+  },
+  {
+   "slug": "shiv-daksha-goat-head",
+   "title": "Daksha got back his life with a goat's head",
+   "hook": "What happened to Daksha after Sati's death?",
+   "ref": "Shiva Purana, Rudra Sati Khanda 42.7; 42.24-42.27",
+   "why": "Everyone knows Ganesha's head; few know Daksha's goat head. Pairs with the Ganesha reel.",
+   "verse": "Sanskrit: wisdomlib doc377577 (copy before script)",
+   "type": "little_known",
+   "parts": {
+    "surprise": 5,
+    "fame": 4,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 3,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "prompt": {
+    "type": "question",
+    "en": "Did you know this? 👇"
+   },
+   "checked": "2026-12-19 wisdomlib Shiva Purana (Shastri English); Sanskrit on wisdomlib shiva-purana-sanskrit: copy before scripting"
+  }
+ ]
+}
