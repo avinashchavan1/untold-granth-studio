@@ -1,0 +1,317 @@
+{
+ "reel": "M15",
+ "title": "Even Yudhishthira Lied Once",
+ "series": "untold-mahabharata",
+ "fps": 30,
+ "palette": "battle",
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~47 s; hook rules (Dec 17 2026)",
+ "source": "Mahabharata Critical Edition, Drona Parva 7.164.58-159 (read whole), 7.165.98-118 (Kripa's retelling), 7.167.25-40 (Arjuna's rebuke); John Smith's CE e-text; whole Drona Parva grepped: no नरो वा / कुञ्जरो वा. Vulgate checked in Ganguli's translation (Drona Parva 190, 196): no 'man or elephant' either",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
+  ],
+  "sub": "DRONA PARVA · CHAPTER 164",
+  "edition": "CRITICAL EDITION"
+ },
+ "hook_broad": "Yudhishthira, the king who never lied (everyone knows him and the belief that he never told a lie): line 1 says he lied once (Arjuna calls it anrtam, 7.167.35); 'naro va kunjaro va' only after 3 s",
+ "claims": [
+  {
+   "claim": "Arjuna refused Lord Krishna's plan; Yudhishthira agreed only with difficulty",
+   "ref": "Mahabharata 7.164.67-70 (CE)",
+   "quote_sa": "एतन्नारोचयद्राजन्कुन्तीपुत्रो धनंजयः । अन्ये त्वरोचयन्सर्वे कृच्छ्रेण तु युधिष्ठिरः",
+   "verified": true,
+   "sources": [
+    "indology.info MBh07.txt 07164067-07164070"
+   ]
+  },
+  {
+   "claim": "Bhima killed with his mace an elephant named Ashwatthama and loudly told Drona 'Ashwatthama is slain'",
+   "ref": "Mahabharata 7.164.71-73 (CE)",
+   "quote_sa": "अश्वत्थामेति हि गजः ख्यातो नाम्ना हतोऽभवत् । कृत्वा मनसि तं भीमो मिथ्या व्याहृतवांस्तदा",
+   "verified": true,
+   "sources": [
+    "indology.info MBh07.txt 07164071-07164073"
+   ]
+  },
+  {
+   "claim": "Drona suspected it was false and asked Yudhishthira, sure he would never speak an untruth",
+   "ref": "Mahabharata 7.164.75, 7.164.94-96 (CE)",
+   "quote_sa": "स्थिरा बुद्धिर्हि द्रोणस्य न पार्थो वक्ष्यतेऽनृतम् । त्रयाणामपि लोकानामैश्वर्यार्थे कथंचन",
+   "verified": true,
+   "sources": [
+    "indology.info MBh07.txt 07164094-07164096"
+   ]
+  },
+  {
+   "claim": "Yudhishthira said, indistinctly, 'slain, the elephant' (hataḥ kuñjaraḥ)",
+   "ref": "Mahabharata 7.164.106 (CE)",
+   "quote_sa": "तमतथ्यभये मग्नो जये सक्तो युधिष्ठिरः । अव्यक्तमब्रवीद्राजन्हतः कुञ्जर इत्युत",
+   "verified": true,
+   "sources": [
+    "indology.info MBh07.txt 07164106"
+   ]
+  },
+  {
+   "claim": "His chariot had always stood four fingers above the earth; when he said it, his horses touched the ground",
+   "ref": "Mahabharata 7.164.107 (CE)",
+   "quote_sa": "तस्य पूर्वं रथः पृथ्व्याश्चतुरङ्गुल उत्तरः । बभूवैवं तु तेनोक्ते तस्य वाहास्पृशन्महीम्",
+   "verified": true,
+   "sources": [
+    "indology.info MBh07.txt 07164107"
+   ]
+  },
+  {
+   "claim": "Hearing it, Drona, burning with grief for his son, lost hope in life",
+   "ref": "Mahabharata 7.164.108 (CE)",
+   "quote_sa": "युधिष्ठिरात्तु तद्वाक्यं श्रुत्वा द्रोणो महारथः । पुत्रव्यसनसंतप्तो निराशो जीवितेऽभवत्",
+   "verified": true,
+   "sources": [
+    "indology.info MBh07.txt 07164108"
+   ]
+  },
+  {
+   "claim": "Arjuna: wearing the armour of truth, you told the teacher an untruth, 'slain, the elephant'",
+   "ref": "Mahabharata 7.167.33-35 (CE)",
+   "quote_sa": "स सत्यकञ्चुकं नाम प्रविष्टेन ततोऽनृतम् । आचार्य उक्तो भवता हतः कुञ्जर इत्युत",
+   "verified": true,
+   "sources": [
+    "indology.info MBh07.txt 07167033-07167035"
+   ]
+  },
+  {
+   "claim": "'Naro va kunjaro va' (man or elephant) is not in the Mahabharata's account",
+   "ref": "Mahabharata Drona Parva (whole, CE); vulgate Drona Parva 190, 196 (Ganguli)",
+   "quote_sa": "(absence: grep of the whole Drona Parva for नरो वा / कुञ्जरो वा; Yudhishthira's words in all three places are हतः कुञ्जर इत्युत)",
+   "verified": true,
+   "sources": [
+    "indology.info MBh07.txt",
+    "Project Gutenberg 15475 (Ganguli, Drona Parva 190, 196)"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "धर्मराज युधिष्ठिर ने भी, एक बार झूठ बोला था! और धरती ने, उसी पल गवाही दी।",
+   "units": [
+    "[dramatically] धर्मराज युधिष्ठिर ने भी, एक बार झूठ बोला था!",
+    "[intense] और धरती ने, उसी पल गवाही दी।"
+   ],
+   "en": "Even Yudhishthira, the king of dharma, lied once. And the earth bore witness that very moment.",
+   "card": [
+    [
+     "YUDHISHTHIRA",
+     "#ffffff"
+    ],
+    [
+     "LIED ONCE",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true,
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "कहते हैं, युधिष्ठिर ने गुरु द्रोण से कहा: आपका बेटा अश्वत्थामा मारा गया, नरो वा कुंजरो वा, यानी इंसान या हाथी!",
+   "units": [
+    "[storytelling] कहते हैं, युधिष्ठिर ने गुरु द्रोण से कहा: आपका बेटा अश्वत्थामा मारा गया,",
+    "[engaged] नरो वा कुंजरो वा, यानी इंसान या हाथी!"
+   ],
+   "en": "People say Yudhishthira told Guru Drona: “Your son Ashwatthama is dead, naro va kunjaro va”, meaning man or elephant.",
+   "cite": "a popular later telling; not in the Mahabharata (CE Drona Parva read; vulgate checked)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर महाभारत में, भीम ने अश्वत्थामा नाम का हाथी मारा, और ज़ोर से कहा, कि अश्वत्थामा मारा गया!",
+   "units": [
+    "[engaged] पर महाभारत में, भीम ने अश्वत्थामा नाम का हाथी मारा,",
+    "[intense] और ज़ोर से कहा, कि अश्वत्थामा मारा गया!"
+   ],
+   "en": "But in the Mahabharata, Bhima killed an elephant named Ashwatthama, and called out loud: “Ashwatthama is dead!”",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "DRONA 7.164.73 · CRITICAL EDITION",
+    "lines": [
+     "अश्वत्थामेति हि गजः ख्यातो नाम्ना हतोऽभवत्।",
+     "कृत्वा मनसि तं भीमो मिथ्या व्याहृतवांस्तदा॥"
+    ],
+    "translit": "aśvatthāmeti hi gajaḥ khyāto nāmnā hato 'bhavat, kṛtvā manasi taṃ bhīmo mithyā vyāhṛtavāṃs tadā",
+    "en": "“An elephant known by the name Ashwatthama had been slain; with that in mind, Bhima spoke the falsehood.”",
+    "band": "अश्वत्थामेति हि गजः ख्यातो नाम्ना हतोऽभवत्"
+   },
+   "cite": "Mahabharata 7.164.71-73 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "द्रोण को शक हुआ। उन्होंने युधिष्ठिर से पूछा, जो कभी झूठ नहीं बोलते थे।",
+   "units": [
+    "[serious] द्रोण को शक हुआ।",
+    "[storytelling] उन्होंने युधिष्ठिर से पूछा, जो कभी झूठ नहीं बोलते थे।"
+   ],
+   "en": "Drona doubted it, so he asked Yudhishthira, who never told a lie.",
+   "cite": "Mahabharata 7.164.75, 7.164.94-96 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "युधिष्ठिर ने अस्पष्ट स्वर में कहा: हतः कुंजरः, यानी हाथी मारा गया। पर द्रोण ने समझा, बेटा गया!",
+   "units": [
+    "[dramatically] युधिष्ठिर ने अस्पष्ट स्वर में कहा: हतः कुंजरः, यानी हाथी मारा गया।",
+    "[intense] पर द्रोण ने समझा, बेटा गया!"
+   ],
+   "en": "Yudhishthira said, unclearly: “hataḥ kuñjaraḥ”, the elephant is dead. But Drona took it that his son was gone.",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "DRONA 7.164.106 · CRITICAL EDITION",
+    "lines": [
+     "तमतथ्यभये मग्नो जये सक्तो युधिष्ठिरः।",
+     "अव्यक्तमब्रवीद्राजन्हतः कुञ्जर इत्युत॥"
+    ],
+    "translit": "tam atathyabhaye magno jaye sakto yudhiṣṭhiraḥ, avyaktam abravīd rājan hataḥ kuñjara ity uta",
+    "en": "“Sunk in the fear of untruth, yet set on victory, Yudhishthira said to him, unclearly: ‘slain, the elephant’.”",
+    "band": "अव्यक्तमब्रवीद्राजन्हतः कुञ्जर इत्युत"
+   },
+   "reveal": true,
+   "cite": "Mahabharata 7.164.106-108 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "उसी पल, युधिष्ठिर का रथ, जो चार अंगुल ऊपर चलता था, ज़मीन छू गया!",
+   "units": [
+    "[storytelling] उसी पल, युधिष्ठिर का रथ, जो चार अंगुल ऊपर चलता था,",
+    "[dramatically] ज़मीन छू गया!"
+   ],
+   "en": "That very moment, Yudhishthira's chariot, which ran four fingers above the ground, touched the earth.",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "DRONA 7.164.107 · CRITICAL EDITION",
+    "lines": [
+     "तस्य पूर्वं रथः पृथ्व्याश्चतुरङ्गुल उत्तरः।",
+     "बभूवैवं तु तेनोक्ते तस्य वाहास्पृशन्महीम्॥"
+    ],
+    "translit": "tasya pūrvaṃ rathaḥ pṛthvyāś caturaṅgula uttaraḥ, babhūvaivaṃ tu tenokte tasya vāhāspṛśan mahīm",
+    "en": "“His chariot had always run four fingers above the earth; when he said this, his horses touched the ground.”",
+    "band": "तस्य पूर्वं रथः पृथ्व्याश्चतुरङ्गुल उत्तरः"
+   },
+   "reveal": true,
+   "cite": "Mahabharata 7.164.107 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "खुद अर्जुन ने कहा: आपने सच का कवच पहनकर, झूठ बोला!",
+   "units": [
+    "[confident] खुद अर्जुन ने कहा: आपने सच का कवच पहनकर, झूठ बोला!"
+   ],
+   "en": "Arjuna himself told him: “You wore the armour of truth, and told a lie.”",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "DRONA 7.167.35 · CRITICAL EDITION",
+    "lines": [
+     "स सत्यकञ्चुकं नाम प्रविष्टेन ततोऽनृतम्।",
+     "आचार्य उक्तो भवता हतः कुञ्जर इत्युत॥"
+    ],
+    "translit": "sa satyakañcukaṃ nāma praviṣṭena tato 'nṛtam, ācārya ukto bhavatā hataḥ kuñjara ity uta",
+    "en": "“Wearing the armour of truth, you told the teacher an untruth: ‘slain, the elephant’.”",
+    "band": "स सत्यकञ्चुकं नाम प्रविष्टेन ततोऽनृतम्"
+   },
+   "cite": "Mahabharata 7.167.33-35 (CE)"
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true,
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+  }
+ ],
+ "thumbnail": {
+  "frame": "45.0s",
+  "hook": "Even Yudhishthira lied once",
+  "stamp": "The earth saw it",
+  "line": "Mahabharata",
+  "badge": "Drona 7.164.106",
+  "zoom": 1.6,
+  "focus": [
+   520,
+   620
+  ],
+  "art_shift": -20
+ },
+ "score": {
+  "engine": "library",
+  "style": "night_mystery",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "saying the line is in no text anywhere: say 'the Mahabharata' (CE episode + both retellings read, whole parvan grepped; vulgate checked in Ganguli)",
+  "saying he said ONLY 'hataḥ kuñjaraḥ': Kripa's retelling (7.165.115-116) and the vulgate have him also say Ashwatthama has fallen; the narration quotes 7.164.106 as it stands",
+  "mocking Yudhishthira or the popular line: 'कहते हैं'; the caption calls it a later telling, told with devotion",
+  "drawing Ashwatthama (Drona's son, a major character with no approved look): he is named only",
+  "blood on the elephant: it kneels and sinks in dust"
+ ],
+ "verify_note": "MBh CE Drona 7.164.58-159 read, 7.165.98-118 and 7.167.25-40 read; whole Drona Parva grep for नरो वा / कुञ्जरो वा (none); Ganguli's vulgate translation (Drona 190, 196): 'Ashwatthama is dead' + 'elephant' indistinctly, no 'man or elephant'. Research: series/untold-mahabharata/research/M15_naro_kunjaro.md",
+ "caption": "Even Yudhishthira, the king who never lied, lied once, and the earth showed it: his chariot, which always ran four fingers above the ground, touched the earth (Drona Parva 7.164.107). Everyone knows the line: “Ashwatthama hato, naro va kunjaro va” (Ashwatthama is dead, man or elephant). The Mahabharata tells it differently (Critical Edition, Drona Parva, chapter 164). Guru Drona could not be beaten, so Lord Krishna told the Pandavas to set dharma aside: if Drona heard that his son Ashwatthama was dead, he would stop fighting (7.164.67-69). Arjuna refused; Yudhishthira agreed only with difficulty (7.164.70). Bhima killed a great elephant named Ashwatthama with his mace and shouted to Drona, “Ashwatthama is slain!” (7.164.71-73: अश्वत्थामेति हि गजः ख्यातो नाम्ना हतोऽभवत्). Drona did not believe him. He asked Yudhishthira, because he was sure Yudhishthira would never speak an untruth, not even to rule the three worlds (7.164.94-96). Lord Krishna urged him: here an untruth is better than the truth (7.164.97-99). Then Yudhishthira, sunk in the fear of untruth yet set on victory, said unclearly: “hataḥ kuñjaraḥ”, “slain, the elephant” (7.164.106: अव्यक्तमब्रवीद्राजन्हतः कुञ्जर इत्युत). His chariot had always run four fingers above the earth; when he said it, his horses touched the ground (7.164.107). Drona took it that his son was dead and lost all hope (7.164.108). Later Arjuna told him: “Wearing the armour of truth, you told the teacher an untruth” (7.167.35: स सत्यकञ्चुकं नाम प्रविष्टेन ततोऽनृतम्). Kripa's retelling (7.165.115-116) has Yudhishthira also say aloud that Ashwatthama has fallen, and the older vulgate has him say “Ashwatthama is dead” and mumble the word “elephant”. In none of them does he say “naro va kunjaro va”: that famous line is a later retelling, told with devotion. 🙏",
+ "youtube_title": "Yudhishthira Never Said 'Naro Va Kunjaro Va': What the Mahabharata Says #Shorts",
+ "comment_prompt": "Had you heard 'naro va kunjaro va'? Was it a lie or the truth? 👇",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Mahabharata",
+  "#Yudhishthira",
+  "#Dronacharya",
+  "#Ashwatthama",
+  "#Krishna",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [
+   7
+  ],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "night_mystery",
+  "format": "SHORT40: written for ~47 s; Arjuna's line (shot 7, 7.167.35) dropped from the cut to stay under 50 s, kept in the caption",
+  "score": {
+   "style": "night_mystery",
+   "track": "night_mystery_01",
+   "from_s": 54.0
+  }
+ }
+}

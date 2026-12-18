@@ -44,7 +44,9 @@
    "narrator",
    "shiva",
    "vishnu",
-   "brahma"
+   "brahma",
+   "ganesha",
+   "parvati"
   ],
   "ask_user_when_first_needed": [
    "shiva",
@@ -116,7 +118,23 @@
    "approved_by": "user",
    "date": "Dec 5 2026"
   },
-  "_note": "Owner, Dec 5 2026: asked twice to 'make it look better', tried front-facing seated murtis in their worlds, then chose these standing halo versions ('previous ones were better')."
+  "_note": "Owner, Dec 5 2026: asked twice to 'make it look better', tried front-facing seated murtis in their worlds, then chose these standing halo versions ('previous ones were better').",
+  "ganesha": {
+   "look": "ganesha_a",
+   "rig": "drawGanesha(c,x,base,s,face,t,{look:'ganesha_a'}) in art/chars.js",
+   "desc": "child Ganesha: vermilion (sindoor) skin, elephant head with one tusk, gold crown, yellow dhoti, red sash, modak",
+   "approved_by": "user",
+   "date": "2026-12-17",
+   "reel": "P02"
+  },
+  "parvati": {
+   "look": "parvati_a",
+   "rig": "drawFigure(c, CH.parvati, …) (CH.parvati = parvati_a)",
+   "desc": "Mata Parvati: fair skin, red sari with gold border, gold crown",
+   "approved_by": "user",
+   "date": "2026-12-17",
+   "reel": "P02"
+  }
  },
  "experiments": {},
  "source_title": "Shiva Purana",
@@ -177,7 +195,8 @@
    "विष्णु": "भगवान विष्णु",
    "दुर्गा": "माँ दुर्गा",
    "पार्वती": "माता पार्वती",
-   "ब्रह्मा": "ब्रह्मा जी"
+   "ब्रह्मा": "ब्रह्मा जी",
+   "गणेश": "गणेश जी"
   },
   "ok_before": [
    "माता",

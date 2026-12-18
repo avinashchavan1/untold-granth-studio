@@ -21,6 +21,9 @@ Then run `make_reel.py audio <reel>` and render as usual."""
 import argparse, json, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from channel import SER, REELS, HF_MASTERS, SID
+try:  # keys off the cloud (.env.local; the ElevenLabs key saved in the app wins): studio/engine/py/localenv.py
+    sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "studio", "engine", "py")); import localenv  # noqa: E402,F401
+except Exception: pass
 os.environ.setdefault("HF_TOKEN", "hf_proxyinjected000000000000000000000")
 LIB = os.path.join(SER, "music"); MAN = os.path.join(LIB, "library.json"); CACHE = os.path.join(LIB, "files")
 
@@ -82,6 +85,9 @@ def short(code, style="epic_pulse", track=None):
     m = load(); pool = [t for t in m["tracks"] if t["style"] == style and (not track or t["name"] == track)]
     if not pool: sys.exit(f"no {style} track in the library")
     t = max(pool, key=lambda t: t["seconds"]); src = fetch(t); b = body_start(src) if t["seconds"] - need > 8 else 0.0
+    sj0 = json.load(open(os.path.join(reel, "src", "script.json"), encoding="utf-8"))
+    if (sj0.get("short") or {}).get("build", True) is not False and t["seconds"] - need > 8:   # build-up (owner, Dec 17 2026): the section whose own swell lands on the reveal
+        b = swell_start(src, tl, sj0, need, b)
     out = os.path.join(reel, "audio", "score_short.mp3")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-ss", f"{b:.2f}", "-i", src, "-af", f"atrim=0:{need:.2f},afade=t=in:d=0.3,afade=t=out:st={max(0, need - 1.5):.2f}:d=1.5",
                     "-c:a", "libmp3lame", "-b:a", "192k", out], check=True)
@@ -89,6 +95,31 @@ def short(code, style="epic_pulse", track=None):
     json.dump(sj, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if code not in t["used_by"]: t["used_by"].append(code); save(m)
     print(f"{code} short: {style}/{t['name']} from {b:.1f}s → {need:.1f}s audio/score_short.mp3")
+
+def peak_times(tl, sj):
+    """(reveal line start, reveal shot end) of a short: the last shot after the hook marked "reveal" (else the last story shot);
+    script.json → short.build {"peak": id} picks the shot. engine/py/build_audio.py shapes the music around the same moment."""
+    bu = (sj.get("short") or {}).get("build", True); rv = {s["id"] for s in sj["shots"] if s.get("reveal")}
+    story = [s for s in tl["shots"] if not s.get("cta")]
+    pk = next((s for s in tl["shots"] if isinstance(bu, dict) and s["id"] == bu.get("peak")), None) or ([s for s in story[1:] if s["id"] in rv] or story[-1:])[-1]
+    return pk["vStart"], pk["start"] + pk["dur"]
+
+def swell_start(p, tl, sj, need, fallback):
+    """the offset into the track where its own loudest stretch falls on the reveal, quieter in the early beats, never starting in near-silence
+    and ending before the track's fade-out"""
+    import numpy as np
+    a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", "8000", "-f", "s16le", "-"], capture_output=True).stdout, np.int16).astype(float)
+    db = np.array([20 * np.log10(np.sqrt(np.mean(a[i:i + 8000] ** 2)) / 32768 + 1e-9) for i in range(0, len(a) - 8000, 8000)])
+    if len(db) < need + 6: return fallback
+    tp, te = peak_times(tl, sj); n = int(np.ceil(need)); med = np.median(db); best = None
+    for o in range(0, len(db) - n - 4):
+        seg = db[o:o + n]
+        if seg[:3].mean() < med - 8 or db[o + n:o + n + 4].min() < med - 14: continue   # no silent start; not into the fade-out
+        e0, e1 = 3, max(4, min(12, int(tp) - 2)); score = seg[int(tp):max(int(te), int(tp) + 1)].mean() - seg[e0:e1].mean()
+        if best is None or score > best[0]: best = (score, o)
+    if not best: return fallback
+    print(f"build-up: track section from {best[1]} s (its swell lands on the reveal at {tp:.1f} s: +{best[0]:.1f} dB over the early beats)")
+    return float(best[1])
 
 def body_start(p):
     """first second where the track reaches its working level (within 6 dB of its median), so a style entering mid-reel lands with energy"""
@@ -138,7 +169,8 @@ def compose(style, secs=150):
     import urllib.request
     ser = json.load(open(os.path.join(SER, "series.json"), encoding="utf-8")); prompt = (ser.get("score_styles") or {})[style]
     body = json.dumps({"prompt": prompt, "music_length_ms": int(secs * 1000), "model_id": "music_v1", "force_instrumental": True}).encode()
-    rq = urllib.request.Request("https://api.elevenlabs.io/v1/music?output_format=mp3_44100_192", body, {"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy-injected"), "Content-Type": "application/json"})
+    _u, _h = localenv.eleven("/v1/music?output_format=mp3_44100_192")   # cloud: via the app's relay (key saved in the app)
+    rq = urllib.request.Request(_u, body, {**_h, "Content-Type": "application/json"})
     tmp = os.path.join(LIB, f"_new_{style}.mp3"); os.makedirs(LIB, exist_ok=True); open(tmp, "wb").write(urllib.request.urlopen(rq, timeout=900).read())
     n = 1 + sum(1 for t in load()["tracks"] if t["style"] == style)
     add(style, f"{style}_{n:02d}", tmp, note=f"composed for the library ({secs} s)"); os.remove(tmp)

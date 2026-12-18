@@ -35,10 +35,18 @@ def download(spec, dest):
         while chunk := r.read(8 << 20): f.write(chunk)
     return dest
 
+def yt_text(s, limit):
+    """YouTube refuses '<' and '>' in titles/descriptions (400 invalidDescription; M02, Dec 9 2026: "Ahuka -> Devaka")
+    and counts the limit in UTF-8 bytes (Devanagari is 3 bytes a letter)."""
+    s = (s or "").replace("->", "→").replace("<-", "←").replace("<", "‹").replace(">", "›")
+    b = s.encode()
+    return s if len(b) <= limit else b[:limit].decode(errors="ignore")
+
 def youtube(spec, path):
     yt = spec["youtube"]; tok = yt["access_token"]; print(f"::add-mask::{tok}")
     size = os.path.getsize(path); privacy = spec.get("options", {}).get("privacy", "public")
-    meta = {"snippet": {"title": yt["title"][:100], "description": yt["description"][:4900], "tags": yt["tags"][:30], "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "hi"},
+    tags = [t.replace("<", "").replace(">", "") for t in (yt.get("tags") or [])][:30]
+    meta = {"snippet": {"title": yt_text(yt["title"], 300)[:100], "description": yt_text(yt["description"], 4900), "tags": tags, "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "hi"},
             "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "embeddable": True}}
     report(step="uploading to YouTube", log=f"Starting resumable upload ({size / 1e6:.0f} MB), privacy={privacy}")
     r, _ = call("POST", "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", json.dumps(meta).encode(),
@@ -65,11 +73,18 @@ def youtube(spec, path):
             note += "; added to the series playlist"
         except Exception as e: note += f"; playlist add skipped ({e})"
     if spec.get("cover_url"):                       # custom thumbnail (needs a phone-verified channel); never fails the post
+        # owner, Dec 11 2026: covers apply themselves, no click in the app. Set at upload, then again 1 min later: a thumbnail set
+        # while YouTube is still processing the upload can be dropped, so the second set is the one that sticks.
         try:
             img = urllib.request.urlopen(spec["cover_url"], timeout=120).read()
-            call("POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media", img,
-                 {"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"})
-            note += "; thumbnail set"
+            ok = []
+            for wait in (0, 60):
+                if wait: report(step="Applying the cover again (1 min after upload)"); time.sleep(wait)
+                try:
+                    call("POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media", img,
+                         {"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"}); ok.append(wait)
+                except Exception as e: err = e
+            note += "; thumbnail set (and again after 1 min)" if 60 in ok else ("; thumbnail set" if ok else f"; thumbnail skipped ({err})")
         except Exception as e: note += f"; thumbnail skipped ({e})"
     link = f"https://www.youtube.com/watch?v={vid}" if spec.get("longform") else f"https://youtube.com/shorts/{vid}"   # full-length 16:9 videos are normal videos, not Shorts
     return link, vid, f"Uploaded video {vid}{note}"

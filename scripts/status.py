@@ -22,6 +22,9 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from channel import SUPA as BASE, SID
+try:  # keys off the cloud (.env.local; the ElevenLabs key saved in the app wins): studio/engine/py/localenv.py
+    sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "studio", "engine", "py")); import localenv  # noqa: E402,F401
+except Exception: pass
 H = {"apikey": os.environ.get("SUPABASE_SECRET", "proxy-injected")}   # key injected by the environment proxy
 STEPS = ["Research the verses", "Write the script", "Record the voices", "Compose the music", "Draw the art and animation",
          "Render the preview", "Render the 4K and 1080p masters", "Cover, checks and upload"]
@@ -110,7 +113,7 @@ def voice_budget(force=False):
     for the Dashboard and Live studio. At most once every 5 minutes unless forced."""
     info = load_info(); vb = info.get("voice_budget") or {}
     if not force and vb.get("at") and time.time() - datetime.fromisoformat(vb["at"]).timestamp() < 300: return vb
-    rq = urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy-injected")})
+    _u, _h = localenv.eleven("/v1/user/subscription"); rq = urllib.request.Request(_u, headers=_h)
     d = json.loads(urllib.request.urlopen(rq, timeout=20).read())
     vb = {"used": d.get("character_count"), "limit": d.get("character_limit"), "tier": d.get("tier"), "at": now(),
           "reset": datetime.fromtimestamp(d["next_character_count_reset_unix"], timezone.utc).isoformat() if d.get("next_character_count_reset_unix") else None}

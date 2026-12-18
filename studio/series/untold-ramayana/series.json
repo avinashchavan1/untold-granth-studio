@@ -212,7 +212,14 @@
    "approved_by": "user",
    "reel": "LF01",
    "rig": "CH.angada (drawFigure) in art/chars.js",
-   "look": "young vanara prince: lighter golden fur, gold head band, saffron dhoti, red sash, golden armlets (4.18.46)",
+   "look": "young vanara prince: lighter golden fur, gold head band, deep red dhoti with a gold sash (owner Dec 13 2026: was saffron, too close to his fur), golden armlets (4.18.46)",
+   "rule": "Show the owner any change as stills first."
+  },
+  "rama": {
+   "approved_by": "user",
+   "reel": "A62 colour pass, Dec 13 2026",
+   "rig": "CH.rama (drawFigure) in art/chars.js",
+   "look": "Shri Rama: yellow pitambar dhoti (#e8b02a) with a red sash (#b8261e), bow and quiver; owner Dec 13 2026: was cream, nearly his skin colour",
    "rule": "Show the owner any change as stills first."
   }
  },

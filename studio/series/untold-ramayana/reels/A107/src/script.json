@@ -1,0 +1,345 @@
+{
+ "reel": "A107",
+ "title": "Rameshwaram: After the War, a Sand Linga",
+ "series": "untold-ramayana",
+ "fps": 30,
+ "palette": "devotion",
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40-45 s; hook rules (Dec 17 2026)",
+ "source": "Skanda Purana, Brahma Khanda, Setu Mahatmya 44 (Sanskrit, vulgate; sa.wikisource) vs Ramcharitmanas, Lanka Kand (after doha 1); Valmiki Ramayana CE 6.13-6.16, 6.111 checked",
+ "source_card": {
+  "title": [
+   "SKANDA",
+   "PURANA"
+  ],
+  "sub": "BRAHMA KHANDA · SETU MAHATMYA 44",
+  "edition": "SANSKRIT TEXT"
+ },
+ "hook_broad": "Shri Rama worshipping Shiva at Rameshwaram before the war, for victory: a belief almost every Indian has heard",
+ "claims": [
+  {
+   "claim": "In the Ramcharitmanas, Shri Rama installs the linga while the Setu is being built, before crossing",
+   "ref": "Ramcharitmanas, Lanka Kand, chaupai after doha 1",
+   "quote_sa": "लिंग थापि बिधिवत करि पूजा। सिव समान प्रिय मोहि न दूजा॥",
+   "verified": true,
+   "sources": [
+    "ramcharit.in/lanka-kand"
+   ]
+  },
+  {
+   "claim": "In the Skanda Purana, after Ravana's death and Vibhishana's coronation, Rama comes by Pushpaka to Gandhamadana",
+   "ref": "Skanda Purana 3.1.44.58-60",
+   "quote_sa": "सीतासौमित्रिसहितः समारुह्य च पुष्पकम्",
+   "verified": true,
+   "sources": [
+    "sa.wikisource स्कन्दपुराणम्/खण्डः ३/सेतुखण्डः/अध्यायः ४४"
+   ]
+  },
+  {
+   "claim": "Rama asks the sages for the expiation of killing Ravana, descendant of Pulastya",
+   "ref": "Skanda Purana 3.1.44.86",
+   "quote_sa": "रावणस्य वधाद्विप्रा यत्पापं मम वर्तते । तस्य मे निष्कृतिं ब्रूत पौलस्त्यवधजस्य हि",
+   "verified": true,
+   "sources": [
+    "sa.wikisource; wisdomlib English tr. ch. 44"
+   ]
+  },
+  {
+   "claim": "The sages tell him to install a Shiva linga, which will be famous as Rameshvara",
+   "ref": "Skanda Purana 3.1.44.88-93",
+   "quote_sa": "इदं रामेश्वरं लिंगं ख्यातं लोके भविष्यति",
+   "verified": true,
+   "sources": [
+    "sa.wikisource"
+   ]
+  },
+  {
+   "claim": "Hanuman is sent to Kailasa for a linga; the auspicious time runs out before he returns",
+   "ref": "Skanda Purana 3.1.44.95-104",
+   "quote_sa": "कैलासं त्वरितो गत्वा लिंगमानय मा चिरम्",
+   "verified": true,
+   "sources": [
+    "sa.wikisource"
+   ]
+  },
+  {
+   "claim": "The sages: install the linga of sand that Janaki made playfully; Rama installs it with her",
+   "ref": "Skanda Purana 3.1.44.105-110",
+   "quote_sa": "जानक्या यत्कृतं लिंगं सैकतं लीलया विभो",
+   "verified": true,
+   "sources": [
+    "sa.wikisource"
+   ]
+  },
+  {
+   "claim": "Valmiki's Critical Edition has no linga or Shiva worship at the Setu",
+   "ref": "Valmiki Ramayana CE 6.13-6.16, 6.111",
+   "quote_sa": "",
+   "verified": true,
+   "sources": [
+    "enjoylearningsanskrit.com book-6 ch 13-17, 111 (grep, read)"
+   ]
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "श्रीराम ने रामेश्वरम का शिवलिंग, युद्ध के बाद स्थापित किया था!",
+   "en": "Shri Rama set up the Rameshwaram linga after the war.",
+   "card": [
+    [
+     "AFTER",
+     "#ffffff"
+    ],
+    [
+     "THE WAR",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "रामेश्वरम का शिवलिंग, माता सीता ने रेत से बनाया था!",
+   "en": "Mata Sita made the Rameshwaram linga out of sand.",
+   "card": [
+    [
+     "MADE OF",
+     "#ffffff"
+    ],
+    [
+     "SAND",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "रामेश्वरम में श्रीराम ने, जीत के लिए नहीं, प्रायश्चित्त के लिए पूजा की!",
+   "en": "At Rameshwaram, Shri Rama worshipped not for victory, but in atonement.",
+   "card": [
+    [
+     "NOT FOR",
+     "#ffffff"
+    ],
+    [
+     "VICTORY",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "श्रीराम ने रामेश्वरम का शिवलिंग, युद्ध के बाद स्थापित किया था!",
+   "units": [
+    "[dramatically] श्रीराम ने रामेश्वरम का शिवलिंग, युद्ध के बाद स्थापित किया था!"
+   ],
+   "en": "Shri Rama set up the Rameshwaram linga after the war.",
+   "card": [
+    [
+     "AFTER",
+     "#ffffff"
+    ],
+    [
+     "THE WAR",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true,
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "रामचरितमानस में, सेतु बनते समय ही, श्रीराम शिवलिंग स्थापित करके पूजा करते हैं।",
+   "units": [
+    "[storytelling] रामचरितमानस में, सेतु बनते समय ही, श्रीराम शिवलिंग स्थापित करके पूजा करते हैं।"
+   ],
+   "en": "In the Ramcharitmanas, while the bridge is being built, Shri Rama installs a linga and worships it.",
+   "quote": {
+    "source": "RAMCHARITMANAS",
+    "ref": "RAMCHARITMANAS · LANKA KAND, AFTER DOHA 1",
+    "lines": [
+     "लिंग थापि बिधिवत करि पूजा। सिव समान प्रिय मोहि न दूजा॥"
+    ],
+    "translit": "liṅga thāpi bidhivata kari pūjā, siva samāna priya mohi na dūjā",
+    "en": "“He installed the linga and worshipped it: none is as dear to me as Shiva.”",
+    "band": "लिंग थापि बिधिवत करि पूजा"
+   },
+   "cite": "Ramcharitmanas, Lanka Kand (after doha 1)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर स्कंद पुराण में, यह रावण वध के बाद होता है। रावण ऋषि पुलस्त्य का वंशज था, तो श्रीराम ने ऋषियों से उसके वध का प्रायश्चित्त पूछा।",
+   "units": [
+    "[engaged] पर स्कंद पुराण में, यह रावण वध के बाद होता है।",
+    "[storytelling] रावण ऋषि पुलस्त्य का वंशज था, तो श्रीराम ने ऋषियों से उसके वध का प्रायश्चित्त पूछा।"
+   ],
+   "en": "But in the Skanda Purana, it happens after Ravana is killed. Ravana came from the sage Pulastya's line, so Shri Rama asked the sages how to atone for killing him.",
+   "quote": {
+    "source": "THE SKANDA PURANA",
+    "ref": "SKANDA PURANA · SETU MAHATMYA 44.86",
+    "lines": [
+     "रावणस्य वधाद्विप्रा यत्पापं मम वर्तते।",
+     "तस्य मे निष्कृतिं ब्रूत पौलस्त्यवधजस्य हि॥"
+    ],
+    "translit": "rāvaṇasya vadhād viprā yat pāpaṃ mama vartate",
+    "en": "“Brahmins, tell me the atonement for killing Ravana, of Pulastya's line.”",
+    "band": "तस्य मे निष्कृतिं ब्रूत पौलस्त्यवधजस्य"
+   },
+   "cite": "Skanda Purana 3.1.44.58-60; 44.86",
+   "reveal": true
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "ऋषि बोले: शिवलिंग स्थापित कीजिए। यह रामेश्वर नाम से प्रसिद्ध होगा।",
+   "units": [
+    "[serious] ऋषि बोले: शिवलिंग स्थापित कीजिए।",
+    "[confident] यह रामेश्वर नाम से प्रसिद्ध होगा।"
+   ],
+   "en": "The sages said: install a Shiva linga. It will be famous as Rameshvara.",
+   "quote": {
+    "source": "THE SKANDA PURANA",
+    "ref": "SKANDA PURANA · SETU MAHATMYA 44.93",
+    "lines": [
+     "इदं रामेश्वरं लिंगं ख्यातं लोके भविष्यति॥"
+    ],
+    "translit": "idaṃ rāmeśvaraṃ liṅgaṃ khyātaṃ loke bhaviṣyati",
+    "en": "“This linga will be famous in the world as Rameshvara.”",
+    "band": "इदं रामेश्वरं लिंगं"
+   },
+   "cite": "Skanda Purana 3.1.44.88-93"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "हनुमान जी कैलास से शिवलिंग लाने उड़े, पर शुभ मुहूर्त बीतने लगा।",
+   "units": [
+    "[intense] हनुमान जी कैलास से शिवलिंग लाने उड़े,",
+    "[storytelling] पर शुभ मुहूर्त बीतने लगा।"
+   ],
+   "en": "Hanuman ji flew to Kailasa to bring a linga, but the auspicious hour was running out.",
+   "cite": "Skanda Purana 3.1.44.95-104"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "तब ऋषि बोले: माता सीता ने खेल-खेल में रेत का जो शिवलिंग बनाया है, वही स्थापित कीजिए!",
+   "units": [
+    "[dramatically] तब ऋषि बोले: माता सीता ने खेल-खेल में रेत का जो शिवलिंग बनाया है, वही स्थापित कीजिए!"
+   ],
+   "en": "Then the sages said: install the linga of sand that Mata Sita made, almost in play!",
+   "quote": {
+    "source": "THE SKANDA PURANA",
+    "ref": "SKANDA PURANA · SETU MAHATMYA 44.105",
+    "lines": [
+     "जानक्या यत्कृतं लिंगं सैकतं लीलया विभो॥"
+    ],
+    "translit": "jānakyā yat kṛtaṃ liṅgaṃ saikataṃ līlayā vibho",
+    "en": "“The linga of sand that Janaki made playfully, O lord: install it.”",
+    "band": "जानक्या यत्कृतं लिंगं सैकतं"
+   },
+   "cite": "Skanda Purana 3.1.44.104-105",
+   "reveal": true
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "और श्रीराम ने, माता सीता के साथ, वही रेत का शिवलिंग स्थापित किया। युद्ध से पहले नहीं, युद्ध के बाद।",
+   "units": [
+    "[warmly] और श्रीराम ने, माता सीता के साथ, वही रेत का शिवलिंग स्थापित किया।",
+    "[engaged] युद्ध से पहले नहीं, युद्ध के बाद।"
+   ],
+   "en": "And Shri Rama, with Mata Sita, installed that very linga of sand. Not before the war: after it.",
+   "cite": "Skanda Purana 3.1.44.106-110"
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "36s",
+  "hook": "Who made the Rameshwaram linga?",
+  "stamp": "Mata Sita, from sand",
+  "line": "Skanda Purana",
+  "badge": "Setu Mahatmya 44.105",
+  "zoom": 1.3,
+  "focus": [
+   540,
+   820
+  ],
+  "art_shift": 0
+ },
+ "score": {
+  "engine": "library",
+  "style": "devotional_glow",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "saying the Ramcharitmanas is wrong: two tellings, both with devotion",
+  "saying Shri Rama 'sinned': only that he asked for an atonement for killing Ravana (44.86)",
+  "claiming which linga stands in the temple today",
+  "saying Valmiki has the linga: the CE has none (caption only)",
+  "Agastya by name (major? not needed): 'the sages'"
+ ],
+ "verify_note": "Skanda Purana 3.1.44 read whole (sa.wikisource Sanskrit + wisdomlib English); Ramcharitmanas Lanka Kand doha 1-3 (ramcharit.in); Valmiki CE 6.13-6.17 + 6.111 grepped. Research: series/untold-ramayana/research/A107_rameshwaram_sand_linga.md",
+ "caption": "Most of us believe Shri Rama set up the Rameshwaram linga before the war, as the Ramcharitmanas tells it: while the Setu was being built, 'लिंग थापि बिधिवत करि पूजा। सिव समान प्रिय मोहि न दूजा॥' (Lanka Kand). The Skanda Purana (Brahma Khanda, Setu Mahatmya, chapter 44) tells it differently. After Ravana was killed and Vibhishana crowned, Shri Rama came back by the Pushpaka to Gandhamadana and asked the sages for an atonement for killing Ravana, of the sage Pulastya's line (44.86). They said: install a Shiva linga; it will be famous as Rameshvara (44.93). Hanuman ji flew to Kailasa for a linga, but the auspicious hour was ending; so the sages said, install the linga of sand that Janaki made playfully (44.105), and Shri Rama installed it with Mata Sita. (Valmiki's Critical Edition has no linga at the Setu at all: 6.13-16, 6.111.) Every telling is told with devotion. Har Har Mahadev, Jai Shri Ram 🙏",
+ "youtube_title": "Rameshwaram Linga Came AFTER the War, Made of Sand by Mata Sita | Skanda Purana #Shorts",
+ "comment_prompt": "Did you know the Skanda Purana's Rameshwaram linga was Mata Sita's sand linga? 👇 Jai Shri Ram!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Rameshwaram",
+  "#ShriRam",
+  "#MataSita",
+  "#SkandaPurana",
+  "#HarHarMahadev",
+  "#JaiShriRam",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "devotional_glow",
+  "format": "SHORT40: written for 40-45 s",
+  "score": {
+   "style": "devotional_glow",
+   "track": "devotional_glow_02",
+   "from_s": 24.0
+  }
+ }
+}

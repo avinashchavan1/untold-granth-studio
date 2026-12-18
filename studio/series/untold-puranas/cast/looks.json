@@ -1,1 +1,14 @@
-{}
+{
+ "ganesha": {
+  "look": "ganesha_a",
+  "by": "owner",
+  "date": "2026-12-17",
+  "options": "cast/audition/P02_ganesha_opts.jpg"
+ },
+ "parvati": {
+  "look": "parvati_a",
+  "by": "owner",
+  "date": "2026-12-17",
+  "options": "cast/audition/P02_parvati_opts.jpg"
+ }
+}

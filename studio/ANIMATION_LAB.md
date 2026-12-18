@@ -168,3 +168,14 @@ Test scene for what M05 doesn't use: `reels/_vfxlab` (not a reel). Review: `reel
 Masters (Dec 6 2026): `make_reel.py master` now merges the chunks' events and mixes the picture's sounds into both masters (`foley.py`;
 `FOLEY=0` to skip); events kept as `out/<ID>_SHORT.events.json` for `reel_qa.py`. M05 is the first reel with v7: finals, cover and
 masters uploaded for review (Dec 6 2026). Next (owner): bring the other unreleased reels to this style, one at a time.
+
+### Restyle of the unreleased reels to M05's look (Dec 6 2026)
+M07–M10: the AI-video cut dropped; new painted `shots.js` on the same script, timing and recorded audio (pull with `audiopack.py pull <ID>`).
+D01, M02, M03, P01, A08, A15, A17, A18, A38, A62, M04 were already painted: added beats (push-ins on the line that names a face, `act()`
+gestures, `post.divine` / `shake` / `shock` on reveals, `sfxAt` foley); A104 is derived from LF01 and gets v7 from the engine alone.
+Lessons: there is no `whoosh` foley type (use `sfxAt(t, 'cut', { cut: 'whip' })`); a reel helper must not reuse an engine name (M04's
+`ribbon()` hid the rig's `ribbon()` and crashed every figure: renamed `sariRibbon`); draw held props at the figure's returned `handN`;
+clip waist-deep figures at the waterline (`inPool`); a push-in can drop a face under the captions, so check stills at each push's end.
+Covers: re-pick `thumbnail.frame/zoom/focus/art_shift` on the new art (`make_reel.py thumb <reel> 2s,5s,...` → candidates); faces sit
+between the stamp (~y 750) and the payoff line (~y 1380). Pipeline per reel: `make_reel.master(reel, short=True)` → `reel_qa.py` → sheet,
+desk → `media.py` preview / thumbnail / citations / caption → `masters.py <ID> --short` → `status.py done <ID>`.

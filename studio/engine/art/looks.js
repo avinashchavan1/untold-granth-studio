@@ -22,7 +22,7 @@
 //             divine aura / blessing sparkles, match cuts in the same place, auto-acting (beats on each sentence), story-timed camera with
 //             auto face close-ups, a moving first second, sound events for foley (scripts/foley.py) and QA telemetry (scripts/reel_qa.py)
 // A shot may pick its transition in script.json → shots[].in ('dissolve' | 'glow' | 'flash' | 'whip' | 'paper' | 'ink' | 'iris' | 'cut').
-const LOOK_NAME = (typeof LOOK !== 'undefined' && LOOK) || 'smooth';   // the default look; LOOK=classic for the old renderer
+const LOOK_NAME = (typeof LOOK !== 'undefined' && LOOK) || 'clean';   // the default look (owner, Dec 12 2026); LOOK=smooth for the painted-paper finish, LOOK=classic for the old renderer
 const LOOKS = {
   smooth:    { label: 'Classic, smoother', classic: true, boil: 8, life: 1.8, camAmp: 1.0, camEase: 1.0, transD: 0.7,
                spring: { w: 15, z: 0.62 }, float: 6, light: { col: '#ffd59a', a: 0.06, from: -1 },
@@ -49,6 +49,14 @@ const LOOKS = {
                lift: { col: '#a8c8ff', a: 0.045 }, light: { col: '#fff0c8', a: 0.14, from: 1 }, bloom: 0.22, petals: { n: 16 }, soft: true,
                fig: { outline: 1.6, outlineCol: '#3a2418' }, cuts: ['glow', 'dissolve', 'dissolve'] },
 };
+// clean (owner, Dec 12 2026: "I don't want that paper burning like effect ... the shots are like burning/breathing ... I was expecting characters
+// and environment to look clean and smooth"): the smooth look's motion and acting, without the paper finish. No rough painted edges redrawn
+// every few frames, no brush or paper-grain texture, a light that holds still instead of pulsing, no dust specks drifting up, and plain
+// cross-fades (no warm glow wash into reveals, no blotchy paint bleed on a change of place). Battle embers and smoke stay part of the scene.
+LOOKS.clean = Object.assign({}, LOOKS.smooth, { label: 'Clean, smooth', clean: true, boil: 0, flicker: false, motes: null,
+  light: { col: '#ffd59a', a: 0.05, from: -1, still: true }, vig: 0.6, float: 0, calmCam: true, sharpen: 1, calmZ0: 1.06, calmZ: 0.10, calmFrame: 0.37, calmFaceR: 72, calmMaxZ: 1.45,
+  hifi: { mouthK: 1.18, nightK: 0.45, faceLight: '#ffd6a0', faceLightA: 0.26, fgSoft: 0.5, shadow: '#2a1c48', shadowA: 0.38, light: '#fff1d8', lightA: 0.18, limbA: 0.34, setSat: 0.86 }, fig: { outline: 1.3, outlineCol: '#3a2418' }, vfx: Object.assign({}, LOOKS.smooth.vfx, { paint: 0 }) });
+LOOKS.clean_steps = Object.assign({}, LOOKS.clean, { calmCam: false, float: LOOKS.smooth.float });
 const LK = LOOKS[LOOK_NAME] || null;
 let NOW_T = 0;   // current time (s), set by main.js before painting a shot (figures use it for idle life)
 let NOW_SHOT = -1;   // current shot index, set by main.js (pose springs keep their state per shot, so a cut still cuts)
@@ -123,6 +131,7 @@ function lifePose(ch, p, pl) {
     if (LK.lipsync && tk > 0.02 && NOW_SH && typeof mouthEnv === 'function') {   // lip-sync: the mouth follows the voice's loudness
       const e = mouthEnv(NOW_SH, NOW_U), held = (p.mouth || 0) > 0.35 ? p.mouth * 0.7 : 0;   // a held open mouth (a roar) stays open
       q.mouth = lerp(p.mouth || 0, Math.max(held, 0.03 + 0.85 * e), tk);
+      if (typeof mouthVis === 'function') { const v = mouthVis(NOW_SH, NOW_U); q.rnd = lerp(p.rnd || 0, v[0], tk); q.wid = lerp(p.wid || 0, v[1], tk); }   // round 'o/oo', wide 'ee'
     }
     if (pl && tk > 0.3) _speakers.set(s, { x: pl.x, t: NOW_T, shot: NOW_SHOT });
     if (tk > 0.01) { q.head += LK.talk * tk * (0.045 * nod + 0.02 * b); q.brow = (q.brow || 0) + LK.talk * tk * 0.18 * b; q.lean += LK.talk * tk * 0.012 * nod;
@@ -162,6 +171,7 @@ function figOutline(ctx, A, B, w, col) {
 
 // ---------- focus pulls (LOOK.dof): how soft a set layer is (0 sharp .. 1 fully the blurred copy) ----------
 function dofAmount(depth, cam) {
+  if (LK && LK.hifi && LK.hifi.fgSoft && depth > 1) return LK.hifi.fgSoft;   // hifi: the near foreground (grass, leaves) sits a little out of focus, so the eye goes to the people
   if (!LK || !LK.dof || depth >= 0.6) return 0;
   const far = clamp((0.6 - depth) / 0.5), close = clamp((((cam && cam.z) || 1) - 1.02) / 0.16), rev = NOW_SH && NOW_SH.reveal ? sm(clamp(NOW_U / 1.2)) : 0;
   return clamp(far * (LK.dof.base + LK.dof.close * close + LK.dof.reveal * rev), 0, 0.92);
@@ -238,6 +248,7 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
     fctx.globalCompositeOperation = 'overlay'; fctx.globalAlpha = LK.grade.hiA * 2; fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH);
   }
   if (LK.vfx && LK.vfx.keepFig) figClean(fctx);   // v7: the characters' true colour, before any glow / shafts / glare
+  if (typeof hfSetGrade === 'function') hfSetGrade(fctx);   // hi-fi: the set softer/warmer + the reel's palette; figRestore brings the characters' own colour back
   if (LK.bloom) {   // glow of the bright parts: a small, blurred, contrasty copy screened back
     const b = lbuf('bloom', FW / 6 | 0, FH / 6 | 0), bx = b.getContext('2d'); bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalAlpha = 1; bx.globalCompositeOperation = 'source-over';
     bx.filter = 'brightness(0.7) contrast(2.8) saturate(1.3) blur(5px)'; bx.drawImage(fctx.canvas, 0, 0, b.width, b.height); bx.filter = 'none';
@@ -247,7 +258,7 @@ function lookOverlay(fctx, n, t, cam, sh, u) {
   if (LK.light) {   // a soft warm light leak from a top corner, breathing slowly
     const from = LK.mood && LIGHT_DIR ? Math.sign(LIGHT_DIR) : LK.light.from;   // v6: the leak comes from the side the figures are rim-lit from
     const fire = LK.flicker && FIRE_SCENES[SCENE_KIND], lx = from < 0 ? -FW * 0.1 : FW * 1.1;
-    const a = fire ? LK.light.a * 1.6 * (0.75 + 0.25 * (0.5 + 0.5 * noise1(t * 7 + 1)) + 0.1 * Math.sin(t * 13)) : LK.light.a * (0.85 + 0.15 * Math.sin(t * 0.7));
+    const a = LK.light.still ? LK.light.a : fire ? LK.light.a * 1.6 * (0.75 + 0.25 * (0.5 + 0.5 * noise1(t * 7 + 1)) + 0.1 * Math.sin(t * 13)) : LK.light.a * (0.85 + 0.15 * Math.sin(t * 0.7));
     const g = fctx.createRadialGradient(lx, -FH * 0.05, 0, lx, -FH * 0.05, FH * 0.75); g.addColorStop(0, rgba(LK.light.col, a)); g.addColorStop(1, rgba(LK.light.col, 0));
     fctx.globalCompositeOperation = 'screen'; fctx.globalAlpha = 1; fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH);
   }
@@ -318,8 +329,8 @@ const TRANS_D = 0.5;
 function lookCutType(TL, i) {
   const sh = TL.shots[i]; if (sh.in) return sh.in; if (!LK) return null;
   if (LK.smartCuts) {   // the cut fits the beat: warm glow into a reveal, a quick whip into action, a soft dissolve for the rest
-    if (sh.cta) return 'dissolve'; if (sh.reveal) return 'glow';
-    if (/\b(roar\w*|war|battle|fight\w*|strike|struck|arrows?|attack\w*|kill\w*|slay|slew|charge\w*|chase\w*)\b/i.test(sh.en || '')) return 'whip';
+    if (sh.cta) return 'dissolve'; if (sh.reveal) return LK.clean ? 'dissolve' : 'glow';
+    if (/\b(roar\w*|war|battle|fight\w*|strike|struck|arrows?|attack\w*|kill\w*|slay|slew|charge\w*|chase\w*)\b/i.test(sh.en || '')) return LK.clean ? 'dissolve' : 'whip';   // clean: plain cross-fades only (the whip read as a blurry glitch, M07 21 s, Dec 13)
     return 'dissolve';
   }
   return LK.cuts[(i - 1) % LK.cuts.length];
@@ -522,14 +533,36 @@ function keySentence(sh, figs) {
   for (let j = 0; j < Math.min(n, parts.length); j++) for (const nm of names) if (new RegExp('\\b' + nm + '\\b').test(parts.length === n ? parts[j] : en)) return { j: parts.length === n ? j : n - 1, name: nm };
   return sh.reveal ? { j: n - 1, name: null } : null;
 }
+const CALM_PICK = new Map();   // calm camera: the figure each shot frames (picked on its first frame, kept so the camera never jumps between people)
 function storyCam(sh, u, i, post) {
   const ED = LK.camEase || 0.8, B = storyBeats(sh); let k = 0; for (let j = 0; j < B.length; j++) if (u >= B[j].at) k = j;
   const f = u - B[k].at, e = sm(clamp(f / ED)), step = j => 1 + 0.07 * ((j + i) % 3);
-  const figs = FRAME_FIGS.filter(F => F.r > 18 && F.a > 0.5), key = !post.ownCam && LK.autoAct ? keySentence(sh, figs) : null;
+  const seen = FRAME_FIGS.filter(F => F.r > 18 && F.a > 0.5), figs = seen.filter(F => !F.extra), key = !post.ownCam && LK.autoAct ? keySentence(sh, figs) : null;
   const close = j => key && B[j] && B[j].sent === key.j && B[j].at === B.find(b => b.sent === key.j).at ? 1.24 : 0;
   const lvl = j => close(j) || step(j);
   let z = k === 0 ? step(0) + 0.015 * (u / 2.4) : lerp(lvl(k - 1), lvl(k), e) + 0.012 * (f / 2.4);
   const side = ((k + i) % 2 ? 1 : -1); let dx = side * 16 * (k === 0 ? 0 : e), dy = -8 * (k === 0 ? 0 : e);
+  if (LK.calmCam) {   // calm camera: one slow push per shot (no zoom steps in and out), framed so the main face sits large in the upper third
+    const pick = CALM_PICK.get(i), F = (pick !== undefined && figs.find(q => q.name === pick)) || (key && key.name && figs.find(q => q.name === key.name)) || figs.slice().sort((a, b) => b.r - a.r)[0];
+    // owner Dec 13: bigger characters. The calm framing is unchanged (the main face pulled 55% toward centre, in the upper third); when the
+    // main face is small the push starts closer, but only as far as every person already in the frame stays inside it (face and shoulders)
+    // and no face lower in the frame (sitting, lying) reaches the caption line. Worked out each frame from the figures (continuous, so it
+    // cannot jump at a render chunk boundary); never closer than calmMaxZ, never wider than the old framing.
+    const ZP = LK.calmZ || 0.09; let z0 = LK.calmZ0 || 1;
+    if (F && LK.calmFaceR && LK.calmFrame && !sh.wide) {
+      const tx = FW / 2 + (F.fx - FW / 2) * 0.55, ty = FH * LK.calmFrame, capTop = FH * 0.727; let zC = LK.calmMaxZ || 1.45;
+      for (const q of seen) { if (q === F || q.r < F.r * 0.3 || q.fx < 0 || q.fx > FW) continue; const m = q.r * 2.0;
+        if (q.fx > F.fx) zC = Math.min(zC, (FW - tx) / (q.fx - F.fx + m)); else zC = Math.min(zC, tx / (F.fx - q.fx + m));
+        if (q.fy > F.fy) zC = Math.min(zC, (capTop - ty) / (q.fy - F.fy + q.r * 1.1)); }
+      z0 = Math.max(z0, Math.min(LK.calmFaceR / F.r - ZP * 0.5, zC - ZP));
+    }
+    z = z0 + ZP * sm(clamp(u / (sh.dur || 4))); dx = 0; dy = 0;
+    if (F && LK.calmFrame) { if (pick === undefined) CALM_PICK.set(i, F.name);
+      const tx = FW / 2 + (F.fx - FW / 2) * 0.55, ty = FH * LK.calmFrame; MATCH_PT = [F.fx, F.fy];
+      dx = clamp(tx - FW / 2 - z * (F.fx - FW / 2), -(z - 1) * FW / 2, (z - 1) * FW / 2); dy = clamp(ty - FH / 2 - z * (F.fy - FH / 2), -(z - 1) * FH / 2, (z - 1) * FH / 2); }
+    if (LK.hookMotion && i === 0) { const h = easeOut(clamp(u / 1.3)); z = lerp(Math.max(1.17, z), z, h); }
+    return { z, dx, dy };
+  }
   if (LK.hookMotion && i === 0) { const h = easeOut(clamp(u / 1.3)); z = lerp(1.17, z, h); dx = lerp(26, dx, h); dy = lerp(14, dy, h); }
   if (key && z > 1.0) {   // aim the push at the face (the face stays put while the frame closes in on it)
     let F = key.name ? figs.find(q => q.name === key.name) : null; if (!F) F = figs.slice().sort((a, b) => b.r - a.r)[0];
@@ -550,7 +583,7 @@ const FLARE_SETS = { Dawn: 0.5, SkyHigh: 0.55, Shore: 0.5, Hermitage: 0.4, LakeH
 const HAZE_SETS = { Dawn: '#d88a80', Forest: '#8fb0a4', Battlefield: '#b0603e', Hermitage: '#c8b4cc', LakeHermitage: '#c8bcd8', SkyHigh: '#f0b8a8', SnowRange: '#a8b8e8', Shore: '#d8a888', WideRiver: '#9aa0c8' };
 const SHADOW_SETS = { Dawn: 1, Shore: 0.9, Hermitage: 0.8, LakeHermitage: 0.8, Battlefield: 0.7, WideRiver: 0.8, Forest: 0.65 };
 const KEY_LIGHT = { Dawn: '#ffb878', Forest: '#e8f4b0', Palace: '#ffc070', Court: '#ffc070', Doorway: '#ffc070', Battlefield: '#ff9050', Hermitage: '#ffd0a0', LakeHermitage: '#ffd8b0', Shore: '#ffc090', WideRiver: '#ffd0a8', SkyHigh: '#ffd0a0', SnowRange: '#c8d8ff' };
-const OCC_SETS = { Forest: 'leaves', Hermitage: 'leaves', LakeHermitage: 'leaves', WideRiver: 'leaves', Dawn: 'twig', Palace: 'drape', Court: 'drape' };
+const OCC_SETS = { Forest: 'leaves', Hermitage: 'leaves', LakeHermitage: 'leaves', WideRiver: 'leaves', Dawn: 'twig' };   // no 'drape' on Palace/Court (owner, Dec 6 2026): it read as a hard dark-red block in the top-right corner
 const LEAF_SETS = { Forest: 1, Hermitage: 0.6, LakeHermitage: 0.6, RuinedHermitage: 1 };
 
 // ---- the brightest spot of the frame (the sun, a lamp): where light shafts and the glare come from ----
@@ -604,7 +637,7 @@ function vfxLight(fctx, t, sh, u, divA) {
 // ---- distance haze: far set layers take on the air's colour (cached per layer) ----
 const _hazeC = new WeakMap();
 function hazedLayer(L) {
-  const col = HAZE_SETS[L.kind]; if (!col || L.depth <= 0.12 || L.depth >= 0.6) return L.c;
+  const col = HAZE_SETS[L.kind] || (typeof hfHazeCol === 'function' ? hfHazeCol(L) : null); if (!col || L.depth <= 0.12 || L.depth >= 0.6) return L.c;   // hifi: every set gets aerial haze, not only the library ones
   let b = _hazeC.get(L); if (b) return b;
   b = mk(L.c.width, L.c.height); const x = b.getContext('2d'); x.drawImage(L.c, 0, 0);
   const k = clamp((0.6 - L.depth) / 0.45), g = x.createLinearGradient(0, M + HORIZON - 520, 0, M + HORIZON + 260);
@@ -711,7 +744,7 @@ function vfxOcclude(c, t, cx) {
   const type = OCC_SETS[SCENE_KIND]; if (!type) return; const s = occluderSprite(type), sw = WIND(t) - 0.5, par = -cx * 2.4;
   c.save(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 0.95;
   c.translate(FW - 470 + par + 10 * Math.sin(t * 0.6), -150 + 6 * Math.sin(t * 0.8)); c.translate(280, 280); c.rotate(0.05 + 0.05 * sw); c.translate(-280, -280); c.drawImage(s, 0, 0); c.restore();
-  if (type === 'leaves' && SCENE_KIND === 'Forest') {   // a tree trunk right at the left edge, passing with the camera
+  if (type === 'leaves' && SCENE_KIND === 'Forest' && !LK.clean) {   // a tree trunk right at the left edge, passing with the camera (not in the clean look: owner Dec 13, it slid across Hanuman ji in A08 as a dark stripe)
     c.save(); c.globalAlpha = 0.9; c.filter = 'blur(10px)'; c.fillStyle = '#060a08'; c.beginPath(); const x0 = -70 + par * 1.2; c.moveTo(x0, -20); c.lineTo(x0 + 90, -20); c.lineTo(x0 + 70, FH + 20); c.lineTo(x0 - 20, FH + 20); c.closePath(); c.fill(); c.filter = 'none'; c.restore();
   }
 }

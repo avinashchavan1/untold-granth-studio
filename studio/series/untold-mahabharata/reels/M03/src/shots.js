@@ -70,7 +70,7 @@ const SHOTS = {
   },
   // 3 — Princess Kunti serves Durvasa; he gives her the mantra (1.104.4-7)
   3(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.04, 1.1, p), y: 90 }, st = sentenceStarts(sh, 3), m = ease(u, st[2], st[2] + 1.6);
+    const cam = { z: lerp(1.04, 1.1, p), y: 90 }, st = sentenceStarts(sh, 3), m = ease(u, st[2], st[2] + 1.6); sfxAt(st[2] + 0.5, 'bless');   // the mantra given: a shimmer
     set(ctx, BG.her, cam, t, c => {
       fig(c, 'durvasa', { brow: 0.3, smile: 0.1, eye: blink(t, 2), aN: [0.35 * m, -0.05 * m], handN: m > 0.3 ? 'bless' : 'relaxed' }, 770, 1600, 900, -1, K_DUSK);
       kunti(c, 330, 1600, 800, 1, t, { bowAng: 0.12, gaze: [0.4, 0], aN: [0.12, 0.12], aF: [0.12, 0.14], handN: 'namaste', handF: 'namaste' }, K_DUSK);
@@ -81,7 +81,7 @@ const SHOTS = {
   },
   // 4 — out of curiosity she calls the Sun; he really comes (dawn, he descends)
   4(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.0, 1.06, p), y: 60 }, st = sentenceStarts(sh, 2), d = ease(u, st[1] - 0.3, st[1] + 1.4);
+    const st = sentenceStarts(sh, 2), d = ease(u, st[1] - 0.3, st[1] + 1.4), cam = { z: lerp(1.0, 1.06, p) + 0.08 * d, x: 70 * d, y: 60 }; post.ownCam = true; post.divine = 0.8 * d; sfxAt(st[1], 'bless');   // v7: Surya Dev descends in god light
     set(ctx, BG.dawn, cam, t, c => {
       glow(c, 740, lerp(500, 900, d), 700, '#fff0a0', 0.25 + 0.35 * d);
       if (d > 0) surya(c, 740, lerp(1000, 1600, d), 860, -1, t, { gaze: [-0.3, 0.1], smile: 0.4 }, d);
@@ -91,7 +91,7 @@ const SHOTS = {
   },
   // 5 — the reveal: by yoga he touches her NAVEL, not her ear (band 3.291.23); a beam of light from his hand
   5(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.08, 1.14, p), y: 120 }, st = sentenceStarts(sh, 2), b = ease(u, 0.6, 2.2), no = ease(u, st[1], st[1] + 0.4);
+    const st = sentenceStarts(sh, 2), b = ease(u, 0.6, 2.2), no = ease(u, st[1], st[1] + 0.4), cam = { z: lerp(1.08, 1.14, p) + 0.06 * no, y: 120 }; post.ownCam = true; post.divine = 0.5 * b;
     pal(ctx, cam, t, c => { glow(c, 540, 1000, 700, '#ffd060', 0.3 + 0.2 * b);
       const sx = 760, sy = 1600, ss = 860, kx = 350, ky = 1600, ks = 820;
       surya(c, sx, sy, ss, -1, t, { gaze: [-0.4, 0.1], aN: [0.45, -0.02], handN: 'point', smile: 0.3 });
@@ -107,14 +107,14 @@ const SHOTS = {
   },
   // 6 — she conceives; in time she gives birth to a son in golden armour and earrings (band 3.292.4)
   6(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.04, 1.1, p), y: 100 }, st = sentenceStarts(sh, 2), bq = ease(u, st[1] + 0.8, st[1] + 2.0);
+    const st = sentenceStarts(sh, 2), bq = ease(u, st[1] + 0.8, st[1] + 2.0), cam = { z: lerp(1.04, 1.1, p) + 0.12 * bq, x: -40 * bq, y: 100 - 60 * bq }; post.ownCam = true; post.divine = 0.6 * bq; sfxAt(st[1] + 0.8, 'bless');   // the golden child: push in, god light
     pal(ctx, cam, t, c => { if (bq > 0) glow(c, 560, 1060, 380, '#ffd060', 0.45 * bq);
       if (bq > 0) holding(c, 420, 1600, 860, t, bq); else kunti(c, 420, 1600, 860, 1, t, { gaze: [0.3, 0.2], smile: 0.2, aN: [0.12, 0.12], aF: [0.12, 0.14], handN: 'namaste', handF: 'namaste' }); });
     dim(ctx, 0.08);
   },
   // 7 — the real miracle: by Surya Dev's blessing she is still a maiden (1.104.12; 3.292.4): she stands in his light, the baby glowing in her arms
   7(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 2), cam = { z: lerp(1.04, 1.12, p), y: 80 }, bl = ease(u, st[1] - 0.2, st[1] + 1.0);
+    const st = sentenceStarts(sh, 2), bl = ease(u, st[1] - 0.2, st[1] + 1.0), cam = { z: lerp(1.04, 1.12, p) + 0.14 * bl, x: -60 * bl, y: 80 - 90 * bl }; post.ownCam = true; post.divine = 0.7 * bl;   // payoff close-up on Mata Kunti
     pal(ctx, cam, t, c => { glow(c, 540, 700, 620, '#fff0a0', 0.2 + 0.3 * bl); sunHalo(c, 540, 520, 110, t, 0.3 + 0.6 * bl);
       holding(c, 460, 1600, 860, t, 1, { gaze: [0.3, 0.45 - 0.7 * bl], smile: 0.35 + 0.25 * bl }, K_SUN); });
     dim(ctx, 0.06);

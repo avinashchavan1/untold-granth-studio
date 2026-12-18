@@ -28,6 +28,8 @@ function buildWideForest(tod, seed = 101) {
   else paintSky(sky.x, r, tod, tod === 'night' ? [1420, 700, 46] : [1500, 760, 40], HZ);
   paintHills(far.x, r, tod === 'day' ? 'dusk' : tod, HZ);
   const lit = tod === 'day' ? { dark: '#1a3020', mid: '#2a5030', lit: '#5a8a4a', hi: '#9ac078' } : {};
+  // the far meadow between the hills and the ground band: left unpainted, it showed as a flat black band in the tall crop (Dec 13)
+  wash(mid.x, r, -M, HZ + 30, W + 2 * M, GROUND - HZ + 50, tod === 'day' ? [[0, '#5a6a48'], [1, '#4a5a34']] : tod === 'night' ? [[0, '#20264e'], [.5, '#172a40'], [1, '#183440']] : [[0, '#3a2f5e'], [.5, '#263452'], [1, '#2a3a4a']], { n: 320, alpha: 0.4, th: [16, 40], len: [160, 420] });
   [[60, 1300, 1000, 360], [1880, 1290, 980, 380], [330, 1240, 700, 240], [1600, 1235, 720, 250]].forEach(([bx, by, h, sp], i) => paintTree(mid.x, r, bx, by, h, sp, Object.assign({ n: 260, litDir: i % 2 ? -1 : 1 }, lit)));
   groundBand(mid.x, r, GROUND, tod === 'day' ? GR_DAY : tod === 'night' ? GR_NIGHT : GR_DUSK);
   fgGrass(fg.x, r, 1660);

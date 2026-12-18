@@ -11,6 +11,8 @@ LOOKS = ["paper", "miniature", "comic", "cinema", "anime"]
 
 def setup(reel):
     reel = os.path.abspath(reel); src = os.path.join(reel, "src")
+    try: sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "studio", "engine", "py")); import lipshape; lipshape.run(reel)   # lip shapes from the voice
+    except Exception as e: print("lip shapes skipped:", e)
     short = os.path.exists(os.path.join(src, "timeline_short.json"))
     tl = json.load(open(os.path.join(src, "timeline_short.json" if short else "timeline.json")))
     mix = os.path.join(reel, "audio", "mix_short.wav" if short else "mix.wav")
@@ -18,7 +20,7 @@ def setup(reel):
     return reel, short, tl, mix, rid
 
 def cut(reel, look, workers=3):
-    reel, short, tl, mix, rid = setup(reel); nf = round(tl["total"] * 24)
+    reel, short, tl, mix, rid = setup(reel); nf = round(tl["total"] * tl.get("fps", 24))
     out = os.path.join(reel, "out"); tmp = os.path.join(out, "lab_" + look); os.makedirs(tmp, exist_ok=True)
     final = os.path.join(out, f"{rid}_LOOK_{look}.mp4")
     if os.path.exists(final): print("done", final); return final

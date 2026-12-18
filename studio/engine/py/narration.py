@@ -48,8 +48,8 @@ elif cmd == "api":
             req = {"text": say, "model_id": c["model"], "language_code": c.get("language", "hi")}
             if c.get("voice_settings"): req["voice_settings"] = c["voice_settings"]          # cast.json → voice_settings (e.g. stability) when the owner picked one
             body = json.dumps(req).encode()
-            rq = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{c['voice_id']}?output_format=mp3_44100_128", body,
-                                        {"xi-api-key": key, "Content-Type": "application/json"})
+            _u, _h = localenv.eleven(f"/v1/text-to-speech/{c['voice_id']}?output_format=mp3_44100_128")   # cloud: via the app's relay (key saved in the app)
+            rq = urllib.request.Request(_u, body, {**_h, "Content-Type": "application/json"})
             data = urllib.request.urlopen(rq, timeout=120).read(); open(p, "wb").write(data); print("saved", p, flush=True)   # fetch first: a refused request must not leave an empty file
 elif cmd == "import":
     n = 0

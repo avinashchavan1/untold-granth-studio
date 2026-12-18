@@ -38,19 +38,19 @@ function ramaWithBow(c, x, y, s, t, lift, strung, brk, light) {
 
 const SHOTS = {
   1(ctx, u, p, sh, t, post) {
-    mithila(ctx, BG.mit, { z: lerp(1.05, 1.12, p), y: 60 }, t, c => garlandScene(c, t, ease(u, 0.4, 2.2)));
+    mithila(ctx, BG.mit, { z: lerp(1.05, 1.22, sm(p)), y: lerp(60, 110, sm(p)) }, t, c => garlandScene(c, t, ease(u, 0.4, 2.2)));   // v7: push into the garland moment
     memoryTint(ctx); ctx.fillStyle = rgba('#05061a', 0.3); ctx.fillRect(0, 0, W, H);
     post.ui = c => cardLines(c, sh, u, i => TL.short ? -1 : 0.15 + i * 0.3, 430, 124, 108);
   },
   // 2 — Ramcharitmanas: the jayamala line as a verse band over the assembly (backdrop 103)
   2(ctx, u, p, sh, t, post) { quoteCard(ctx, u, sh, t, post, Object.assign({ enAt: 0.4 }, sh.quote)); },
   3(ctx, u, p, sh, t, post) {
-    mithila(ctx, BG.mit, { z: lerp(1.0, 1.05, p), y: 40 }, t, c => bowChest(c, 540, F + 120, 300, 0));
+    mithila(ctx, BG.mit, { z: lerp(1.15, 1.35, sm(p)), y: lerp(400, 470, sm(p)) }, t, c => { glow(c, 540, F - 40, 420, '#ffd890', 0.18 + 0.06 * Math.sin(t * 2)); bowChest(c, 540, F + 120, 300, 0); });   // v7: the camera moves to Lord Shiva's bow
     ctx.fillStyle = rgba('#05061a', 0.3); ctx.fillRect(0, 0, W, H);
     post.ui = c => cardLines(c, sh, u, i => [0.3, 1.6][i], 430, 124, 108);
   },
   4(ctx, u, p, sh, t, post) {
-    const m = mouthEnv(sh, u), cam = { z: lerp(1.3, 1.36, p), x: 40, y: 240 };
+    const m = mouthEnv(sh, u), cam = { z: lerp(1.3, 1.44, sm(p)), x: lerp(40, -60, sm(p)), y: 240 };   // v7: push in on King Janaka's vow
     mithila(ctx, BG.mit, cam, t, c => {
       drawFigure(c, CH.vishva, P({ sit: 1, aN: [0.1, 0.18], aF: [0.08, 0.2], eye: blink(t, 6), smile: 0.2, gaze: [-0.5, 0] }), { x: 830, y: F + 100, s: 560, face: -1 }, L_DAY);
       const jp = P({ aN: [0.22, -0.02], handN: 'palm', aF: [0.06, 0.14], eye: blink(t, 4), brow: 0.2, smile: 0.25, mouth: m * 0.8, gaze: [0.5, 0] }); jp.head += Math.sin(u * 9) * 0.012 * (m > 0.1 ? 1 : 0);
@@ -61,8 +61,8 @@ const SHOTS = {
   5(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 4), qa = Math.max(0.1, st[1] - 0.25);
     if (u >= qa) return quoteCard(ctx, u - qa, sh, t, post, Object.assign({ enAt: st[3] - qa }, VAL));
-    const lift = ease(u, 0.4, qa - 0.2);
-    mithila(ctx, BG.mit, { z: 1.12, y: 120 }, t, c => {
+    const lift = ease(u, 0.4, qa - 0.2); post.divine = 0.5 * lift; sfxAt(0.4, 'bless', { g: 0.7 });   // v7: the bow rises as if in play
+    mithila(ctx, BG.mit, { z: 1.12 + 0.1 * sm(lift), y: 120 + 60 * sm(lift) }, t, c => {
       for (let i = 0; i < 18; i++) { const x = 40 + i * 60, y = F - 40 - (i % 3) * 18; dab(c, x, y, 20, 26, 0, '#3a2418', 0.8); dab(c, x, y - 34, 13, 13, 0, '#5a3a28', 0.9); }   // the watching crowd
       ramaWithBow(c, 540, F + 200, 680, t, lift, 0, 0, L_DAY);
     });
@@ -70,7 +70,7 @@ const SHOTS = {
   },
   6(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 3);
-    mithila(ctx, BG.mit, { z: lerp(1.2, 1.28, p), y: 200 }, t, c => {
+    mithila(ctx, BG.mit, { z: lerp(1.2, 1.3, sm(p)), x: lerp(0, 40, sm(p)), y: 200 }, t, c => {
       drawFigure(c, CH.janaka, P({ aN: [0.2, 0.04], handN: 'palm', aF: [0.18, 0.06], handF: 'palm', eye: blink(t, 5), smile: 0.6, gaze: [0.5, 0.1] }), { x: 180, y: F + 120, s: 560, face: 1 }, L_DAY);
       drawFigure(c, CH.sita, P({ aN: [0.14, 0.1], aF: [0.1, 0.14], eye: blink(t, 4), smile: 0.6, gaze: [0.4, 0] }), { x: 520, y: F + 180, s: 600, face: 1 }, L_DAY);
       drawFigure(c, CH.rama, P({ aN: [0.16, 0.1], aF: [0.05, 0.2], eye: blink(t, 5), smile: 0.6, gaze: [-0.5, 0] }), { x: 800, y: F + 200, s: 640, face: -1 }, L_DAY);
@@ -88,7 +88,7 @@ const SHOTS = {
   },
   105(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 2), brk = ease(u, 0.0, 0.8), hit = ease(u, 0.05, 0.15) * (1 - ease(u, 0.15, 1.2)), fall = ease(u, st[1] - 0.3, st[1] + 0.6);
-    post.flash = 0.7 * hit; post.flashCol = '#fff4d0';
+    post.flash = 0.7 * hit; post.flashCol = '#fff4d0'; post.divine = 0.6 * (1 - ease(u, 0.3, 2.5)); post.shock = [{ x: 560, y: F - 260, k: u / 0.9 }, { x: 560, y: F - 260, k: (u - 0.3) / 0.9, a: 0.6 }]; sfxAt(0.05, 'thunder', { g: 1 });   // v7: the bow breaks with a thunderclap
     const shake = (1 - ease(u, 0.2, 2.0)) * 14, cam = { z: 1.12, x: Math.sin(t * 60) * shake, y: 120 + Math.cos(t * 53) * shake };
     mithila(ctx, BG.mit, cam, t, c => {
       for (let i = 0; i < 18; i++) { const x = 40 + i * 60, y = F - 40 - (i % 3) * 18; c.save(); c.translate(x, y); c.rotate(fall * (i % 2 ? 1.3 : -1.3)); dab(c, 0, 0, 20, 26, 0, '#3a2418', 0.8); dab(c, 0, -34, 13, 13, 0, '#5a3a28', 0.9); c.restore(); }

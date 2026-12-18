@@ -55,19 +55,22 @@ const SHOTS = {
       if (k === 3) drawBuffalo(c, 600, 1540, 680, -1, t, { charge: 0.6, breath: 1 });
     });
     const sinceChange = u < st[1] ? u : ((u - st[1]) % Math.max(0.8, (D - st[1]) / 4));
+    if (u >= st[1]) { post.shake = 0.5 * Math.exp(-sinceChange * 4); post.shock = [{ x: 580, y: 1200, k: sinceChange / 0.8, a: 0.5 }]; }   // v7: each change of form lands with a jolt
+    if (u >= st[1] && k === 3) sfxAt(st[1] + 3 * Math.max(0.8, (D - st[1]) / 4), 'roar', { g: 0.8 });
     flash(ctx, 0.35 * (1 - ease(sinceChange, 0, 0.35)), '#ffd8a0');
     dim(ctx, 0.15);
   },
   // 4 — she drinks the finest drink, again and again, and laughs: eyes aflame (band 3.34)
   4(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.0, 1.06, p), y: 0 };
-    field(ctx, cam, t, c => { glow(c, 460, 900, 420, '#ff8a50', 0.35);
+    const cam = { z: lerp(1.0, 1.08, p), y: -40 * p }; post.ownCam = true; post.divine = 0.4;
+    field(ctx, cam, t, c => { glow(c, 460, 900, 420, '#ff8a50', 0.35); divineAura(c, 470, 1300, 700, t, 0.6);
       deviOnLion(c, 470, 2350, 1500, t, D_WAR, { laugh: 0.5 + 0.5 * Math.abs(Math.sin(t * 5)), roar: 0.2, pose: { brow: -0.6, gaze: [0.4, -0.2] } }); });
     dim(ctx, 0.12);
   },
   // 5 — her words: "roar, fool, for a moment": the buffalo bellows at her, she points (band 3.38)
   5(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 2), cam = { z: lerp(1.08, 1.14, p), y: 140 }, k = ease(u, st[1] - 0.2, st[1] + 0.6);
+    const st = sentenceStarts(sh, 2), cu = ease(u, st[1] - 0.2, st[1] + 1.6), cam = { z: lerp(1.08, 1.14, p) + 0.14 * cu, x: -160 * cu, y: 140 - 120 * cu }, k = ease(u, st[1] - 0.2, st[1] + 0.6);
+    post.ownCam = true; post.divine = 0.6 * k; sfxAt(0.6, 'roar', { g: 0.7 }); const bk = u - 0.6; post.shake = bk > 0 ? 0.6 * Math.exp(-bk * 2.6) : 0;   // his bellow shakes the frame; her answer pulls in on her
     field(ctx, cam, t, c => {
       drawBuffalo(c, 1060, 1590, 600, -1, t, { charge: 0.3 + 0.3 * Math.abs(Math.sin(t * 3)), breath: 1 });
       deviOnLion(c, 290, 1590, 640, t, D_WAR, { laugh: lerp(0.6, 0.2, k), roar: lerp(0.2, 0.9, k), pose: { aN: [0.5, -0.1], handN: 'point', brow: lerp(-0.2, -0.7, k) } }); });
@@ -75,7 +78,7 @@ const SHOTS = {
   },
   // 6 — what it means: his roar is a moment; the gods' roar is coming: light breaks over the field
   6(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.0, 1.08, p), y: 60 }, k = ease(u, 0.8, 2.8);
+    const cam = { z: lerp(1.0, 1.08, p), y: 60 }, k = ease(u, 0.8, 2.8); post.ownCam = true; post.divine = 0.9 * k;
     field(ctx, cam, t, c => {
       for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * 0.22; stroke(c, 540, 200, 540 + Math.cos(a) * 1600, 200 + Math.sin(a + Math.PI) * -1600, 90, '#fff0c0', 0.08 * k); }
       glow(c, 540, 260, 520, '#fff0c0', 0.4 * k);
@@ -85,7 +88,9 @@ const SHOTS = {
   },
   // 7 — the end: she leaps, foot on his neck; he half emerges; one flash of the sword; the buffalo falls (no gore)
   7(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.15, 1.22, p), y: 160 }, D = Math.max(sh.dur || 5, 3), leap = ease(u, 0.2, 1.0), em = ease(u, D * 0.35, D * 0.55), cut = ease(u, D * 0.62, D * 0.7), fall = ease(u, D * 0.7, D * 0.95);
+    const cam = { z: lerp(1.15, 1.22, p), y: 160 }, D = Math.max(sh.dur || 5, 3), hitT = D * 0.62; post.ownCam = true; sfxAt(0.2, 'cut', { cut: 'whip' }); sfxAt(hitT, 'roar', { g: 0.6 });
+    { const sk = u - hitT; post.shake = sk > 0 ? 0.9 * Math.exp(-sk * 3) : 0; post.shock = [{ x: 640, y: 1250, k: sk / 0.9 }]; post.divine = 0.7 * ease(u, hitT, hitT + 0.6); }
+    const leap = ease(u, 0.2, 1.0), em = ease(u, D * 0.35, D * 0.55), cut = ease(u, D * 0.62, D * 0.7), fall = ease(u, D * 0.7, D * 0.95);
     field(ctx, cam, t, c => {
       c.save(); c.translate(640, 1600); c.rotate(-0.35 * fall); c.globalAlpha = 1 - 0.6 * fall;
       drawBuffalo(c, 0, 0, 820, -1, t, { charge: 0.8 });

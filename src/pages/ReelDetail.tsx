@@ -24,9 +24,10 @@ export default function ReelDetail() {
   if (reel.isLoading) return <Spinner label="Loading the reel…" />;
   if (reel.error || !reel.data) return <ErrorNote error={reel.error ?? "Reel not found"} />;
   const r = reel.data;
-  const preview = files.data?.find((f) => f.kind === "preview");
-  const cover = files.data?.find((f) => f.kind === "thumbnail");
-  const poster = cover ?? files.data?.find((f) => f.kind === "poster");
+  const latest = (kind: string) => [...(files.data ?? [])].reverse().find((f) => f.kind === kind);   // files come oldest first: show the newest upload
+  const preview = latest("preview");
+  const cover = latest("thumbnail");
+  const poster = cover ?? latest("poster");
   const produced = !["idea", "researching"].includes(r.stage) && !!r.script;
 
   return (
@@ -85,11 +86,12 @@ function YouTubeCover({ r }: { r: Reel }) {
   const [st, setSt] = useState<{ busy?: boolean; ok?: string; err?: string }>({});
   return (
     <div className="grid gap-1">
-      <Button size="sm" disabled={st.busy} onClick={async () => {
+      <p className="rounded-lg bg-black/[.04] p-2 text-xs text-ink-soft dark:bg-white/5">Cover: applied automatically at upload and again 1 minute later. Nothing to do; re-apply only if YouTube shows the wrong cover.</p>
+      <Button size="sm" variant="ghost" disabled={st.busy} onClick={async () => {
         setSt({ busy: true });
         try { const res = await studio<{ ok: boolean; results: { ok: boolean; detail: string }[] }>("youtube_set_covers", { reel_id: r.id }); res.ok ? setSt({ ok: "Cover set on YouTube." }) : setSt({ err: res.results.map((x) => x.detail).join("; ") }); }
         catch (e) { setSt({ err: (e as Error).message }); }
-      }}>{st.busy ? <Loader2 size={14} className="animate-spin" /> : null} Set this cover on YouTube</Button>
+      }}>{st.busy ? <Loader2 size={14} className="animate-spin" /> : null} Re-apply cover</Button>
       {st.ok && <p className="text-xs text-emerald-700 dark:text-emerald-300">{st.ok}</p>}
       {st.err && <p className="text-xs text-vermilion">{st.err}</p>}
     </div>
@@ -175,7 +177,7 @@ function PublishTab({ r, files }: { r: Reel; files: FileRow[] }) {
       )}
       {placed && <SlotNote res={placed} r={r} onUndo={() => setPlaced(null)} />}
       <PostEverywhere r={r} pubs={pubs.data ?? []} files={files} auto={canAuto} />
-      {(pubs.data ?? []).some((p) => p.state === "posted") && <StoryKit r={r} cover={files.find((f) => f.kind === "thumbnail")} />}
+      {(pubs.data ?? []).some((p) => p.state === "posted") && <StoryKit r={r} cover={[...files].reverse().find((f) => f.kind === "thumbnail")} />}
       <div className="grid gap-4 xl:grid-cols-3">
         {PLATFORMS.map((pl) => <Lane key={pl.key} r={r} platform={pl} pub={pubs.data?.find((x) => x.platform === pl.key)} master={masters[pl.master]}
           auto={!!canAuto[pl.key]} job={jobs.data?.find((j) => j.platform === pl.key)} providers={p} />)}

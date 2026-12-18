@@ -21,12 +21,15 @@ S = `series/<series id>` (channel.json → series.id); R = `S/reels/<ID>`. Keep 
 ## 2. Script (step 2)
 - `python3 make_reel.py new <series id> <ID> "<Title>"`, then write `R/src/script.json` (model: `series/example/reels/X01`):
   shot 1 hook question + `card`; shot 2 source + verse; story shots (each with `cite`); 1–2 payoff cards; last shot `"cta": true`.
+  Also set `"fps": 30` and a mood `"palette"` (dawn, day, dusk, night, devotion, court, battle, forest, sorrow, storm) for the clean hi-fi look
+  (PLAYBOOK rule 49; drawing rules in STYLE_GUIDE.md 5a: faces in the upper third, gestures like explain/present/think/raise/heart/shield/wonder).
 - QUOTE CARDS (`"quote"` on the shot): for every source the reel names — the popular version AND the key base-text verse — the narrator reads
   the exact line; the screen shows source + ref, original script (font Mukta), transliteration, English.
 - SHOT 2 = SOURCE THEN VERSE: units = ["<source>, <book>, <chapter>।", "<expressive tags> <verse copied from the source page, … at the caesura>",
   "[serious] <'this is the real story' in the narration language>"], `"sloka_unit": 1`, `"sloka": {lines, ref, en, translit}`; shots.js `slokaSource(...)`.
   Record the verse 3 ways (tags [reverently] [slowly] / [with deep devotion] [chanting] / [solemnly] [expressively]) as s02_1_t1..t3, measure pitch
   movement (librosa pyin, std in semitones) + ASR, pin the best take that stays under the shouting guard: `"force_take": {"1": k}`.
+- Hook (STYLE_GUIDE 3a): a flat claim about a famous figure + a belief everyone holds, not a "Did … really?" question; set `"hook_broad"` (who + the belief); no 🪝 warnings in `check`.
 - Hook options: write 3 claim-first hooks in `hook_options` ([{hi, en, card}], option 1 = your pick), run `python3 scripts/hook_options.py <ID>` from the repo root, and use the owner's pick (app Script tab → `reels.hook_choice`) if there is one.
 - Narrator `units` with calm tags only; `unit_gap` between units; short shots get `"min"`. A one-word unit after a pause can get dropped: give it its own unit.
 - Also: `source`, `source_card`, `avoid`, `verify_note`, `caption`, `youtube_title`, `comment_prompt`, `hashtags`,
@@ -63,6 +66,9 @@ S = `series/<series id>` (channel.json → series.id); R = `S/reels/<ID>`. Keep 
 
 ## 6–7. Render (steps 6–7)
 - `python3 make_reel.py render R > R/out/render_main.log 2>&1 &` + `python3 scripts/status.py watch-render <ID> &`. Send `out/<ID>_final.mp4` as soon as it exists.
+- `python3 ../scripts/reel_qa.py R out/<ID>_INSTAGRAM_SHORT.mp4 out/<ID>_SHORT.events.json`: faces vs text, frozen, edge gaps, dark bands/stripes, loudness.
+  A FAIL stops the upload. Then OPEN `out/<ID>_contact.jpg` (a frame every 1.5 s) and look at every frame: stripes, black bands, stray strokes over
+  figures, cut or broken figures, odd shapes under seated people. QA numbers do not see the picture; uploading on a PASS alone leaked A08's stripe (Dec 13).
 - QA: duration, −14 LUFS (`ffmpeg -af ebur128`), 1080×1920 / 2160×3840, transcribe the last 4.3 s of each master (FOLLOW vs SUBSCRIBE).
 
 ## 8. Cover + upload (step 8)
@@ -72,7 +78,9 @@ S = `series/<series id>` (channel.json → series.id); R = `S/reels/<ID>`. Keep 
   `python3 scripts/audiopack.py push <ID>`, `python3 scripts/cast_media.py` if a character appeared or changed, `python3 scripts/status.py done <ID>`; anything the owner must do (approve, re-approve, pick a look) → `python3 scripts/status.py ask "..." --reel <ID> --pri 1` (their For you page)
   (marks it uploaded on Live studio; `status.py queued <ID>` for reels waiting their turn), `python3 scripts/status.py idle` when nothing is left.
 - ONE RENDER at a time (owner): never two renders at once; research, scripts, art, recording, checks and uploads can run alongside.
+- FULL AUDIT before the owner hears about it (PLAYBOOK rule 56): `python3 scripts/audit_reel.py <ID> --demote` must PASS (the app's own preview decodes, voice from the first second, hook + FOLLOW heard), then your own checks: the hook stops a stranger in 1 s (famous figure + a belief everyone holds, plain words, never an obscure Sanskrit phrase), every book/verse ref read in the text, contact sheet + cover looked at. Fix everything first; the owner is the last check, never the first.
 - Commit + push. Send the owner the preview + cover with a short summary (claims checked, what to review).
+- BEFORE telling the owner anything is "in review": check the app shows it (reels.stage = review for that code; For you lists only those). The preview upload sets it; if it is not review, fix that first (PLAYBOOK rule 54).
 
 ## Changing an existing reel
 `python3 scripts/audiopack.py pull <ID>` → edit `src/` → `pick` + `audio` only if the script changed → render → cover → upload as above.

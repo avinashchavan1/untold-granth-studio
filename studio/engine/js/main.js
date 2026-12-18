@@ -31,18 +31,21 @@ function finishArt(ctx, n, i, t, S) {
   if (cam && TL.short && i === TL.shots.length - 1) { const lp = ease(u, sh.dur - 1.0, sh.dur - 0.05), h = story && LK.hookMotion ? storyCam(TL.shots[0], 0, 0, {}) : { z: 1, dx: 0, dy: 0 };   // loop: end on the opening framing
     cam = { z: lerp(cam.z, h.z, lp), dx: lerp(cam.dx || 0, h.dx, lp), dy: lerp(cam.dy || 0, h.dy, lp) }; }
   if (LK && LK.vfx && post.shake > 0.001) cam = shakeCam(cam, post.shake, t);   // v7: camera shake on an impact
-  if (LK && !MATCH_PT && FRAME_FIGS.length) { const F = FRAME_FIGS.slice().sort((a, b) => b.r - a.r)[0]; if (F.fx !== undefined) MATCH_PT = [F.fx, F.fy]; }
+  if (LK && !MATCH_PT && FRAME_FIGS.some(q => !q.extra)) { const F = FRAME_FIGS.filter(q => !q.extra).sort((a, b) => b.r - a.r)[0]; if (F.fx !== undefined) MATCH_PT = [F.fx, F.fy]; }
   if (ctx === fctx) LAST_CAM = { cam, cr };
   if (LK && LK.vfx) FIG_FRAME = { cr, cam };   // v7: frame window for the characters' colour mask   // loop: end on the opening framing   // SHORT40: a visual beat every 2.4 s
   if (!lookFinish(ctx, scene, cr, cam, n, post)) {
     // gouache finish: rough painted edges (boiling on threes), brush drag, paper grain, vignette
     if (cam) { ctx.save(); ctx.translate(FW / 2 + (cam.dx || 0), FH / 2 + (cam.dy || 0)); ctx.rotate(cam.rot || 0); ctx.scale(cam.z || 1, cam.z || 1); ctx.translate(-FW / 2, -FH / 2); }
-    ctx.filter = `url(#rough${k})` + (post.sat !== 1 ? ` saturate(${post.sat})` : ''); ctx.drawImage(scene, cr.x, cr.y, FW, FH, -10, -18, FW + 20, FH + 36); ctx.filter = 'none';
+    const clean = LK && LK.clean;   // the clean look: no rough edges, no brush/grain texture (nothing redrawn every few frames)
+    ctx.filter = (clean ? (LK.sharpen ? 'url(#sharp)' : '') : `url(#rough${k})`) + (post.sat !== 1 ? ` saturate(${post.sat})` : '') || 'none'; ctx.drawImage(scene, cr.x, cr.y, FW, FH, -10, -18, FW + 20, FH + 36); ctx.filter = 'none';
     if (cam) ctx.restore();
     if (LK && LK.classic) lookOverlay(ctx, n, t, cam, sh, u);   // a 'classic' look's motion extras (dust motes) under the paper texture
-    ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.36; ctx.drawImage(TEX.brush[k], 0, 0);
-    ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.34; ctx.drawImage(TEX.grain, -(k * 37 % 40), -(k * 53 % 40), FW + 40, FH + 40);
-    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.drawImage(TEX.vig, 0, 0);
+    if (!clean) {
+      ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.36; ctx.drawImage(TEX.brush[k], 0, 0);
+      ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.34; ctx.drawImage(TEX.grain, -(k * 37 % 40), -(k * 53 % 40), FW + 40, FH + 40);
+    }
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = clean ? LK.vig : 1; ctx.drawImage(TEX.vig, 0, 0); ctx.globalAlpha = 1;
   } else lookOverlay(ctx, n, t, cam, sh, u);
   if (LK && LK.vfx && post.shock) vfxShock(ctx, post.shock, cr, cam);   // v7: shockwave ring
   if (LK && LK.mblur && ctx === fctx) speedBlur(ctx, n, i, u, cam);

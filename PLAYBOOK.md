@@ -135,3 +135,63 @@ Each rule has a mechanism in the engine; keep both.
     hook 2, reveal shots 2, śloka/proof 3); `narration api` follows it (`api N` forces N). Music: a LIBRARY, composed once per style
     (`scripts/music_lib.py compose <style>`), fitted to each reel (`music_lib.py use <ID> [style]`: least-used track that is long enough,
     faded at the end, or extended by a crossfaded repeat; 0 credits). Compose a reel-specific score only when the owner asks for one.
+45. **Published reels are frozen (owner, 10 Dec 2026: "don't touch published reels").** Once a reel's stage is `published` in the app,
+    never remake, re-render, re-upload its media/masters/audio or edit its sources: what is live is what the studio keeps
+    (one exception, rule 47: the weekly cleanup deletes its master files once every platform is posted).
+    `make_reel.py render`, `scripts/media.py` and `scripts/masters.py` refuse a published reel (`channel.refuse_if_published`);
+    override with `ALLOW_PUBLISHED=1` only when the owner explicitly asks for that reel. Improvements go to unpublished reels and new ones.
+46. **Hugging Face storage: clear at 90 GB (owner, 11 Dec 2026).** Masters and audio packs live in private Hugging Face repos (free limit
+    100 GB). Replaced or deleted files keep counting until their old versions are deleted outright, so `scripts/masters.py` and
+    `scripts/audiopack.py push` run `scripts/hf_storage.py check` before every upload: at `channel.json → infra.hf_clean_at_gb` (default 90)
+    it deletes the old versions (objects no file points to any more; every file in use stays). If the account is still at the threshold
+    with none left, it says so: ask the owner what to remove or whether to upgrade. `python3 scripts/hf_storage.py` reports the space.
+47. **Weekly storage cleanup of published reels (owner, 11 Dec 2026: "a clean up job that runs every week and deletes posts data that
+    have been published").** Every Monday 03:07 IST the job function (`?cron=cleanup`, `_shared/cleanup.ts`, pg_cron `<id>-cleanup`)
+    finds reels that are `published`, whose every publication is posted or skipped (a todo/scheduled/failed Facebook catch-up keeps
+    them) and whose last post is 3+ days old; it deletes their masters and shorts (`master_instagram`, `master_youtube`, `backup`) from
+    the private HF masters dataset in one commit, drops those `files` rows, purges the old versions so the space is really freed, and
+    logs it in Activity. Kept: preview, cover, caption, citations (app storage) and the audio pack (the reel can still be rebuilt).
+    A cleaned reel cannot get a late Facebook catch-up: plan those within 3 days of the last post. Preview the next run with
+    `job?cron=cleanup&dry=1` (lists reels, files, GB; deletes nothing).
+48. **Clean look by default (owner, 12 Dec 2026: "I don't want that paper burning like effect ... clean and smooth").** `LOOK=clean` is the engine
+    default: the smooth look's acting and motion without the paper finish (no boiling rough edges, brush or grain texture, pulsing light,
+    dust specks, glow-wash or paint-bleed cuts) and a calm camera (one slow push per shot, no 2.4 s zoom steps, no sway). `LOOK=smooth` /
+    `LOOK=clean_steps` (clean finish + the stepped camera) stay available; `scripts/look_lab.py <reel> clean,smooth` renders comparisons.
+49. **Hi-fi characters and sets in the clean look (owner, 12 Dec 2026: "what can make it best of the class and eye pleasing" → "do all 1-7").**
+    `engine/art/hifi.js` (on whenever the look has `hifi`): detailed eyes and hands, soft face shading, a form shadow + lit edge + warm outline on
+    every figure, rounded limbs, aerial haze on every set, a softened near foreground, sets slightly muted so people read first, and a light
+    sharpen of the art (not captions). The calm camera aims at the main face and eases it toward the upper third. New reels: script.json
+    `"fps": 30` and a `"palette"` (dawn, day, dusk, night, devotion, court, battle, forest, sorrow, storm). New `act()` gestures: explain,
+    present, think, raise, heart, shield, wonder. The rules for drawing are in STYLE_GUIDE.md section 5a.
+50. **Look at every render before it goes up (owner, 13 Dec 2026: "why you leak such issues in the render?").** Automatic QA only measures
+    (faces under text, frozen, edge gaps, loudness), so a dark stripe (A08), a black unpainted band (A104), grass strokes over the figures
+    (A17) and a strip hanging under seated people (M07, M09, M11, A38, A62) all passed it. Now: `reel_qa.py` also fails on a near-black band or
+    stripe inside the picture, a QA FAIL stops the upload, and it writes `out/<ID>_contact.jpg` (a frame every 1.5 s) that is LOOKED AT, frame by
+    frame, before upload. Engine fixes from the same sweep: seated figures end their pleats at the lap; in the clean look the near foreground
+    (depth > 1.1: grass, frame trunks, leaf blobs) stays a soft fringe in the bottom ~12 % of the frame, and every cut is a plain cross-fade
+    (no whip pan). Any new set must paint everything between its horizon and its ground line.
+51. **Hooks: a flat claim about something everyone knows (owner, 17 Dec 2026, from an Instagram hook guide + the channel's own views).**
+    A myth-bust stated as a claim ("<famous figure> was not <what everyone believes>.") outdid "Did … really …?" questions, and hooks that need the
+    story already known reached 2-10x fewer people. So: line 1 states the claim, about a figure almost everyone knows and a belief almost everyone
+    has heard; the narrow detail comes after 3 s; ~6-12 spoken words, card 5 words or fewer; promise, then prove it on screen (verse band).
+    script.json `"hook_broad"` names who + which belief; `make_reel.py check` prints 🪝 warnings (STYLE_GUIDE 3a). If an idea has no broad hook,
+    move it down the bank.
+52. **Text inside the platforms' safe zone (owner, 17 Dec 2026, from a creator's retention tips).** On a phone, Instagram covers roughly the
+    bottom 300-400 px of a 1080x1920 reel with the username, Follow button, caption and audio row, YouTube with the title and channel row, and
+    both put a like/comment rail down the right edge. Short cuts keep every word clear of them: the verse band sits just above the captions
+    (y 1200-1350, `bandUI`, per reel `BAND_STYLE.y0`), the caption line at baseline 1450 (`chunkSub`, per reel `SUB_STYLE.bottom`), both at
+    most 860 px wide; hook card and faces stay where they were, so proof, caption and face read as one block. The band's reference line names
+    the text once and always carries the verse number (`bandRef`; `quote.band_ref` overrides). `reel_qa.py` checks faces against these zones.
+53. **Build-up music in short cuts (owner, 17 Dec 2026).** A short's one library track grows into the reveal instead of playing flat:
+    it starts soft and low-passed, rises (louder and brighter, as if instruments join) to the reveal line, takes a half-second breath just
+    before it, holds through the reveal shot, then settles for the payoff and the CTA (`build_audio.py`, SHORT=1). The peak is the last shot
+    after the hook marked `"reveal": true` (else the last story shot); `music_lib.py short` picks the track section whose own swell lands
+    there. script.json `short.build: false` turns it off, `{"peak": <shot id>}` picks the shot. No credits: library tracks only.
+54. **Never tell the owner a reel is ready unless the app shows it in For you (owner, 18 Dec 2026: "why did you tell me to review ...
+55. **A preview must play before it goes to the app (owner, 18 Dec 2026: P03 "no voice in the starting").** The review copy (`_web.mp4`) had broken video packets and an undecodable sound track while the master was fine. `media.py` now writes the re-encode under a temp name and test-decodes every preview (ffmpeg, no errors, an audio stream present) and refuses to upload a damaged one. When the owner reports a playback problem, check the copy the APP serves (download it from Storage), not only the local master.
+56. **Full audit before the owner reviews (owner, 18 Dec 2026: "Did I not tell you to do full audit before you ask my review").** After every upload run `python3 scripts/audit_reel.py <ID> --demote`: it downloads the APP's preview, decodes it, transcribes it (voice in the first 1.5 s, every hook line heard, FOLLOW at the end, other lines listed), checks QA/cover/caption/citations, and moves a failing reel back out of For you. Then Claude does the human checks itself: the hook stops a stranger in 1 s (famous figure + a belief everyone holds, plain words, never an obscure Sanskrit phrase as the hook: M15 "naro va kunjaro va" was rejected), every book/parva and verse number read in the text, contact sheet + cover looked at. Only then tell the owner, naming reels the DB shows in review (rule 54). The owner is the last check, never the first.
+    this issue has happened 100 times").** For you lists only reels whose stage is `review`. Uploading the preview now sets `review`
+    in code (`scripts/media.py`, read back and checked; it exits with an error if the stage did not change), so no separate step can be
+    forgotten. Before any message that says "ready for review" / "in review", query the app (`reels.stage` for those codes) and name
+    only the reels that are really in review; anything else is "uploading" or "rendering", said as such.
+57. **ElevenLabs goes through the app's relay in the cloud.** The cloud proxy swaps any xi-api-key for the environment's own secret, so the key the owner saves on Connections → Voices is used via `supabase/functions/eleven` (deploy: `bash scripts/deploy_functions.sh eleven`). Every ElevenLabs call builds its URL + headers with `localenv.eleven(path)`; a real ELEVENLABS_API_KEY (Mac) calls ElevenLabs directly.

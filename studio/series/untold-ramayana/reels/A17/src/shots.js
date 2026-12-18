@@ -13,7 +13,7 @@ Object.assign(CH, { urmila: { kind: 'woman', skin: '#ddb294', skinSh: '#a47a86',
 function buildScenes() { BG.gn = buildGanga('night'); BG.gd = buildGanga('dawn'); BG.forest = buildForest(); BG.pal = buildPalace(); BG.ms = buildManuscript(); }
 const L_DAWN = { rim: '#ffc890', rimA: 0.9, dir: -1, tint: '#40284a', tintA: 0.12 };
 const L_GROVE = { rim: '#e0b0ff', rimA: 0.8, dir: 1, tint: '#1a1450', tintA: 0.3 };
-const MEMORY = { tint: '#c89a5a', tintA: 0.5, rim: '#ffe0a0', rimA: 0.7, dir: 1, shadow: 0.3 };
+const MEMORY = { tint: '#ffd9a0', tintA: 0.08, rim: '#ffd49a', rimA: 0.8, dir: 1, shadow: 0.3 };   // owner Dec 13: full colour, only a light warm glow (was a 50% ochre wash)
 const dim = (ctx, a = 0.3) => { ctx.fillStyle = rgba('#05061a', a); ctx.fillRect(0, 0, W, H); };
 const label = (c, s, y, q, col = C_GOLD, size = 110) => { if (q > 0) text(c, s, 540, y + (1 - q) * 18, { size, weight: 900, color: col, ls: 10, alpha: q, stroke: 10, shadow: 32 }); };
 const cards = (c, sh, u, st, y0 = 560, gap = 124, size = 104) => (sh.card || []).forEach(([s, col], i) => { const at = st[Math.min(i, st.length - 1)]; const q = ease(u, at - 0.05, at + 0.35); if (q > 0) textFit(c, s, 540, y0 + i * gap + (1 - q) * 22, { size, weight: 900, color: col || C_IVORY, ls: 6, alpha: q, stroke: 10, shadow: 34 }); });
@@ -27,7 +27,7 @@ const VAL7021 = { source: 'VALMIKI RAMAYANA', ref: 'BALA KANDA 1.70.21 · CRITIC
   en: '“I give Sita to Rama, and Urmila to Lakshmana. May good fortune be yours!”' };
 
 const L_LAMPLIT = { rim: '#ffc878', rimA: 0.9, dir: 1, tint: '#3a1830', tintA: 0.16 };
-const memWash = (ctx, a = 0.16) => { ctx.fillStyle = rgba('#c89a5a', a); ctx.fillRect(0, 0, W, H); };
+const memWash = (ctx, a = 0.16) => { ctx.fillStyle = rgba('#ffcf8a', a * 0.3); ctx.fillRect(0, 0, W, H); };   // owner Dec 13: a light warm glow, not a gold film
 function urmilaAsleep(c, bg, t, light, a = 1) {
   const [cx, cy] = bg.couch;
   c.save(); c.globalAlpha = a;
@@ -41,29 +41,30 @@ function nidraGlow(c, x, y, t, a = 1) { if (a <= 0) return; glow(c, x, y, 420, '
 
 const SHOTS = {
   1(ctx, u, p, sh, t, post) {
-    const bg = BG.pal, cam = { z: lerp(1.15, 1.25, p), x: 40, y: 120 };
+    const bg = BG.pal, cam = { z: lerp(1.15, 1.34, sm(p)), x: lerp(40, 90, sm(p)), y: lerp(120, 170, sm(p)) };   // v7: a slow push onto the sleeping Urmila
     palace(ctx, bg, cam, t, c => urmilaAsleep(c, bg, t, MEMORY)); drawLayer(ctx, cam, bg.fg);
-    memWash(ctx); dim(ctx, 0.3);
+    memWash(ctx); dim(ctx, 0.12);
     post.ui = c => (sh.card || []).forEach(([s, col], i) => { const q = TL.short ? 1 : ease(u, 0.15 + i * 0.25, 0.55 + i * 0.25); if (q > 0) textFit(c, s, 540, 560 + i * 124 + (1 - q) * 22, { size: 104, weight: 900, color: col || C_IVORY, ls: 6, alpha: q, stroke: 10, shadow: 34 }); });
   },
   2(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 4), x = ease(u, st[3] - 0.6, st[3] + 0.4);
     if (x < 1) {
-      const bg = BG.gn, cam = { z: lerp(1.15, 1.24, ease(u, 0, st[3])), x: 60, y: 260 };
-      ganga(ctx, bg, cam, t, c => nidraGlow(c, 760, 520, t, ease(u, st[1], st[1] + 1.2)), c => {
+      const bg = BG.gn, cam = { z: lerp(1.15, 1.24, ease(u, 0, st[3])), x: 60, y: 470 };   // QA: the sleepers lie above the captions
+      const ng = ease(u, st[1], st[1] + 1.2); post.divine = 0.55 * ng * (1 - x); if (ng > 0) sfxAt(st[1], 'bless', { g: 0.7 });   // v7: the goddess of sleep's glow
+      ganga(ctx, bg, cam, t, c => nidraGlow(c, 760, 520, t, ng), c => {
         lying(c, CH.sita, 470, GANGA_BANK + 130, 380, {}, MEMORY); lying(c, CH.rama, 540, GANGA_BANK + 180, 400, { bow: 0, quiver: 0 }, MEMORY);
         drawFigure(c, CH.lak, P({ bow: 'N', aN: [0.08, 0.2], bowAng: 0.05, eye: blink(t, 2), gaze: [0.4, -0.5], brow: 0.3, head: -0.06 }), { x: 860, y: GANGA_BANK + 230, s: 600, face: -1 }, MEMORY);
       });
-      drawLayer(ctx, cam, bg.fg); memWash(ctx, 0.18); dim(ctx, 0.15);
+      drawLayer(ctx, cam, bg.fg); memWash(ctx, 0.18); dim(ctx, 0.06);
     }
     if (x > 0) { ctx.save(); ctx.globalAlpha = x; const bg = BG.pal, cam = { z: lerp(1.2, 1.28, ease(u, st[3], sh.dur)), x: 40, y: 140 };
-      palace(ctx, bg, cam, t, c => urmilaAsleep(c, bg, t, MEMORY)); drawLayer(ctx, cam, bg.fg); memWash(ctx); dim(ctx, 0.2); ctx.restore(); }
+      palace(ctx, bg, cam, t, c => urmilaAsleep(c, bg, t, MEMORY)); drawLayer(ctx, cam, bg.fg); memWash(ctx); dim(ctx, 0.08); ctx.restore(); }
     post.ui = c => { const q = ease(u, 0.2, 0.6); if (q > 0) { text(c, 'A LATER TELLING', 540, 470 + (1 - q) * 18, { size: 76, weight: 900, color: C_GOLD, ls: 8, alpha: q, stroke: 9, shadow: 28 }); } };
   },
   // 3 — Urmila named only at her wedding: verse band (1.70.21) over the sleeping Urmila (backdrop 101)
   3(ctx, u, p, sh, t, post) { quoteCard(ctx, u, sh, t, post, Object.assign({ enAt: 0.4 }, VAL7021)); },
   4(ctx, u, p, sh, t, post) {
-    const bg = BG.gn, cam = { z: lerp(1.3, 1.38, p), x: 120, y: 300 }, m = mouthEnv(sh, u), st = sentenceStarts(sh, 2), look = ease(u, 0.2, 1.2) * (1 - ease(u, st[1], st[1] + 0.8));
+    const m = mouthEnv(sh, u), st = sentenceStarts(sh, 2), look = ease(u, 0.2, 1.2) * (1 - ease(u, st[1], st[1] + 0.8)), bg = BG.gn, cam = { z: lerp(1.3, 1.5, sm(p)), x: lerp(120, 260, sm(p)), y: lerp(300, 330, sm(p)) };   // v7: push in on Lakshmana ji awake on watch
     ganga(ctx, bg, cam, t, null, c => {
       sleepers(c, L_NIGHT, 60);
       drawFigure(c, CH.lak, P({ bow: 'N', aN: [0.08, 0.2], bowAng: 0.05, eye: blink(t, 2), brow: 0.6, mouth: m * 0.8, gaze: [lerp(0.5, -0.6, look), 0.2 * look], head: 0.06 * look }), { x: 720, y: GANGA_BANK + 230, s: 640, face: 1 }, L_NIGHT);
@@ -74,7 +75,8 @@ const SHOTS = {
   5(ctx, u, p, sh, t, post) {
     const st = sentenceStarts(sh, 3), qa = st[1] - 0.3, qb = st[2] - 0.2;
     if (u >= qa && u < qb) return quoteCard(ctx, u - qa, sh, t, post, Object.assign({ enAt: qb - qa - 0.1 }, VAL501));
-    const bg = BG.gd, k = u < qa ? 0 : ease(u, qb, qb + 2.2), cam = { z: lerp(1.25, 1.36, ease(u, qb, sh.dur)), x: 40, y: 280 };
+    const bg = BG.gd, k = u < qa ? 0 : ease(u, qb, qb + 2.2), wk = ease(u, qb + 1.4, qb + 2.6), cam = { z: lerp(1.25, 1.36, ease(u, qb, sh.dur)) + 0.04 * sm(wk), x: 40 + 200 * sm(wk), y: 400 + 140 * sm(wk) };   // v7: we follow Shri Rama's hand to Lakshmana ji waking
+    if (u >= qb) { sfxAt(qb, 'birds', { g: 0.8 }); post.divine = 0.35 * k; }
     ganga(ctx, bg, cam, t, null, c => {
       lying(c, CH.sita, 330, GANGA_BANK + 130, 380, { eye: lerp(0.05, 0.7, k) }, L_DAWN);
       lying(c, CH.lak, 640, GANGA_BANK + 190, 420, { bow: 0, quiver: 0, eye: lerp(0.02, 0.9, ease(u, qb + 1.4, qb + 2.6)) }, L_DAWN);
@@ -84,7 +86,7 @@ const SHOTS = {
     post.ui = c => { const q = u < qa ? ease(u, 0.2, 0.6) : 0; if (q > 0) { label(c, 'DAYS LATER', 480, q, C_IVORY, 96); text(c, 'BY THE YAMUNA · 2.49.15', 540, 560, { size: 38, font: 'Montserrat', weight: 800, color: C_GOLD, ls: 5, alpha: q, stroke: 6, shadow: 20 }); } };
   },
   6(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 4), bg = BG.gd, cam = { z: lerp(1.05, 1.1, p), x: 0, y: 120 };
+    const st = sentenceStarts(sh, 4), bg = BG.gd, cam = { z: lerp(1.05, 1.16, sm(p)), x: lerp(0, 60, sm(p)), y: 120 };
     ganga(ctx, bg, cam, t, null, c => {
       drawFigure(c, CH.sita, P({ eye: blink(t, 4), smile: 0.3, gaze: [0.5, 0] }), { x: 380, y: GANGA_BANK + 230, s: 560, face: 1 }, L_DAWN);
       drawFigure(c, CH.rama, P({ bow: 'B', eye: blink(t, 5), smile: 0.35, gaze: [0.5, 0] }), { x: 560, y: GANGA_BANK + 240, s: 600, face: 1 }, L_DAWN);
@@ -97,7 +99,7 @@ const SHOTS = {
   101(ctx, u, p, sh, t, post) {
     const bg = BG.pal, cam = { z: lerp(1.15, 1.25, p), x: 40, y: 120 };
     palace(ctx, bg, cam, t, c => urmilaAsleep(c, bg, t, MEMORY)); drawLayer(ctx, cam, bg.fg);
-    memWash(ctx); dim(ctx, 0.3);
+    memWash(ctx); dim(ctx, 0.12);
     post.ui = c => (sh.card || []).forEach(([s, col], i) => { const q = TL.short ? 1 : ease(u, 0.15 + i * 0.25, 0.55 + i * 0.25); if (q > 0) textFit(c, s, 540, 560 + i * 124 + (1 - q) * 22, { size: 104, weight: 900, color: col || C_IVORY, ls: 6, alpha: q, stroke: 10, shadow: 34 }); });
   },
 };

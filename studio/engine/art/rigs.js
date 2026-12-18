@@ -1,6 +1,6 @@
 // ===== storyreel-studio art library: figure rigs (gouache cut-outs with poses, blinks, gaze, IK hands) =====
 // A character is data: CH.<key> = { kind: 'man'|'woman'|'monk'|'demon', skin, skinSh, cloth, clothSh, sash|border|blouse, hair,
-//   optional flags: god (crown), sage (beard; monk+sage = matted jata), elder, plain (no jewellery), vanara (muzzle, fur cap, tail),
+//   optional flags: god (crown), sage (beard; monk+sage = matted jata), elder, plain (no jewellery), poor (no arm ring or necklace either), vanara (muzzle, fur cap, tail),
 //   bear (round ears, long snout; with vanara), band (gold head band), crown (vanara crown), bow (bow + quiver), ruff,
 //   garland: 'gold'|'flowers' (also per pose: P({garland})), ears + tail (vanara signs on a human face; fur = ear colour) }.
 // Draw: drawFigure(ctx, CH.key, P({ pose overrides }), { x, y, s, face: ±1 }, light). A series adds its own cast in art/chars.js:
@@ -11,7 +11,7 @@ const CH = {
   brother:  { kind: 'man', skin: '#c99d7c', skinSh: '#8c6a78', cloth: '#236a50', clothSh: '#123c3a', sash: '#3a8a68', hair: '#0e0c18', bow: true },
   king:     { kind: 'man', god: true, sage: true, skin: '#d4a882', skinSh: '#987062', cloth: '#efe2c4', clothSh: '#b0a088', sash: '#e6b450', hair: '#ece6dc' },
   queen:    { kind: 'woman', skin: '#ecc8a0', skinSh: '#b08a86', cloth: '#7a1e4a', clothSh: '#4a1030', border: '#e6b450', blouse: '#a8304a', hair: '#0d0a16' },
-  sage:     { kind: 'monk', sage: true, skin: '#a87a5a', skinSh: '#6a4a4a', cloth: '#b88e5c', clothSh: '#76583a', hair: '#ebe5da' },
+  sage:     { kind: 'monk', sage: true, skin: '#a87a5a', skinSh: '#6a4a4a', cloth: '#c2581c', clothSh: '#7a3010', hair: '#ebe5da' },
   ascetic:  { kind: 'monk', sage: true, skin: '#9c6c4c', skinSh: '#5e4040', cloth: '#cc7a2e', clothSh: '#8a4a24', hair: '#bcb4a8' },
   warrior_sage: { kind: 'monk', sage: true, bow: true, skin: '#a8724a', skinSh: '#6a4436', cloth: '#8a4a2a', clothSh: '#5a2e1a', hair: '#1a1418' },
   elder_woman: { kind: 'woman', elder: true, skin: '#a97a5c', skinSh: '#6c4a4c', cloth: '#8d6a44', clothSh: '#56402c', border: '#6a4a2c', blouse: '#6e5034', hair: '#dcd6cc' },
@@ -37,8 +37,16 @@ const ACT = {
   kneel: { sit: 0.8, lN: [0.9, 1.6], lF: [0.3, 1.2], lean: 0.08, aN: [0.1, 0.12], aF: [0.11, 0.12], handN: 'namaste', handF: 'namaste' },
   weep: { lean: 0.12, head: 0.22, aN: [0.05, -0.03], aF: [0.07, -0.02], handN: 'palm', handF: 'palm', eye: 0.35, brow: 0.8, tear: 1, smile: -0.4 },
   embrace: { lean: 0.1, aN: [0.24, 0.08], aF: [0.26, 0.06], handN: 'palm', handF: 'palm', smile: 0.5, eye: 0.7 },
-  strike: { lean: 0.22, aN: [0.36, -0.2], handN: 'fist', aF: [-0.08, 0.2], brow: 0.8, mouth: 0.4, smile: -0.3, lN: [0.35, 0.1], lF: [-0.3, 0.05] },
+  strike: { lean: 0.22, aN: [0.36, -0.2], handN: 'fist', aF: [-0.08, 0.2], brow: -0.8, mouth: 0.4, smile: -0.3, lN: [0.35, 0.1], lF: [-0.3, 0.05] },
   turn: { head: 0.25, gaze: [0.7, 0], lean: -0.03 },
+  // more gestures (Dec 12 2026, hi-fi pass): talking hands for narration beats
+  explain: { aN: [0.24, 0.02], handN: 'palm', head: -0.02, brow: 0.25, smile: 0.25 },                 // one open palm forward: "listen to this"
+  present: { aN: [0.27, 0.05], aF: [0.15, 0.13], handN: 'palm', handF: 'palm', smile: 0.4, eye: 0.9 }, // both palms open: "here it is"
+  think: { aN: [0.13, -0.015], handN: 'fist', head: 0.08, gaze: [0.4, -0.5], brow: 0.45, smile: 0 },  // hand at the chin, eyes up
+  raise: { aN: [0.27, -0.33], handN: 'palm', head: -0.08, brow: 0.35, mouth: 0.3, smile: 0.3 },       // arm raised high: a call, a vow
+  heart: { aN: [0.05, 0.1], handN: 'palm', head: 0.06, smile: 0.4, eye: 0.75 },                       // palm on the chest: sincerity
+  shield: { aN: [0.3, -0.1], handN: 'palm', lean: -0.06, brow: 0.6, smile: -0.1 },                    // palm out: stop / protect
+  wonder: { aN: [0.22, -0.13], aF: [0.13, -0.08], handN: 'palm', handF: 'palm', head: -0.1, mouth: 0.45, brow: 0.5, eye: 1.1 },  // both hands up in awe
 };
 // act([[t0,'stand'],[1.2,'bow'],[2.6,'stand']], u, extra): eased pose-to-pose acting over a shot (u = time in the shot)
 function act(keys, u, extra) {
@@ -159,10 +167,11 @@ function drawHead(x, ch, p) {
     line(x, [[0.16, 0.25], [0.3, 0.215], [0.46, 0.25]], 0.05, ch.hair);                                     // moustache
   }
   // mouth
-  const m = [0.3, 0.3], o = clamp(p.mouth, 0, 1.2), s = p.smile, wN = dem ? 0.13 : 0.088, wF = dem ? 0.075 : 0.055;
+  const rd = clamp(p.rnd || 0), wd = clamp(p.wid || 0), vf = (1 - 0.4 * rd + 0.22 * wd) * ((typeof LK !== 'undefined' && LK && LK.hifi && LK.hifi.mouthK) || 1);   // vowel shape (lip-sync): round 'o/oo' narrows, 'ee' widens
+  const m = [0.3, 0.3], o = clamp(p.mouth, 0, 1.2), s = p.smile, wN = (dem ? 0.13 : 0.088) * vf, wF = (dem ? 0.075 : 0.055) * vf;
   const L = [m[0] - wN, m[1] - s * 0.035 + 0.004], R = [m[0] + wF, m[1] - s * 0.03 - 0.004], lip = fem ? (ch.elder ? '#7e4a48' : '#a6303a') : mix(ch.skinSh, '#5a1e28', 0.5);
   if (o > 0.06) {
-    const up = m[1] - 0.012 - o * 0.02, dn = m[1] + 0.02 + o * (dem ? 0.2 : 0.13);
+    const up = m[1] - 0.012 - o * 0.02 * (1 + 0.5 * rd), dn = m[1] + 0.02 + o * (dem ? 0.2 : 0.13) * (1 + 0.45 * rd - 0.4 * wd);
     x.save(); x.beginPath(); x.moveTo(L[0], L[1]); x.quadraticCurveTo(m[0], up - 0.015, R[0], R[1]); x.quadraticCurveTo(m[0] + 0.01, dn + (dn - m[1]) * 0.9, L[0], L[1]); x.closePath(); x.fillStyle = '#2c0a12'; x.fill(); x.clip();
     if (o > 0.25) { x.fillStyle = '#efe8dc'; x.fillRect(L[0], up - 0.03, wN + wF, 0.045); dab(x, m[0] - 0.01, dn + 0.03, 0.07, 0.05, 0, '#b0404a', 0.9); }
     x.restore();
@@ -208,6 +217,12 @@ function drawHand(x, h, el, type, col, colSh) {
 const _fig = { a: null, b: null };
 function figureBuffers() { if (!_fig.a) { _fig.a = mk(W, H); _fig.b = mk(W, H); } return _fig; }
 // pl: {x, y, s, face}; light: {tint, tintA, rim, rimA, dir, shadow}
+// a character drawn by its own function (not drawFigure) tells the camera where its face is: (lx, ly) and radius lr in the drawer's local
+// units, under the current transform. extra: the calm camera keeps it inside the frame but never frames the shot on it.
+function regFig(ctx, lx, ly, lr, name = '') {
+  if (typeof FRAME_FIGS === 'undefined' || typeof LK === 'undefined' || !LK) return; const m = ctx.getTransform();
+  FRAME_FIGS.push({ x: m.a * lx + m.c * ly + m.e, y: m.b * lx + m.d * ly + m.f, r: Math.hypot(m.a, m.b) * lr, a: ctx.globalAlpha === undefined ? 1 : ctx.globalAlpha, name, extra: true });
+}
 function drawFigure(ctx, ch, pose, pl, light = {}) {
   const { a: A, b: B } = figureBuffers(), x = A.getContext('2d'), T = ctx.getTransform(), S = pl.s, f = (pl.face < 0 ? -1 : 1) * Math.max(Math.abs(pl.face === undefined ? 1 : pl.face), 0.1);
   // ground shadow (drawn straight on ctx)
@@ -218,9 +233,12 @@ function drawFigure(ctx, ch, pose, pl, light = {}) {
   if (typeof lifePose === 'function') pose = lifePose(ch, pose, pl);   // LOOK lab: idle breathing, sway, gaze drift, blinks (looks.js)
   const info = figureBody(x, ch, pose);
   x.setTransform(1, 0, 0, 1, 0, 0);
+  if (typeof hfShade === 'function') hfShade(A, B, T, pl, light);   // hi-fi look: form shadow + lit-side highlight (engine/art/hifi.js)
   if (LKon && LK.contact) contactFX(ctx, ch, pose, pl, info, S, f);   // LOOK: foot shadows + dust on steps (under the figure)
   if (LKon && VX('longShadow')) figLongShadow(ctx, A, T, pl, S, light, pose);   // v7: long shadow from a low sun
-  if (light.tint) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = rgba(light.tint, light.tintA === undefined ? 0.25 : light.tintA); x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; }
+  const tA0 = light.tintA === undefined ? 0.25 : light.tintA;
+  if (light.tint) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = rgba(light.tint, typeof hfTintA === 'function' ? hfTintA(light.tint, tA0) : tA0); x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; }
+  if (light.tint && typeof hfFaceLight === 'function') hfFaceLight(x, T, pl, S, f, info, light.tint, tA0);   // hi-fi: night shots keep the characters' colour (owner Dec 13: vibrant, always)
   if (LKon && VX('figLight') && light.rim) figLightWrap(x, T, pl, S, light);   // v7: key light wraps onto the lit side
   if (light.rim) {
     const b = B.getContext('2d'), zs = Math.hypot(T.a, T.b) * S, d = (light.dir || 1), off = clamp(zs * 0.0055, 2, 7);
@@ -268,7 +286,7 @@ function figureBody(x, ch, p) {
     limb(x, shd, a.el, 0.052 * armW, 0.042 * armW, c); limb(x, a.el, a.hand, 0.04 * armW, 0.03 * armW, c);
     if (!far) { limb(x, add(shd, [0.004, 0.012]), add(a.el, [0.004, 0.01]), 0.022 * armW, 0.018 * armW, skinSh, 0.45); }
     if (fem) { limb(x, shd, [lerp(shd[0], a.el[0], 0.48), lerp(shd[1], a.el[1], 0.48)], 0.058, 0.052, ch.blouse ? (far ? mix(ch.blouse, '#000000', 0.3) : ch.blouse) : far ? '#7a1c1e' : '#b8261e'); if (!ch.elder && !ch.plain) for (let i = 0; i < 3; i++) { const t = 0.8 + i * 0.07, c2 = [lerp(a.el[0], a.hand[0], t), lerp(a.el[1], a.hand[1], t)]; dab(x, c2[0], c2[1], 0.02, 0.02, 0, i === 1 ? '#c4261e' : GOLD); } }
-    if (man) { const c2 = [lerp(shd[0], a.el[0], 0.45), lerp(shd[1], a.el[1], 0.45)]; const an = Math.atan2(a.el[1] - shd[1], a.el[0] - shd[0]); x.save(); x.translate(c2[0], c2[1]); x.rotate(an); x.fillStyle = GOLD; x.fillRect(-0.012, -0.027, 0.024, 0.054); x.fillStyle = GOLDSH; x.fillRect(-0.012, 0.008, 0.024, 0.019); x.restore(); }
+    if (man && !ch.poor) { const c2 = [lerp(shd[0], a.el[0], 0.45), lerp(shd[1], a.el[1], 0.45)]; const an = Math.atan2(a.el[1] - shd[1], a.el[0] - shd[0]); x.save(); x.translate(c2[0], c2[1]); x.rotate(an); x.fillStyle = GOLD; x.fillRect(-0.012, -0.027, 0.024, 0.054); x.fillStyle = GOLDSH; x.fillRect(-0.012, 0.008, 0.024, 0.019); if (typeof hfGlint === 'function') hfGlint(x, -0.004, -0.016, 0.0065); x.restore(); }
     if (dem) { const c2 = [lerp(a.el[0], a.hand[0], 0.82), lerp(a.el[1], a.hand[1], 0.82)]; dab(x, c2[0], c2[1], 0.03, 0.03, 0, GOLDSH); }
     if (handType !== 'namaste') drawHand(x, a.hand, a.el, handType, c, skinSh);
   };
@@ -299,7 +317,7 @@ function figureBody(x, ch, p) {
     if (man || dem) {
       const lw = dem ? 1.45 : 1;
       limb(x, L.kn, L.ft, 0.058 * lw, 0.04 * lw, s);
-      if (man) { limb(x, h, L.kn, 0.11, 0.085, c); limb(x, L.kn, [lerp(L.kn[0], L.ft[0], 0.5), lerp(L.kn[1], L.ft[1], 0.5)], 0.085, 0.072, c); }
+      if (man) { limb(x, h, L.kn, 0.11, 0.085, c); limb(x, L.kn, [lerp(L.kn[0], L.ft[0], 0.5), lerp(L.kn[1], L.ft[1], 0.5)], 0.085, 0.072, c); if (typeof hfLegFolds === 'function') hfLegFolds(x, h, L, c, far ? mix(clothSh, '#000000', 0.2) : clothSh); }
       else { limb(x, h, L.kn, 0.115 * lw, 0.08 * lw, s); }
     } else if (monk) { limb(x, h, L.kn, 0.13, 0.115, c); limb(x, L.kn, add(L.ft, [0, -0.03]), 0.115, 0.1, c); }
     if (!fem) { const an = p.lN[0] - p.lN[1]; blob(x, [[L.ft[0] - 0.03, L.ft[1] - 0.012], [L.ft[0] + 0.03, L.ft[1] - 0.014], [L.ft[0] + 0.075, L.ft[1] + 0.012], [L.ft[0] + 0.06, L.ft[1] + 0.024], [L.ft[0] - 0.03, L.ft[1] + 0.022]], s); }
@@ -310,11 +328,14 @@ function figureBody(x, ch, p) {
     blob(x, [add(N, rot([0.06, 0.0], lean)), add(N, rot([-0.03, 0.0], lean)), add(N, rot([-0.095, 0.05], lean)), add(hip, [-0.118 + p.pleat, 0.04]), add(hip, [-0.07 + p.pleat, 0.06]), add(N, rot([-0.06, 0.12], lean))], clothSh);
     line(x, [add(hip, [-0.12 + p.pleat, 0.04]), add(hip, [-0.07 + p.pleat, 0.062])], 0.02, ch.border);
     const hem = -0.012, sw = p.pleat;
+    if (p.sit < 0.5) {   // standing sari (seated: the lap covers it; its hem drawn under a raised hip poked out as thin spikes, owner Dec 13)
     blob(x, [[-0.078, hipY - 0.02], [-0.1, hipY + 0.2], [-0.125 + sw, hem - 0.05], [-0.13 + sw, hem], [0.0 + sw, hem + 0.008], [0.145 + sw, hem], [0.135 + sw, hem - 0.06], [0.1, hipY + 0.2], [0.075, hipY - 0.02]], cloth, 1, 0.35);
     blob(x, [[-0.078, hipY - 0.02], [-0.1, hipY + 0.2], [-0.125 + sw, hem - 0.05], [-0.13 + sw, hem], [-0.04 + sw, hem + 0.004], [-0.03, hipY + 0.2], [-0.02, hipY]], clothSh, 0.7, 0.35);
     for (let i = 0; i < 5; i++) stroke(x, 0.045 + i * 0.004, hipY + 0.02, 0.02 + i * 0.03 + sw, hem - 0.03, 0.006, clothSh, 0.7, 0.04);
+    if (typeof hfSkirtFolds === 'function') hfSkirtFolds(x, hipY, hem, sw, cloth, clothSh);
     line(x, [[-0.128 + sw, hem - 0.018], [0.0 + sw, hem - 0.008], [0.142 + sw, hem - 0.018]], 0.034, ch.border); if (!ch.elder && !ch.plain) line(x, [[-0.126 + sw, hem - 0.044], [0.0 + sw, hem - 0.034], [0.14 + sw, hem - 0.044]], 0.008, GOLD, 0.9);
     dab(x, 0.07 + sw, hem + 0.004, 0.035, 0.012, 0, skin); dab(x, -0.02 + sw, hem + 0.004, 0.03, 0.011, 0, mix(skin, skinSh, 0.5));
+    }
   }
   // --- seated lap (monk)
   if (p.sit >= 0.5) { blob(x, [[-0.16, hipY - 0.02], [-0.21, hipY + 0.06], [-0.1, hipY + 0.092], [0.14, hipY + 0.092], [0.27, hipY + 0.07], [0.25, hipY + 0.0], [0.1, hipY - 0.05]], cloth, 1, 0.4); blob(x, [[-0.16, hipY + 0.02], [-0.2, hipY + 0.07], [0.05, hipY + 0.092], [0.02, hipY + 0.04]], clothSh, 0.7); dab(x, 0.2, hipY + 0.078, 0.05, 0.016, 0, skin); }
@@ -328,12 +349,14 @@ function figureBody(x, ch, p) {
     line(x, tp([[0.03, -0.215], [0.06, -0.2], [0.082, -0.215]]), 0.006, skinSh, 0.6);
     if (man) {
       line(x, tp([[0.075, -0.295], [0.02, -0.17], [-0.07, -0.03]]), 0.042, ch.sash); line(x, tp([[0.082, -0.285], [0.03, -0.165], [-0.058, -0.03]]), 0.008, mix(ch.sash, '#ffffff', 0.4), 0.6);
-      line(x, tp([[-0.035, -0.3], [0.02, -0.255], [0.07, -0.292]]), 0.014, GOLD);
-      if (ch.god) { for (let i = 0; i < 9; i++) { const t = i / 8, q = add(hip, rot([lerp(-0.06, 0.07, t) * bw, -0.3 + Math.sin(t * Math.PI) * 0.17], lean)); dab(x, q[0], q[1], 0.016, 0.016, 0, i % 2 ? '#d42a2a' : '#f0503a'); } } dab(x, add(hip, rot([0.02, -0.248], lean))[0], add(hip, rot([0.02, -0.248], lean))[1], 0.014, 0.016, 0, '#c4261e');
+      if (!ch.poor) line(x, tp([[-0.035, -0.3], [0.02, -0.255], [0.07, -0.292]]), 0.014, GOLD);
+      if (ch.god) { for (let i = 0; i < 9; i++) { const t = i / 8, q = add(hip, rot([lerp(-0.06, 0.07, t) * bw, -0.3 + Math.sin(t * Math.PI) * 0.17], lean)); dab(x, q[0], q[1], 0.016, 0.016, 0, i % 2 ? '#d42a2a' : '#f0503a'); } } if (!ch.poor) dab(x, add(hip, rot([0.02, -0.248], lean))[0], add(hip, rot([0.02, -0.248], lean))[1], 0.014, 0.016, 0, '#c4261e');
       // hip wrap + pleats
       blob(x, tp([[-0.09, -0.035], [-0.088, 0.07], [0, 0.1], [0.09, 0.065], [0.085, -0.04], [0, -0.055]]), cloth, 1, 0.4);
-      blob(x, [add(hip, [0.02, -0.02]), add(hip, [0.075, 0.02]), add(hip, [0.07 + p.pleat, 0.27]), add(hip, [0.0 + p.pleat, 0.285])], mix(cloth, '#ffffff', 0.12), 1, 0.2);
-      for (let i = 0; i < 3; i++) stroke(x, hip[0] + 0.035 + i * 0.012, hip[1] + 0.0, hip[0] + 0.012 + i * 0.022 + p.pleat, hip[1] + 0.27, 0.006, clothSh, 0.7);
+      const pl = lerp(0.27, 0.075, Math.min(1, Math.max(0, p.sit * 2 - 0.4)));   // front pleats end at the lap when seated (they hung below it as a strip, owner Dec 13)
+      blob(x, [add(hip, [0.02, -0.02]), add(hip, [0.075, 0.02]), add(hip, [0.07 + p.pleat, pl]), add(hip, [0.0 + p.pleat, pl + 0.015])], mix(cloth, '#ffffff', 0.12), 1, 0.2);
+      for (let i = 0; i < 3; i++) stroke(x, hip[0] + 0.035 + i * 0.012, hip[1] + 0.0, hip[0] + 0.012 + i * 0.022 + p.pleat, hip[1] + pl, 0.006, clothSh, 0.7);
+      if (typeof hfWrapFolds === 'function') hfWrapFolds(x, hip, tp, p, cloth, clothSh);
       line(x, tp([[-0.088, -0.03], [0, -0.012], [0.088, -0.035]]), 0.026, ch.sash); line(x, tp([[-0.088, -0.038], [0, -0.02], [0.088, -0.043]]), 0.006, GOLD, 0.8);
     } else {
       blob(x, tp([[-0.085, -0.04], [-0.09, 0.08], [-0.03, 0.16], [0.05, 0.15], [0.09, 0.07], [0.085, -0.04], [0, -0.05]]), cloth, 1, 0.3);
@@ -346,12 +369,14 @@ function figureBody(x, ch, p) {
     blob(x, tp([[-0.086, 0.05], [0.082, 0.05], [0.072, -0.1], [0.098, -0.21], [0.086, -0.3], [0.03, -0.318], [-0.02, -0.22], [-0.075, -0.1]]), cloth, 1, 0.3);
     line(x, tp([[-0.078, -0.1], [-0.02, -0.22], [0.03, -0.318]]), 0.022, ch.border); if (!ch.elder && !ch.plain) line(x, tp([[-0.064, -0.09], [-0.006, -0.212], [0.044, -0.31]]), 0.006, GOLD, 0.9);
     for (let i = 0; i < 3; i++) line(x, tp([[-0.03 + i * 0.03, -0.01], [0.02 + i * 0.022, -0.14], [0.05 + i * 0.012, -0.29]]), 0.005, clothSh, 0.6);
+    if (typeof hfDrapeLights === 'function') hfDrapeLights(x, tp, cloth);
     line(x, tp([[-0.03, -0.305], [0.01, -0.262], [0.055, -0.3]]), 0.012, ch.elder || ch.plain ? '#5a2e1c' : GOLD);
   } else if (monk) {
     blob(x, tp([[-0.08, 0.0], [-0.085, -0.1], [-0.092, -0.24], [-0.078, -0.3], [-0.02, -0.315], [0.045, -0.31], [0.085, -0.29], [0.1, -0.2], [0.1, -0.08], [0.08, 0.0], [0, 0.03]]), skin, 1, 0.4);
     blob(x, tp([[-0.086, 0.02], [0.086, 0.02], [0.104, -0.1], [0.1, -0.21], [0.086, -0.3], [0.03, -0.318], [-0.03, -0.2], [-0.09, -0.1]]), cloth, 1, 0.3);
     blob(x, tp([[-0.086, 0.02], [-0.02, 0.02], [-0.03, -0.1], [-0.03, -0.2], [-0.09, -0.1]]), clothSh, 0.6, 0.3);
     for (let i = 0; i < 3; i++) line(x, tp([[-0.02 + i * 0.03, 0.0], [0.03 + i * 0.02, -0.14], [0.05 + i * 0.012, -0.29]]), 0.006, clothSh, 0.7);
+    if (typeof hfDrapeLights === 'function') hfDrapeLights(x, tp, cloth);
     for (let i = 0; i < 13; i++) { const t = i / 12, q = add(hip, rot([lerp(-0.03, 0.07, t) * bw, -0.3 + Math.sin(t * Math.PI) * 0.15], lean)); dab(x, q[0], q[1], 0.0085, 0.0085, 0, '#2c1610'); }
   }
   if (typeof LK !== 'undefined' && LK && LK.props && ch.flute && p.flute !== 0) drawFlute(x, add(hip, rot([0.075, -0.075], lean)), add(hip, rot([-0.07, 0.03], lean)));   // LOOK: Lord Krishna's flute in the sash

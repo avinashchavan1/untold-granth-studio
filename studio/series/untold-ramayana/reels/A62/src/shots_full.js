@@ -12,9 +12,9 @@ const MANAS = { source: 'RAMCHARITMANAS', ref: 'TULSIDAS · AYODHYA KAND · BEFO
   translit: 'tāpas andh sāp sudhi āī, kausalyahi sab kathā sunāī', en: '“He remembered the blind ascetic\'s curse, and told Kausalya the whole story.”' };
 
 Object.assign(CH, {
-  muniputra: { kind: 'monk', skin: '#b07e58', skinSh: '#6e4a40', cloth: '#a07a4e', clothSh: '#64482c', hair: '#141018' },          // the young ascetic: dark hair, bark and deerskin
-  andhamuni: { kind: 'monk', sage: true, skin: '#a87a5a', skinSh: '#6a4a4a', cloth: '#9a7a52', clothSh: '#5e4a30', hair: '#e4ded4' }, // his blind father: white jata and beard
-  andhamata: { kind: 'woman', elder: true, plain: true, skin: '#a97a5c', skinSh: '#6c4a4c', cloth: '#8d6a44', clothSh: '#56402c', border: '#6a4a2c', blouse: '#6e5034', hair: '#dcd6cc' },   // his blind mother
+  muniputra: { kind: 'monk', skin: '#c48a60', skinSh: '#7a4a38', cloth: '#6b3a1f', clothSh: '#40210f', hair: '#141018' },   // the young ascetic: bark-brown robe, skin lighter than the cloth (owner Dec 13)
+  andhamuni: { kind: 'monk', sage: true, skin: '#b48262', skinSh: '#6a4a4a', cloth: '#c0561a', clothSh: '#7a3010', hair: '#e4ded4' },   // his blind father: saffron robe, white jata and beard (owner Dec 13)
+  andhamata: { kind: 'woman', elder: true, plain: true, skin: '#b68464', skinSh: '#6c4a4c', cloth: '#e2cfa6', clothSh: '#a08a64', border: '#b04020', blouse: '#9a3a1c', hair: '#dcd6cc' },   // his blind mother: off-white sari, red border (owner Dec 13)
 });
 
 function buildScenes() { BG.river = buildWideRiver('night'); BG.pal = buildPalace(); BG.ash = buildHermitage('night'); BG.ms = buildManuscript(); }

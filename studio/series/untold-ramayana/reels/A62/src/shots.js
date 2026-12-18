@@ -12,16 +12,16 @@ const MANAS = { source: 'RAMCHARITMANAS', ref: 'TULSIDAS · AYODHYA KAND · BEFO
   translit: 'tāpas andh sāp sudhi āī, kausalyahi sab kathā sunāī', en: '“He remembered the blind ascetic\'s curse, and told Kausalya the whole story.”' };
 
 Object.assign(CH, {
-  muniputra: { kind: 'monk', skin: '#b07e58', skinSh: '#6e4a40', cloth: '#a07a4e', clothSh: '#64482c', hair: '#141018' },          // the young ascetic: dark hair, bark and deerskin
-  andhamuni: { kind: 'monk', sage: true, skin: '#a87a5a', skinSh: '#6a4a4a', cloth: '#9a7a52', clothSh: '#5e4a30', hair: '#e4ded4' }, // his blind father: white jata and beard
-  andhamata: { kind: 'woman', elder: true, plain: true, skin: '#a97a5c', skinSh: '#6c4a4c', cloth: '#8d6a44', clothSh: '#56402c', border: '#6a4a2c', blouse: '#6e5034', hair: '#dcd6cc' },   // his blind mother
+  muniputra: { kind: 'monk', skin: '#c48a60', skinSh: '#7a4a38', cloth: '#6b3a1f', clothSh: '#40210f', hair: '#141018' },   // the young ascetic: bark-brown robe, skin lighter than the cloth (owner Dec 13)
+  andhamuni: { kind: 'monk', sage: true, skin: '#b48262', skinSh: '#6a4a4a', cloth: '#c0561a', clothSh: '#7a3010', hair: '#e4ded4' },   // his blind father: saffron robe, white jata and beard (owner Dec 13)
+  andhamata: { kind: 'woman', elder: true, plain: true, skin: '#b68464', skinSh: '#6c4a4c', cloth: '#e2cfa6', clothSh: '#a08a64', border: '#b04020', blouse: '#9a3a1c', hair: '#dcd6cc' },   // his blind mother: off-white sari, red border (owner Dec 13)
 });
 
 function buildScenes() { BG.river = buildWideRiver('night'); BG.pal = buildPalace(); BG.ash = buildHermitage('night'); BG.ms = buildManuscript(); }
 const L_MOON = { rim: '#c8d8ff', rimA: 0.85, dir: -1, tint: '#141a44', tintA: 0.3 };
 
 const SIL = { rim: '#b8ccff', rimA: 1.0, dir: -1, tint: '#05061a', tintA: 0.86, shadow: 0 };      // the young prince: a moonlit silhouette
-const MEMORY = { tint: '#c89a5a', tintA: 0.5, rim: '#ffe0a0', rimA: 0.7, dir: 1, shadow: 0.3 };
+const MEMORY = { tint: '#ffd9a0', tintA: 0.08, rim: '#ffd49a', rimA: 0.8, dir: 1, shadow: 0.3 };   // owner Dec 13: full colour, only a light warm glow (was a 50% ochre wash: flat, muddy)
 const RB = RIVER_BANK, PF = PAL_FLOOR;
 const dim = (ctx, a = 0.3) => { ctx.fillStyle = rgba('#05061a', a); ctx.fillRect(0, 0, W, H); };
 const label = (c, s, y, q, col = C_GOLD, size = 96) => { if (q > 0) textFit(c, s, 540, y + (1 - q) * 18, { size, weight: 900, color: col, ls: 8, alpha: q, stroke: 10, shadow: 32 }, 960); };
@@ -54,25 +54,29 @@ const ashram = (ctx, cam, t, mid) => { hermitage(ctx, BG.ash, cam, t, mid, 0.4);
 const CURSE = { source: "VALMIKI RAMAYANA", ref: "AYODHYA 2.58.46", lines: ["पुत्रव्यसनजं दुःखं यदेतन्मम साम्प्रतम् ।", "एवं त्वं पुत्रशोकेन राजन् कालं करिष्यसि ॥"], band: "एवं त्वं पुत्रशोकेन राजन् कालं करिष्यसि", translit: "putravyasanajaṃ duḥkhaṃ yadetanmama sāmpratam, evaṃ tvaṃ putraśokena rājan kālaṃ kariṣyasi", en: "“As I now grieve the loss of my son, so you too, O King, will die of grief for a son.”" };
 const SHOTS = {
   1(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.12, 1.2, p), x: 0, y: 120 };
+    const cam = { z: lerp(1.12, 1.3, sm(p)), x: 0, y: lerp(120, 170, sm(p)) };   // v7: push in on the floating pot
     night(ctx, cam, t, c => { ripples(c, 600, RB - 40, t); pot(c, 600, RB - 60 + Math.sin(t * 2) * 6, 130, 0.6 + Math.sin(t * 1.3) * 0.08, 0); });
     dim(ctx, 0.25); post.ui = c => cards(c, sh, u, TL.short ? [-0.4, -0.4] : [0.15, sentenceStarts(sh, 1)[0] + 0.4], 470, 124, 104);
   },
   2(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.1, 1.16, p), x: 0, y: 160 }, bg = BG.ash, x = lerp(300, 720, ease(u, 0, sh.dur));
+    const cam = { z: lerp(1.1, 1.16, p), x: 0, y: 160 }, bg = BG.ash, x = lerp(300, 720, ease(u, 0, sh.dur));   // v7: the camera walks with him
+    for (let k = 0.3; k < sh.dur - 0.3; k += 0.75) sfxAt(k, 'step', { g: 0.6 });
     hermitage(ctx, bg, cam, t, c => {
       const wp = walkPose(u * 2.4, 0.25, { eye: blink(t, 4), smile: 0.2, aN: [0.42, -0.34], aF: [0.42, -0.34] });
-      stroke(c, x - 330, RB - 520, x + 330, RB - 520, 12, '#8a6a3a', 1);                                   // the pole across his shoulders
-      [-1, 1].forEach(sd => { const bx = x + sd * 300; stroke(c, bx - 60, RB - 520, bx - 75, RB - 330, 3, '#6a4a2a', 0.9); stroke(c, bx + 60, RB - 520, bx + 75, RB - 330, 3, '#6a4a2a', 0.9);
+      stroke(c, x - 330, RB - 462, x + 330, RB - 462, 12, '#8a6a3a', 1);                                   // the pole across his shoulders
+      [-1, 1].forEach(sd => { const bx = x + sd * 300; stroke(c, bx - 60, RB - 462, bx - 75, RB - 330, 3, '#6a4a2a', 0.9); stroke(c, bx + 60, RB - 462, bx + 75, RB - 330, 3, '#6a4a2a', 0.9);
         fig(c, sd < 0 ? 'andhamata' : 'andhamuni', { sit: 1, eye: 0.02, smile: 0.2 }, bx, RB - 300, 330, -sd, MEMORY);
-        blob(c, [[bx - 115, RB - 370], [bx + 115, RB - 370], [bx + 95, RB - 270], [bx - 95, RB - 270]], '#9a7034', 1, 0.2); });
+        blob(c, [[bx - 115, RB - 370], [bx + 115, RB - 370], [bx + 95, RB - 270], [bx - 95, RB - 270]], '#7c4c22', 1, 0.2);   // woven basket: brown with weave lines and a lit rim
+        for (let k = 1; k < 4; k++) stroke(c, bx - 113 + k * 5, RB - 370 + k * 25, bx + 113 - k * 5, RB - 370 + k * 25, 3, '#4e2c12', 0.7);
+        for (let k = -3; k <= 3; k++) stroke(c, bx + k * 30, RB - 368, bx + k * 25, RB - 272, 2, '#5a3416', 0.45);
+        stroke(c, bx - 117, RB - 370, bx + 117, RB - 370, 7, '#b98a4c', 0.95); });
       drawFigure(c, CH.muniputra, wp, { x, y: RB + 10, s: 600, face: 1 }, MEMORY);
     }, 0.4);
-    drawLayer(ctx, cam, bg.fg); ctx.fillStyle = rgba('#c89a5a', 0.16); ctx.fillRect(0, 0, W, H); dim(ctx, 0.15);
+    drawLayer(ctx, cam, bg.fg); ctx.fillStyle = rgba('#ffcf8a', 0.05); ctx.fillRect(0, 0, W, H); dim(ctx, 0.05);
     post.ui = c => label(c, 'THE STORY WE KNOW', 400, ease(u, 0.2, 0.6), C_GOLD, 80);
   },
   3(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 3), cam = { z: lerp(1.15, 1.22, p), x: 0, y: 170 };
+    const st = sentenceStarts(sh, 3), fo = sm(ease(u, st[1] - 0.3, st[1] + 1.4)), cam = { z: lerp(1.15, 1.22, p) + 0.1 * fo, x: 50 * fo, y: 170 + 40 * fo };   // v7: closer on the lone boy at the river
     night(ctx, cam, t, c => { ascetic(c, 560, RB + 20, 620, 1, { eye: blink(t, 4), smile: 0.15, gaze: [0.5, 0.2], aN: [0.2, 0.18], aF: [0.05, 0.12] }); pot(c, 700, RB - 330, 130, 0, 1); });
     dim(ctx, 0.3); post.ui = c => cards(c, sh, u, [st[1], st[1] + 1.4], 250, 120, 100);
   },
@@ -89,13 +93,14 @@ const SHOTS = {
   // 5 — the blind father's curse (2.58.46) as a verse band over A105's curse scene (backdrop 109)
   5(ctx, u, p, sh, t, post) { quoteCard(ctx, u, sh, t, post, Object.assign({ enAt: 0.4 }, CURSE)); },
   6(ctx, u, p, sh, t, post) {
-    const st = sentenceStarts(sh, 4), cam = { z: lerp(1.12, 1.2, p), x: 0, y: 170 };
+    const st = sentenceStarts(sh, 4), cam = { z: lerp(1.12, 1.26, sm(p)), x: 0, y: lerp(170, 210, sm(p)) };
     night(ctx, cam, t, c => { glow(c, 560, RB - 600, 520, '#c8d8ff', 0.18); ascetic(c, 560, RB + 20, 660, 1, { eye: blink(t, 4), smile: 0.3, gaze: [0.2, 0], handN: 'namaste', handF: 'none', aN: [0.115, 0.1], aF: [0.115, 0.1] }); });
     dim(ctx, 0.3); post.ui = c => cards(c, sh, u, [st[0] + 0.6, st[1]], 250, 116, 92);
   },
   7(ctx, u, p, sh, t, post) { endCard(ctx, u, p, sh, t, post); },
   109(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.3, 1.4, p), x: 120, y: 280 };
+    const cam = { z: lerp(1.3, 1.46, sm(p)), x: lerp(120, 200, sm(p)), y: 280 };
+    sfxAt(0.4, 'thunder', { g: 0.6 }); const sk = u - 0.4; post.shake = sk > 0 ? 0.4 * Math.exp(-sk * 2.8) : 0; post.shock = [{ x: 360, y: 1000, k: sk / 1.1, a: 0.5 }];   // v7: the father's curse lands
     ashram(ctx, cam, t, c => { fig(c, 'andhamuni', { sit: 1, eye: 0.02, head: 0.05, brow: 1, smile: -0.6, mouth: 0.25 * Math.abs(Math.sin(u * 7)), gaze: [0.5, 0], aN: [0.3, -0.12], handN: 'palm' }, 360, RB + 10, 560, 1, { rim: '#ff9a60', rimA: 0.9, dir: 1, tint: '#3a0a14', tintA: 0.3 });
       fig(c, 'dasharatha', { sit: 1, eye: 0.5, head: 0.25, handN: 'namaste', handF: 'none', aN: [0.115, 0.1], aF: [0.115, 0.1] }, 860, RB + 30, 540, -1, SIL); });
     ctx.fillStyle = rgba('#5a0a14', 0.18); ctx.fillRect(0, 0, W, H); dim(ctx, 0.15);

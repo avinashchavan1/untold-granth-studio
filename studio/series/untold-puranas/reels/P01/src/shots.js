@@ -103,6 +103,7 @@ const SHOTS = {
   // 2 — Brahma ji and Lord Vishnu argue "who is greater?" (6.9); the pillar of fire rises between them (7.11)
   2(ctx, u, p, sh, t, post) {
     const cam = { z: lerp(1.02, 1.08, p), y: 80 }, st = sentenceStarts(sh, 2), f = ease(u, st[1] - 0.1, st[1] + 1.2);
+    { const sk = u - st[1]; post.shake = sk > 0 ? 0.8 * Math.exp(-sk * 2.4) : 0; post.shock = [{ x: 540, y: 1100, k: sk / 1.0 }]; post.divine = 0.7 * f; sfxAt(st[1], 'thunder'); }   // v7: the pillar of fire bursts out of the ground
     set(ctx, BG.cos, cam, t, c => {
       if (f > 0) firePillar(c, 540, t, f, 220, lerp(1700, -M, f), 1800);
       brahma(c, 250, 1640, 760, 1, t, { brow: 0.35 * (1 - f), mouth: 0.25 * (1 - f), gaze: [0.4, f * -0.4] });
@@ -125,7 +126,7 @@ const SHOTS = {
   },
   // 4 — Lord Shiva: "Ketaki, I love your flower; but it will not be in my worship" (8.15)
   4(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.06, 1.12, p), y: 90 }, st = sentenceStarts(sh, 2), go = ease(u, st[1] - 0.2, st[1] + 2.2);
+    const st = sentenceStarts(sh, 2), go = ease(u, st[1] - 0.2, st[1] + 2.2), cu = ease(u, st[1] - 0.3, st[1] + 1.2), cam = { z: lerp(1.06, 1.12, p) + 0.14 * cu, x: 60 * cu, y: 90 - 100 * cu }; post.ownCam = true;   // close on Lord Shiva as he gives the sentence
     set(ctx, BG.cos, cam, t, c => { firePillar(c, 540, t, 0.45, 340);
       shiva(c, 620, 1660, 900, -1, t, { brow: 0.2 + 0.3 * go, smile: 0.2 * (1 - go), gaze: [0.4, 0.15], aN: [0.42, -0.05], handN: 'point' });
       ketaki(c, lerp(260, 60, go), lerp(1100, 1250, go), 170, -0.4 - go, t, 1 - 0.6 * go, 0.4); });
@@ -134,7 +135,7 @@ const SHOTS = {
   },
   // 5 — the twist: it begs; "my devotees will wear you, and as a canopy you will be above me" (8.17-20, band 8.20)
   5(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.04, 1.1, p), y: 70 }, st = sentenceStarts(sh, 2), can = ease(u, st[1] + 1.6, st[1] + 3.2);
+    const cam = { z: lerp(1.04, 1.1, p), y: 70 }, st = sentenceStarts(sh, 2), can = ease(u, st[1] + 1.6, st[1] + 3.2); post.divine = 0.6 * can; sfxAt(st[1] + 1.6, 'bless');   // the forgiving boon: god light + shimmer
     set(ctx, BG.cos, cam, t, c => { firePillar(c, 540, t, 0.3, 320);
       canopy(c, 540, lerp(-200, 560, can), 560, t, can);
       shiva(c, 540, 1660, 880, 1, t, { smile: 0.15 + 0.4 * ease(u, st[1], st[1] + 1), brow: 0, gaze: [-0.35, 0.2 - 0.4 * can] });
@@ -144,7 +145,7 @@ const SHOTS = {
   },
   // 6 — the closing question (the short keeps only 'a curse, or a blessing?'; it leads back to the hook)
   6(ctx, u, p, sh, t, post) {
-    const cam = { z: lerp(1.1, 1.16, p), y: 90 }, st = sentenceStarts(sh, 2);
+    const st = sentenceStarts(sh, 2), cu = ease(u, 0.2, 2.2), cam = { z: lerp(1.1, 1.14, p) + 0.12 * cu, y: 90 - 90 * cu }; post.ownCam = true; post.divine = 0.4;   // payoff close-up
     set(ctx, BG.cos, cam, t, c => { firePillar(c, 540, t, 0.3, 320); canopy(c, 540, 560, 560, t, 1);
       shiva(c, 540, 1660, 880, 1, t, { smile: 0.5, gaze: [-0.2, -0.1] }); });
     dim(ctx, 0.05);

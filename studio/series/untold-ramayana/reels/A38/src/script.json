@@ -201,7 +201,9 @@
   "stamp": "Valmiki 7.36",
   "line": "The sages' curse",
   "badge": "Valmiki Ramayana · Uttara 7.35–36",
-  "art_shift": 330
+  "zoom": 1.5,
+  "focus": [760, 1050],
+  "art_shift": 260
  },
  "score": {
   "engine": "library",

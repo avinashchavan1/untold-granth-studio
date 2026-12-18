@@ -42,11 +42,31 @@ retellings, we never mock the tradition or the people who believe them.
 
 | # | Beat | Length | Rules |
 |---|------|--------|-------|
-| 1 | **Hook question** | 2.5–4 s | A belief everyone knows, asked as a question. Big title text on screen, under 5 words. |
+| 1 | **Hook claim** | 2.5–4 s | A belief everyone knows, busted as a flat statement (3a). Big title text on screen, under 5 words. |
 | 2 | **Source card** | 5–7 s | "वाल्मीकि रामायण, <कांड>, सर्ग X से Y। ये है असली कहानी।" Manuscript plus "CRITICAL EDITION". |
 | 3–n | **Story** | 30–55 s | 6–14 shots, about one line each. Alternate narrator lines with character lines (the verse made speech). Escalate. |
 | n-1 | **The reveal / payoff** | 4–6 s | Three short stamps ("कोई रेखा नहीं। कोई मंत्र नहीं। बस, एक प्रार्थना।") plus one big visual moment. |
 | n | **End card** | 3.5–4.5 s | Series title, tagline and FOLLOW. CTA: "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।" |
+
+### 3a. Hooks (owner, Dec 17 2026: Instagram Hook Guide + our own views)
+Our first 30 reels, Instagram views: flat claims led ("Kansa was not Mata Devaki's own brother." 1,915; "Karna was not born
+from Mata Kunti's ear." 1,886) while "Did … really …?" questions ranged from 1,767 down to 269. Hooks that needed the story already
+known (Sugriva's year at the cave 177, seven trees 686, the spear at Lakshmana 774) got 2-10x fewer views.
+1. **State the claim, don't ask it.** "Sudama's name is not in the Bhagavata." not "Was Sudama really his name?". The question can follow in
+   the next line ("then where did it come from?"). A list claim is fine too: "3 things Valmiki never said about Hanuman ji."
+2. **Broaden first, then get specific** (the guide's broadening step). Line 1 names a figure almost every Indian knows (Shri Rama, Hanuman ji,
+   Lord Krishna, Karna, Ravana, Maa Durga, Lord Shiva…) and a belief, phrase, festival or picture almost everyone has heard. The narrow detail
+   (which sarga, which minor character) comes after 3 s. Write it down in script.json `"hook_broad"`: who + the belief everyone holds.
+   If no broad version exists, move the idea down the bank.
+3. **Promise, then prove** (the guide's demonstration hooks): the verse band on screen is the proof; show it on the key beat, say what it means.
+5. **DEFAULT SHAPE: "even X did the opposite" + a stake line (owner, Dec 18 2026, liked M15's hook; use it on every new script).**
+   Line 1 turns the figure's best-known quality against them, as a flat claim: "धर्मराज युधिष्ठिर ने भी, एक बार झूठ बोला था!"
+   (the man famous for truth lied). Line 2 raises the stakes with a concrete, strange consequence the story will pay off, without
+   explaining it: "और धरती ने, उसी पल गवाही दी।". Card = the figure + the turn ("YUDHISHTHIRA / LIED ONCE"). When no quality can be turned
+   (e.g. a myth about a birth or a name), keep the flat claim of rule 1 and still add the stake line. Never a Sanskrit phrase as the hook:
+   viewers who don't know it scroll at 1 s (M15's first hook, "naro va kunjaro va", was dropped for this).
+4. Short: ~6-12 spoken words; card 5 words or fewer. Respect and accuracy rules still win: never mock the popular telling, no claim the text can't carry.
+`make_reel.py check` prints 🪝 lines when a hook breaks 1, 2 or 4 (a warning; posted reels keep their hooks). Compare on the Dashboard after 48 h.
 
 **Writing:**
 - **Language:** Hinglish/Hindi in Devanagari, simple spoken Hindi; avoid Sanskritised Hindi unless it is quoted.
@@ -89,6 +109,61 @@ retellings, we never mock the tradition or the people who believe them.
 - **Templates** (`art/templates.js`):
   - `sourceCard()` and `endCard()` are mandatory and identical in every reel.
   - `titleShot()` is a generic shot that shows big text over a painted backdrop.
+
+## 5a. The clean hi-fi look (default for every new render since Dec 12 2026)
+
+The owner's words: "characters and environment look clean and smooth". `LOOK=clean` (engine/art/looks.js) and `engine/art/hifi.js`.
+Section 5 above is the older painted finish (`LOOK=smooth`): posted reels keep it; new reels never use it.
+
+**Never:** rough or boiling edges, paper or brush texture, pulsing light, drifting dust specks, warm glow washes on cuts,
+paint-bleed transitions, zoom steps in and out, handheld sway. Nothing on screen should "breathe" unless it is a person.
+
+**Characters (proportions and finish)**
+- Heads stay the rig's size; eyes are drawn about 15% larger than the old rig, almond-shaped, with an iris gradient, a pupil,
+  two catchlights, a lid shadow and an upper lid line whose wing points away from the nose (women: a longer wing).
+- Soft cheek blush (rose on blue skin), a nose shadow, a forehead highlight, an under-lip shadow. Not on demons or vanaras.
+- Hands have real fingers: palm, fist with knuckles, point, relaxed. Namaste stays the two-palm shape.
+- Every figure gets a form shadow on the side away from the light, a thin lit edge on the light side, rounded (cylinder) arms
+  and legs, and a warm dark-brown outline (`#3a2418`, 1.3 px at full size).
+- **Vibrant, always (owner, Dec 13 2026: "I always want characters to look good and vibrant"):** skin, clothes and hair are clearly
+  different colours (never tan skin in a tan robe: under warm light it reads as one flat statue); clothes are rich colours
+  (saffron, bark-brown, madder red, indigo, off-white with a coloured border), not beige-on-beige. Never lay a heavy flat tint over a
+  figure for a mood or a "memory" shot: keep a light warm glow (tintA ≤ 0.1) and a rim light. Dark silhouettes on purpose are fine.
+  Props near faces (baskets, pots) get texture and a lit edge, not a flat fill. `make_reel.py check` prints a 🎨 line for both cases.
+- Locked looks still win: skin, cloth, crown and colours come from `series.json → character_looks` and the series cast.
+  Ask the owner before choosing a MAJOR character's look, as always.
+- Acting: pose to pose with `act()`, eased. Gestures: stand, bow, namaste, bless, point, kneel, weep, embrace, strike, turn,
+  explain, present, think, raise, heart, shield, wonder. Change pose on a beat of the narration, not mid-word; blink every 3-5 s.
+- Faces (pose `expr`): joy, anger, sorrow, surprise, devotion, fear, resolve (`exprK` 0..1 for a softer one). They add the signs that read on a
+  phone: smiling lower lids + a smile line, frown creases, worry lines. The narrator's tags already move faces a little; use `expr` on the
+  beat that carries the feeling (the reveal, the grief, the anger). Women's smiles stop before the painted lips turn into a sharp V.
+- Lip-sync: the mouth opens with the voice's loudness AND takes the vowel's shape (round "o/oo", wide "ee/i"), measured from the recorded
+  voice (`engine/py/lipshape.py`, run automatically before a render). Mouths are drawn 18% larger than the old rig.
+- Cloth and jewellery: dhotis show thigh folds, a bunch at the knee and tension folds at the knot; saris show lit pleat ridges and a hem
+  ripple; pallu and robes get a lit ridge beside each fold. Gold catches one still highlight (crown, earrings, armbands, tikka); nothing
+  twinkles or pulses. Hair has a soft sheen and fine strands; long hair ends in loose locks that move slowly in the breeze.
+- Three-quarter face (TRIAL, off until the owner approves): `ch.f34`, `pose.f34` or `hifi.f34` draws a rounder face with the nose inside it.
+
+**Sets**
+- Built in layers (sky, far, mid, foreground). Far layers fade into aerial haze (the library colour, the reel palette's, or the
+  set's own horizon colour lifted toward pale sky); the near foreground (grass, leaves) is slightly out of focus.
+- Sets are a little less saturated (0.86) than the characters, so people read first. Characters keep their full colour.
+- One mood palette per reel, set in script.json `"palette"`: dawn, day, dusk, night, devotion, court, battle, forest, sorrow, storm.
+  Pick the one that fits the story's main moment; leave it out for neutral daylight.
+
+**Camera and framing (phone first)**
+- One slow push per shot (1.06 → 1.16), aimed at the main face and easing it toward the upper third. The camera keeps the same
+  person for the whole shot. Shot 1 opens a little closer (the hook). No other camera moves, except a short shake on an impact.
+- Faces stay out of the caption band (about 74-82% of the height) and the bottom ~22% (platform buttons). Place figures so the
+  face sits between 25% and 55% of the height. Big faces beat wide shots.
+- **Figure size (new reels):** the camera can only push so far, so place figures large: the main face at least 1/10 of the frame width
+  (figure scale `s` about 900+ in a 1080-wide frame for a one-person shot, 700+ for two people). Wide shots only to set a place, max one in three shots.
+
+**Picture**
+- New reels render at 30 fps (script.json `"fps": 30`); old reels stay at 24.
+- The art is sharpened lightly when it is placed in the frame (SVG `#sharp`), which undoes the softening from the camera push;
+  captions and cards are not sharpened.
+- Cuts: plain cross-fades. Reveals use a dissolve, not a glow.
 
 ## 6. Sound
 

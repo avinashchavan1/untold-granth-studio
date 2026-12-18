@@ -11,7 +11,7 @@ import json, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARED = ["studio/engine/py", "studio/engine/js", "studio/engine/art", "studio/engine/fonts", "studio/make_reel.py", "studio/STYLE_GUIDE.md",
           "studio/package.json", "studio/.claude/skills", ".claude/skills", "src", "supabase", "scripts", "presets", "PLAYBOOK.md", "index.html",
-          "package.json", "vite.config.ts", "tailwind.config.js", "postcss.config.js", "tsconfig.json", "netlify.toml", ".github", "public", "brand/make_brand.py"]
+          "package.json", "vite.config.ts", "tailwind.config.js", "postcss.config.js", "tsconfig.json", "netlify.toml", "vercel.json", ".github", "public", "brand/make_brand.py"]
 SKIP = re.compile(r"(__pycache__|\.pyc$|node_modules|/frames/|/out/|/\.temp$|\.temp/)")
 
 def copy(src, dst):
@@ -22,7 +22,7 @@ def copy(src, dst):
 
 def guard_words():
     C = json.load(open(os.path.join(ROOT, "channel.json"), encoding="utf-8"))
-    w = {C["name"], C["id"], C["series"]["id"], C["series"]["name"], C["infra"]["supabase_ref"], C["infra"]["hf_masters_repo"], C["infra"]["netlify_site_id"],
+    w = {C["name"], C["id"], C["series"]["id"], C["series"]["name"], C["infra"]["supabase_ref"], C["infra"]["hf_masters_repo"], C["infra"]["netlify_site_id"], C["infra"].get("vercel_project_id", "-"), C["infra"].get("vercel_team_id", "-"),
          C["owner"]["contact_email"], C["app_url"].split("//")[-1]} | {h["handle"] for h in C["handles"].values()}
     g = os.path.join(ROOT, ".template_guard")
     if os.path.exists(g): w |= {l.strip() for l in open(g, encoding="utf-8") if l.strip() and not l.startswith("#")}

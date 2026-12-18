@@ -2,7 +2,7 @@
 
 Short reels (9:16, ~60–75 s) that bust myths and reveal little-known facts from the **Valmiki Ramayana, Critical Edition (CE)**,
 for Instagram **@untoldgranth.official** and YouTube **@untoldgranth**. Hindi narration, English everywhere else.
-The owner reviews and posts from the app: https://untold-granth-studio.avinashchavan.com
+The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com (Vercel since Dec 11 2026; also https://untold-granth-studio-app.vercel.app)
 
 ## Start of every session (do this first, ~1 min)
 1. `bash scripts/bootstrap.sh` (Python deps for the engine; ffmpeg/Playwright are preinstalled).
@@ -25,12 +25,20 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
   on the Dashboard after 48 h: avg % viewed, % still watching at 0:05 / 0:15, views, shares. Every other rule still applies.
   **The owner approved all 9 SHORT40 improvements (Dec 3 2026), built into the engine for short cuts (`timeline_short.json`):**
   1 loop: the last half-second dissolves into the hook's opening art (the spoken FOLLOW/SUBSCRIBE stays, per the endings rule);
-  new scripts also write the last story line so it leads back into the hook. 2 a camera beat every 2.4 s on the art (`shortCam`).
+  new scripts also write the last story line so it leads back into the hook. 2 a camera beat every 2.4 s on the art (`shortCam`; REPLACED Dec 12 2026 by the clean look's calm camera, see below).
   3 one library track (`short.music`, `music_lib.py short`). 4 big 2–4-word captions (`chunkSub`). 5 covers: question + a 3-word
   stamp, faces large (`thumbnail.zoom` + `focus` + `art_shift`), faces clear of text. 6 pinned first comment carries every verse ref.
   7 topics: bust a belief everyone holds about a famous figure (idea bank "fit"). 8 re-cut unposted reels with `make_reel.py short`
   (script.json `short`: drop / units / en / tight / cta_over_art / music); upload with `masters.py <ID> --short`. 9 Dashboard
   "SHORT40 test" (`series.json → experiments.short40`).
+- **CLEAN LOOK (owner, Dec 12 2026: "I don't want that paper burning like effect ... the shots are like burning/breathing ... I was expecting
+  characters and environment to look clean and smooth"; picked option 3 of a 3-way M11 test):** every new render uses `LOOK=clean` (the engine default,
+  `engine/art/looks.js`): no rough painted edges or brush/paper-grain texture (nothing redrawn every few frames), a still light (no pulsing),
+  no drifting dust specks, plain cross-fades (no warm glow wash, no paint-bleed), and a CALM camera: one slow push per shot toward the main
+  face, no zoom steps in and out, no handheld sway. **Vibrant characters, always (owner, Dec 13 2026: "I always want characters to look good and vibrant"):** skin, clothes and
+  hair clearly different colours, rich costume colours, no heavy tint/"memory" wash over figures (STYLE_GUIDE 5a; `make_reel.py check` 🎨 lines). Posted reels keep their look; `LOOK=smooth` renders the old painted-paper finish.
+  **Hi-fi pass (owner, Dec 12 2026: "do all 1-7"):** detailed eyes/hands, soft shading + warm outline, haze on sets, faces framed large in the
+  upper third, a light sharpen; new reels set script.json `"fps": 30` and a mood `"palette"`. Drawing rules: `studio/STYLE_GUIDE.md` 5a (PLAYBOOK rule 49).
 - **CLARITY THUMB RULE (owner, Dec 3 2026: "the script should be easy to understand and clear"), every script, every reel:**
   a first-time viewer must understand the story from ONE listen, with no prior knowledge. Before recording, check the script:
   (1) who is who: name each person with the respectful form the first time (माता सीता, श्रीराम) and say what they are to each other;
@@ -40,6 +48,18 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
   (5) never build a reel by stitching fragments of an old recording: a short is WRITTEN as a short (fresh 40 s script, recorded new);
   (6) read it aloud start to finish as a stranger would hear it; if any line needs the previous video to make sense, rewrite it;
   (7) after any quoted verse or striking line, say in plain words what it MEANS (owner: "what did Mata Sita mean?").
+- **HOOK RULES (owner, Dec 17 2026, from "The Instagram Hook Guide" + our own views): state the myth-bust as a FLAT CLAIM, not a yes/no question**
+  ("Kansa was not Mata Devaki's own brother." 1,915 IG views vs "Did Mata Sita really have a swayamvara?" 340), and BROADEN it: line 1 names a figure
+  almost everyone knows + a belief everyone holds; the narrow detail after 3 s (narrow hooks like Sugriva's cave year got 177). script.json `hook_broad`
+  says who + which belief; `make_reel.py check` prints 🪝 warnings. Details: STYLE_GUIDE 3a.
+  **Default hook shape (owner, Dec 18 2026, liked M15):** line 1 turns the figure's best-known quality into a flat surprise ("धर्मराज युधिष्ठिर ने भी,
+  एक बार झूठ बोला था!"), line 2 adds a strange stake the story pays off ("और धरती ने, उसी पल गवाही दी।"). Never a Sanskrit phrase as the hook. STYLE_GUIDE 3a rule 5.
+- **SAFE ZONE + BUILD-UP MUSIC (owner, Dec 17 2026, from a creator's retention video; approved after a NOW vs PROPOSED test on P02):** the verse
+  band moved up out of Instagram's username/caption zone (it sat under them), just above the captions; captions lifted to 1450 and kept clear
+  of the like/comment rail; the band's reference always names the text once + the verse number (A107 had shipped without numbers: fixed).
+  Short cuts' music builds into the reveal (soft and dark, rising, a breath, the peak, settle) on a track section whose own swell lands there.
+  New reels + A107/P02; the reels already scheduled keep their old layout. Skipped from the same video: a countdown timer (bait in a story
+  reel) and "comment X for a DM" (needs an auto-DM bot). Zooms: already calm since the clean look. PLAYBOOK rules 52-53.
 - **Accuracy first.** Every claim cites CE kanda.sarga.verse, read in the text itself (enjoylearningsanskrit.com
   book-N/chapter-M is the CE source we use). Absence claims ("not in Valmiki") need the whole episode read. When unsure, drop the claim.
   Name later sources with respect (Tulsidas's Ramcharitmanas, Hanuman Chalisa): "both are told with devotion", never mockery.
@@ -100,8 +120,15 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
 - **Endings:** Instagram/Facebook say FOLLOW ("फ़ॉलो करें"); YouTube says SUBSCRIBE ("सब्सक्राइब करें"). Both masters
   are checked by transcribing their last 4 s.
 - **Shot 1 carries the hook card** (the question). Every reel gets a cover (`make_reel.py thumb`); faces must be clear of text.
+- **Hugging Face storage (owner, Dec 11 2026): start clearing as soon as the account reaches 90 GB.** Uploads run `scripts/hf_storage.py check`
+  (deletes old versions of replaced/deleted files at 90 GB; PLAYBOOK rule 46); `python3 scripts/hf_storage.py` shows the space.
+- **Weekly cleanup (owner, Dec 11 2026):** every Monday 03:07 IST the server deletes the HF masters of published reels whose every platform is
+  posted (3+ days after the last post) and frees the space; previews, covers and audio packs stay (PLAYBOOK rule 47). A late Facebook catch-up
+  needs the master, so schedule those within 3 days of the last post.
 - **Never post or publish** to Instagram/YouTube yourself. The owner posts from the app.
-- **Secrets:** never ask for keys in chat. They are network secrets on the cloud environment (ElevenLabs, Netlify,
+- **ElevenLabs key = the one saved in the app (owner, Dec 18 2026):** cloud sessions call ElevenLabs through the app's relay
+  (`supabase/functions/eleven`, `localenv.eleven(path)` in every script), which adds the key from Connections → Voices; a new key needs no session change.
+- **Secrets:** never ask for keys in chat. They are network secrets on the cloud environment (ElevenLabs, Vercel, Netlify,
   Supabase, Hugging Face); code uses the placeholder `proxy-injected`. No personal info in external requests.
 - **No model IDs** in commits or code. Commit messages end with the session's attribution lines.
 - **Keep everything updated in git (owner, Nov 22 2026):** commit AND push after every meaningful step (research notes, script, art,
@@ -116,7 +143,7 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
   `--state waiting --task "Pick baby Hanuman's look"` when you need the owner.
 
 ## Layout (this repo runs the storyreel-studio template's shared code; the channel lives in channel.json + studio/series/untold-ramayana)
-- `channel.json`: identity, handles, hashtags, base text + verse page (enjoylearningsanskrit.com CE), Supabase/Netlify/HF ids.
+- `channel.json`: identity, handles, hashtags, base text + verse page (enjoylearningsanskrit.com CE), Supabase/Vercel/Netlify/HF ids.
   `calendar.json`: festivals, theme words, weekly days (Hanuman on Tue/Sat) for the posting plan. `PLAYBOOK.md`: the generic rules.
 - `studio/` = the reel engine (the ONLY working copy; render here). `studio/make_reel.py` is the CLI.
   - `engine/js` renderer (Playwright), `engine/py` audio (ElevenLabs TTS + music, take picker, mixing, covers).
@@ -127,7 +154,7 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
   - `series/untold-ramayana/series.json`: cast lock, looks, address rule (`protected_names: ["राम"]`), CTA, cast_meta, locations,
     manuscript verse, experiments. `reels/<ID>/src/{script.json,shots.js,timeline.json}` in git; `audio/` in the HF audio pack.
   - `series/untold-ramayana/cast/{cast.json,looks.json,portraits/}`: voices, portraits, who chose what.
-- `src/` = the studio app (React + Vite + Tailwind; Supabase). Deploy: `bash scripts/deploy.sh` (Netlify).
+- `src/` = the studio app (React + Vite + Tailwind; Supabase). Deploy: `bash scripts/deploy.sh` (Vercel, `scripts/deploy_vercel.py`: uploads dist/ + the vercel.json rules via the API; `channel.json → infra.app_host: "netlify"` would switch back).
 - `supabase/` = migrations and edge functions (studio, job, oauth). Project ref `spsrryrycowxmgiofyxo`. Function secrets APP_URL,
   APP_URL_ALT, GITHUB_REPO, HF_MASTERS_REPO, IG_HANDLE are set. Deploy a function via the Management API; `studio` verify_jwt true, `job` false.
 - `scripts/`: `sync.py`, `media.py` (an approved reel whose preview/cover changes goes back to review), `masters.py`, `audiopack.py`,
@@ -187,6 +214,9 @@ The owner reviews and posts from the app: https://untold-granth-studio.avinashch
     festival (weight ≥ 5), when a second ready reel truly matches it and 5+ reels are ready (`doubleCandidate` in occasions.ts).
   - "Festival plan" section: upcoming occasions, the reels that fit, and "make X before <date>". Keep `calendar.json → occasions` updated
     a year ahead (check dates on two panchang sites; mark ±1-day ones `approx`). Plan production so festival reels are ready.
+- **Re-shuffle (owner, Dec 6 2026):** Calendar → "Re-shuffle…" clears the scheduled posts of every approved, checked, unposted reel and places
+  them all again (`src/lib/reshuffle.ts`, deterministic: planDays + each platform's best hour + test hours); it shows the whole new plan and
+  asks before changing anything. Kept: Facebook catch-ups of posted reels, long-form, posts due within the hour. Reels in review are not placed.
 - A reel is marked published automatically when both Instagram and YouTube are posted (DB trigger).
 
 ## Sessions and tokens

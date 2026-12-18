@@ -1,0 +1,317 @@
+{
+ "reel": "M12",
+ "title": "Krishna's Friend Is Never Called Sudama",
+ "series": "untold-mahabharata",
+ "fps": 30,
+ "palette": "devotion",
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~40-45 s; hook rules (Dec 17 2026)",
+ "source": "Bhagavata Purana (Srimad Bhagavatam, Gita Press / vedabase numbering): 10.80 (45 verses) and 10.81 (41 verses), read whole; 10.41.43",
+ "source_card": {
+  "title": [
+   "THE",
+   "BHAGAVATA"
+  ],
+  "sub": "CANTO 10 · CHAPTERS 80–81",
+  "edition": "SANSKRIT TEXT"
+ },
+ "hook_broad": "Shri Krishna's poor friend Sudama and his handful of poha at Dwarka: a story almost every Indian has heard",
+ "claims": [
+  {
+   "claim": "The Bhagavata introduces him only as 'a certain friend of Krishna, a brahmin' (kaścit): no name",
+   "ref": "Bhagavata 10.80.6",
+   "quote_sa": "कृष्णस्यासीत् सखा कश्चिद् ब्राह्मणो ब्रह्मवित्तमः",
+   "verified": true,
+   "sources": [
+    "vedabase.io sb/10/80 advanced view (Devanagari)"
+   ]
+  },
+  {
+   "claim": "In the verses of 10.80 and 10.81 he is never named; he is the friend, the brahmin, the vipra, the dvija, and 'kucaila' (poorly clad)",
+   "ref": "Bhagavata 10.80-10.81 (86 verses read)",
+   "quote_sa": "तस्य भार्या कुचैलस्य क्षुत्क्षामा च तथाविधा",
+   "verified": true,
+   "sources": [
+    "vedabase.io sb/10/80, sb/10/81 (grep: no सुदाम / श्रीदाम in the verse text)"
+   ]
+  },
+  {
+   "claim": "His wife begged four handfuls of flattened rice (poha) and gave them to him as a gift for Krishna",
+   "ref": "Bhagavata 10.80.14",
+   "quote_sa": "याचित्वा चतुरो मुष्टीन् विप्रान् पृथुकतण्डुलान्",
+   "verified": true,
+   "sources": [
+    "vedabase.io sb/10/80"
+   ]
+  },
+  {
+   "claim": "Krishna took the poha and ate a handful, saying these grains satisfy him and the whole universe",
+   "ref": "Bhagavata 10.81.8-10.81.10",
+   "quote_sa": "तर्पयन्त्यङ्ग मां विश्वमेते पृथुकतण्डुलाः",
+   "verified": true,
+   "sources": [
+    "vedabase.io sb/10/81"
+   ]
+  },
+  {
+   "claim": "The Sudama of the Bhagavata is a garland-maker of Mathura, whose house Krishna and Balarama visited",
+   "ref": "Bhagavata 10.41.43",
+   "quote_sa": "ततः सुदाम्नो भवनं मालाकारस्य जग्मतुः",
+   "verified": true,
+   "sources": [
+    "vedabase.io sb/10/41/43"
+   ]
+  }
+ ],
+ "hook_options": [
+  {
+   "hi": "श्रीकृष्ण के गरीब मित्र का नाम, भागवत में सुदामा है ही नहीं!",
+   "en": "In the Bhagavata, Shri Krishna's poor friend is never called Sudama.",
+   "card": [
+    [
+     "NEVER CALLED",
+     "#ffffff"
+    ],
+    [
+     "SUDAMA",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "भागवत में श्रीकृष्ण के गरीब मित्र का कोई नाम ही नहीं है!",
+   "en": "In the Bhagavata, Shri Krishna's poor friend has no name at all.",
+   "card": [
+    [
+     "HE HAS",
+     "#ffffff"
+    ],
+    [
+     "NO NAME",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "hi": "भागवत का सुदामा, श्रीकृष्ण का गरीब मित्र नहीं, एक माली है!",
+   "en": "The Bhagavata's Sudama is not Shri Krishna's poor friend, but a garland-maker.",
+   "card": [
+    [
+     "SUDAMA WAS",
+     "#ffffff"
+    ],
+    [
+     "A GARLAND-MAKER",
+     "#f6c244"
+    ]
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "श्रीकृष्ण के गरीब मित्र का नाम, भागवत में सुदामा है ही नहीं!",
+   "units": [
+    "[dramatically] श्रीकृष्ण के गरीब मित्र का नाम, भागवत में सुदामा है ही नहीं!"
+   ],
+   "en": "In the Bhagavata, Shri Krishna's poor friend is never called Sudama.",
+   "card": [
+    [
+     "NEVER CALLED",
+     "#ffffff"
+    ],
+    [
+     "SUDAMA",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true,
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "हम सब जानते हैं: गरीब सुदामा, मुट्ठी भर पोहे लेकर, द्वारका पहुँचे।",
+   "units": [
+    "[storytelling] हम सब जानते हैं: गरीब सुदामा, मुट्ठी भर पोहे लेकर, द्वारका पहुँचे।"
+   ],
+   "en": "We all know it: poor Sudama reached Dwarka with a handful of poha."
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर भागवत बस इतना कहती है: श्रीकृष्ण के एक मित्र थे, एक ब्राह्मण।",
+   "units": [
+    "[engaged] पर भागवत बस इतना कहती है:",
+    "[storytelling] श्रीकृष्ण के एक मित्र थे, एक ब्राह्मण।"
+   ],
+   "en": "But the Bhagavata says only this: Shri Krishna had a friend, a brahmin.",
+   "quote": {
+    "source": "THE BHAGAVATA PURANA",
+    "ref": "BHAGAVATA PURANA 10.80.6",
+    "lines": [
+     "कृष्णस्यासीत् सखा कश्चिद् ब्राह्मणो ब्रह्मवित्तमः।"
+    ],
+    "translit": "kṛṣṇasyāsīt sakhā kaścid brāhmaṇo brahmavittamaḥ",
+    "en": "“Shri Krishna had a certain friend, a brahmin, wise in the knowledge of Brahman.”",
+    "band": "कृष्णस्यासीत् सखा कश्चिद् ब्राह्मणो"
+   },
+   "cite": "Bhagavata 10.80.6"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "कश्चित्, यानी कोई एक। नाम बताया ही नहीं।",
+   "units": [
+    "[serious] कश्चित्, यानी कोई एक।",
+    "[intense] नाम बताया ही नहीं।"
+   ],
+   "en": "'Kashchit' means 'a certain one'. No name is given.",
+   "cite": "Bhagavata 10.80.6",
+   "reveal": true
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "दो पूरे अध्यायों में, उन्हें बस ब्राह्मण, मित्र, या कुचैल कहा गया, यानी फटे कपड़ों वाला।",
+   "units": [
+    "[storytelling] दो पूरे अध्यायों में, उन्हें बस ब्राह्मण, मित्र, या कुचैल कहा गया, यानी फटे कपड़ों वाला।"
+   ],
+   "en": "In two whole chapters he is only 'the brahmin', 'the friend', or 'kuchaila': the one in torn clothes.",
+   "quote": {
+    "source": "THE BHAGAVATA PURANA",
+    "ref": "BHAGAVATA PURANA 10.80.7",
+    "lines": [
+     "तस्य भार्या कुचैलस्य क्षुत्क्षामा च तथाविधा॥"
+    ],
+    "translit": "tasya bhāryā kucailasya kṣut-kṣāmā ca tathāvidhā",
+    "en": "“The wife of this poorly-clad one was thin with hunger, and just as poor.”",
+    "band": "तस्य भार्या कुचैलस्य"
+   },
+   "cite": "Bhagavata 10.80-10.81 (whole episode); 10.80.7"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "तो भागवत में सुदामा कौन है? मथुरा का एक माली! श्रीकृष्ण मथुरा आए, तो सुदामा माली के घर भी गए।",
+   "units": [
+    "[curious] तो भागवत में सुदामा कौन है?",
+    "[dramatically] मथुरा का एक माली!",
+    "[storytelling] श्रीकृष्ण मथुरा आए, तो सुदामा माली के घर भी गए।"
+   ],
+   "en": "So who is Sudama in the Bhagavata? A garland-maker of Mathura! When Shri Krishna came to Mathura, he visited Sudama the garland-maker's house.",
+   "quote": {
+    "source": "THE BHAGAVATA PURANA",
+    "ref": "BHAGAVATA PURANA 10.41.43",
+    "lines": [
+     "ततः सुदाम्नो भवनं मालाकारस्य जग्मतुः।"
+    ],
+    "translit": "tataḥ sudāmno bhavanaṃ mālākārasya jagmatuḥ",
+    "en": "“Then the two went to the house of Sudama, the garland-maker.”",
+    "band": "ततः सुदाम्नो भवनं मालाकारस्य"
+   },
+   "cite": "Bhagavata 10.41.43",
+   "reveal": true
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "गरीब मित्र को सुदामा नाम, बाद की कथाओं ने दिया। पर प्रेम वही है: उस बेनाम मित्र के पोहे, श्रीकृष्ण ने प्रेम से खाए।",
+   "units": [
+    "[warmly] गरीब मित्र को सुदामा नाम, बाद की कथाओं ने दिया।",
+    "[engaged] पर प्रेम वही है: उस बेनाम मित्र के पोहे, श्रीकृष्ण ने प्रेम से खाए।"
+   ],
+   "en": "The name Sudama came to the poor friend from later tellings. But the love is the same: Shri Krishna lovingly ate the poha of a friend with no name.",
+   "cite": "Bhagavata 10.81.8-10.81.10"
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true
+  }
+ ],
+ "thumbnail": {
+  "frame": "41s",
+  "hook": "Was his name really Sudama?",
+  "stamp": "Not in the Bhagavata",
+  "line": "The Bhagavata never names him",
+  "badge": "Bhagavata 10.80.6",
+  "zoom": 1.15,
+  "focus": [
+   540,
+   760
+  ],
+  "art_shift": 0
+ },
+ "score": {
+  "engine": "library",
+  "style": "tender_sorrow",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "avoid": [
+  "saying he 'was not Sudama' or that the name is wrong: only that the Bhagavata's verses never name him",
+  "saying no text anywhere names him, or naming who first called him Sudama (not read here)",
+  "quoting Narottamdas's 'Sudama Charit' (its text could not be read from a reachable source)",
+  "'Sudama went first to Sudama's house' / 'first thing in Mathura': in 10.41 Krishna meets the washerman and the weaver before the garland-maker",
+  "any mocking of the popular telling: it is told with devotion",
+  "Balarama on screen (major character, look not chosen): the narration names only Shri Krishna"
+ ],
+ "verify_note": "Bhagavata 10.80 + 10.81 read whole (vedabase Devanagari, 86 verses); 10.41.43. Research: series/untold-mahabharata/research/M12_sudama_name.md",
+ "caption": "We all know the story of Sudama, Shri Krishna's poor friend who came to Dwarka with a handful of poha. But read the Bhagavata Purana itself: Shukadeva ji introduces him only as 'a certain friend of Krishna, a brahmin' (कृष्णस्यासीत् सखा कश्चिद् ब्राह्मणो, 10.80.6). In the 86 verses of chapters 80 and 81 he is the friend, the brahmin, and 'kuchaila', the poorly-clad one (10.80.7), the word behind his other name, Kuchela. Never Sudama. The one the Bhagavata calls Sudama in Shri Krishna's story is a garland-maker of Mathura (ततः सुदाम्नो भवनं मालाकारस्य, 10.41.43). The name came to the poor friend from later tellings, like the much-loved Braj poem 'Sudama Charit'. The love is the same: four handfuls of poha (10.80.14), and Shri Krishna saying they satisfy the whole universe (10.81.9). Told with devotion in every version. 🙏",
+ "youtube_title": "Shri Krishna's Poor Friend Is Never Called Sudama in the Bhagavata #Shorts",
+ "comment_prompt": "Did you know the Bhagavata never names him? 👇 Jai Shri Krishna!",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Bhagavatam",
+  "#ShriKrishna",
+  "#Sudama",
+  "#KrishnaSudama",
+  "#Dwarka",
+  "#JaiShriKrishna",
+  "#Shorts"
+ ],
+ "short": {
+  "drop": [],
+  "tight": true,
+  "cta_over_art": true,
+  "music": "tender_sorrow",
+  "format": "SHORT40: written for 40-45 s",
+  "score": {
+   "style": "tender_sorrow",
+   "track": "tender_sorrow_01",
+   "from_s": 1.0
+  }
+ }
+}
