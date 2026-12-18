@@ -1,306 +1,306 @@
 {
- "reel": "M14",
- "title": "The Hunter Who Shot Shri Krishna Was Not Vali",
- "series": "untold-mahabharata",
- "fps": 30,
- "palette": "forest",
- "status": "SHORT40 (owner, Dec 3 2026): written for ~45 s; hook rules (Dec 17 2026)",
- "source": "Mahabharata Critical Edition, Mausala Parva 16.2.10, 16.5.12-25 (John Smith's CE e-text, read whole; no Vali anywhere in the parvan); Bhagavata Purana 11.30 (vedabase.io, whole chapter; no Vali); Valmiki Ramayana CE 4.17-4.18 (Rama strikes from hiding, LF01)",
- "source_card": {
-  "title": [
-   "THE",
-   "MAHABHARATA"
+  "reel": "M14",
+  "title": "The Hunter Who Shot Shri Krishna Was Not Vali",
+  "series": "untold-mahabharata",
+  "fps": 30,
+  "palette": "forest",
+  "status": "SHORT40 (owner, Dec 3 2026): written for ~45 s; hook rules (Dec 17 2026)",
+  "source": "Mahabharata Critical Edition, Mausala Parva 16.2.10, 16.5.12-25 (John Smith's CE e-text, read whole; no Vali anywhere in the parvan); Bhagavata Purana 11.30 (vedabase.io, whole chapter; no Vali); Valmiki Ramayana CE 4.17-4.18 (Rama strikes from hiding, LF01)",
+  "source_card": {
+    "title": [
+      "THE",
+      "MAHABHARATA"
+    ],
+    "sub": "MAUSALA PARVA · CHAPTER 5",
+    "edition": "CRITICAL EDITION"
+  },
+  "hook_broad": "Shri Krishna's death by a hunter's arrow (everyone knows it), and the belief people share most: the hunter Jara was Vali reborn, taking revenge for Shri Rama's arrow",
+  "claims": [
+    {
+      "claim": "Shri Rama struck Vali from hiding (Valmiki)",
+      "ref": "Valmiki Ramayana 4.17.13, 4.18.34-36 (CE)",
+      "quote_sa": "see LF01",
+      "verified": true,
+      "sources": [
+        "reels/LF01 (Why Rama Shot Vali From Hiding)"
+      ]
+    },
+    {
+      "claim": "Shri Krishna, in the forest, deemed it the time to depart and restrained his senses",
+      "ref": "Mahabharata 16.5.16-18 (CE)",
+      "quote_sa": "मेने ततः संक्रमणस्य कालं ततश्चकारेन्द्रियसंनिरोधम्",
+      "verified": true,
+      "sources": [
+        "indology.info MBh16.txt 16005016-16005018"
+      ]
+    },
+    {
+      "claim": "He lay in great yoga; then Jara came, a fierce hunter looking for deer",
+      "ref": "Mahabharata 16.5.19 (CE)",
+      "quote_sa": "शिश्ये महायोगमुपेत्य कृष्णः । जराथ तं देशमुपाजगाम लुब्धस्तदानीं मृगलिप्सुरुग्रः",
+      "verified": true,
+      "sources": [
+        "indology.info MBh16.txt 16005019"
+      ]
+    },
+    {
+      "claim": "Taking him for a deer, Jara shot him in the sole of the foot",
+      "ref": "Mahabharata 16.5.20 (CE); Bhagavata 11.30.33",
+      "quote_sa": "स केशवं योगयुक्तं शयानं मृगाशङ्की लुब्धकः सायकेन । जराविध्यत्पादतले",
+      "verified": true,
+      "sources": [
+        "indology.info MBh16.txt 16005020",
+        "vedabase.io sb/11/30/33"
+      ]
+    },
+    {
+      "claim": "Neither the Mausala Parva nor Bhagavata 11.30 names Vali",
+      "ref": "Mahabharata Mausala Parva (whole, CE); Bhagavata 11.30 (whole)",
+      "quote_sa": "(absence: grep of the whole parvan and the whole chapter)",
+      "verified": true,
+      "sources": [
+        "indology.info MBh16.txt",
+        "vedabase.io sb/11/30 advanced view"
+      ]
+    },
+    {
+      "claim": "Jara fell at his feet; he comforted him and rose, filling earth and sky with splendour",
+      "ref": "Mahabharata 16.5.21 (CE); Bhagavata 11.30.34",
+      "quote_sa": "जग्राह पादौ शिरसा चार्तरूपः । आश्वासयत्तं महात्मा तदानीं गच्छन्नूर्ध्वं रोदसी व्याप्य लक्ष्म्या",
+      "verified": true,
+      "sources": [
+        "indology.info MBh16.txt 16005021",
+        "vedabase.io sb/11/30/34"
+      ]
+    },
+    {
+      "claim": "In the Bhagavata he says: do not fear, Jara, this was my own wish; go to heaven; Jara goes to heaven",
+      "ref": "Bhagavata 11.30.39-40",
+      "quote_sa": "मा भैर्जरे त्वमुत्तिष्ठ काम एष कृतो हि मे । याहि त्वं मदनुज्ञातः स्वर्गं सुकृतिनां पदम्",
+      "verified": true,
+      "sources": [
+        "vedabase.io sb/11/30/39-40"
+      ]
+    }
   ],
-  "sub": "MAUSALA PARVA · CHAPTER 5",
-  "edition": "CRITICAL EDITION"
- },
- "hook_broad": "Shri Krishna's death by a hunter's arrow (everyone knows it), and the belief people share most: the hunter Jara was Vali reborn, taking revenge for Shri Rama's arrow",
- "claims": [
-  {
-   "claim": "Shri Rama struck Vali from hiding (Valmiki)",
-   "ref": "Valmiki Ramayana 4.17.13, 4.18.34-36 (CE)",
-   "quote_sa": "see LF01",
-   "verified": true,
-   "sources": [
-    "reels/LF01 (Why Rama Shot Vali From Hiding)"
-   ]
-  },
-  {
-   "claim": "Shri Krishna, in the forest, deemed it the time to depart and restrained his senses",
-   "ref": "Mahabharata 16.5.16-18 (CE)",
-   "quote_sa": "मेने ततः संक्रमणस्य कालं ततश्चकारेन्द्रियसंनिरोधम्",
-   "verified": true,
-   "sources": [
-    "indology.info MBh16.txt 16005016-16005018"
-   ]
-  },
-  {
-   "claim": "He lay in great yoga; then Jara came, a fierce hunter looking for deer",
-   "ref": "Mahabharata 16.5.19 (CE)",
-   "quote_sa": "शिश्ये महायोगमुपेत्य कृष्णः । जराथ तं देशमुपाजगाम लुब्धस्तदानीं मृगलिप्सुरुग्रः",
-   "verified": true,
-   "sources": [
-    "indology.info MBh16.txt 16005019"
-   ]
-  },
-  {
-   "claim": "Taking him for a deer, Jara shot him in the sole of the foot",
-   "ref": "Mahabharata 16.5.20 (CE); Bhagavata 11.30.33",
-   "quote_sa": "स केशवं योगयुक्तं शयानं मृगाशङ्की लुब्धकः सायकेन । जराविध्यत्पादतले",
-   "verified": true,
-   "sources": [
-    "indology.info MBh16.txt 16005020",
-    "vedabase.io sb/11/30/33"
-   ]
-  },
-  {
-   "claim": "Neither the Mausala Parva nor Bhagavata 11.30 names Vali",
-   "ref": "Mahabharata Mausala Parva (whole, CE); Bhagavata 11.30 (whole)",
-   "quote_sa": "(absence: grep of the whole parvan and the whole chapter)",
-   "verified": true,
-   "sources": [
-    "indology.info MBh16.txt",
-    "vedabase.io sb/11/30 advanced view"
-   ]
-  },
-  {
-   "claim": "Jara fell at his feet; he comforted him and rose, filling earth and sky with splendour",
-   "ref": "Mahabharata 16.5.21 (CE); Bhagavata 11.30.34",
-   "quote_sa": "जग्राह पादौ शिरसा चार्तरूपः । आश्वासयत्तं महात्मा तदानीं गच्छन्नूर्ध्वं रोदसी व्याप्य लक्ष्म्या",
-   "verified": true,
-   "sources": [
-    "indology.info MBh16.txt 16005021",
-    "vedabase.io sb/11/30/34"
-   ]
-  },
-  {
-   "claim": "In the Bhagavata he says: do not fear, Jara, this was my own wish; go to heaven; Jara goes to heaven",
-   "ref": "Bhagavata 11.30.39-40",
-   "quote_sa": "मा भैर्जरे त्वमुत्तिष्ठ काम एष कृतो हि मे । याहि त्वं मदनुज्ञातः स्वर्गं सुकृतिनां पदम्",
-   "verified": true,
-   "sources": [
-    "vedabase.io sb/11/30/39-40"
-   ]
-  }
- ],
- "shots": [
-  {
-   "unit_gap": 0.08,
-   "lead": 0.1,
-   "tail": 0.12,
-   "id": 1,
-   "voice": "narrator",
-   "hi": "श्रीकृष्ण को तीर मारने वाला शिकारी, बाली नहीं था! महाभारत कुछ और कहता है।",
-   "units": [
-    "[dramatically] श्रीकृष्ण को तीर मारने वाला शिकारी, बाली नहीं था!",
-    "[intense] महाभारत कुछ और कहता है।"
-   ],
-   "en": "The hunter who shot Shri Krishna was not Vali. The Mahabharata says something else.",
-   "card": [
-    [
-     "THE HUNTER",
-     "#ffffff"
-    ],
-    [
-     "WAS NOT VALI",
-     "#f6c244"
-    ]
-   ],
-   "reveal": true,
-   "min": 3.0
-  },
-  {
-   "unit_gap": 0.08,
-   "lead": 0.1,
-   "tail": 0.12,
-   "id": 2,
-   "voice": "narrator",
-   "hi": "श्रीराम ने बाली को छिपकर मारा था, तो कहते हैं, बाली ही शिकारी जरा बनकर बदला लेने आया।",
-   "units": [
-    "[storytelling] श्रीराम ने बाली को छिपकर मारा था,",
-    "[engaged] तो कहते हैं, बाली ही शिकारी जरा बनकर बदला लेने आया।"
-   ],
-   "en": "Shri Rama shot Vali from hiding, so people say Vali himself came back as the hunter Jara to take revenge.",
-   "cite": "Valmiki Ramayana 4.17-4.18 (from hiding); the revenge is a popular later telling"
-  },
-  {
-   "unit_gap": 0.08,
-   "lead": 0.1,
-   "tail": 0.12,
-   "id": 3,
-   "voice": "narrator",
-   "hi": "पर महाभारत में, श्रीकृष्ण वन में योग में लीन थे, उन्हें पता था, अब जाने का समय है।",
-   "units": [
-    "[engaged] पर महाभारत में, श्रीकृष्ण वन में योग में लीन थे,",
-    "[serious] उन्हें पता था, अब जाने का समय है।"
-   ],
-   "en": "But in the Mahabharata, Shri Krishna was deep in yoga in the forest. He knew it was time to go.",
-   "quote": {
-    "source": "THE MAHABHARATA",
-    "ref": "MAUSALA 16.5.18 · CRITICAL EDITION",
-    "lines": [
-     "मेने ततः संक्रमणस्य कालं ततश्चकारेन्द्रियसंनिरोधम्।"
-    ],
-    "translit": "mene tataḥ saṃkramaṇasya kālaṃ tataś cakārendriyasaṃnirodham",
-    "en": "“He deemed it the time to depart, and held his senses still.”",
-    "band": "मेने ततः संक्रमणस्य कालं"
-   },
-   "cite": "Mahabharata 16.5.16-19 (CE)"
-  },
-  {
-   "unit_gap": 0.08,
-   "lead": 0.1,
-   "tail": 0.12,
-   "id": 4,
-   "voice": "narrator",
-   "hi": "तभी जरा, हिरण ढूँढता हुआ आया, और हिरण समझकर, उनके तलवे में तीर मार दिया!",
-   "units": [
-    "[intense] तभी जरा, हिरण ढूँढता हुआ आया,",
-    "[dramatically] और हिरण समझकर, उनके तलवे में तीर मार दिया!"
-   ],
-   "en": "Then Jara came, looking for deer, and taking him for a deer, shot an arrow into the sole of his foot.",
-   "quote": {
-    "source": "THE MAHABHARATA",
-    "ref": "MAUSALA 16.5.20 · CRITICAL EDITION",
-    "lines": [
-     "स केशवं योगयुक्तं शयानं मृगाशङ्की लुब्धकः सायकेन।",
-     "जराविध्यत्पादतले त्वरावांस्तं चाभितस्तज्जिघृक्षुर्जगाम॥"
-    ],
-    "translit": "sa keśavaṃ yogayuktaṃ śayānaṃ mṛgāśaṅkī lubdhakaḥ sāyakena, jarāvidhyat pādatale tvarāvāṃs taṃ cābhitas taj jighṛkṣur jagāma",
-    "en": "“Taking him for a deer, the hunter Jara quickly pierced Keshava, lying in yoga, in the sole of the foot.”",
-    "band": "मृगाशङ्की लुब्धकः सायकेन जराविध्यत्पादतले"
-   },
-   "cite": "Mahabharata 16.5.20 (CE); Bhagavata 11.30.33"
-  },
-  {
-   "unit_gap": 0.08,
-   "lead": 0.1,
-   "tail": 0.12,
-   "id": 5,
-   "voice": "narrator",
-   "hi": "तो क्या जरा, बाली था? महाभारत और भागवत, दोनों में बाली का नाम तक नहीं!",
-   "units": [
-    "[curious] तो क्या जरा, बाली था?",
-    "[dramatically] महाभारत और भागवत, दोनों में बाली का नाम तक नहीं!"
-   ],
-   "en": "So was Jara Vali? Neither the Mahabharata nor the Bhagavata even mentions Vali.",
-   "quote": {
-    "source": "THE MAHABHARATA",
-    "ref": "MAUSALA 16.5.19 · CRITICAL EDITION",
-    "lines": [
-     "जराथ तं देशमुपाजगाम लुब्धस्तदानीं मृगलिप्सुरुग्रः।"
-    ],
-    "translit": "jarātha taṃ deśam upājagāma lubdhas tadānīṃ mṛgalipsur ugraḥ",
-    "en": "“Then Jara came to that place: a fierce hunter, looking for deer.”",
-    "band": "जराथ तं देशमुपाजगाम लुब्धस्तदानीं मृगलिप्सुरुग्रः"
-   },
-   "reveal": true,
-   "cite": "Mahabharata 16.5.19 (CE); the whole Mausala Parva and Bhagavata 11.30 read: no Vali"
-  },
-  {
-   "unit_gap": 0.08,
-   "lead": 0.1,
-   "tail": 0.12,
-   "id": 6,
-   "voice": "narrator",
-   "hi": "जरा डरकर उनके पैरों पर गिर पड़ा। भागवत में श्रीकृष्ण बोले: डरो मत, ये मेरी ही इच्छा थी!",
-   "units": [
-    "[storytelling] जरा डरकर उनके पैरों पर गिर पड़ा।",
-    "[warmly] भागवत में श्रीकृष्ण बोले: डरो मत, ये मेरी ही इच्छा थी!"
-   ],
-   "en": "Jara fell at his feet in fear. In the Bhagavata, Shri Krishna says: “Do not fear. This was my own wish.”",
-   "quote": {
-    "source": "BHAGAVATA PURANA",
-    "ref": "BHAGAVATA 11.30.39",
-    "lines": [
-     "मा भैर्जरे त्वमुत्तिष्ठ काम एष कृतो हि मे।",
-     "याहि त्वं मदनुज्ञातः स्वर्गं सुकृतिनां पदम्॥"
-    ],
-    "translit": "mā bhair jare tvam uttiṣṭha kāma eṣa kṛto hi me, yāhi tvaṃ mad-anujñātaḥ svargaṃ sukṛtināṃ padam",
-    "en": "“Do not fear, Jara, get up. This was done by my own wish.”",
-    "band": "मा भैर्जरे त्वमुत्तिष्ठ काम एष कृतो हि मे"
-   },
-   "reveal": true,
-   "cite": "Mahabharata 16.5.21 (CE); Bhagavata 11.30.34-39"
-  },
-  {
-   "unit_gap": 0.08,
-   "lead": 0.1,
-   "tail": 0.12,
-   "id": 7,
-   "voice": "narrator",
-   "hi": "ये बदले की नहीं, क्षमा की कहानी है!",
-   "units": [
-    "[confident] ये बदले की नहीं, क्षमा की कहानी है!"
-   ],
-   "en": "This is not a story of revenge. It is a story of forgiveness.",
-   "cite": "Mahabharata 16.5.21-23 (CE); Bhagavata 11.30.40"
-  },
-  {
-   "id": 8,
-   "voice": "narrator",
-   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
-   "en": "",
-   "units": [
-    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-   ],
-   "unit_gap": 0.08,
-   "lead": 0.1,
-   "tail": 0.3,
-   "min": 2.6,
-   "cta": true
-  }
- ],
- "thumbnail": {
-  "frame": "",
-  "hook": "Who shot Shri Krishna?",
-  "stamp": "Not Vali",
-  "line": "Mahabharata",
-  "badge": "Mausala 16.5.20",
-  "zoom": 1.0,
-  "focus": [
-   540,
-   900
+  "shots": [
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 1,
+      "voice": "narrator",
+      "hi": "श्रीकृष्ण को तीर मारने वाला शिकारी, बाली नहीं था! महाभारत कुछ और कहता है।",
+      "units": [
+        "[dramatically] श्रीकृष्ण को तीर मारने वाला शिकारी, बाली नहीं था!",
+        "[intense] महाभारत कुछ और कहता है।"
+      ],
+      "en": "The hunter who shot Shri Krishna was not Vali. The Mahabharata says something else.",
+      "card": [
+        [
+          "THE HUNTER",
+          "#ffffff"
+        ],
+        [
+          "WAS NOT VALI",
+          "#f6c244"
+        ]
+      ],
+      "reveal": true,
+      "min": 3.0
+    },
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 2,
+      "voice": "narrator",
+      "hi": "श्रीराम ने बाली को छिपकर मारा था, तो कहते हैं, बाली ही शिकारी जरा बनकर बदला लेने आया।",
+      "units": [
+        "[storytelling] श्रीराम ने बाली को छिपकर मारा था,",
+        "[engaged] तो कहते हैं, बाली ही शिकारी जरा बनकर बदला लेने आया।"
+      ],
+      "en": "Shri Rama shot Vali from hiding, so people say Vali himself came back as the hunter Jara to take revenge.",
+      "cite": "Valmiki Ramayana 4.17-4.18 (from hiding); the revenge is a popular later telling"
+    },
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 3,
+      "voice": "narrator",
+      "hi": "पर महाभारत में, श्रीकृष्ण वन में योग में लीन थे, उन्हें पता था, अब जाने का समय है।",
+      "units": [
+        "[engaged] पर महाभारत में, श्रीकृष्ण वन में योग में लीन थे,",
+        "[serious] उन्हें पता था, अब जाने का समय है।"
+      ],
+      "en": "But in the Mahabharata, Shri Krishna was deep in yoga in the forest. He knew it was time to go.",
+      "quote": {
+        "source": "THE MAHABHARATA",
+        "ref": "MAUSALA 16.5.18 · CRITICAL EDITION",
+        "lines": [
+          "मेने ततः संक्रमणस्य कालं ततश्चकारेन्द्रियसंनिरोधम्।"
+        ],
+        "translit": "mene tataḥ saṃkramaṇasya kālaṃ tataś cakārendriyasaṃnirodham",
+        "en": "“He deemed it the time to depart, and held his senses still.”",
+        "band": "मेने ततः संक्रमणस्य कालं"
+      },
+      "cite": "Mahabharata 16.5.16-19 (CE)"
+    },
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 4,
+      "voice": "narrator",
+      "hi": "तभी जरा, हिरण ढूँढता हुआ आया, और हिरण समझकर, उनके तलवे में तीर मार दिया!",
+      "units": [
+        "[intense] तभी जरा, हिरण ढूँढता हुआ आया,",
+        "[dramatically] और हिरण समझकर, उनके तलवे में तीर मार दिया!"
+      ],
+      "en": "Then Jara came, looking for deer, and taking him for a deer, shot an arrow into the sole of his foot.",
+      "quote": {
+        "source": "THE MAHABHARATA",
+        "ref": "MAUSALA 16.5.20 · CRITICAL EDITION",
+        "lines": [
+          "स केशवं योगयुक्तं शयानं मृगाशङ्की लुब्धकः सायकेन।",
+          "जराविध्यत्पादतले त्वरावांस्तं चाभितस्तज्जिघृक्षुर्जगाम॥"
+        ],
+        "translit": "sa keśavaṃ yogayuktaṃ śayānaṃ mṛgāśaṅkī lubdhakaḥ sāyakena, jarāvidhyat pādatale tvarāvāṃs taṃ cābhitas taj jighṛkṣur jagāma",
+        "en": "“Taking him for a deer, the hunter Jara quickly pierced Keshava, lying in yoga, in the sole of the foot.”",
+        "band": "मृगाशङ्की लुब्धकः सायकेन जराविध्यत्पादतले"
+      },
+      "cite": "Mahabharata 16.5.20 (CE); Bhagavata 11.30.33"
+    },
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 5,
+      "voice": "narrator",
+      "hi": "तो क्या जरा, बाली था? महाभारत और भागवत, दोनों में बाली का नाम तक नहीं!",
+      "units": [
+        "[curious] तो क्या जरा, बाली था?",
+        "[dramatically] महाभारत और भागवत, दोनों में बाली का नाम तक नहीं!"
+      ],
+      "en": "So was Jara Vali? Neither the Mahabharata nor the Bhagavata even mentions Vali.",
+      "quote": {
+        "source": "THE MAHABHARATA",
+        "ref": "MAUSALA 16.5.19 · CRITICAL EDITION",
+        "lines": [
+          "जराथ तं देशमुपाजगाम लुब्धस्तदानीं मृगलिप्सुरुग्रः।"
+        ],
+        "translit": "jarātha taṃ deśam upājagāma lubdhas tadānīṃ mṛgalipsur ugraḥ",
+        "en": "“Then Jara came to that place: a fierce hunter, looking for deer.”",
+        "band": "जराथ तं देशमुपाजगाम लुब्धस्तदानीं मृगलिप्सुरुग्रः"
+      },
+      "reveal": true,
+      "cite": "Mahabharata 16.5.19 (CE); the whole Mausala Parva and Bhagavata 11.30 read: no Vali"
+    },
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 6,
+      "voice": "narrator",
+      "hi": "जरा डरकर उनके पैरों पर गिर पड़ा। भागवत में श्रीकृष्ण बोले: डरो मत, ये मेरी ही इच्छा थी!",
+      "units": [
+        "[storytelling] जरा डरकर उनके पैरों पर गिर पड़ा।",
+        "[warmly] भागवत में श्रीकृष्ण बोले: डरो मत, ये मेरी ही इच्छा थी!"
+      ],
+      "en": "Jara fell at his feet in fear. In the Bhagavata, Shri Krishna says: “Do not fear. This was my own wish.”",
+      "quote": {
+        "source": "BHAGAVATA PURANA",
+        "ref": "BHAGAVATA 11.30.39",
+        "lines": [
+          "मा भैर्जरे त्वमुत्तिष्ठ काम एष कृतो हि मे।",
+          "याहि त्वं मदनुज्ञातः स्वर्गं सुकृतिनां पदम्॥"
+        ],
+        "translit": "mā bhair jare tvam uttiṣṭha kāma eṣa kṛto hi me, yāhi tvaṃ mad-anujñātaḥ svargaṃ sukṛtināṃ padam",
+        "en": "“Do not fear, Jara, get up. This was done by my own wish.”",
+        "band": "मा भैर्जरे त्वमुत्तिष्ठ काम एष कृतो हि मे"
+      },
+      "reveal": true,
+      "cite": "Mahabharata 16.5.21 (CE); Bhagavata 11.30.34-39"
+    },
+    {
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.12,
+      "id": 7,
+      "voice": "narrator",
+      "hi": "ये बदले की नहीं, क्षमा की कहानी है!",
+      "units": [
+        "[confident] ये बदले की नहीं, क्षमा की कहानी है!"
+      ],
+      "en": "This is not a story of revenge. It is a story of forgiveness.",
+      "cite": "Mahabharata 16.5.21-23 (CE); Bhagavata 11.30.40"
+    },
+    {
+      "id": 8,
+      "voice": "narrator",
+      "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+      "en": "",
+      "units": [
+        "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+      ],
+      "unit_gap": 0.08,
+      "lead": 0.1,
+      "tail": 0.3,
+      "min": 2.6,
+      "cta": true
+    }
   ],
-  "art_shift": 0
- },
- "score": {
-  "engine": "library",
-  "style": "devotional_glow",
-  "file": "audio/score.mp3",
-  "gain": 2.3,
-  "duck": 0.6
- },
- "avoid": [
-  "saying no text anywhere links Jara to Vali: say 'the Mahabharata and the Bhagavata' (the two read whole)",
-  "mocking the popular story: 'कहते हैं'; the caption calls it a later popular telling",
-  "blood or pain on Shri Krishna: he is in yoga, calm; the arrow is a small streak and a glow at the sole",
-  "saying Shri Rama did not shoot from hiding: Valmiki says he did (4.17-4.18, LF01)"
- ],
- "verify_note": "MBh CE Mausala 16.5 read whole + 16.2.10; whole Mausala Parva grep for वालि/वाली (none). Bhagavata 11.30 whole chapter (vedabase advanced view) grep for vāli/वालि/बालि (none); 11.30.33-40 read. Research: series/untold-mahabharata/research/M14_jara_not_vali.md",
- "caption": "Shri Rama shot Vali from hiding (Valmiki Ramayana 4.17-4.18), and a popular later telling says Vali came back as the hunter Jara to take revenge on Shri Krishna. The Mahabharata tells it differently (Mausala Parva, chapter 5). After Balarama ji left his body, Shri Krishna lay down in the empty forest; he deemed it the time to depart and held his senses still (16.5.18: मेने ततः संक्रमणस्य कालं). “Then Jara came to that place, a fierce hunter looking for deer” (16.5.19: जराथ तं देशमुपाजगाम लुब्धस्तदानीं मृगलिप्सुरुग्रः). Taking him for a deer, he pierced the sole of his foot with an arrow (16.5.20: मृगाशङ्की लुब्धकः सायकेन जराविध्यत्पादतले). Then he saw a man in yoga, in yellow, with many arms, and fell at his feet; the great one comforted him and rose, filling earth and sky with splendour (16.5.21). In the Bhagavata, Jara begs forgiveness, and Shri Krishna says: “Do not fear, Jara, get up. This was done by my own wish. Go, with my leave, to heaven” (11.30.39: मा भैर्जरे त्वमुत्तिष्ठ काम एष कृतो हि मे), and Jara goes to heaven (11.30.40). Neither the Mahabharata's Mausala Parva nor Bhagavata 11.30 says Jara was Vali. Both are told with devotion; this is a story of forgiveness. Jai Shri Krishna.",
- "youtube_title": "The Hunter Who Shot Shri Krishna Was Not Vali: What the Mahabharata Says #Shorts",
- "comment_prompt": "Had you heard the Vali-Jara story? 👇 Jai Shri Krishna!",
- "hashtags": [
-  "#UntoldGranth",
-  "#Krishna",
-  "#Mahabharata",
-  "#Bhagavatam",
-  "#Vali",
-  "#Ramayana",
-  "#ShriKrishna",
-  "#Shorts"
- ],
- "short": {
-  "drop": [],
-  "tight": true,
-  "cta_over_art": true,
-  "music": "devotional_glow",
-  "format": "SHORT40: written for ~45 s",
+  "thumbnail": {
+    "frame": "1.5s",
+    "hook": "Who shot Shri Krishna?",
+    "stamp": "Not Vali",
+    "line": "Mahabharata",
+    "badge": "Mausala 16.5.20",
+    "zoom": 1.15,
+    "focus": [
+      560,
+      820
+    ],
+    "art_shift": 160
+  },
   "score": {
-   "style": "devotional_glow",
-   "track": "devotional_glow_02",
-   "from_s": 21.0
+    "engine": "library",
+    "style": "devotional_glow",
+    "file": "audio/score.mp3",
+    "gain": 2.3,
+    "duck": 0.6
+  },
+  "avoid": [
+    "saying no text anywhere links Jara to Vali: say 'the Mahabharata and the Bhagavata' (the two read whole)",
+    "mocking the popular story: 'कहते हैं'; the caption calls it a later popular telling",
+    "blood or pain on Shri Krishna: he is in yoga, calm; the arrow is a small streak and a glow at the sole",
+    "saying Shri Rama did not shoot from hiding: Valmiki says he did (4.17-4.18, LF01)"
+  ],
+  "verify_note": "MBh CE Mausala 16.5 read whole + 16.2.10; whole Mausala Parva grep for वालि/वाली (none). Bhagavata 11.30 whole chapter (vedabase advanced view) grep for vāli/वालि/बालि (none); 11.30.33-40 read. Research: series/untold-mahabharata/research/M14_jara_not_vali.md",
+  "caption": "Shri Rama shot Vali from hiding (Valmiki Ramayana 4.17-4.18), and a popular later telling says Vali came back as the hunter Jara to take revenge on Shri Krishna. The Mahabharata tells it differently (Mausala Parva, chapter 5). After Balarama ji left his body, Shri Krishna lay down in the empty forest; he deemed it the time to depart and held his senses still (16.5.18: मेने ततः संक्रमणस्य कालं). “Then Jara came to that place, a fierce hunter looking for deer” (16.5.19: जराथ तं देशमुपाजगाम लुब्धस्तदानीं मृगलिप्सुरुग्रः). Taking him for a deer, he pierced the sole of his foot with an arrow (16.5.20: मृगाशङ्की लुब्धकः सायकेन जराविध्यत्पादतले). Then he saw a man in yoga, in yellow, with many arms, and fell at his feet; the great one comforted him and rose, filling earth and sky with splendour (16.5.21). In the Bhagavata, Jara begs forgiveness, and Shri Krishna says: “Do not fear, Jara, get up. This was done by my own wish. Go, with my leave, to heaven” (11.30.39: मा भैर्जरे त्वमुत्तिष्ठ काम एष कृतो हि मे), and Jara goes to heaven (11.30.40). Neither the Mahabharata's Mausala Parva nor Bhagavata 11.30 says Jara was Vali. Both are told with devotion; this is a story of forgiveness. Jai Shri Krishna.",
+  "youtube_title": "The Hunter Who Shot Shri Krishna Was Not Vali: What the Mahabharata Says #Shorts",
+  "comment_prompt": "Had you heard the Vali-Jara story? 👇 Jai Shri Krishna!",
+  "hashtags": [
+    "#UntoldGranth",
+    "#Krishna",
+    "#Mahabharata",
+    "#Bhagavatam",
+    "#Vali",
+    "#Ramayana",
+    "#ShriKrishna",
+    "#Shorts"
+  ],
+  "short": {
+    "drop": [],
+    "tight": true,
+    "cta_over_art": true,
+    "music": "devotional_glow",
+    "format": "SHORT40: written for ~45 s",
+    "score": {
+      "style": "devotional_glow",
+      "track": "devotional_glow_02",
+      "from_s": 21.0
+    }
   }
- }
 }
