@@ -25,16 +25,16 @@
      "post_url": "https://www.instagram.com/reel/Df6uESsiqNp/",
      "posted_at": "2026-11-19T09:07:22.761+00:00"
     },
-    "youtube": {
-     "state": "posted",
-     "post_url": "https://youtube.com/shorts/XN6ARvMREOw",
-     "posted_at": "2026-11-18T16:56:15.332+00:00"
-    },
     "facebook": {
      "state": "posted",
      "post_url": "https://www.facebook.com/reel/2146493652637975",
      "posted_at": "2026-11-28T05:36:53.666+00:00",
      "scheduled_for": "2026-11-28T05:30:00+00:00"
+    },
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/XN6ARvMREOw",
+     "posted_at": "2026-11-18T16:56:15.332+00:00"
     }
    }
   },
@@ -96,15 +96,15 @@
      "posted_at": "2026-11-30T05:36:07.996+00:00",
      "scheduled_for": "2026-11-30T05:30:00+00:00"
     },
-    "instagram": {
-     "state": "posted",
-     "post_url": "https://www.instagram.com/reel/Df9nIAGFZF1/",
-     "posted_at": "2026-11-20T12:04:13.255+00:00"
-    },
     "youtube": {
      "state": "posted",
      "post_url": "https://youtube.com/shorts/pQ322G-DroE",
      "posted_at": "2026-11-20T12:01:08.12+00:00"
+    },
+    "instagram": {
+     "state": "posted",
+     "post_url": "https://www.instagram.com/reel/Df9nIAGFZF1/",
+     "posted_at": "2026-11-20T12:04:13.255+00:00"
     }
    }
   },
@@ -222,13 +222,13 @@
     "instagram_facebook": {
      "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A08/A08_INSTAGRAM_SHORT.mp4?download=true",
      "path": "untold-ramayana/A08/A08_INSTAGRAM_SHORT.mp4",
-     "mb": 91,
+     "mb": 90,
      "spec": "SHORT CUT · 1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
     },
     "youtube": {
      "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A08/A08_YOUTUBE_SHORT.mp4?download=true",
      "path": "untold-ramayana/A08/A08_YOUTUBE_SHORT.mp4",
-     "mb": 243,
+     "mb": 240,
      "spec": "SHORT CUT · 2160×3840 · H.264 High CRF 14 · AAC 384k · YouTube"
     }
    },
@@ -342,6 +342,12 @@
     "caption": "untold-ramayana/A103/A103_caption.txt"
    },
    "posts": {
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/T2P5eX2nUj4",
+     "posted_at": "2026-11-30T13:31:22.467+00:00",
+     "scheduled_for": "2026-11-30T13:30:00+00:00"
+    },
     "instagram": {
      "state": "posted",
      "post_url": "https://www.instagram.com/reel/DgXoq-FikIA/",
@@ -353,12 +359,6 @@
      "post_url": "https://www.facebook.com/reel/1560883579233612",
      "posted_at": "2026-11-30T14:37:59.643+00:00",
      "scheduled_for": "2026-11-30T14:30:00+00:00"
-    },
-    "youtube": {
-     "state": "posted",
-     "post_url": "https://youtube.com/shorts/T2P5eX2nUj4",
-     "posted_at": "2026-11-30T13:31:22.467+00:00",
-     "scheduled_for": "2026-11-30T13:30:00+00:00"
     }
    }
   },
@@ -469,9 +469,53 @@
    "posts": {}
   },
   {
+   "code": "A107",
+   "title": "Rameshwaram: After the War, a Sand Linga",
+   "stage": "approved",
+   "app": "https://untoldgranth.avinashchavan.com/reels/A107",
+   "masters": {
+    "instagram_facebook": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A107/A107_INSTAGRAM_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A107/A107_INSTAGRAM_SHORT.mp4",
+     "mb": 130,
+     "spec": "SHORT CUT · 1080×1920 · H.264 High CRF 12 · AAC 320k · Instagram & Facebook"
+    },
+    "youtube": {
+     "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A107/A107_YOUTUBE_SHORT.mp4?download=true",
+     "path": "untold-ramayana/A107/A107_YOUTUBE_SHORT.mp4",
+     "mb": 336,
+     "spec": "SHORT CUT · 2160×3840 · H.264 High CRF 14 · AAC 384k · YouTube"
+    }
+   },
+   "audio_pack": {
+    "url": "https://huggingface.co/datasets/Avinash1443/untold-granth-masters/resolve/main/untold-ramayana/A107/A107_audio.tar.gz?download=true",
+    "path": "untold-ramayana/A107/A107_audio.tar.gz"
+   },
+   "storage": {
+    "preview": "untold-ramayana/A107/A107_INSTAGRAM_SHORT_web.mp4",
+    "thumbnail": "untold-ramayana/A107/A107_cover.jpg",
+    "citations": "untold-ramayana/A107/A107_citations.md",
+    "caption": "untold-ramayana/A107/A107_caption.txt"
+   },
+   "posts": {
+    "youtube": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-28T07:30:00+00:00"
+    },
+    "instagram": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-28T16:30:00+00:00"
+    },
+    "facebook": {
+     "state": "scheduled",
+     "scheduled_for": "2026-12-28T14:00:00+00:00"
+    }
+   }
+  },
+  {
    "code": "A15",
    "title": "Did Mata Sita Scold Shri Rama?",
-   "stage": "approved",
+   "stage": "published",
    "app": "https://untoldgranth.avinashchavan.com/reels/A15",
    "masters": {
     "instagram_facebook": {
@@ -499,15 +543,21 @@
    },
    "posts": {
     "instagram": {
-     "state": "scheduled",
+     "state": "posted",
+     "post_url": "https://www.instagram.com/reel/DhGPpJHp71o/",
+     "posted_at": "2026-12-18T17:04:20.386+00:00",
      "scheduled_for": "2026-12-18T17:00:00+00:00"
     },
     "youtube": {
-     "state": "scheduled",
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/PmvrcHnfOhM",
+     "posted_at": "2026-12-18T07:32:18.5+00:00",
      "scheduled_for": "2026-12-18T07:30:00+00:00"
     },
     "facebook": {
-     "state": "scheduled",
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/2281966985685574",
+     "posted_at": "2026-12-18T14:04:00.9+00:00",
      "scheduled_for": "2026-12-18T14:00:00+00:00"
     }
    }
@@ -542,17 +592,17 @@
     "caption": "untold-ramayana/A17/A17_caption.txt"
    },
    "posts": {
-    "youtube": {
-     "state": "posted",
-     "post_url": "https://youtube.com/shorts/WiWWGHgXUFE",
-     "posted_at": "2026-12-14T07:32:27.732+00:00",
-     "scheduled_for": "2026-12-14T07:30:00+00:00"
-    },
     "instagram": {
      "state": "posted",
      "post_url": "https://www.instagram.com/reel/Dg7-lt0h7B7/",
      "posted_at": "2026-12-14T17:22:47.752+00:00",
      "scheduled_for": "2026-12-14T17:00:00+00:00"
+    },
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/WiWWGHgXUFE",
+     "posted_at": "2026-12-14T07:32:27.732+00:00",
+     "scheduled_for": "2026-12-14T07:30:00+00:00"
     },
     "facebook": {
      "state": "posted",
@@ -592,12 +642,6 @@
     "caption": "untold-ramayana/A18/A18_caption.txt"
    },
    "posts": {
-    "facebook": {
-     "state": "posted",
-     "post_url": "https://www.facebook.com/reel/1938158353817165",
-     "posted_at": "2026-12-12T14:03:33.371+00:00",
-     "scheduled_for": "2026-12-12T14:00:00+00:00"
-    },
     "instagram": {
      "state": "posted",
      "post_url": "https://www.instagram.com/reel/Dg1q57CgWDb/",
@@ -609,6 +653,12 @@
      "post_url": "https://youtube.com/shorts/_4YJBzEyF9I",
      "posted_at": "2026-12-12T06:02:22.855+00:00",
      "scheduled_for": "2026-12-12T06:00:00+00:00"
+    },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/1938158353817165",
+     "posted_at": "2026-12-12T14:03:33.371+00:00",
+     "scheduled_for": "2026-12-12T14:00:00+00:00"
     }
    }
   },
@@ -744,17 +794,17 @@
      "posted_at": "2026-11-28T14:38:11.788+00:00",
      "scheduled_for": "2026-11-28T14:30:00+00:00"
     },
-    "facebook": {
-     "state": "posted",
-     "post_url": "https://www.facebook.com/reel/1142798175124453",
-     "posted_at": "2026-11-28T14:37:10.761+00:00",
-     "scheduled_for": "2026-11-28T14:30:00+00:00"
-    },
     "youtube": {
      "state": "posted",
      "post_url": "https://youtube.com/shorts/bKipgsKcuns",
      "posted_at": "2026-11-28T13:31:54.375+00:00",
      "scheduled_for": "2026-11-28T13:30:00+00:00"
+    },
+    "facebook": {
+     "state": "posted",
+     "post_url": "https://www.facebook.com/reel/1142798175124453",
+     "posted_at": "2026-11-28T14:37:10.761+00:00",
+     "scheduled_for": "2026-11-28T14:30:00+00:00"
     }
    }
   },
@@ -788,12 +838,6 @@
     "caption": "untold-ramayana/A38/A38_caption.txt"
    },
    "posts": {
-    "youtube": {
-     "state": "posted",
-     "post_url": "https://youtube.com/shorts/xw43edZ8J1c",
-     "posted_at": "2026-12-15T14:32:04.758+00:00",
-     "scheduled_for": "2026-12-15T14:30:00+00:00"
-    },
     "facebook": {
      "state": "posted",
      "post_url": "https://www.facebook.com/reel/1756108359494587",
@@ -805,6 +849,12 @@
      "post_url": "https://www.instagram.com/reel/Dg9ElQnCHpu/",
      "posted_at": "2026-12-15T03:33:58.218+00:00",
      "scheduled_for": "2026-12-15T03:30:00+00:00"
+    },
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/xw43edZ8J1c",
+     "posted_at": "2026-12-15T14:32:04.758+00:00",
+     "scheduled_for": "2026-12-15T14:30:00+00:00"
     }
    }
   },
@@ -862,6 +912,11 @@
     "caption": "untold-ramayana/A53/A53_caption.txt"
    },
    "posts": {
+    "instagram": {
+     "state": "posted",
+     "post_url": "https://www.instagram.com/reel/DgNjxLYzYDz/",
+     "posted_at": "2026-11-26T16:44:15.274+00:00"
+    },
     "facebook": {
      "state": "posted",
      "post_url": "https://www.facebook.com/reel/1835751130994672",
@@ -872,11 +927,6 @@
      "state": "posted",
      "post_url": "https://youtube.com/shorts/mbUTmPIdAV4",
      "posted_at": "2026-11-26T14:32:16.797+00:00"
-    },
-    "instagram": {
-     "state": "posted",
-     "post_url": "https://www.instagram.com/reel/DgNjxLYzYDz/",
-     "posted_at": "2026-11-26T16:44:15.274+00:00"
     }
    }
   },
@@ -910,17 +960,17 @@
     "caption": "untold-ramayana/A62/A62_caption.txt"
    },
    "posts": {
-    "instagram": {
-     "state": "posted",
-     "post_url": "https://www.instagram.com/reel/DhBGEGPwMQV/",
-     "posted_at": "2026-12-16T17:04:52.376+00:00",
-     "scheduled_for": "2026-12-16T17:00:00+00:00"
-    },
     "youtube": {
      "state": "posted",
      "post_url": "https://youtube.com/shorts/E9Z7w034hj4",
      "posted_at": "2026-12-16T07:32:01.572+00:00",
      "scheduled_for": "2026-12-16T07:30:00+00:00"
+    },
+    "instagram": {
+     "state": "posted",
+     "post_url": "https://www.instagram.com/reel/DhBGEGPwMQV/",
+     "posted_at": "2026-12-16T17:04:52.376+00:00",
+     "scheduled_for": "2026-12-16T17:00:00+00:00"
     },
     "facebook": {
      "state": "posted",
@@ -1024,16 +1074,16 @@
      "post_url": "https://www.instagram.com/reel/DgK1-keM7vO/",
      "posted_at": "2026-11-25T15:25:42.555+00:00"
     },
-    "youtube": {
-     "state": "posted",
-     "post_url": "https://youtube.com/shorts/jLi4SnR45C0",
-     "posted_at": "2026-11-25T15:13:13.614+00:00"
-    },
     "facebook": {
      "state": "posted",
      "post_url": "https://www.facebook.com/reel/1556067263048484",
      "posted_at": "2026-12-04T05:35:38.7+00:00",
      "scheduled_for": "2026-12-04T05:30:00+00:00"
+    },
+    "youtube": {
+     "state": "posted",
+     "post_url": "https://youtube.com/shorts/jLi4SnR45C0",
+     "posted_at": "2026-11-25T15:13:13.614+00:00"
     }
    }
   },
