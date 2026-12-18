@@ -1,4 +1,4 @@
-# P02 research: Krishna's poor friend is never named "Sudama" in the Bhagavata
+# P04 research: Krishna's poor friend is never named "Sudama" in the Bhagavata
 
 Idea bank: `pur-sudama-name` (score 93). Text read Dec 18 2026: Bhagavata Purana 10.80 (45 verses) and 10.81 (41 verses), Sanskrit in full
 from sa.wikisource (श्रीमद्भागवतपुराणम्/स्कन्धः १०/उत्तरार्धः/अध्यायः ८०, ८१); Devanagari + translation of single verses from vedabase.io.
