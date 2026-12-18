@@ -111,7 +111,9 @@ def hook_check(s):
     w = []; sh = s["shots"][0]; en = (sh.get("en") or "").strip(); hi = (sh.get("hi") or "")
     if re.match(r"(?i)^(did|was|is|were|does|do|has|had|can|could)\b", en) or re.search(r"(^|\s)क्या\s", re.sub(r"\[[^\]]*\]", "", hi)[:40]):
         w.append(f"hook is a yes/no question ('{en[:60]}'): open with the flat claim instead ('<famous figure> was not <what everyone believes>.')")
-    if len(en.split()) > 14: w.append(f"hook runs {len(en.split())} words: keep the claim to ~6-12 words; the detail comes after 3 s")
+    claim = re.split(r"(?<=[.!?])\s+", en, 1)[0]   # line 1 = the claim; line 2 = the stake (3a rule 5, Dec 18 2026)
+    if len(claim.split()) > 14: w.append(f"hook claim runs {len(claim.split())} words: keep it to ~6-12 words; the detail comes after 3 s")
+    if len(sh.get("units") or []) < 2: w.append("hook has no stake line: add a 2nd line with a strange consequence the story pays off (3a rule 5: 'और धरती ने, उसी पल गवाही दी।')")
     cd = sh.get("card") or []; card = " ".join((x[0] if isinstance(x, list) else str(x)) for x in cd) if isinstance(cd, list) else str(cd)
     if card and len(card.split()) > 6: w.append(f"hook card has {len(card.split())} words: 5 or fewer, big")
     if not s.get("hook_broad"): w.append("no 'hook_broad' note: name the famous figure + the belief almost everyone has heard (broaden the hook; detail after 3 s)")

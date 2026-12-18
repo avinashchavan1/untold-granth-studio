@@ -60,11 +60,12 @@
       "tail": 0.12,
       "id": 1,
       "voice": "narrator",
-      "hi": "गीता का पहला श्लोक, श्रीकृष्ण ने नहीं कहा था!",
+      "hi": "श्रीकृष्ण की गीता भी, श्रीकृष्ण के शब्दों से शुरू नहीं होती! पहला सवाल, एक अंधे राजा का है।",
       "units": [
-        "[dramatically] गीता का पहला श्लोक, श्रीकृष्ण ने नहीं कहा था!"
+        "[dramatically] श्रीकृष्ण की गीता भी, श्रीकृष्ण के शब्दों से शुरू नहीं होती!",
+        "[intense] पहला सवाल, एक अंधे राजा का है।"
       ],
-      "en": "The Gita's first verse was not spoken by Lord Krishna!",
+      "en": "Even Lord Krishna's Gita does not begin with Lord Krishna's words. The first question is a blind king's.",
       "card": [
         [
           "GITA 1.1",
@@ -241,5 +242,6 @@
     "saying Sanjaya watched it live from the palace: in the CE he tells it after coming back from the battlefield (6.14)",
     "saying Lord Krishna is silent in chapter 1: he speaks one line (1.25), quoted by Sanjaya"
   ],
-  "verify_note": "MBh CE 6.2.9-13, 6.14.1-3 and all of 6.23-6.40 read/counted (indology.info MBh06). Research: series/untold-mahabharata/research/M20_gita_speakers.md"
+  "verify_note": "MBh CE 6.2.9-13, 6.14.1-3 and all of 6.23-6.40 read/counted (indology.info MBh06). Research: series/untold-mahabharata/research/M20_gita_speakers.md",
+  "hook_shape": "turn + stake (STYLE_GUIDE 3a rule 5, Dec 18 2026)"
 }
