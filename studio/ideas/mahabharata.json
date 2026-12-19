@@ -5,6 +5,7 @@
  "ideas": [
   {
    "slug": "mbh-andhe-ka-putra",
+   "reel": "M10",
    "title": "Draupadi never said 'a blind man's son is blind'",
    "hook": "Did Draupadi really mock Duryodhana in the Maya palace?",
    "ref": "Sabha 2.43 (Maya sabha)",
@@ -109,6 +110,7 @@
   },
   {
    "slug": "mbh-karna-ear",
+   "reel": ["M03", "M21"],
    "title": "Karna was not born from Kunti's ear",
    "hook": "Was Karna born from Kunti's ear?",
    "ref": "Adi 1.104; Vana 3.290-3.294",
@@ -135,6 +137,7 @@
   },
   {
    "slug": "mbh-draupadi-karna-swayamvara",
+   "reel": "M08",
    "title": "Did Draupadi refuse Karna at the swayamvara?",
    "hook": "Did Draupadi stop Karna with 'I won't marry a charioteer's son'?",
    "ref": "Adi 1.178-1.179 (check CE vs vulgate 1.187.23)",
@@ -187,6 +190,7 @@
   },
   {
    "slug": "mbh-ashwatthama-naro-kunjaro",
+   "reel": "M15",
    "title": "'Naro va kunjaro va': what Yudhishthira actually said",
    "hook": "Did Yudhishthira say 'man or elephant'?",
    "ref": "Drona 7.164",
@@ -291,6 +295,7 @@
   },
   {
    "slug": "mbh-ekalavya-thumb",
+   "reel": "M16",
    "title": "Ekalavya's thumb: what Drona really asked",
    "hook": "Did Drona ask for Ekalavya's thumb out of jealousy?",
    "ref": "Adi 1.123",
@@ -317,6 +322,7 @@
   },
   {
    "slug": "mbh-vishwaroop-court",
+   "reel": "M17",
    "title": "Arjuna was not the first to see Krishna's cosmic form",
    "hook": "Who saw Krishna's Vishvarupa before Arjuna?",
    "ref": "Udyoga 5.129",
@@ -447,6 +453,7 @@
   },
   {
    "slug": "mbh-arjuna-forgot-gita",
+   "reel": "M09",
    "title": "Arjuna forgot the Gita",
    "hook": "Did Arjuna forget what Krishna taught him?",
    "ref": "Ashvamedhika 14.16",
@@ -473,6 +480,7 @@
   },
   {
    "slug": "mbh-krishna-death",
+   "reel": "M14",
    "title": "How Krishna left the world: the hunter Jara",
    "hook": "Who killed Krishna?",
    "ref": "Mausala 16.5",

@@ -7,6 +7,9 @@
    python3 scripts/idea_bank.py inbox           the owner's own story notes Claude has not checked yet (do this at session start)
    python3 scripts/idea_bank.py accept <id> <bank-slug> ["note"]   an owner note became bank idea <bank-slug> (add it to the bank + push first)
    python3 scripts/idea_bank.py drop <id> "why"                    an owner note can't be made (e.g. no readable verse); the owner sees why
+   python3 scripts/idea_bank.py link <slug> <REEL>  a reel was made from bank idea <slug>: writes "reel" into the bank file + marks it made
+   python3 scripts/idea_bank.py made            mark every made idea (bank "reel" field, or script.json "idea": "<slug>") as made in the app;
+                                                 push / approved / top run this first, so a made idea never shows as a pick again
    python3 scripts/idea_bank.py check           lint the bank (scores, types, prompts, duplicate slugs) without pushing
 Bank file: studio/ideas/<scripture slug>.json = {"scripture": "Mahabharata", "source": "...", "ideas": [
   {"slug": "mbh-karna-...", "title": "...", "hook": "...", "ref": "1.104", "why": "...", "type": "myth_buster",
@@ -15,7 +18,7 @@ Bank file: studio/ideas/<scripture slug>.json = {"scripture": "Mahabharata", "so
 Score = weighted parts (each 0-5): surprise 25, fame 20, emotion 15, proof 15, festival 10, fit 15 → 0-100.
 Engage = debate 30, share 30, save 20, comment 20 → 0-100. The rubric is in studio/ideas/README.md.
 Refs in the bank are leads: every claim is still read in the text before a script is written (CLAUDE.md, accuracy first)."""
-import glob, json, os, sys, urllib.request
+import glob, json, os, re, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from channel import C, SUPA, STUDIO
 W = {"surprise": 25, "fame": 20, "emotion": 15, "proof": 15, "festival": 10, "fit": 15}
 E = {"debate": 30, "share": 30, "save": 20, "comment": 20}
@@ -51,6 +54,39 @@ def lint():
             if not (isinstance(v, (int, float)) and 0 <= v <= 5): bad.append(f"{f}: {s} {k}={v} not 0-5")
     return seen, bad
 
+def made():
+    """Ideas already made into reels leave the picks: bank "reel": "M02" (git) or a reel's script.json "idea": "<slug>"."""
+    want = {i["slug"]: i["reel"] if isinstance(i["reel"], list) else [i["reel"]] for _, i, _ in bank() if i.get("reel")}   # "reel": "M03" or ["M03", "M21"]
+    for f in glob.glob(os.path.join(STUDIO, "series", "*", "reels", "*", "src", "script.json")):
+        try: s = json.load(open(f, encoding="utf-8")).get("idea")
+        except Exception: continue
+        for slug in ([s] if isinstance(s, str) else s or []): want.setdefault(slug, []).append(f.split(os.sep)[-3])
+    if not want: return 0
+    all_r = rest("GET", "reels?select=id,code,stage", prefer="return=representation") or []
+    reels = {r["code"]: r["id"] for r in all_r}
+    rows = {r["slug"]: r for r in rest("GET", "ideas?select=slug,status,reel_id&source=eq.claude", prefer="return=representation") or []}
+    n = 0
+    for slug, codes in want.items():
+        code = next((c for c in codes if c in reels), codes[0]); r, rid = rows.get(slug), reels.get(code)
+        if not r or not rid or (r["status"] == "promoted" and r["reel_id"] == rid): continue
+        rest("PATCH", f"ideas?slug=eq.{slug}", {"status": "promoted", "reel_id": rid}); n += 1
+        print(f"made: {slug} → {code}")
+    linked = {c for cs in want.values() for c in cs} | {c for c, i in reels.items() if i in {r["reel_id"] for r in rows.values()}}
+    loose = sorted(r["code"] for r in all_r if r["stage"] != "dropped" and not r["code"].startswith(("A", "LF")) and r["code"] not in linked)   # Ramayana reels follow PLAN_100, not the bank
+    if loose: print("reels with no bank idea linked (link one if it came from the bank): " + " ".join(loose))
+    return n
+
+def link(slug, code):
+    for f in sorted(glob.glob(os.path.join(STUDIO, "ideas", "*.json"))):
+        t = open(f, encoding="utf-8").read()
+        m = re.search(r'\n(\s*)"slug": "%s",(\n\s*"reel": ([^\n]*),)?' % re.escape(slug), t)
+        if not m: continue
+        had = json.loads(m.group(3)) if m.group(3) else []; had = had if isinstance(had, list) else [had]
+        codes = had + [code] if code not in had else had
+        t = t[:m.start()] + f'\n{m.group(1)}"slug": "{slug}",\n{m.group(1)}"reel": {json.dumps(codes[0] if len(codes) == 1 else codes)},' + t[m.end():]
+        json.loads(t); open(f, "w", encoding="utf-8").write(t); return f
+    sys.exit(f"{slug} is not in the bank")
+
 cmd = sys.argv[1] if len(sys.argv) > 1 else "top"
 if cmd in ("push", "check"):
     seen, bad = lint()
@@ -69,7 +105,12 @@ if cmd in ("push", "check"):
     auto = (C.get("ideas") or {}).get("auto_approve")      # channel.json → ideas.auto_approve: the owner approves every bank idea up front
     if auto: rest("PATCH", "ideas?source=eq.claude&status=eq.new", {"status": "approved"})
     print(f"pushed {len(rows)} ideas" + (" (all approved: channel.json → ideas.auto_approve)" if auto else ""))
+    made()
+elif cmd == "made": print(f"{made()} ideas newly marked made")
+elif cmd == "link" and len(sys.argv) >= 4:
+    print(f"{sys.argv[2]} → {sys.argv[3]} in {os.path.basename(link(sys.argv[2], sys.argv[3]))}"); made()
 elif cmd in ("approved", "top"):
+    made()
     st = "approved" if cmd == "approved" else "new"; n = int(sys.argv[2]) if len(sys.argv) > 2 else (100 if cmd == "approved" else 15)
     rows = rest("GET", f"ideas?select=slug,scripture,title,ref,score,engage,priority,story_type,status&source=eq.claude&status=eq.{st}"
                        f"&order=priority.desc.nullslast,score.desc&limit={n}", prefer="return=representation") or []
