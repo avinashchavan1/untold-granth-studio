@@ -1,247 +1,252 @@
 {
-  "reel": "M20",
-  "title": "The Gita's First Verse Is Not Lord Krishna's",
-  "series": "untold-mahabharata",
-  "fps": 30,
-  "palette": "dusk",
-  "status": "SHORT40 (owner, Dec 3 2026): written for ~45 s; hook rules (Dec 17 2026)",
-  "source": "Mahabharata Critical Edition, Bhishma Parva 6.2.9-10, 6.14.1-3, 6.23-6.40 (= Bhagavad Gita 1-18), John Smith's CE e-text (indology.info MBh06); speaker headers counted",
-  "source_card": {
-    "title": [
-      "THE BHAGAVAD",
-      "GITA"
-    ],
-    "sub": "CHAPTER 1 · MAHABHARATA 6.23",
-    "edition": "CRITICAL EDITION"
-  },
-  "hook_broad": "The Bhagavad Gita (everyone knows it as Lord Krishna's words to Arjuna), and the belief everyone holds: from the first verse to the last, it is Lord Krishna speaking",
-  "claims": [
-    {
-      "claim": "The Gita's first verse is spoken by Dhritarashtra, asking Sanjaya what his sons and the Pandavas did at Kurukshetra; it is his only verse in the Gita",
-      "ref": "Gita 1.1 = Mahabharata 6.23.1 (CE)",
-      "quote_sa": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः । मामकाः पाण्डवाश्चैव किमकुर्वत संजय",
-      "verified": true,
-      "sources": [
-        "indology.info MBh06.txt 06023001; one 'धृतराष्ट्र उवाच' header in 6.23-6.40"
-      ]
-    },
-    {
-      "claim": "Sanjaya had divine sight from Vyasa and tells the whole war to Dhritarashtra",
-      "ref": "Mahabharata 6.2.9-10, 6.14.1-3 (CE)",
-      "quote_sa": "चक्षुषा संजयो राजन्दिव्येनैष समन्वितः । कथयिष्यति ते युद्धं सर्वज्ञश्च भविष्यति",
-      "verified": true,
-      "sources": [
-        "indology.info MBh06.txt 06002010"
-      ]
-    },
-    {
-      "claim": "In chapter 1 Lord Krishna's only words are 'Partha, see these Kurus gathered here', quoted by Sanjaya; his first 'Shri Bhagavan uvacha' is 2.2",
-      "ref": "Gita 1.25, 2.2 = Mahabharata 6.23.25, 6.24.2 (CE)",
-      "quote_sa": "उवाच पार्थ पश्यैतान्समवेतान्कुरूनिति",
-      "verified": true,
-      "sources": [
-        "indology.info MBh06.txt 06023025"
-      ]
-    },
-    {
-      "claim": "574 of the Gita's 700 verses are Lord Krishna's (under 'Shri Bhagavan uvacha'); the other 126 belong to Arjuna, Sanjaya and Dhritarashtra",
-      "ref": "Mahabharata 6.23-6.40 (CE), speaker headers counted",
-      "quote_sa": "श्रीभगवानुवाच (574 verses)",
-      "verified": true,
-      "sources": [
-        "indology.info MBh06.txt, 28 headers 'श्रीभगवानुवाच' covering 574 verses; total 700"
-      ]
-    }
+ "reel": "M20",
+ "title": "The Gita's First Verse Is Not Lord Krishna's",
+ "series": "untold-mahabharata",
+ "fps": 30,
+ "palette": "dusk",
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~45 s; hook rules (Dec 17 2026)",
+ "source": "Mahabharata Critical Edition, Bhishma Parva 6.2.9-10, 6.14.1-3, 6.23-6.40 (= Bhagavad Gita 1-18), John Smith's CE e-text (indology.info MBh06); speaker headers counted",
+ "source_card": {
+  "title": [
+   "THE BHAGAVAD",
+   "GITA"
   ],
-  "shots": [
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 1,
-      "voice": "narrator",
-      "hi": "श्रीकृष्ण की गीता भी, श्रीकृष्ण के शब्दों से शुरू नहीं होती! पहला सवाल, एक अंधे राजा का है।",
-      "units": [
-        "[dramatically] श्रीकृष्ण की गीता भी, श्रीकृष्ण के शब्दों से शुरू नहीं होती!",
-        "[intense] पहला सवाल, एक अंधे राजा का है।"
-      ],
-      "en": "Even Lord Krishna's Gita does not begin with Lord Krishna's words. The first question is a blind king's.",
-      "card": [
-        [
-          "GITA 1.1",
-          "#ffffff"
-        ],
-        [
-          "NOT LORD KRISHNA'S",
-          "#f6c244"
-        ]
-      ],
-      "reveal": true,
-      "min": 3.0
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 2,
-      "voice": "narrator",
-      "hi": "सब मानते हैं, गीता में शुरू से आख़िर तक, सिर्फ़ श्रीकृष्ण बोलते हैं।",
-      "units": [
-        "[storytelling] सब मानते हैं, गीता में शुरू से आख़िर तक, सिर्फ़ श्रीकृष्ण बोलते हैं।"
-      ],
-      "en": "Everyone believes that in the Gita, from start to end, only Lord Krishna speaks.",
-      "cite": "the popular belief"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 3,
-      "voice": "narrator",
-      "hi": "पर पहला श्लोक, अपने महल में बैठे, अंधे राजा धृतराष्ट्र बोलते हैं।",
-      "units": [
-        "[engaged] पर पहला श्लोक, अपने महल में बैठे, अंधे राजा धृतराष्ट्र बोलते हैं।"
-      ],
-      "en": "But the first verse is spoken by the blind king Dhritarashtra, sitting in his palace.",
-      "cite": "Gita 1.1 = Mahabharata 6.23.1; 6.14.1-3 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 4,
-      "voice": "narrator",
-      "hi": "वो संजय से पूछते हैं: कुरुक्षेत्र में, मेरे बेटों और पांडवों ने क्या किया? पूरी गीता में, धृतराष्ट्र का बस यही एक श्लोक है।",
-      "units": [
-        "[serious] वो संजय से पूछते हैं: कुरुक्षेत्र में, मेरे बेटों और पांडवों ने क्या किया?",
-        "[storytelling] पूरी गीता में, धृतराष्ट्र का बस यही एक श्लोक है।"
-      ],
-      "en": "He asks Sanjaya: at Kurukshetra, what did my sons and the Pandavas do? In the whole Gita, this is Dhritarashtra's only verse.",
-      "quote": {
-        "source": "THE BHAGAVAD GITA",
-        "ref": "GITA 1.1 · MAHABHARATA 6.23.1",
-        "lines": [
-          "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।",
-          "मामकाः पाण्डवाश्चैव किमकुर्वत संजय॥"
-        ],
-        "translit": "dharma-kṣetre kuru-kṣetre samavetā yuyutsavaḥ, māmakāḥ pāṇḍavāś caiva kim akurvata saṃjaya",
-        "en": "“On the field of dharma, on the field of the Kurus, gathered and eager to fight: what did my sons and the sons of Pandu do, Sanjaya?”",
-        "band": "मामकाः पाण्डवाश्चैव किमकुर्वत संजय"
-      },
-      "cite": "Gita 1.1 = Mahabharata 6.23.1 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 5,
-      "voice": "narrator",
-      "hi": "फिर संजय, जिन्हें महर्षि व्यास ने दिव्य दृष्टि दी थी, सब सुनाते हैं। और पहले पूरे अध्याय में, श्रीकृष्ण बस एक बात कहते हैं:",
-      "units": [
-        "[engaged] फिर संजय, जिन्हें महर्षि व्यास ने दिव्य दृष्टि दी थी, सब सुनाते हैं।",
-        "[curious] और पहले पूरे अध्याय में, श्रीकृष्ण बस एक बात कहते हैं:"
-      ],
-      "en": "Then Sanjaya, who had been given divine sight by the sage Vyasa, tells it all. And in the whole first chapter, Lord Krishna says just one thing:",
-      "cite": "Mahabharata 6.2.9-10 (CE); Gita chapter 1"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 6,
-      "voice": "narrator",
-      "hi": "पार्थ, यहाँ इकट्ठा हुए इन कौरवों को देखो!",
-      "units": [
-        "[dramatically] पार्थ, यहाँ इकट्ठा हुए इन कौरवों को देखो!"
-      ],
-      "en": "Partha, look at these Kauravas gathered here!",
-      "quote": {
-        "source": "THE BHAGAVAD GITA",
-        "ref": "GITA 1.25 · MAHABHARATA 6.23.25",
-        "lines": [
-          "भीष्मद्रोणप्रमुखतः सर्वेषां च महीक्षिताम्।",
-          "उवाच पार्थ पश्यैतान्समवेतान्कुरूनिति॥"
-        ],
-        "translit": "bhīṣma-droṇa-pramukhataḥ sarveṣāṃ ca mahīkṣitām, uvāca pārtha paśyaitān samavetān kurūn iti",
-        "en": "“In front of Bhishma and Drona and all the kings, he said: ‘Partha, see these Kurus gathered here.’”",
-        "band": "उवाच पार्थ पश्यैतान्समवेतान्कुरूनिति"
-      },
-      "reveal": true,
-      "cite": "Gita 1.25 = Mahabharata 6.23.25 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 7,
-      "voice": "narrator",
-      "hi": "सात सौ श्लोकों में से, पाँच सौ चौहत्तर श्रीकृष्ण के हैं। बाकी एक सौ छब्बीस, अर्जुन, संजय और धृतराष्ट्र के!",
-      "units": [
-        "[confident] सात सौ श्लोकों में से, पाँच सौ चौहत्तर श्रीकृष्ण के हैं।",
-        "[dramatically] बाकी एक सौ छब्बीस, अर्जुन, संजय और धृतराष्ट्र के!"
-      ],
-      "en": "Of the 700 verses, 574 are Lord Krishna's. The other 126 belong to Arjuna, Sanjaya and Dhritarashtra!",
-      "reveal": true,
-      "cite": "Mahabharata 6.23-6.40 (CE), speaker headers counted"
-    },
-    {
-      "id": 8,
-      "voice": "narrator",
-      "en": "",
-      "units": [
-        "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-      ],
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.3,
-      "min": 2.6,
-      "cta": true,
-      "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-    }
-  ],
-  "thumbnail": {
-    "frame": "1.0s",
-    "hook": "Who spoke the Gita's first verse?",
-    "stamp": "Not Lord Krishna",
-    "line": "Bhagavad Gita",
-    "badge": "Gita 1.1",
-    "zoom": 1.35,
-    "focus": [
-      560,
-      900
-    ],
-    "art_shift": 40
+  "sub": "CHAPTER 1 · MAHABHARATA 6.23",
+  "edition": "CRITICAL EDITION"
+ },
+ "hook_broad": "The Bhagavad Gita (everyone knows it as Lord Krishna's words to Arjuna), and the belief everyone holds: from the first verse to the last, it is Lord Krishna speaking",
+ "claims": [
+  {
+   "claim": "The Gita's first verse is spoken by Dhritarashtra, asking Sanjaya what his sons and the Pandavas did at Kurukshetra; it is his only verse in the Gita",
+   "ref": "Gita 1.1 = Mahabharata 6.23.1 (CE)",
+   "quote_sa": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः । मामकाः पाण्डवाश्चैव किमकुर्वत संजय",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06023001; one 'धृतराष्ट्र उवाच' header in 6.23-6.40"
+   ]
   },
+  {
+   "claim": "Sanjaya had divine sight from Vyasa and tells the whole war to Dhritarashtra",
+   "ref": "Mahabharata 6.2.9-10, 6.14.1-3 (CE)",
+   "quote_sa": "चक्षुषा संजयो राजन्दिव्येनैष समन्वितः । कथयिष्यति ते युद्धं सर्वज्ञश्च भविष्यति",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06002010"
+   ]
+  },
+  {
+   "claim": "In chapter 1 Lord Krishna's only words are 'Partha, see these Kurus gathered here', quoted by Sanjaya; his first 'Shri Bhagavan uvacha' is 2.2",
+   "ref": "Gita 1.25, 2.2 = Mahabharata 6.23.25, 6.24.2 (CE)",
+   "quote_sa": "उवाच पार्थ पश्यैतान्समवेतान्कुरूनिति",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06023025"
+   ]
+  },
+  {
+   "claim": "574 of the Gita's 700 verses are Lord Krishna's (under 'Shri Bhagavan uvacha'); the other 126 belong to Arjuna, Sanjaya and Dhritarashtra",
+   "ref": "Mahabharata 6.23-6.40 (CE), speaker headers counted",
+   "quote_sa": "श्रीभगवानुवाच (574 verses)",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt, 28 headers 'श्रीभगवानुवाच' covering 574 verses; total 700"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "श्रीकृष्ण की गीता भी, श्रीकृष्ण के शब्दों से शुरू नहीं होती! पहला सवाल, एक अंधे राजा का है।",
+   "units": [
+    "[dramatically] श्रीकृष्ण की गीता भी, श्रीकृष्ण के शब्दों से शुरू नहीं होती!",
+    "[intense] पहला सवाल, एक अंधे राजा का है।"
+   ],
+   "en": "Even Lord Krishna's Gita does not begin with Lord Krishna's words. The first question is a blind king's.",
+   "card": [
+    [
+     "GITA 1.1",
+     "#ffffff"
+    ],
+    [
+     "NOT LORD KRISHNA'S",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true,
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "सब मानते हैं, गीता में शुरू से आख़िर तक, सिर्फ़ श्रीकृष्ण बोलते हैं।",
+   "units": [
+    "[storytelling] सब मानते हैं, गीता में शुरू से आख़िर तक, सिर्फ़ श्रीकृष्ण बोलते हैं।"
+   ],
+   "en": "Everyone believes that in the Gita, from start to end, only Lord Krishna speaks.",
+   "cite": "the popular belief"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर पहला श्लोक, अपने महल में बैठे, अंधे राजा धृतराष्ट्र बोलते हैं।",
+   "units": [
+    "[engaged] पर पहला श्लोक, अपने महल में बैठे, अंधे राजा धृतराष्ट्र बोलते हैं।"
+   ],
+   "en": "But the first verse is spoken by the blind king Dhritarashtra, sitting in his palace.",
+   "cite": "Gita 1.1 = Mahabharata 6.23.1; 6.14.1-3 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "वो संजय से पूछते हैं: कुरुक्षेत्र में, मेरे बेटों और पांडवों ने क्या किया? पूरी गीता में, धृतराष्ट्र का बस यही एक श्लोक है।",
+   "units": [
+    "[serious] वो संजय से पूछते हैं: कुरुक्षेत्र में, मेरे बेटों और पांडवों ने क्या किया?",
+    "[storytelling] पूरी गीता में, धृतराष्ट्र का बस यही एक श्लोक है।"
+   ],
+   "en": "He asks Sanjaya: at Kurukshetra, what did my sons and the Pandavas do? In the whole Gita, this is Dhritarashtra's only verse.",
+   "quote": {
+    "source": "THE BHAGAVAD GITA",
+    "ref": "GITA 1.1 · MAHABHARATA 6.23.1",
+    "lines": [
+     "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।",
+     "मामकाः पाण्डवाश्चैव किमकुर्वत संजय॥"
+    ],
+    "translit": "dharma-kṣetre kuru-kṣetre samavetā yuyutsavaḥ, māmakāḥ pāṇḍavāś caiva kim akurvata saṃjaya",
+    "en": "“On the field of dharma, on the field of the Kurus, gathered and eager to fight: what did my sons and the sons of Pandu do, Sanjaya?”",
+    "band": "मामकाः पाण्डवाश्चैव किमकुर्वत संजय"
+   },
+   "cite": "Gita 1.1 = Mahabharata 6.23.1 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "फिर संजय, जिन्हें महर्षि व्यास ने दिव्य दृष्टि दी थी, सब सुनाते हैं। और पहले पूरे अध्याय में, श्रीकृष्ण बस एक बात कहते हैं:",
+   "units": [
+    "[engaged] फिर संजय, जिन्हें महर्षि व्यास ने दिव्य दृष्टि दी थी, सब सुनाते हैं।",
+    "[curious] और पहले पूरे अध्याय में, श्रीकृष्ण बस एक बात कहते हैं:"
+   ],
+   "en": "Then Sanjaya, who had been given divine sight by the sage Vyasa, tells it all. And in the whole first chapter, Lord Krishna says just one thing:",
+   "cite": "Mahabharata 6.2.9-10 (CE); Gita chapter 1"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "पार्थ, यहाँ इकट्ठा हुए इन कौरवों को देखो!",
+   "units": [
+    "[dramatically] पार्थ, यहाँ इकट्ठा हुए इन कौरवों को देखो!"
+   ],
+   "en": "Partha, look at these Kauravas gathered here!",
+   "quote": {
+    "source": "THE BHAGAVAD GITA",
+    "ref": "GITA 1.25 · MAHABHARATA 6.23.25",
+    "lines": [
+     "भीष्मद्रोणप्रमुखतः सर्वेषां च महीक्षिताम्।",
+     "उवाच पार्थ पश्यैतान्समवेतान्कुरूनिति॥"
+    ],
+    "translit": "bhīṣma-droṇa-pramukhataḥ sarveṣāṃ ca mahīkṣitām, uvāca pārtha paśyaitān samavetān kurūn iti",
+    "en": "“In front of Bhishma and Drona and all the kings, he said: ‘Partha, see these Kurus gathered here.’”",
+    "band": "उवाच पार्थ पश्यैतान्समवेतान्कुरूनिति"
+   },
+   "reveal": true,
+   "cite": "Gita 1.25 = Mahabharata 6.23.25 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "सात सौ श्लोकों में से, पाँच सौ चौहत्तर श्रीकृष्ण के हैं। बाकी एक सौ छब्बीस, अर्जुन, संजय और धृतराष्ट्र के!",
+   "units": [
+    "[confident] सात सौ श्लोकों में से, पाँच सौ चौहत्तर श्रीकृष्ण के हैं।",
+    "[dramatically] बाकी एक सौ छब्बीस, अर्जुन, संजय और धृतराष्ट्र के!"
+   ],
+   "en": "Of the 700 verses, 574 are Lord Krishna's. The other 126 belong to Arjuna, Sanjaya and Dhritarashtra!",
+   "reveal": true,
+   "cite": "Mahabharata 6.23-6.40 (CE), speaker headers counted"
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true,
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+  }
+ ],
+ "thumbnail": {
+  "frame": "1.0s",
+  "hook": "Who spoke the Gita's first verse?",
+  "stamp": "Not Lord Krishna",
+  "line": "Bhagavad Gita",
+  "badge": "Gita 1.1",
+  "zoom": 1.35,
+  "focus": [
+   560,
+   900
+  ],
+  "art_shift": 40
+ },
+ "score": {
+  "engine": "library",
+  "style": "royal_court",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "short": {
+  "tight": true,
+  "cta_over_art": true,
+  "music": "royal_court",
+  "format": "SHORT40: written for ~45 s as a short; nothing dropped",
   "score": {
-    "engine": "library",
-    "style": "royal_court",
-    "file": "audio/score.mp3",
-    "gain": 2.3,
-    "duck": 0.6
-  },
-  "short": {
-    "tight": true,
-    "cta_over_art": true,
-    "music": "royal_court",
-    "format": "SHORT40: written for ~45 s as a short; nothing dropped"
-  },
-  "caption": "The Bhagavad Gita opens not with Lord Krishna but with the blind king Dhritarashtra: “On the field of dharma, on the field of the Kurus, gathered and eager to fight: what did my sons and the sons of Pandu do, Sanjaya?” (Gita 1.1 = Mahabharata Critical Edition 6.23.1). It is his only verse in the whole Gita. Sanjaya, given divine sight by the sage Vyasa (6.2.9-10), had come back from the battlefield to tell the king everything (6.14.1-3). In the whole first chapter Lord Krishna says just one thing, which Sanjaya quotes: “Partha, see these Kurus gathered here” (Gita 1.25 = 6.23.25); his first “Shri Bhagavan uvacha” comes at 2.2. Of the Gita's 700 verses, 574 are Lord Krishna's; the other 126 belong to Arjuna, Sanjaya and Dhritarashtra (speaker headings in the Critical Edition, 6.23-6.40).",
-  "youtube_title": "The Gita's FIRST verse is not Lord Krishna's #Shorts",
-  "comment_prompt": "Did you know who speaks the Gita's first verse? 👇",
-  "hashtags": [
-    "#UntoldGranth",
-    "#BhagavadGita",
-    "#Gita",
-    "#Krishna",
-    "#Mahabharata",
-    "#Sanjaya",
-    "#Shorts"
-  ],
-  "avoid": [
-    "exact counts for Arjuna and Sanjaya (84/41 by tradition; the split depends on how chapter 1 is divided): only the 126 total",
-    "saying Sanjaya watched it live from the palace: in the CE he tells it after coming back from the battlefield (6.14)",
-    "saying Lord Krishna is silent in chapter 1: he speaks one line (1.25), quoted by Sanjaya"
-  ],
-  "verify_note": "MBh CE 6.2.9-13, 6.14.1-3 and all of 6.23-6.40 read/counted (indology.info MBh06). Research: series/untold-mahabharata/research/M20_gita_speakers.md",
-  "hook_shape": "turn + stake (STYLE_GUIDE 3a rule 5, Dec 18 2026)"
+   "style": "royal_court",
+   "track": "a18_main",
+   "from_s": 30.0
+  }
+ },
+ "caption": "The Bhagavad Gita opens not with Lord Krishna but with the blind king Dhritarashtra: “On the field of dharma, on the field of the Kurus, gathered and eager to fight: what did my sons and the sons of Pandu do, Sanjaya?” (Gita 1.1 = Mahabharata Critical Edition 6.23.1). It is his only verse in the whole Gita. Sanjaya, given divine sight by the sage Vyasa (6.2.9-10), had come back from the battlefield to tell the king everything (6.14.1-3). In the whole first chapter Lord Krishna says just one thing, which Sanjaya quotes: “Partha, see these Kurus gathered here” (Gita 1.25 = 6.23.25); his first “Shri Bhagavan uvacha” comes at 2.2. Of the Gita's 700 verses, 574 are Lord Krishna's; the other 126 belong to Arjuna, Sanjaya and Dhritarashtra (speaker headings in the Critical Edition, 6.23-6.40).",
+ "youtube_title": "The Gita's FIRST verse is not Lord Krishna's #Shorts",
+ "comment_prompt": "Did you know who speaks the Gita's first verse? 👇",
+ "hashtags": [
+  "#UntoldGranth",
+  "#BhagavadGita",
+  "#Gita",
+  "#Krishna",
+  "#Mahabharata",
+  "#Sanjaya",
+  "#Shorts"
+ ],
+ "avoid": [
+  "exact counts for Arjuna and Sanjaya (84/41 by tradition; the split depends on how chapter 1 is divided): only the 126 total",
+  "saying Sanjaya watched it live from the palace: in the CE he tells it after coming back from the battlefield (6.14)",
+  "saying Lord Krishna is silent in chapter 1: he speaks one line (1.25), quoted by Sanjaya"
+ ],
+ "verify_note": "MBh CE 6.2.9-13, 6.14.1-3 and all of 6.23-6.40 read/counted (indology.info MBh06). Research: series/untold-mahabharata/research/M20_gita_speakers.md",
+ "hook_shape": "turn + stake (STYLE_GUIDE 3a rule 5, Dec 18 2026)"
 }
