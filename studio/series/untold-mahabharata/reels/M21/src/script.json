@@ -1,260 +1,265 @@
 {
-  "reel": "M21",
-  "title": "Karna Was Not Born From Kunti's Ear",
-  "series": "untold-mahabharata",
-  "fps": 30,
-  "palette": "dawn",
-  "status": "SHORT40 (owner, Dec 3 2026): written for ~45 s; hook rules (Dec 17 2026)",
-  "source": "Mahabharata Critical Edition, Adi Parva 1.104.4-21 and Vana Parva 3.290-3.294 (Kundalaharana), John Smith's CE e-text (indology.info MBh01, MBh03)",
-  "source_card": {
-    "title": [
-      "THE",
-      "MAHABHARATA"
-    ],
-    "sub": "ADI 1.104 · VANA 3.292",
-    "edition": "CRITICAL EDITION"
-  },
-  "hook_broad": "Karna and Kunti (everyone knows Karna as Kunti's first son by the Sun god), and the belief many hold: he was born from her ear, so he was called Karna",
-  "claims": [
-    {
-      "claim": "With the mantra from the sage Durvasa, the maiden Kunti called the Sun god; he placed a child in her womb",
-      "ref": "Mahabharata 1.104.4-10, 3.292.1 (CE)",
-      "quote_sa": "प्रकाशकर्मा तपनस्तस्यां गर्भं दधौ ततः",
-      "verified": true,
-      "sources": [
-        "indology.info MBh01.txt 01104010",
-        "MBh03.txt 03292001"
-      ]
-    },
-    {
-      "claim": "Afraid of her kin, she hid the pregnancy; in time she gave birth to the child, born with armour and earrings",
-      "ref": "Mahabharata 3.292.2-5 (birth 3.292.4), 1.104.10-11 (CE)",
-      "quote_sa": "ततः कालेन सा गर्भं सुषुवे वरवर्णिनी",
-      "verified": true,
-      "sources": [
-        "indology.info MBh03.txt 03292004-05"
-      ]
-    },
-    {
-      "claim": "The Sun god gave her back her maidenhood",
-      "ref": "Mahabharata 1.104.12; 3.291.16, 3.291.25 (CE)",
-      "quote_sa": "प्रादाच्च तस्याः कन्यात्वं पुनः स परमद्युतिः",
-      "verified": true,
-      "sources": [
-        "indology.info MBh01.txt 01104012"
-      ]
-    },
-    {
-      "claim": "His name was first Vasushena; by the deed of cutting off and giving away his armour and earrings he became Vaikartana, Karna",
-      "ref": "Mahabharata 1.104.15, 1.104.18-21; 3.294.38 (CE)",
-      "quote_sa": "पुरा नाम तु तस्यासीद्वसुषेण इति श्रुतम् । ततो वैकर्तनः कर्णः कर्मणा तेन सोऽभवत्",
-      "verified": true,
-      "sources": [
-        "indology.info MBh01.txt 01104021",
-        "MBh03.txt 03294038"
-      ]
-    }
+ "reel": "M21",
+ "title": "Karna Was Not Born From Kunti's Ear",
+ "series": "untold-mahabharata",
+ "fps": 30,
+ "palette": "dawn",
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~45 s; hook rules (Dec 17 2026)",
+ "source": "Mahabharata Critical Edition, Adi Parva 1.104.4-21 and Vana Parva 3.290-3.294 (Kundalaharana), John Smith's CE e-text (indology.info MBh01, MBh03)",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
   ],
-  "shots": [
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 1,
-      "voice": "narrator",
-      "hi": "कर्ण, कुंती के कान से पैदा नहीं हुए थे! और उनका नाम भी, जन्म से नहीं, एक दान से मिला।",
-      "units": [
-        "[dramatically] कर्ण, कुंती के कान से पैदा नहीं हुए थे!",
-        "[intense] और उनका नाम भी, जन्म से नहीं, एक दान से मिला।"
-      ],
-      "en": "Karna was not born from Kunti's ear. Even his name came from a gift, not from his birth.",
-      "card": [
-        [
-          "KARNA",
-          "#ffffff"
-        ],
-        [
-          "NOT FROM AN EAR",
-          "#f6c244"
-        ]
-      ],
-      "reveal": true,
-      "min": 3.0
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 2,
-      "voice": "narrator",
-      "hi": "सब सुनते आए हैं: कर्ण कुंती के कान से निकले, इसलिए नाम पड़ा कर्ण।",
-      "units": [
-        "[storytelling] सब सुनते आए हैं: कर्ण कुंती के कान से निकले, इसलिए नाम पड़ा कर्ण।"
-      ],
-      "en": "We've all heard it: Karna came out of Kunti's ear, so he was named Karna.",
-      "cite": "the popular story"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 3,
-      "voice": "narrator",
-      "hi": "पर महाभारत में, कुंवारी कुंती ने, ऋषि दुर्वासा के मंत्र से, सूर्य देव को बुलाया, और वो गर्भवती हुईं।",
-      "units": [
-        "[engaged] पर महाभारत में, कुंवारी कुंती ने, ऋषि दुर्वासा के मंत्र से, सूर्य देव को बुलाया, और वो गर्भवती हुईं।"
-      ],
-      "en": "But in the Mahabharata, the unmarried Kunti called the Sun god with the sage Durvasa's mantra, and she became pregnant.",
-      "cite": "Mahabharata 1.104.4-10, 3.292.1 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 4,
-      "voice": "narrator",
-      "hi": "डर के मारे, उन्होंने ये बात छिपाकर रखी। और समय आने पर, कवच-कुंडल वाले बच्चे को जन्म दिया।",
-      "units": [
-        "[serious] डर के मारे, उन्होंने ये बात छिपाकर रखी।",
-        "[storytelling] और समय आने पर, कवच-कुंडल वाले बच्चे को जन्म दिया।"
-      ],
-      "en": "Out of fear, she kept it hidden. And when the time came, she gave birth to a baby wearing armour and earrings.",
-      "quote": {
-        "source": "THE MAHABHARATA",
-        "ref": "VANA PARVA 3.292.4",
-        "lines": [
-          "ततः कालेन सा गर्भं सुषुवे वरवर्णिनी।",
-          "कन्यैव तस्य देवस्य प्रसादादमरप्रभम्॥"
-        ],
-        "translit": "tataḥ kālena sā garbhaṃ suṣuve varavarṇinī, kanyaiva tasya devasya prasādād amara-prabham",
-        "en": "“Then, in time, the lovely maiden gave birth to the child, radiant as a god, and by that god's grace she remained a maiden.”",
-        "band": "ततः कालेन सा गर्भं सुषुवे वरवर्णिनी"
-      },
-      "cite": "Mahabharata 3.292.2-5 (birth 3.292.4), 1.104.10-11 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 5,
-      "voice": "narrator",
-      "hi": "और सूर्य देव ने, उन्हें फिर से कुंवारी होने का वर दिया! यानी, कान की कहानी की ज़रूरत ही नहीं थी।",
-      "units": [
-        "[dramatically] और सूर्य देव ने, उन्हें फिर से कुंवारी होने का वर दिया!",
-        "[confident] यानी, कान की कहानी की ज़रूरत ही नहीं थी।"
-      ],
-      "en": "And the Sun god gave her the boon of being a maiden again! So there was no need for the ear story at all.",
-      "quote": {
-        "source": "THE MAHABHARATA",
-        "ref": "ADI PARVA 1.104.12",
-        "lines": [
-          "प्रादाच्च तस्याः कन्यात्वं पुनः स परमद्युतिः।",
-          "दत्त्वा च ददतां श्रेष्ठो दिवमाचक्रमे ततः॥"
-        ],
-        "translit": "prādāc ca tasyāḥ kanyātvaṃ punaḥ sa parama-dyutiḥ, dattvā ca dadatāṃ śreṣṭho divam ācakrame tataḥ",
-        "en": "“And the radiant one gave her back her maidenhood; having given it, the best of givers went back to the sky.”",
-        "band": "प्रादाच्च तस्याः कन्यात्वं पुनः स परमद्युतिः"
-      },
-      "reveal": true,
-      "cite": "Mahabharata 1.104.12, 3.291.16 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 6,
-      "voice": "narrator",
-      "hi": "तो नाम कर्ण कैसे पड़ा? पहले उनका नाम था वसुषेण। कवच और कुंडल काटकर दान करने पर, वो वैकर्तन कर्ण कहलाए।",
-      "units": [
-        "[curious] तो नाम कर्ण कैसे पड़ा? पहले उनका नाम था वसुषेण।",
-        "[engaged] कवच और कुंडल काटकर दान करने पर, वो वैकर्तन कर्ण कहलाए।"
-      ],
-      "en": "So how did he get the name Karna? His name was first Vasushena. When he cut off his armour and earrings and gave them away, he was called Vaikartana, Karna.",
-      "quote": {
-        "source": "THE MAHABHARATA",
-        "ref": "ADI PARVA 1.104.21",
-        "lines": [
-          "पुरा नाम तु तस्यासीद्वसुषेण इति श्रुतम्।",
-          "ततो वैकर्तनः कर्णः कर्मणा तेन सोऽभवत्॥"
-        ],
-        "translit": "purā nāma tu tasyāsīd vasuṣeṇa iti śrutam, tato vaikartanaḥ karṇaḥ karmaṇā tena so 'bhavat",
-        "en": "“His name before was Vasushena, it is said; then, by that deed, he became Vaikartana, Karna.”",
-        "band": "ततो वैकर्तनः कर्णः कर्मणा तेन सोऽभवत्"
-      },
-      "cite": "Mahabharata 1.104.15-21, 3.294.38 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 7,
-      "voice": "narrator",
-      "hi": "यानी कर्ण का नाम, उनके जन्म से नहीं, उनके दान से जुड़ा है!",
-      "units": [
-        "[dramatically] यानी कर्ण का नाम, उनके जन्म से नहीं, उनके दान से जुड़ा है!"
-      ],
-      "en": "So Karna's name comes not from his birth, but from his giving!",
-      "reveal": true,
-      "cite": "Mahabharata 1.104.21 (CE)"
-    },
-    {
-      "id": 8,
-      "voice": "narrator",
-      "en": "",
-      "units": [
-        "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-      ],
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.3,
-      "min": 2.6,
-      "cta": true,
-      "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-    }
-  ],
-  "thumbnail": {
-    "frame": "1.0s",
-    "hook": "Born from Kunti's ear?",
-    "stamp": "Not in the text",
-    "line": "The Mahabharata",
-    "badge": "Adi 1.104",
-    "zoom": 1.2,
-    "focus": [
-      500,
-      860
-    ],
-    "art_shift": 120
+  "sub": "ADI 1.104 · VANA 3.292",
+  "edition": "CRITICAL EDITION"
+ },
+ "hook_broad": "Karna and Kunti (everyone knows Karna as Kunti's first son by the Sun god), and the belief many hold: he was born from her ear, so he was called Karna",
+ "claims": [
+  {
+   "claim": "With the mantra from the sage Durvasa, the maiden Kunti called the Sun god; he placed a child in her womb",
+   "ref": "Mahabharata 1.104.4-10, 3.292.1 (CE)",
+   "quote_sa": "प्रकाशकर्मा तपनस्तस्यां गर्भं दधौ ततः",
+   "verified": true,
+   "sources": [
+    "indology.info MBh01.txt 01104010",
+    "MBh03.txt 03292001"
+   ]
   },
+  {
+   "claim": "Afraid of her kin, she hid the pregnancy; in time she gave birth to the child, born with armour and earrings",
+   "ref": "Mahabharata 3.292.2-5 (birth 3.292.4), 1.104.10-11 (CE)",
+   "quote_sa": "ततः कालेन सा गर्भं सुषुवे वरवर्णिनी",
+   "verified": true,
+   "sources": [
+    "indology.info MBh03.txt 03292004-05"
+   ]
+  },
+  {
+   "claim": "The Sun god gave her back her maidenhood",
+   "ref": "Mahabharata 1.104.12; 3.291.16, 3.291.25 (CE)",
+   "quote_sa": "प्रादाच्च तस्याः कन्यात्वं पुनः स परमद्युतिः",
+   "verified": true,
+   "sources": [
+    "indology.info MBh01.txt 01104012"
+   ]
+  },
+  {
+   "claim": "His name was first Vasushena; by the deed of cutting off and giving away his armour and earrings he became Vaikartana, Karna",
+   "ref": "Mahabharata 1.104.15, 1.104.18-21; 3.294.38 (CE)",
+   "quote_sa": "पुरा नाम तु तस्यासीद्वसुषेण इति श्रुतम् । ततो वैकर्तनः कर्णः कर्मणा तेन सोऽभवत्",
+   "verified": true,
+   "sources": [
+    "indology.info MBh01.txt 01104021",
+    "MBh03.txt 03294038"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "कर्ण, कुंती के कान से पैदा नहीं हुए थे! और उनका नाम भी, जन्म से नहीं, एक दान से मिला।",
+   "units": [
+    "[dramatically] कर्ण, कुंती के कान से पैदा नहीं हुए थे!",
+    "[intense] और उनका नाम भी, जन्म से नहीं, एक दान से मिला।"
+   ],
+   "en": "Karna was not born from Kunti's ear. Even his name came from a gift, not from his birth.",
+   "card": [
+    [
+     "KARNA",
+     "#ffffff"
+    ],
+    [
+     "NOT FROM AN EAR",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true,
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "सब सुनते आए हैं: कर्ण कुंती के कान से निकले, इसलिए नाम पड़ा कर्ण।",
+   "units": [
+    "[storytelling] सब सुनते आए हैं: कर्ण कुंती के कान से निकले, इसलिए नाम पड़ा कर्ण।"
+   ],
+   "en": "We've all heard it: Karna came out of Kunti's ear, so he was named Karna.",
+   "cite": "the popular story"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर महाभारत में, कुंवारी कुंती ने, ऋषि दुर्वासा के मंत्र से, सूर्य देव को बुलाया, और वो गर्भवती हुईं।",
+   "units": [
+    "[engaged] पर महाभारत में, कुंवारी कुंती ने, ऋषि दुर्वासा के मंत्र से, सूर्य देव को बुलाया, और वो गर्भवती हुईं।"
+   ],
+   "en": "But in the Mahabharata, the unmarried Kunti called the Sun god with the sage Durvasa's mantra, and she became pregnant.",
+   "cite": "Mahabharata 1.104.4-10, 3.292.1 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "डर के मारे, उन्होंने ये बात छिपाकर रखी। और समय आने पर, कवच-कुंडल वाले बच्चे को जन्म दिया।",
+   "units": [
+    "[serious] डर के मारे, उन्होंने ये बात छिपाकर रखी।",
+    "[storytelling] और समय आने पर, कवच-कुंडल वाले बच्चे को जन्म दिया।"
+   ],
+   "en": "Out of fear, she kept it hidden. And when the time came, she gave birth to a baby wearing armour and earrings.",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "VANA PARVA 3.292.4",
+    "lines": [
+     "ततः कालेन सा गर्भं सुषुवे वरवर्णिनी।",
+     "कन्यैव तस्य देवस्य प्रसादादमरप्रभम्॥"
+    ],
+    "translit": "tataḥ kālena sā garbhaṃ suṣuve varavarṇinī, kanyaiva tasya devasya prasādād amara-prabham",
+    "en": "“Then, in time, the lovely maiden gave birth to the child, radiant as a god, and by that god's grace she remained a maiden.”",
+    "band": "ततः कालेन सा गर्भं सुषुवे वरवर्णिनी"
+   },
+   "cite": "Mahabharata 3.292.2-5 (birth 3.292.4), 1.104.10-11 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "और सूर्य देव ने, उन्हें फिर से कुंवारी होने का वर दिया! यानी, कान की कहानी की ज़रूरत ही नहीं थी।",
+   "units": [
+    "[dramatically] और सूर्य देव ने, उन्हें फिर से कुंवारी होने का वर दिया!",
+    "[confident] यानी, कान की कहानी की ज़रूरत ही नहीं थी।"
+   ],
+   "en": "And the Sun god gave her the boon of being a maiden again! So there was no need for the ear story at all.",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "ADI PARVA 1.104.12",
+    "lines": [
+     "प्रादाच्च तस्याः कन्यात्वं पुनः स परमद्युतिः।",
+     "दत्त्वा च ददतां श्रेष्ठो दिवमाचक्रमे ततः॥"
+    ],
+    "translit": "prādāc ca tasyāḥ kanyātvaṃ punaḥ sa parama-dyutiḥ, dattvā ca dadatāṃ śreṣṭho divam ācakrame tataḥ",
+    "en": "“And the radiant one gave her back her maidenhood; having given it, the best of givers went back to the sky.”",
+    "band": "प्रादाच्च तस्याः कन्यात्वं पुनः स परमद्युतिः"
+   },
+   "reveal": true,
+   "cite": "Mahabharata 1.104.12, 3.291.16 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "तो नाम कर्ण कैसे पड़ा? पहले उनका नाम था वसुषेण। कवच और कुंडल काटकर दान करने पर, वो वैकर्तन कर्ण कहलाए।",
+   "units": [
+    "[curious] तो नाम कर्ण कैसे पड़ा? पहले उनका नाम था वसुषेण।",
+    "[engaged] कवच और कुंडल काटकर दान करने पर, वो वैकर्तन कर्ण कहलाए।"
+   ],
+   "en": "So how did he get the name Karna? His name was first Vasushena. When he cut off his armour and earrings and gave them away, he was called Vaikartana, Karna.",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "ADI PARVA 1.104.21",
+    "lines": [
+     "पुरा नाम तु तस्यासीद्वसुषेण इति श्रुतम्।",
+     "ततो वैकर्तनः कर्णः कर्मणा तेन सोऽभवत्॥"
+    ],
+    "translit": "purā nāma tu tasyāsīd vasuṣeṇa iti śrutam, tato vaikartanaḥ karṇaḥ karmaṇā tena so 'bhavat",
+    "en": "“His name before was Vasushena, it is said; then, by that deed, he became Vaikartana, Karna.”",
+    "band": "ततो वैकर्तनः कर्णः कर्मणा तेन सोऽभवत्"
+   },
+   "cite": "Mahabharata 1.104.15-21, 3.294.38 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "यानी कर्ण का नाम, उनके जन्म से नहीं, उनके दान से जुड़ा है!",
+   "units": [
+    "[dramatically] यानी कर्ण का नाम, उनके जन्म से नहीं, उनके दान से जुड़ा है!"
+   ],
+   "en": "So Karna's name comes not from his birth, but from his giving!",
+   "reveal": true,
+   "cite": "Mahabharata 1.104.21 (CE)"
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true,
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+  }
+ ],
+ "thumbnail": {
+  "frame": "1.0s",
+  "hook": "Born from Kunti's ear?",
+  "stamp": "Not in the text",
+  "line": "The Mahabharata",
+  "badge": "Adi 1.104",
+  "zoom": 1.2,
+  "focus": [
+   500,
+   860
+  ],
+  "art_shift": 120
+ },
+ "score": {
+  "engine": "library",
+  "style": "devotional_glow",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "short": {
+  "tight": true,
+  "cta_over_art": true,
+  "music": "devotional_glow",
+  "format": "SHORT40: written for ~45 s as a short; nothing dropped",
   "score": {
-    "engine": "library",
-    "style": "devotional_glow",
-    "file": "audio/score.mp3",
-    "gain": 2.3,
-    "duck": 0.6
-  },
-  "short": {
-    "tight": true,
-    "cta_over_art": true,
-    "music": "devotional_glow",
-    "format": "SHORT40: written for ~45 s as a short; nothing dropped"
-  },
-  "caption": "Karna was not born from Kunti's ear. In the Mahabharata Critical Edition, the unmarried Kunti (Pritha) called the Sun god with the mantra the sage Durvasa had given her, and he placed a child in her womb (Adi 1.104.4-10; Vana 3.292.1). Afraid of her kin, she hid it, and “in time she gave birth” (ततः कालेन सा गर्भं सुषुवे, 3.292.4) to a son born with armour and earrings (1.104.10-11). The Sun god gave her back her maidenhood (प्रादाच्च तस्याः कन्यात्वं पुनः, 1.104.12; also 3.291.16). His first name was Vasushena (1.104.15). When Indra, disguised as a brahmana, asked for his armour and earrings, he cut them off his own body and gave them; “by that deed he became Vaikartana, Karna” (ततो वैकर्तनः कर्णः कर्मणा तेन सोऽभवत्, 1.104.21; 3.294.38). The ear story is a later telling, told with devotion; the text links his name to his giving.",
-  "youtube_title": "Karna was NOT born from Kunti's ear #Shorts",
-  "comment_prompt": "Had you heard the ear story? 👇",
-  "hashtags": [
-    "#UntoldGranth",
-    "#Mahabharata",
-    "#Karna",
-    "#Kunti",
-    "#SuryaPutra",
-    "#DaanVeerKarna",
-    "#Shorts"
-  ],
-  "avoid": [
-    "mocking the ear story (a later telling, told with devotion)",
-    "claiming an etymology beyond the text: the CE says only 'by that deed he became Vaikartana, Karna'",
-    "explicit detail of the conception: 'called the Sun god ... became pregnant'"
-  ],
-  "verify_note": "MBh CE 1.104.1-21 and 3.290-3.294 read (indology.info MBh01, MBh03). Research: series/untold-mahabharata/research/M21_karna_birth.md",
-  "hook_shape": "turn + stake (STYLE_GUIDE 3a rule 5, Dec 18 2026)"
+   "style": "devotional_glow",
+   "track": "devotional_glow_02",
+   "from_s": 11.0
+  }
+ },
+ "caption": "Karna was not born from Kunti's ear. In the Mahabharata Critical Edition, the unmarried Kunti (Pritha) called the Sun god with the mantra the sage Durvasa had given her, and he placed a child in her womb (Adi 1.104.4-10; Vana 3.292.1). Afraid of her kin, she hid it, and “in time she gave birth” (ततः कालेन सा गर्भं सुषुवे, 3.292.4) to a son born with armour and earrings (1.104.10-11). The Sun god gave her back her maidenhood (प्रादाच्च तस्याः कन्यात्वं पुनः, 1.104.12; also 3.291.16). His first name was Vasushena (1.104.15). When Indra, disguised as a brahmana, asked for his armour and earrings, he cut them off his own body and gave them; “by that deed he became Vaikartana, Karna” (ततो वैकर्तनः कर्णः कर्मणा तेन सोऽभवत्, 1.104.21; 3.294.38). The ear story is a later telling, told with devotion; the text links his name to his giving.",
+ "youtube_title": "Karna was NOT born from Kunti's ear #Shorts",
+ "comment_prompt": "Had you heard the ear story? 👇",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Mahabharata",
+  "#Karna",
+  "#Kunti",
+  "#SuryaPutra",
+  "#DaanVeerKarna",
+  "#Shorts"
+ ],
+ "avoid": [
+  "mocking the ear story (a later telling, told with devotion)",
+  "claiming an etymology beyond the text: the CE says only 'by that deed he became Vaikartana, Karna'",
+  "explicit detail of the conception: 'called the Sun god ... became pregnant'"
+ ],
+ "verify_note": "MBh CE 1.104.1-21 and 3.290-3.294 read (indology.info MBh01, MBh03). Research: series/untold-mahabharata/research/M21_karna_birth.md",
+ "hook_shape": "turn + stake (STYLE_GUIDE 3a rule 5, Dec 18 2026)"
 }

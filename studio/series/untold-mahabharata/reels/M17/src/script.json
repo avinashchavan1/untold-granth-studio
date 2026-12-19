@@ -1,293 +1,293 @@
 {
-  "reel": "M17",
-  "title": "Arjuna Was Not the First to See Lord Krishna's Cosmic Form",
-  "series": "untold-mahabharata",
-  "fps": 30,
-  "palette": "court",
-  "status": "SHORT40 (owner, Dec 3 2026): written for ~50 s; hook rules (Dec 17 2026)",
-  "source": "Mahabharata Critical Edition, Udyoga Parva 5.128.1-52 and 5.129.1-34 (read whole); Bhishma Parva 6.33 (Gita 11) for the form shown to Arjuna; John Smith's CE e-text (indology.info MBh05, MBh06). Vulgate checked in Ganguli's translation (Udyoga CXXXI): the same account, the same five seers, no scene of Dhritarashtra being given sight",
-  "source_card": {
-    "title": [
-      "THE",
-      "MAHABHARATA"
-    ],
-    "sub": "UDYOGA PARVA · CHAPTER 129",
-    "edition": "CRITICAL EDITION"
-  },
-  "hook_broad": "Lord Krishna's cosmic form (the Virat Rupa every viewer knows from the Gita) and the belief everyone holds: Arjuna was the first to see it, at Kurukshetra",
-  "claims": [
-    {
-      "claim": "Before the war Lord Krishna went to the Kaurava court as envoy; Duryodhana, with Karna, Shakuni and Duhshasana, planned to seize him and tie him up",
-      "ref": "Mahabharata 5.128.2-8 (CE)",
-      "quote_sa": "वयमेव हृषीकेशं निगृह्णीम बलादिव । ... तस्माद्वयमिहैवैनं केशवं क्षिप्रकारिणम् । क्रोशतो धृतराष्ट्रस्य बद्ध्वा योत्स्यामहे रिपून्",
-      "verified": true,
-      "sources": [
-        "indology.info MBh05.txt 05128002-05128008"
-      ]
-    },
-    {
-      "claim": "Lord Krishna laughed aloud, and thumb-sized gods of lightning came out of him",
-      "ref": "Mahabharata 5.129.4 (CE)",
-      "quote_sa": "एवमुक्त्वा जहासोच्चैः केशवः परवीरहा । तस्य संस्मयतः शौरेर्विद्युद्रूपा महात्मनः । अङ्गुष्ठमात्रास्त्रिदशा मुमुचुः पावकार्चिषः",
-      "verified": true,
-      "sources": [
-        "indology.info MBh05.txt 05129004"
-      ]
-    },
-    {
-      "claim": "Brahma was on his forehead and Rudra on his chest",
-      "ref": "Mahabharata 5.129.5 (CE)",
-      "quote_sa": "तस्य ब्रह्मा ललाटस्थो रुद्रो वक्षसि चाभवत् । लोकपाला भुजेष्वासन्नग्निरास्यादजायत",
-      "verified": true,
-      "sources": [
-        "indology.info MBh05.txt 05129005"
-      ]
-    },
-    {
-      "claim": "From his arms appeared Sankarshana and Dhananjaya: Arjuna the bowman on the right, Balarama with the plough on the left; the other Pandavas behind him",
-      "ref": "Mahabharata 5.129.7-8 (CE)",
-      "quote_sa": "प्रादुरास्तां तथा दोर्भ्यां संकर्षणधनंजयौ । दक्षिणेऽथार्जुनो धन्वी हली रामश्च सव्यतः",
-      "verified": true,
-      "sources": [
-        "indology.info MBh05.txt 05129007-05129008"
-      ]
-    },
-    {
-      "claim": "The kings shut their eyes in fear",
-      "ref": "Mahabharata 5.129.12 (CE)",
-      "quote_sa": "तं दृष्ट्वा घोरमात्मानं केशवस्य महात्मनः । न्यमीलयन्त नेत्राणि राजानस्त्रस्तचेतसः",
-      "verified": true,
-      "sources": [
-        "indology.info MBh05.txt 05129012"
-      ]
-    },
-    {
-      "claim": "Only Drona, Bhishma, Vidura, Sanjaya and the sages saw it: Lord Krishna gave them divine sight",
-      "ref": "Mahabharata 5.129.13 (CE)",
-      "quote_sa": "ऋते द्रोणं च भीष्मं च विदुरं च महामतिम् । संजयं च महाभागमृषींश्चैव तपोधनान् । प्रादात्तेषां स भगवान्दिव्यं चक्षुर्जनार्दनः",
-      "verified": true,
-      "sources": [
-        "indology.info MBh05.txt 05129013"
-      ]
-    },
-    {
-      "claim": "This comes before the Gita's cosmic form shown to Arjuna at Kurukshetra (Bhishma Parva 6.33 = Gita 11)",
-      "ref": "Mahabharata 5.129 (Udyoga) vs 6.33.5-9 (Bhishma, CE)",
-      "quote_sa": "दर्शयामास पार्थाय परमं रूपमैश्वरम्",
-      "verified": true,
-      "sources": [
-        "indology.info MBh06.txt 06033009"
-      ]
-    }
+ "reel": "M17",
+ "title": "Arjuna Was Not the First to See Lord Krishna's Cosmic Form",
+ "series": "untold-mahabharata",
+ "fps": 30,
+ "palette": "court",
+ "status": "SHORT40 (owner, Dec 3 2026): written for ~50 s; hook rules (Dec 17 2026)",
+ "source": "Mahabharata Critical Edition, Udyoga Parva 5.128.1-52 and 5.129.1-34 (read whole); Bhishma Parva 6.33 (Gita 11) for the form shown to Arjuna; John Smith's CE e-text (indology.info MBh05, MBh06). Vulgate checked in Ganguli's translation (Udyoga CXXXI): the same account, the same five seers, no scene of Dhritarashtra being given sight",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
   ],
-  "shots": [
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 1,
-      "voice": "narrator",
-      "hi": "श्रीकृष्ण का विराट रूप, अर्जुन से पहले, कौरवों की सभा ने देखा था! और राजाओं ने, डर से आँखें बंद कर लीं।",
-      "units": [
-        "[dramatically] श्रीकृष्ण का विराट रूप, अर्जुन से पहले, कौरवों की सभा ने देखा था!",
-        "[intense] और राजाओं ने, डर से आँखें बंद कर लीं।"
-      ],
-      "en": "Before Arjuna, the Kaurava court saw Lord Krishna's cosmic form. And the kings shut their eyes in fear.",
-      "card": [
-        [
-          "VIRAT RUPA",
-          "#ffffff"
-        ],
-        [
-          "BEFORE ARJUNA",
-          "#f6c244"
-        ]
-      ],
-      "reveal": true,
-      "min": 3.0
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 2,
-      "voice": "narrator",
-      "hi": "सब मानते हैं, ये पहली बार कुरुक्षेत्र में, अर्जुन को दिखा।",
-      "units": [
-        "[storytelling] सब मानते हैं, ये पहली बार कुरुक्षेत्र में, अर्जुन को दिखा।"
-      ],
-      "en": "Everyone believes it first appeared at Kurukshetra, to Arjuna.",
-      "cite": "the popular belief; the Gita's cosmic form is Mahabharata 6.33.5-9 (Gita 11.5-9, CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 3,
-      "voice": "narrator",
-      "hi": "पर युद्ध से पहले, श्रीकृष्ण शांति-दूत बनकर कौरव सभा में गए, और दुर्योधन उन्हें बाँधना चाहता था!",
-      "units": [
-        "[engaged] पर युद्ध से पहले, श्रीकृष्ण शांति-दूत बनकर कौरव सभा में गए,",
-        "[intense] और दुर्योधन उन्हें बाँधना चाहता था!"
-      ],
-      "en": "But before the war, Lord Krishna went to the Kaurava court as a peace envoy, and Duryodhana wanted to tie him up!",
-      "cite": "Mahabharata 5.128.2-8 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 4,
-      "voice": "narrator",
-      "hi": "तब श्रीकृष्ण ज़ोर से हँसे, और उनके शरीर से देवता निकल आए: माथे पर ब्रह्मा जी, छाती पर भगवान रुद्र!",
-      "units": [
-        "[dramatically] तब श्रीकृष्ण ज़ोर से हँसे, और उनके शरीर से देवता निकल आए:",
-        "[excited] माथे पर ब्रह्मा जी, छाती पर भगवान रुद्र!"
-      ],
-      "en": "Then Lord Krishna laughed aloud, and gods poured out of his body: Brahma ji on his forehead, Lord Rudra on his chest!",
-      "quote": {
-        "source": "THE MAHABHARATA",
-        "ref": "UDYOGA 5.129.5 · CRITICAL EDITION",
-        "lines": [
-          "तस्य ब्रह्मा ललाटस्थो रुद्रो वक्षसि चाभवत्।",
-          "लोकपाला भुजेष्वासन्नग्निरास्यादजायत॥"
-        ],
-        "translit": "tasya brahmā lalāṭastho rudro vakṣasi cābhavat, lokapālā bhujeṣv āsann agnir āsyād ajāyata",
-        "en": "“Brahma stood on his forehead, Rudra on his chest; the world-guardians were on his arms, and Agni came from his mouth.”",
-        "band": "तस्य ब्रह्मा ललाटस्थो रुद्रो वक्षसि चाभवत्"
-      },
-      "cite": "Mahabharata 5.129.4-6 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 5,
-      "voice": "narrator",
-      "hi": "और उनकी दाहिनी भुजा से, खुद अर्जुन प्रकट हुए!",
-      "units": [
-        "[dramatically] और उनकी दाहिनी भुजा से, खुद अर्जुन प्रकट हुए!"
-      ],
-      "en": "And from his right arm, Arjuna himself appeared!",
-      "quote": {
-        "source": "THE MAHABHARATA",
-        "ref": "UDYOGA 5.129.7 · CRITICAL EDITION",
-        "lines": [
-          "प्रादुरास्तां तथा दोर्भ्यां संकर्षणधनंजयौ।",
-          "दक्षिणेऽथार्जुनो धन्वी हली रामश्च सव्यतः॥"
-        ],
-        "translit": "prādur āstāṃ tathā dorbhyāṃ saṃkarṣaṇa-dhanaṃjayau, dakṣiṇe 'thārjuno dhanvī halī rāmaś ca savyataḥ",
-        "en": "“From his two arms appeared Sankarshana and Dhananjaya: on the right Arjuna, the bowman; on the left Rama, with the plough.”",
-        "band": "दक्षिणेऽथार्जुनो धन्वी हली रामश्च सव्यतः"
-      },
-      "reveal": true,
-      "cite": "Mahabharata 5.129.7-8 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 6,
-      "voice": "narrator",
-      "hi": "डर से राजाओं ने आँखें बंद कर लीं। बस भीष्म, द्रोण, विदुर, संजय और ऋषि देख पाए: श्रीकृष्ण ने उन्हें दिव्य दृष्टि दी!",
-      "units": [
-        "[serious] डर से राजाओं ने आँखें बंद कर लीं।",
-        "[confident] बस भीष्म, द्रोण, विदुर, संजय और ऋषि देख पाए: श्रीकृष्ण ने उन्हें दिव्य दृष्टि दी!"
-      ],
-      "en": "The kings shut their eyes in fear. Only Bhishma, Drona, Vidura, Sanjaya and the sages could see: Lord Krishna gave them divine sight!",
-      "quote": {
-        "source": "THE MAHABHARATA",
-        "ref": "UDYOGA 5.129.13 · CRITICAL EDITION",
-        "lines": [
-          "ऋते द्रोणं च भीष्मं च विदुरं च महामतिम्।",
-          "संजयं च महाभागमृषींश्चैव तपोधनान्।",
-          "प्रादात्तेषां स भगवान्दिव्यं चक्षुर्जनार्दनः॥"
-        ],
-        "translit": "ṛte droṇaṃ ca bhīṣmaṃ ca viduraṃ ca mahāmatim, saṃjayaṃ ca mahābhāgam ṛṣīṃś caiva tapodhanān, prādāt teṣāṃ sa bhagavān divyaṃ cakṣur janārdanaḥ",
-        "en": "“Except Drona, Bhishma, wise Vidura, blessed Sanjaya and the ascetic sages: to them Lord Janardana gave divine sight.”",
-        "band": "प्रादात्तेषां स भगवान्दिव्यं चक्षुर्जनार्दनः"
-      },
-      "cite": "Mahabharata 5.129.12-13 (CE)"
-    },
-    {
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.12,
-      "id": 7,
-      "voice": "narrator",
-      "hi": "यानी अर्जुन से पहले, कौरव सभा में ये रूप प्रकट हो चुका था!",
-      "units": [
-        "[dramatically] यानी अर्जुन से पहले, कौरव सभा में ये रूप प्रकट हो चुका था!"
-      ],
-      "en": "So before Arjuna ever saw it, this form had already appeared in the Kaurava court!",
-      "reveal": true,
-      "cite": "Mahabharata 5.129 (Udyoga) comes before 6.33 (Bhishma, the Gita)"
-    },
-    {
-      "id": 8,
-      "voice": "narrator",
-      "en": "",
-      "units": [
-        "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-      ],
-      "unit_gap": 0.08,
-      "lead": 0.1,
-      "tail": 0.3,
-      "min": 2.6,
-      "cta": true,
-      "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
-    }
-  ],
-  "thumbnail": {
-    "frame": "25.8s",
-    "hook": "Who saw it before Arjuna?",
-    "stamp": "The Kuru court",
-    "line": "Mahabharata",
-    "badge": "Udyoga 5.129.13",
-    "zoom": 1.15,
-    "focus": [
-      560,
-      800
-    ],
-    "art_shift": 0
+  "sub": "UDYOGA PARVA · CHAPTER 129",
+  "edition": "CRITICAL EDITION"
+ },
+ "hook_broad": "Lord Krishna's cosmic form (the Virat Rupa every viewer knows from the Gita) and the belief everyone holds: Arjuna was the first to see it, at Kurukshetra",
+ "claims": [
+  {
+   "claim": "Before the war Lord Krishna went to the Kaurava court as envoy; Duryodhana, with Karna, Shakuni and Duhshasana, planned to seize him and tie him up",
+   "ref": "Mahabharata 5.128.2-8 (CE)",
+   "quote_sa": "वयमेव हृषीकेशं निगृह्णीम बलादिव । ... तस्माद्वयमिहैवैनं केशवं क्षिप्रकारिणम् । क्रोशतो धृतराष्ट्रस्य बद्ध्वा योत्स्यामहे रिपून्",
+   "verified": true,
+   "sources": [
+    "indology.info MBh05.txt 05128002-05128008"
+   ]
   },
+  {
+   "claim": "Lord Krishna laughed aloud, and thumb-sized gods of lightning came out of him",
+   "ref": "Mahabharata 5.129.4 (CE)",
+   "quote_sa": "एवमुक्त्वा जहासोच्चैः केशवः परवीरहा । तस्य संस्मयतः शौरेर्विद्युद्रूपा महात्मनः । अङ्गुष्ठमात्रास्त्रिदशा मुमुचुः पावकार्चिषः",
+   "verified": true,
+   "sources": [
+    "indology.info MBh05.txt 05129004"
+   ]
+  },
+  {
+   "claim": "Brahma was on his forehead and Rudra on his chest",
+   "ref": "Mahabharata 5.129.5 (CE)",
+   "quote_sa": "तस्य ब्रह्मा ललाटस्थो रुद्रो वक्षसि चाभवत् । लोकपाला भुजेष्वासन्नग्निरास्यादजायत",
+   "verified": true,
+   "sources": [
+    "indology.info MBh05.txt 05129005"
+   ]
+  },
+  {
+   "claim": "From his arms appeared Sankarshana and Dhananjaya: Arjuna the bowman on the right, Balarama with the plough on the left; the other Pandavas behind him",
+   "ref": "Mahabharata 5.129.7-8 (CE)",
+   "quote_sa": "प्रादुरास्तां तथा दोर्भ्यां संकर्षणधनंजयौ । दक्षिणेऽथार्जुनो धन्वी हली रामश्च सव्यतः",
+   "verified": true,
+   "sources": [
+    "indology.info MBh05.txt 05129007-05129008"
+   ]
+  },
+  {
+   "claim": "The kings shut their eyes in fear",
+   "ref": "Mahabharata 5.129.12 (CE)",
+   "quote_sa": "तं दृष्ट्वा घोरमात्मानं केशवस्य महात्मनः । न्यमीलयन्त नेत्राणि राजानस्त्रस्तचेतसः",
+   "verified": true,
+   "sources": [
+    "indology.info MBh05.txt 05129012"
+   ]
+  },
+  {
+   "claim": "Only Drona, Bhishma, Vidura, Sanjaya and the sages saw it: Lord Krishna gave them divine sight",
+   "ref": "Mahabharata 5.129.13 (CE)",
+   "quote_sa": "ऋते द्रोणं च भीष्मं च विदुरं च महामतिम् । संजयं च महाभागमृषींश्चैव तपोधनान् । प्रादात्तेषां स भगवान्दिव्यं चक्षुर्जनार्दनः",
+   "verified": true,
+   "sources": [
+    "indology.info MBh05.txt 05129013"
+   ]
+  },
+  {
+   "claim": "This comes before the Gita's cosmic form shown to Arjuna at Kurukshetra (Bhishma Parva 6.33 = Gita 11)",
+   "ref": "Mahabharata 5.129 (Udyoga) vs 6.33.5-9 (Bhishma, CE)",
+   "quote_sa": "दर्शयामास पार्थाय परमं रूपमैश्वरम्",
+   "verified": true,
+   "sources": [
+    "indology.info MBh06.txt 06033009"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "श्रीकृष्ण का विराट रूप, अर्जुन से पहले, कौरवों की सभा ने देखा था! और राजाओं ने, डर से आँखें बंद कर लीं।",
+   "units": [
+    "[dramatically] श्रीकृष्ण का विराट रूप, अर्जुन से पहले, कौरवों की सभा ने देखा था!",
+    "[intense] और राजाओं ने, डर से आँखें बंद कर लीं।"
+   ],
+   "en": "Before Arjuna, the Kaurava court saw Lord Krishna's cosmic form. And the kings shut their eyes in fear.",
+   "card": [
+    [
+     "VIRAT RUPA",
+     "#ffffff"
+    ],
+    [
+     "BEFORE ARJUNA",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true,
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "सब मानते हैं, ये पहली बार कुरुक्षेत्र में, अर्जुन को दिखा।",
+   "units": [
+    "[storytelling] सब मानते हैं, ये पहली बार कुरुक्षेत्र में, अर्जुन को दिखा।"
+   ],
+   "en": "Everyone believes it first appeared at Kurukshetra, to Arjuna.",
+   "cite": "the popular belief; the Gita's cosmic form is Mahabharata 6.33.5-9 (Gita 11.5-9, CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर युद्ध से पहले, श्रीकृष्ण शांति-दूत बनकर कौरव सभा में गए, और दुर्योधन उन्हें बाँधना चाहता था!",
+   "units": [
+    "[engaged] पर युद्ध से पहले, श्रीकृष्ण शांति-दूत बनकर कौरव सभा में गए,",
+    "[intense] और दुर्योधन उन्हें बाँधना चाहता था!"
+   ],
+   "en": "But before the war, Lord Krishna went to the Kaurava court as a peace envoy, and Duryodhana wanted to tie him up!",
+   "cite": "Mahabharata 5.128.2-8 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "तब श्रीकृष्ण ज़ोर से हँसे, और उनके शरीर से देवता निकल आए: माथे पर ब्रह्मा जी, छाती पर भगवान रुद्र!",
+   "units": [
+    "[dramatically] तब श्रीकृष्ण ज़ोर से हँसे, और उनके शरीर से देवता निकल आए:",
+    "[excited] माथे पर ब्रह्मा जी, छाती पर भगवान रुद्र!"
+   ],
+   "en": "Then Lord Krishna laughed aloud, and gods poured out of his body: Brahma ji on his forehead, Lord Rudra on his chest!",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "UDYOGA 5.129.5 · CRITICAL EDITION",
+    "lines": [
+     "तस्य ब्रह्मा ललाटस्थो रुद्रो वक्षसि चाभवत्।",
+     "लोकपाला भुजेष्वासन्नग्निरास्यादजायत॥"
+    ],
+    "translit": "tasya brahmā lalāṭastho rudro vakṣasi cābhavat, lokapālā bhujeṣv āsann agnir āsyād ajāyata",
+    "en": "“Brahma stood on his forehead, Rudra on his chest; the world-guardians were on his arms, and Agni came from his mouth.”",
+    "band": "तस्य ब्रह्मा ललाटस्थो रुद्रो वक्षसि चाभवत्"
+   },
+   "cite": "Mahabharata 5.129.4-6 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "और उनकी दाहिनी भुजा से, खुद अर्जुन प्रकट हुए!",
+   "units": [
+    "[dramatically] और उनकी दाहिनी भुजा से, खुद अर्जुन प्रकट हुए!"
+   ],
+   "en": "And from his right arm, Arjuna himself appeared!",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "UDYOGA 5.129.7 · CRITICAL EDITION",
+    "lines": [
+     "प्रादुरास्तां तथा दोर्भ्यां संकर्षणधनंजयौ।",
+     "दक्षिणेऽथार्जुनो धन्वी हली रामश्च सव्यतः॥"
+    ],
+    "translit": "prādur āstāṃ tathā dorbhyāṃ saṃkarṣaṇa-dhanaṃjayau, dakṣiṇe 'thārjuno dhanvī halī rāmaś ca savyataḥ",
+    "en": "“From his two arms appeared Sankarshana and Dhananjaya: on the right Arjuna, the bowman; on the left Rama, with the plough.”",
+    "band": "दक्षिणेऽथार्जुनो धन्वी हली रामश्च सव्यतः"
+   },
+   "reveal": true,
+   "cite": "Mahabharata 5.129.7-8 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "डर से राजाओं ने आँखें बंद कर लीं। बस भीष्म, द्रोण, विदुर, संजय और ऋषि देख पाए: श्रीकृष्ण ने उन्हें दिव्य दृष्टि दी!",
+   "units": [
+    "[serious] डर से राजाओं ने आँखें बंद कर लीं।",
+    "[confident] बस भीष्म, द्रोण, विदुर, संजय और ऋषि देख पाए: श्रीकृष्ण ने उन्हें दिव्य दृष्टि दी!"
+   ],
+   "en": "The kings shut their eyes in fear. Only Bhishma, Drona, Vidura, Sanjaya and the sages could see: Lord Krishna gave them divine sight!",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "UDYOGA 5.129.13 · CRITICAL EDITION",
+    "lines": [
+     "ऋते द्रोणं च भीष्मं च विदुरं च महामतिम्।",
+     "संजयं च महाभागमृषींश्चैव तपोधनान्।",
+     "प्रादात्तेषां स भगवान्दिव्यं चक्षुर्जनार्दनः॥"
+    ],
+    "translit": "ṛte droṇaṃ ca bhīṣmaṃ ca viduraṃ ca mahāmatim, saṃjayaṃ ca mahābhāgam ṛṣīṃś caiva tapodhanān, prādāt teṣāṃ sa bhagavān divyaṃ cakṣur janārdanaḥ",
+    "en": "“Except Drona, Bhishma, wise Vidura, blessed Sanjaya and the ascetic sages: to them Lord Janardana gave divine sight.”",
+    "band": "प्रादात्तेषां स भगवान्दिव्यं चक्षुर्जनार्दनः"
+   },
+   "cite": "Mahabharata 5.129.12-13 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "यानी अर्जुन से पहले, कौरव सभा में ये रूप प्रकट हो चुका था!",
+   "units": [
+    "[dramatically] यानी अर्जुन से पहले, कौरव सभा में ये रूप प्रकट हो चुका था!"
+   ],
+   "en": "So before Arjuna ever saw it, this form had already appeared in the Kaurava court!",
+   "reveal": true,
+   "cite": "Mahabharata 5.129 (Udyoga) comes before 6.33 (Bhishma, the Gita)"
+  },
+  {
+   "id": 8,
+   "voice": "narrator",
+   "en": "",
+   "units": [
+    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+   ],
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "cta": true,
+   "hi": "ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+  }
+ ],
+ "thumbnail": {
+  "frame": "25.8s",
+  "hook": "Who saw it before Arjuna?",
+  "stamp": "The Kuru court",
+  "line": "Mahabharata",
+  "badge": "Udyoga 5.129.13",
+  "zoom": 1.15,
+  "focus": [
+   560,
+   800
+  ],
+  "art_shift": 0
+ },
+ "score": {
+  "engine": "library",
+  "style": "royal_court",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "short": {
+  "tight": true,
+  "cta_over_art": true,
+  "music": "royal_court",
+  "format": "SHORT40: written for ~50 s as a short; nothing dropped",
   "score": {
-    "engine": "library",
-    "style": "royal_court",
-    "file": "audio/score.mp3",
-    "gain": 2.3,
-    "duck": 0.6
-  },
-  "short": {
-    "tight": true,
-    "cta_over_art": true,
-    "music": "royal_court",
-    "format": "SHORT40: written for ~50 s as a short; nothing dropped",
-    "score": {
-      "style": "royal_court",
-      "track": "a18_main",
-      "from_s": 32.0
-    }
-  },
-  "caption": "Everyone thinks Arjuna was the first to see Lord Krishna's cosmic form, at Kurukshetra (Gita 11 = Mahabharata 6.33). But the Mahabharata shows it earlier (Critical Edition, Udyoga Parva, chapters 128-129). Before the war, Lord Krishna came to the Kaurava court as a peace envoy. Duryodhana, with Karna, Shakuni and Duhshasana, planned to seize him and tie him up (5.128.2-8). Satyaki warned the court. Lord Krishna said: “You think I am alone, Suyodhana” (5.129.2), and laughed aloud. Thumb-sized gods of lightning came out of him (5.129.4); Brahma was on his forehead, Rudra on his chest, the world-guardians on his arms, Agni came from his mouth (5.129.5). From his arms appeared Arjuna the bowman on the right and Balarama with the plough on the left; Bhima, Yudhishthira and the twins behind him (5.129.7-8). Conch, discus, mace, the Sharnga bow, the plough, the Nandaka sword blazed in his many arms (5.129.9-10). The kings shut their eyes in fear (5.129.12). Only Drona, Bhishma, Vidura, Sanjaya and the sages could look: Lord Krishna gave them divine sight (5.129.13). Drums of the gods sounded and flowers rained down (5.129.14). So before Arjuna saw it at Kurukshetra, the Kuru court had seen it, and Arjuna himself was part of it. (Some retellings add that Dhritarashtra was given sight to see it: that scene is not in the Critical Edition, nor in the vulgate as Ganguli translated it.)",
-  "youtube_title": "Arjuna Was Not the First to See Lord Krishna's Cosmic Form #Shorts",
-  "comment_prompt": "Did you know the Kaurava court saw the Virat Rupa before Arjuna? 👇",
-  "hashtags": [
-    "#UntoldGranth",
-    "#Mahabharata",
-    "#Krishna",
-    "#ViratRoop",
-    "#Arjuna",
-    "#BhagavadGita",
-    "#Shorts"
-  ],
-  "avoid": [
-    "Dhritarashtra being given sight to see the form: not in the CE (5.129) nor in Ganguli's vulgate (Udyoga CXXXI)",
-    "saying this was the very first time anyone saw it: only 'before Arjuna', inside the Mahabharata",
-    "showing Bhishma or Balarama: no approved look yet (named only)",
-    "saying 'only Bhishma, Drona, Vidura and Sanjaya' without the sages (5.129.13 includes the rishis)",
-    "mocking Duryodhana: the narration states his plan as the text does (5.128.5, 5.128.8)"
-  ],
-  "verify_note": "MBh CE Udyoga 5.128.1-52 and 5.129.1-34 read; Bhishma 6.33.5-9 checked; Ganguli's vulgate translation (Udyoga CXXXI) matches and has no Dhritarashtra-sight scene. Research: series/untold-mahabharata/research/M17_vishwaroop_court.md",
-  "hook_shape": "turn + stake (STYLE_GUIDE 3a rule 5, Dec 18 2026)"
+   "style": "royal_court",
+   "track": "a18_main",
+   "from_s": 29.0
+  }
+ },
+ "caption": "Everyone thinks Arjuna was the first to see Lord Krishna's cosmic form, at Kurukshetra (Gita 11 = Mahabharata 6.33). But the Mahabharata shows it earlier (Critical Edition, Udyoga Parva, chapters 128-129). Before the war, Lord Krishna came to the Kaurava court as a peace envoy. Duryodhana, with Karna, Shakuni and Duhshasana, planned to seize him and tie him up (5.128.2-8). Satyaki warned the court. Lord Krishna said: “You think I am alone, Suyodhana” (5.129.2), and laughed aloud. Thumb-sized gods of lightning came out of him (5.129.4); Brahma was on his forehead, Rudra on his chest, the world-guardians on his arms, Agni came from his mouth (5.129.5). From his arms appeared Arjuna the bowman on the right and Balarama with the plough on the left; Bhima, Yudhishthira and the twins behind him (5.129.7-8). Conch, discus, mace, the Sharnga bow, the plough, the Nandaka sword blazed in his many arms (5.129.9-10). The kings shut their eyes in fear (5.129.12). Only Drona, Bhishma, Vidura, Sanjaya and the sages could look: Lord Krishna gave them divine sight (5.129.13). Drums of the gods sounded and flowers rained down (5.129.14). So before Arjuna saw it at Kurukshetra, the Kuru court had seen it, and Arjuna himself was part of it. (Some retellings add that Dhritarashtra was given sight to see it: that scene is not in the Critical Edition, nor in the vulgate as Ganguli translated it.)",
+ "youtube_title": "Arjuna Was Not the First to See Lord Krishna's Cosmic Form #Shorts",
+ "comment_prompt": "Did you know the Kaurava court saw the Virat Rupa before Arjuna? 👇",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Mahabharata",
+  "#Krishna",
+  "#ViratRoop",
+  "#Arjuna",
+  "#BhagavadGita",
+  "#Shorts"
+ ],
+ "avoid": [
+  "Dhritarashtra being given sight to see the form: not in the CE (5.129) nor in Ganguli's vulgate (Udyoga CXXXI)",
+  "saying this was the very first time anyone saw it: only 'before Arjuna', inside the Mahabharata",
+  "showing Bhishma or Balarama: no approved look yet (named only)",
+  "saying 'only Bhishma, Drona, Vidura and Sanjaya' without the sages (5.129.13 includes the rishis)",
+  "mocking Duryodhana: the narration states his plan as the text does (5.128.5, 5.128.8)"
+ ],
+ "verify_note": "MBh CE Udyoga 5.128.1-52 and 5.129.1-34 read; Bhishma 6.33.5-9 checked; Ganguli's vulgate translation (Udyoga CXXXI) matches and has no Dhritarashtra-sight scene. Research: series/untold-mahabharata/research/M17_vishwaroop_court.md",
+ "hook_shape": "turn + stake (STYLE_GUIDE 3a rule 5, Dec 18 2026)"
 }
