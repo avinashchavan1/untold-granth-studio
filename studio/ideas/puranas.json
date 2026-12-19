@@ -31,6 +31,7 @@
   },
   {
    "slug": "pur-kansa-cousin",
+   "reel": "M02",
    "title": "Kansa was Devaki's cousin, not her brother",
    "hook": "Was Kansa really Devaki's brother?",
    "ref": "Bhagavata 9.24.21-9.24.23; 10.1",
@@ -57,6 +58,7 @@
   },
   {
    "slug": "pur-sudama-name",
+   "reel": ["P04", "M12"],
    "title": "Krishna's poor friend is never named 'Sudama' in the Bhagavata",
    "hook": "Was Krishna's friend called Sudama?",
    "ref": "Bhagavata 10.80-10.81",
@@ -109,6 +111,7 @@
   },
   {
    "slug": "pur-ganesha-head",
+   "reel": "P02",
    "title": "Whose head did Ganesha get? Two Puranas, two stories",
    "hook": "Did Shiva behead Ganesha, or did Shani's gaze?",
    "ref": "Shiva Purana Rudra Samhita, Kumara Khanda 13-18; Brahmavaivarta Ganapati Khanda",
@@ -161,6 +164,7 @@
   },
   {
    "slug": "pur-neelkanth",
+   "reel": "P03",
    "title": "Who held Shiva's throat when he drank the poison?",
    "hook": "Did Parvati stop the poison in Shiva's throat?",
    "ref": "Bhagavata 8.7; Shiva Purana",
