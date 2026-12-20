@@ -59,10 +59,11 @@
   },
   {
    "slug": "dm-weapons-gifts",
-   "verdict": {"v": "skip", "why": "Most viewers already know the gods gave Durga her weapons; no surprise"},
-   "title": "Every weapon in Durga's hands was a gift",
-   "hook": "Who gave Durga her weapons?",
-   "ref": "Devi Mahatmya 2.19-2.31",
+   "verdict": {"v": "make", "why": "Busts a belief everyone holds (Maa Durga's ten arms, as in every pandal): the text gives her a thousand arms (2.39). Flat famous-figure claim like our 2-3k winners."},
+   "title": "Maa Durga had a thousand arms, not ten",
+   "hook": "Maa Durga had not ten arms, but a thousand. And every arm was made of Lord Vishnu's light.",
+   "hook_hi": "माँ दुर्गा की, दस नहीं, हज़ार भुजाएँ थीं! / और हर भुजा, भगवान विष्णु के तेज से बनी थी।",
+   "ref": "Devi Mahatmya 2.19-2.31; 2.39 (a thousand arms)",
    "why": "Trident from Shiva, discus from Vishnu, thunderbolt from Indra... a list people love. Navratri.",
    "parts": {
     "surprise": 3,
@@ -221,9 +222,10 @@
   },
   {
    "slug": "dm-madhu-kaitabha",
-   "verdict": {"v": "skip", "why": "Demons few viewers know; the twist needs too much setup for 40 s"},
-   "title": "The demons who asked Vishnu for a boon",
-   "hook": "How did Vishnu kill Madhu and Kaitabha?",
+   "verdict": {"v": "make", "why": "Famous figure turned: Lord Vishnu fought 5,000 years and the demons ended up giving HIM a boon; Saptashati ch.1 is read every Navratri. Tell it with respect."},
+   "title": "The demons who gave Vishnu a boon",
+   "hook": "Lord Vishnu fought two demons for 5,000 years. In the end, the demons gave him a boon.",
+   "hook_hi": "भगवान विष्णु भी, पाँच हज़ार साल तक, दो असुरों को नहीं हरा पाए! / और आख़िर में, असुरों ने ही उन्हें वरदान दे दिया।",
    "ref": "Devi Mahatmya 1.66-1.77",
    "why": "Tricked by Mahamaya, they offer him a boon; he chooses their death, on his thighs where there's no water.",
    "parts": {

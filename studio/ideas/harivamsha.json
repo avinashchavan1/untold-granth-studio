@@ -164,10 +164,11 @@
   },
   {
    "slug": "hv-pradyumna-shambara",
-   "verdict": {"v": "skip", "why": "Minor figure (Pradyumna) few viewers know"},
-   "title": "Krishna's son was stolen as a baby",
-   "hook": "Who kidnapped Pradyumna, and who raised him?",
-   "ref": "Harivamsha 2.99-2.104",
+   "verdict": {"v": "make", "why": "Lead with Lord Shiva burning Kamadeva (everyone knows it); twist: he came back as Shri Krishna's son. Overlaps the 'Shiva burnt Kama' idea: make one reel, not two."},
+   "title": "Kamadeva came back as Krishna's son",
+   "hook": "The Kamadeva Lord Shiva burnt came back as Lord Krishna's son. A demon threw him into the sea before he was ten days old.",
+   "hook_hi": "भगवान शिव ने जिस कामदेव को भस्म किया, वो श्रीकृष्ण के बेटे बनकर लौटे! / और दस दिन के होने से पहले ही, एक असुर उन्हें समुद्र में फेंक गया।",
+   "ref": "Harivamsha 2.99-2.104; Bhagavata 10.55.1-10.55.3",
    "why": "Thrown into the sea, swallowed by a fish, raised by Mayavati (Rati). Wild and true to the text.",
    "parts": {
     "surprise": 5,
