@@ -84,6 +84,7 @@
   },
   {
    "slug": "gita-first-word-dharma",
+   "verdict": {"v": "skip", "why": "Trivia; weak hook with no story or person"},
    "title": "The Gita's first word is 'dharma'",
    "hook": "What is the first word of the Bhagavad Gita?",
    "ref": "Gita 1.1",
@@ -137,6 +138,7 @@
   },
   {
    "slug": "gita-vishwaroop-sanjaya",
+   "verdict": {"v": "make", "why": "Busts a belief most hold (only Arjuna saw the cosmic form); famous scene"},
    "title": "Sanjaya also saw the Vishvarupa",
    "hook": "Was Arjuna the only one who saw the cosmic form?",
    "ref": "Gita 18.77; 11.47",
@@ -163,6 +165,7 @@
   },
   {
    "slug": "gita-atma-clothes",
+   "verdict": {"v": "make", "why": "Famous verse + its real meaning; Yada Yada (M06) got ~3,050 views the same way"},
    "title": "Old clothes, new body: Gita 2.22",
    "hook": "What does Krishna say happens at death?",
    "ref": "Gita 2.20-2.22",

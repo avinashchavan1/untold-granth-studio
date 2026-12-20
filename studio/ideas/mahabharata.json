@@ -32,6 +32,7 @@
   },
   {
    "slug": "mbh-shakuni-dice-bones",
+   "verdict": {"v": "make", "why": "Very popular belief (TV serial) about a famous villain"},
    "title": "Shakuni's dice were not made from his father's bones",
    "hook": "Were Shakuni's dice made from his father's bones?",
    "ref": "Sabha 2.44-2.58 (the dice game)",
@@ -58,6 +59,7 @@
   },
   {
    "slug": "mbh-barbarik",
+   "verdict": {"v": "make", "why": "Very popular belief (Khatu Shyam); absence claim needs the whole text read, told with respect"},
    "title": "Barbarik is not in the Mahabharata",
    "hook": "Who was Barbarik, the warrior who watched the whole war?",
    "ref": "whole CE (absent); Skanda Purana (Kaumarika Khanda) for the popular version",
@@ -217,6 +219,7 @@
   },
   {
    "slug": "mbh-ashwatthama-alive",
+   "verdict": {"v": "make", "why": "Belief almost everyone holds; Mahabharata myth-busters are our best (M08, M03)"},
    "title": "Is Ashwatthama still alive?",
    "hook": "Krishna's curse: 3,000 years, not forever?",
    "ref": "Sauptika 10.16",
@@ -243,6 +246,7 @@
   },
   {
    "slug": "mbh-iravan-kali",
+   "verdict": {"v": "skip", "why": "Iravan is unknown to most Hindi viewers"},
    "title": "Iravan was not sacrificed to Kali",
    "hook": "Was Arjuna's son Iravan sacrificed before the war?",
    "ref": "Bhishma 6.86",
@@ -269,6 +273,7 @@
   },
   {
    "slug": "mbh-draupadi-five-husbands",
+   "verdict": {"v": "make", "why": "Famous question people debate; Draupadi reel (M08) is our #1"},
    "title": "Why Draupadi had five husbands: Vyasa's answer",
    "hook": "Why did Draupadi get five husbands?",
    "ref": "Adi 1.189",
@@ -349,6 +354,7 @@
   },
   {
    "slug": "mbh-bhanumati-karna-chess",
+   "verdict": {"v": "make", "why": "TV-serial story everyone knows about Karna; Karna reels top our list (M03, M08)"},
    "title": "Karna, Bhanumati and the broken pearls: not in the Mahabharata",
    "hook": "Did Karna tear Duryodhana's wife's necklace?",
    "ref": "whole CE (absent)",
@@ -375,6 +381,7 @@
   },
   {
    "slug": "mbh-gandhari-blindfold",
+   "verdict": {"v": "make", "why": "Famous figure + a belief everyone holds about why"},
    "title": "Why Gandhari covered her eyes",
    "hook": "Did Gandhari blindfold herself on her wedding day?",
    "ref": "Adi 1.103",
@@ -401,6 +408,7 @@
   },
   {
    "slug": "mbh-bhishma-58-nights",
+   "verdict": {"v": "skip", "why": "A number detail, not a belief; narrow hooks underperform (A103, A34)"},
    "title": "Bhishma waited 58 nights on the bed of arrows",
    "hook": "How long did Bhishma lie on the arrows?",
    "ref": "Anushasana 13.153",
@@ -427,6 +435,7 @@
   },
   {
    "slug": "mbh-sanjaya-live",
+   "verdict": {"v": "make", "why": "Busts a belief everyone holds (live commentary); famous scene"},
    "title": "Sanjaya did not narrate the war live",
    "hook": "Did Sanjaya describe the war as it happened?",
    "ref": "Bhishma 6.2; 6.13-6.14",
@@ -507,6 +516,7 @@
   },
   {
    "slug": "mbh-yudhishthira-dog",
+   "verdict": {"v": "make", "why": "Famous ending + Yudhishthira's best-known quality; good comment bait"},
    "title": "Yudhishthira's dog was Dharma",
    "hook": "Why did Yudhishthira refuse heaven without a dog?",
    "ref": "Mahaprasthanika 17.3",
