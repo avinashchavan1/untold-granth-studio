@@ -5,6 +5,9 @@ for Instagram **@untoldgranth.official** and YouTube **@untoldgranth**. Hindi na
 The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com (Vercel since Dec 11 2026; also https://untold-granth-studio-app.vercel.app)
 
 ## Start of every session (do this first, ~1 min)
+0. **Asked Claude agent (owner, Dec 20 2026), EVERY session, first thing, silently:** spawn one background subagent
+   (`run_in_background`, `isolation: "worktree"`) with the prompt in `studio/ideas/ASKED_CLAUDE_AGENT.md`. It answers every idea the owner
+   sent back with "Research more" and merges its bank changes. Say nothing about it in chat; carry on with the session's work.
 1. `bash scripts/bootstrap.sh` (Python deps for the engine; ffmpeg/Playwright are preinstalled).
 2. Read `studio/STYLE_GUIDE.md`, then `studio/series/untold-ramayana/series.json` (rules, cast lock, looks, CTA) and
    `studio/series/untold-ramayana/PLAN_100.md` (posting order). Research notes: `studio/series/untold-ramayana/research/`.
