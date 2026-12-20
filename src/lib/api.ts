@@ -184,7 +184,9 @@ export interface Idea { id: string; body: string; tags: string[]; status: "new" 
   // engagement (owner, Dec 19 2026): engage 0-100 from {debate, share, save, comment}; priority = 0.6 score + 0.4 engage
   engage?: number | null; engage_parts?: EngageScore | null; priority?: number | null; story_type?: string | null; prompt?: IdeaPrompt | null;
   // the owner's own story notes: Claude checks them at the next session start (idea_bank.py inbox → accept/drop)
-  review?: "pending" | "accepted" | "dropped" | null; review_note?: string | null; bank_slug?: string | null; }
+  review?: "pending" | "accepted" | "dropped" | null; review_note?: string | null; bank_slug?: string | null;
+  // Reject (owner, Dec 20 2026): status "dropped" + an optional reason; the row stays, idea_bank.py never brings the story back
+  reject_reason?: string | null; rejected_at?: string | null; }
 export interface EngageScore { debate?: number; share?: number; save?: number; comment?: number }
 export interface IdeaPrompt { type: "question" | "comment_word" | "debate" | "save" | "share" | "reply"; en?: string; hi?: string }
 export const useIdeas = () => useQuery({ queryKey: ["ideas"], queryFn: () => must<Idea[]>(supabase.from("ideas").select("*").order("created_at", { ascending: false })) });
