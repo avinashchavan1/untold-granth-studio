@@ -182,6 +182,9 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   `python3 scripts/idea_bank.py approved` (approved ideas come before the plan order, after the request queue).
 - **Made ideas leave the picks, automatically (owner, Dec 19 2026):** a reel made from a bank idea is linked (`idea_bank.py link <slug> <ID>`;
   bank `"reel"` field or script.json `"idea"`); push/approved/top mark linked ideas made and list reels with no idea linked.
+- **Reject (owner, Dec 20 2026):** the Ideas page's Reject (optional reason) keeps the row (status dropped), shows it only in the
+  Rejected tab (Restore there). Never suggest that story again from any scripture: run `idea_bank.py rejected` before adding ideas;
+  push/check refuse a bank idea with the same slug, `"story"` key, ref, or most title words of a rejected one.
 - A bank ref is a lead: read the whole episode in the text before scripting. A new scripture needs its own series folder
   (series.json, cast, verse source) before its first reel; ask the owner about any MAJOR character's look/voice as usual.
 

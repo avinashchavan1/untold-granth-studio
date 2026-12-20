@@ -51,7 +51,7 @@ export default function Ideas() {
         {(["picks", "approved", "new", "promoted", "dropped"] as const).map((s) => (
           <button key={s} role="tab" onClick={() => { setView(s); setTag(null); setScr(null); }} aria-selected={view === s}
             className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold ${view === s ? "bg-gold text-night-950" : "text-parchment/60 hover:text-parchment"}`}>
-            {s === "picks" ? "Claude's picks" : s === "approved" ? "Make next" : s === "new" ? "My stories" : s === "promoted" ? "In the plan" : "Dropped"} <span className="tabular opacity-70">{count(s)}</span>
+            {s === "picks" ? "Claude's picks" : s === "approved" ? "Make next" : s === "new" ? "My stories" : s === "promoted" ? "In the plan" : "Rejected"} <span className="tabular opacity-70">{count(s)}</span>
           </button>
         ))}
         </div>
@@ -111,6 +111,9 @@ function PickRow({ idea, rank }: { idea: Idea; rank: number }) {
   const { update } = useIdeaMutations();
   const sc = idea.score ?? 0, tone = sc >= 80 ? "bg-emerald-600 text-white" : sc >= 65 ? "bg-gold text-night-950" : "bg-white/10 text-parchment";
   const set = (status: Idea["status"]) => update.mutate({ id: idea.id, patch: { status } });
+  const [asking, setAsking] = useState(false), [why, setWhy] = useState("");
+  const reject = () => { update.mutate({ id: idea.id, patch: { status: "dropped", reject_reason: why.trim().slice(0, 300) || null, rejected_at: new Date().toISOString() } }); setAsking(false); setWhy(""); };
+  const restore = () => update.mutate({ id: idea.id, patch: { status: "approved", reject_reason: null, rejected_at: null } });
   return (
     <li className="rounded-2xl bg-white/[.025] p-3.5 ring-1 ring-white/5 transition hover:ring-gold/30">
       <div className="flex items-start gap-3">
@@ -130,13 +133,21 @@ function PickRow({ idea, rank }: { idea: Idea; rank: number }) {
             <span key={k} className="rounded-full bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300">{l} {idea.engage_parts?.[k]}/5</span>))}</div>}
         </div>
       </div>
+      {asking ? (
+        <form className="mt-2 flex flex-wrap items-center justify-end gap-1.5" onSubmit={(e) => { e.preventDefault(); reject(); }}>
+          <input autoFocus value={why} onChange={(e) => setWhy(e.target.value)} maxLength={300} placeholder="Why? (optional, helps Claude skip similar ideas)"
+            className="min-w-0 flex-1 rounded-lg bg-black/5 px-2.5 py-1.5 text-sm ring-1 ring-white/10 dark:bg-white/5" />
+          <Button size="sm" variant="danger" type="submit" disabled={update.isPending}><X size={14} /> Reject</Button>
+          <Button size="sm" variant="ghost" type="button" onClick={() => { setAsking(false); setWhy(""); }}>Cancel</Button>
+        </form>
+      ) : (
       <div className="mt-2 flex flex-wrap justify-end gap-1.5">
-        {idea.status === "new" && <><Button size="sm" variant="primary" disabled={update.isPending} onClick={() => set("approved")}><Check size={14} /> Make this</Button>
-          <Button size="sm" variant="ghost" onClick={() => set("dropped")}><X size={14} /> Drop</Button></>}
-        {idea.status === "approved" && <><span className="mr-auto flex items-center gap-1 text-sm font-semibold text-emerald-400"><Sparkles size={14} /> Approved: Claude makes it next</span>
-          <Button size="sm" onClick={() => set("new")}><RotateCcw size={14} /> Undo</Button></>}
-        {idea.status === "dropped" && <Button size="sm" onClick={() => set("new")}><RotateCcw size={14} /> Back to picks</Button>}
-      </div>
+        {idea.status === "new" && <Button size="sm" variant="primary" disabled={update.isPending} onClick={() => set("approved")}><Check size={14} /> Make this</Button>}
+        {idea.status === "approved" && <span className="mr-auto flex items-center gap-1 text-sm font-semibold text-emerald-400"><Sparkles size={14} /> Approved: Claude makes it next</span>}
+        {(idea.status === "new" || idea.status === "approved") && <Button size="sm" variant="ghost" onClick={() => setAsking(true)}><X size={14} /> Reject</Button>}
+        {idea.status === "dropped" && <><span className="mr-auto text-sm text-parchment/55">Rejected{idea.rejected_at ? ` ${fmtDate(idea.rejected_at)}` : ""}{idea.reject_reason ? `: “${idea.reject_reason}”` : ""}. Claude won't suggest this story again.</span>
+          <Button size="sm" onClick={restore}><RotateCcw size={14} /> Restore</Button></>}
+      </div>)}
     </li>
   );
 }

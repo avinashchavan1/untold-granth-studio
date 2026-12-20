@@ -46,3 +46,8 @@ The bank keeps growing every session (target 100+ and on).
 - Texts: Mahabharata = BORI Critical Edition (book.chapter.verse); Bhagavad Gita = CE Bhishma 23–40 (cited as chapter.verse);
   Puranas have no critical edition: cite the Gita Press text (book/skandha.chapter.verse) and say "in the Bhagavata Purana", never "the original".
 - Sensitive ideas (Radha, caste, Draupadi): respectful framing, "both are told with devotion", never mockery.
+
+## Rejected ideas (owner, Dec 20 2026)
+The owner's Reject button keeps the row (status `dropped`, optional `reject_reason`) and hides it everywhere but the Rejected tab.
+Before adding ideas run `python3 scripts/idea_bank.py rejected`: never add the same story again, from any scripture. `check`/`push`
+refuse an idea that shares the slug, the optional `"story"` key (e.g. `"story": "sudama-name"`), the first ref, or most title/hook words of a rejected one.
