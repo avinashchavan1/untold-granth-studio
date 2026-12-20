@@ -171,6 +171,158 @@
     "en": "Did you know this? 👇"
    },
    "checked": "2026-12-19 wisdomlib Shiva Purana (Shastri English); Sanskrit on wisdomlib shiva-purana-sanskrit: copy before scripting"
+  },
+  {
+   "slug": "shiv-shivratri-hunter-guha",
+   "title": "The Shivratri hunter became Shri Rama's friend Guha",
+   "hook": "The first Maha Shivratri vow was kept by a hunter, without knowing it. And Lord Shiva told him: Shri Rama will come to your house.",
+   "hook_hi": "महाशिवरात्रि का पहला व्रत, एक शिकारी ने अनजाने में रखा था! / और भगवान शिव ने कहा, श्रीराम तुम्हारे घर आएँगे।",
+   "ref": "Shiva Purana, Koti Rudra Samhita 40.4; 40.16-40.19; 40.89-40.92",
+   "why": "Everyone knows the Shivratri vrat katha of a hunter on a bilva tree; few know the Shiva Purana says Lord Shiva named him Guha, gave him Shringaverapura and promised Shri Rama would come to his house (Nishadraj Guha). Read the verse that names the night before scripting.",
+   "parts": {
+    "surprise": 5,
+    "fame": 4,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 5,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 5,
+    "save": 4,
+    "comment": 4
+   },
+   "type": "festival",
+   "prompt": {
+    "type": "comment_word",
+    "en": "Keeping the Shivratri fast this year? Comment HAR HAR MAHADEV.",
+    "hi": "इस बार शिवरात्रि का व्रत रखेंगे? कमेंट करें, हर हर महादेव।"
+   },
+   "verse": {
+    "ref": "Shiva Purana, Koti Rudra Samhita 40.91",
+    "devanagari": "अनपाया वंशवृद्धिः श्लाघनीयः सुरैरपि । गृहे रामस्तव व्याध समायास्यति निश्चितम् ॥ ९१॥",
+    "url": "https://sanskritdocuments.org/doc_purana/shivapurANam4koTirudrasaMhitA.html"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Shivratri forward (Feb) + a twist tying a household katha to Shri Rama, our core audience. The hunter isn't famous, so lead with Shivratri."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "shiv-shiva-insults-himself",
+   "title": "Lord Shiva insulted himself to test Mata Parvati",
+   "hook": "Lord Shiva once spoke ill of himself, to Mata Parvati's face. And she got up to leave him.",
+   "hook_hi": "भगवान शिव ने, खुद अपनी ही निंदा की थी! / और माता पार्वती, उन्हें छोड़कर जाने लगीं।",
+   "ref": "Shiva Purana, Rudra Samhita, Parvati Khanda 27.9-27.38; 28.36-28.45",
+   "why": "People believe Mata Parvati won Lord Shiva by penance alone; the Shiva Purana says Shiva came disguised as a brahmachari and listed his own 'faults'. She refused to hear it and turned to leave. Then he showed himself and said 'from today I am your servant, bought by your penance'.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 5,
+    "festival": 4,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "women",
+   "prompt": {
+    "type": "question",
+    "en": "Would you have passed this test? Tell us below.",
+    "hi": "क्या आप इस परीक्षा में पास होते? कमेंट में बताइए।"
+   },
+   "verse": {
+    "ref": "Shiva Purana, Rudra Samhita, Parvati Khanda 28.44",
+    "devanagari": "अद्यप्रभृति ते दासः तपोभिः क्रीत एव ते । क्रीतोऽस्मि तव सौन्दर्यात्क्षणमेकं युगाय ते ॥ ४४॥",
+    "url": "https://sanskritdocuments.org/doc_purana/shivapurANam2rudrasaMhitA3pArvatIkhaNDaH.html"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Default hook shape (a famous figure's quality turned) on Lord Shiva and Mata Parvati; Shivratri season; emotional payoff suits shares and saves."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "shiv-ganesha-race-marriage",
+   "title": "Ganesha's parikrama was for marriage, not first worship",
+   "hook": "Ganesha ji did not circle his parents to win first worship. The prize was his wedding, and Kartikeya ji left home in anger.",
+   "hook_hi": "गणेश जी ने माता-पिता की परिक्रमा, प्रथम पूजा के लिए नहीं की थी! / इनाम था उनका विवाह, और कार्तिकेय जी घर छोड़ गए।",
+   "ref": "Shiva Purana, Rudra Samhita, Kumara Khanda 19.18; 19.24-19.26; 20.2; 20.8; 20.23-20.25",
+   "why": "The race around the world is usually told as a contest for first worship (or a fruit); in the Shiva Purana whoever circles the earth first marries first. Ganesha ji marries Siddhi and Buddhi, and Kartikeya ji leaves angry for Krauncha mountain.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 3,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 4,
+    "comment": 4
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "debate",
+    "en": "Was it fair to Kartikeya ji? Yes or no?",
+    "hi": "क्या ये कार्तिकेय जी के साथ न्याय था? हाँ या ना?"
+   },
+   "verse": {
+    "ref": "Shiva Purana, Rudra Samhita, Kumara Khanda 19.18",
+    "devanagari": "यश्चैव पृथिवीं सर्वां क्रान्त्वा पूर्वमुपाव्रजेत् । तस्यैव प्रथमं कार्यो विवाहः शुभलक्षणः ॥ १८॥",
+    "url": "https://sanskritdocuments.org/doc_purana/shivapurANam2rudrasaMhitA4kumArakhaNDaH.html"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Household story + flat bust about household figures, like Karna's ear (2,900) and Kansa (2,300); built-in debate. Fits Ganesh Chaturthi too."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "shiv-sati-yoga-fire",
+   "title": "Mata Sati did not jump into the yajna fire",
+   "hook": "Mata Sati did not jump into Daksha's sacrificial fire. Her body burned in a fire of her own.",
+   "hook_hi": "माता सती, दक्ष के यज्ञ-कुंड में नहीं कूदी थीं! / उनका शरीर, उनकी अपनी योग-अग्नि में जला।",
+   "ref": "Shiva Purana, Rudra Samhita, Sati Khanda 29.39; 30.2-30.8",
+   "why": "Calendar art and TV show Mata Sati leaping into the havan kund; the Shiva Purana says she sat on the ground, thought of Lord Shiva, raised her prana by yoga and her body burned by the yogic path. 29.39 says 'enter the fire': script it as 'her own yoga-fire', never 'no fire at all'.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 5,
+    "festival": 2,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 2,
+    "share": 5,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to someone who has seen the havan-kund picture.",
+    "hi": "ये उसे भेजिए जिसने यज्ञ-कुंड वाली तस्वीर देखी है।"
+   },
+   "verse": {
+    "ref": "Shiva Purana, Rudra Samhita, Sati Khanda 30.6",
+    "devanagari": "एवं स्वदेहं सहसा दक्षकोपाज्जिहासती । दग्धे गात्रे वायुशुचिर्धारितं योगमार्गतः ॥ ६॥",
+    "url": "https://sanskritdocuments.org/doc_purana/shivapurANam2rudrasaMhitA2satIkhaNDaH.html"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Busts a picture nearly every Indian has seen, about a household figure; same shape as our top flat-claim reels."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
   }
  ]
 }

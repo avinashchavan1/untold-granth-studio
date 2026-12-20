@@ -726,6 +726,272 @@
     "en": "Save this list 🔖"
    },
    "checked": "2026-12-19 vedabase.io"
+  },
+  {
+   "slug": "pur-kapila-did-not-burn-sagara-sons",
+   "title": "Kapila Muni did not burn Sagara's sons",
+   "hook": "The Bhagavata says Kapila Muni did not burn King Sagara's 60,000 sons. Their own bodies caught fire.",
+   "hook_hi": "कपिल मुनि ने, राजा सगर के साठ हज़ार पुत्रों को नहीं जलाया था! / वो आग, उनके अपने शरीर से निकली थी।",
+   "ref": "Bhagavata 9.8.11-9.8.12; Valmiki Ramayana CE 1.39.27-1.39.28 (Kapila's anger)",
+   "why": "The Ganga-avatarana story told at Gangasagar on Makar Sankranti has Kapila Muni burning the princes in anger (Valmiki 1.39.27-28). The Bhagavata says fire rose from their own bodies and calling it the sage's anger is not right. Both told with devotion.",
+   "parts": {
+    "surprise": 4,
+    "fame": 3,
+    "emotion": 3,
+    "proof": 5,
+    "festival": 4,
+    "fit": 3
+   },
+   "engage": {
+    "debate": 4,
+    "share": 3,
+    "save": 3,
+    "comment": 3
+   },
+   "type": "two_texts",
+   "prompt": {
+    "type": "debate",
+    "en": "Valmiki says Kapila Muni's anger burned them; the Bhagavata says their own fault did. Which telling do you know?",
+    "hi": "वाल्मीकि कहते हैं कपिल मुनि के क्रोध से, भागवत कहती है अपने ही दोष से। आपने कौन सी कथा सुनी थी?"
+   },
+   "verse": {
+    "ref": "Bhagavata 9.8.12",
+    "devanagari": "न साधुवादो मुनिकोपभर्जिता नृपेन्द्रपुत्रा इति सत्त्वधामनि । कथं तमो रोषमयं विभाव्यते जगत्पवित्रात्मनि खे रजो भुव: ॥ १२ ॥",
+    "url": "https://vedabase.io/en/library/sb/9/8/12/"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Makar Sankranti (Jan 14, Gangasagar) tie + strong two-text proof. Kapila is less famous: lead with Ganga or the 60,000 sons. Medium priority."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "pur-lakshmi-chose-vishnu",
+   "title": "Mata Lakshmi chose Lord Vishnu herself",
+   "hook": "Mata Lakshmi was not simply given to Lord Vishnu. She chose Him herself, after finding a flaw in every other god and sage.",
+   "hook_hi": "माता लक्ष्मी ने, भगवान विष्णु को खुद चुना था! / और चुनने से पहले, उन्होंने हर देवता में एक कमी गिनी।",
+   "ref": "Bhagavata 8.8.19-8.8.24",
+   "why": "People picture Mata Lakshmi as simply always beside Lord Vishnu; in the Bhagavata she rises from the churned ocean, weighs gods, sages and asuras, finds a flaw in each, then garlands Mukunda. Leave out 8.8.22's line on Lord Shiva.",
+   "parts": {
+    "surprise": 3,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 5,
+    "festival": 2,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 4,
+    "comment": 3
+   },
+   "type": "women",
+   "prompt": {
+    "type": "save",
+    "en": "Save this for Diwali and tell the story at your Lakshmi puja.",
+    "hi": "इसे दिवाली के लिए सेव कीजिए, और लक्ष्मी पूजा पर ये कथा सुनाइए।"
+   },
+   "verse": {
+    "ref": "Bhagavata 8.8.23",
+    "devanagari": "एवं विमृश्याव्यभिचारिसद्गुणै- र्वरं निजैकाश्रयतयागुणाश्रयम् । वव्रे वरं सर्वगुणैरपेक्षितं रमा मुकुन्दं निरपेक्षमीप्सितम् ॥ २३ ॥",
+    "url": "https://vedabase.io/en/library/sb/8/8/23/"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Household deity, a story retold at puja; softer belief-bust than Kansa/Karna, so best held for Diwali 2027."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "pur-rukmini-letter",
+   "title": "Mata Rukmini Wrote First: A Love Letter",
+   "hook": "Shri Krishna did not simply kidnap Mata Rukmini. She wrote to him first, and told him exactly how to carry her away.",
+   "hook_hi": "श्रीकृष्ण ने माता रुक्मिणी का हरण, अपनी मर्ज़ी से नहीं किया था! / माता रुक्मिणी ने खुद, एक गुप्त प्रेम-पत्र भेजा था।",
+   "ref": "Bhagavata 10.52.26; 10.52.37-10.52.43; 10.53",
+   "why": "Everyone knows 'Rukmini haran' as Krishna carrying off a bride; in Bhagavata 10.52 she sends a brahmin with a 7-verse letter, asks Krishna to take her by force, and names the place: the Girija temple, the day before the wedding.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 5,
+    "festival": 2,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 4,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "women",
+   "prompt": {
+    "type": "debate",
+    "en": "Was it a kidnapping or her own choice? Tell us in the comments.",
+    "hi": "ये हरण था या माता रुक्मिणी का अपना फ़ैसला? कमेंट में बताइए।"
+   },
+   "verse": {
+    "ref": "Bhagavata 10.52.41",
+    "devanagari": "श्वोभाविनि त्वमजितोद्वहने विदर्भान् गुप्त: समेत्य पृतनापतिभि: परीत: । निर्मथ्य चैद्यमगधेन्द्रबलं प्रसह्य मां राक्षसेन विधिनोद्वह वीर्यशुल्काम् ॥ ४१ ॥",
+    "url": "https://vedabase.io/en/library/sb/10/52/41/"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Household figure + a belief nearly everyone holds (the 'haran'), busted flat like Kansa-not-brother (2,300) and Karna-not-ear (2,900); strong debate angle."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "pur-narasimha-lakshmi-afraid",
+   "title": "Even Mata Lakshmi Feared Lord Narasimha",
+   "hook": "Even Mata Lakshmi was too afraid to go near Lord Narasimha. Brahma ji, Lord Shiva and every god stood back, and a little boy was sent instead.",
+   "hook_hi": "माता लक्ष्मी भी, भगवान नरसिंह के पास जाने से डर गईं! / फिर ब्रह्मा जी ने, एक छोटे बालक को आगे भेजा।",
+   "ref": "Bhagavata 7.9.1-7.9.3; 7.9.7",
+   "why": "People know Narasimha killed Hiranyakashipu, but not what came after; Bhagavata 7.9 says Brahma, Shiva and even Lakshmi could not approach his fury, so Brahma sent the child Prahlad, whose prayer calmed him. Say 'बालक', not an age.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 5,
+    "festival": 3,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "comment_word",
+    "en": "Comment JAI NARASIMHA if you did not know this.",
+    "hi": "अगर ये आपको नहीं पता था, तो कमेंट करें 'जय नरसिंह'।"
+   },
+   "verse": {
+    "ref": "Bhagavata 7.9.2",
+    "devanagari": "साक्षात् श्री: प्रेषिता देवैर्दृष्ट्वा तं महदद्भुतम् । अदृष्टाश्रुतपूर्वत्वात् सा नोपेयाय शङ्किता ॥ २ ॥",
+    "url": "https://vedabase.io/en/library/sb/7/9/2/"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Default 'even X...' hook (M15) on a household Holi story; the turn is on Mata Lakshmi, a top-fame figure. Ties to Holi / Narasimha Jayanti."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "pur-ganga-vishnu-toe",
+   "title": "Maa Ganga Came From Lord Vishnu's Toe First",
+   "hook": "Before Maa Ganga ever touched Lord Shiva's hair, she poured out of Lord Vishnu's toe, through a hole in the shell of the universe.",
+   "hook_hi": "माँ गंगा, भगवान शिव की जटाओं से पहले, भगवान विष्णु के पैर से निकलीं! / जब वामन भगवान का अंगूठा, ब्रह्मांड को चीर गया।",
+   "ref": "Bhagavata 5.17.1-5.17.2; 9.9.8-9.9.9",
+   "why": "The belief everyone holds: Ganga comes from Shiva's jata; the Bhagavata says she entered the universe when Trivikrama's toe-nail pierced its shell, and Shiva later held 'the water purified by Hari's feet' for Bhagiratha.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 3,
+    "proof": 5,
+    "festival": 3,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 4,
+    "comment": 3
+   },
+   "type": "two_texts",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to someone who thinks Ganga began in Lord Shiva's hair.",
+    "hi": "ये उसे भेजिए जो मानता है कि गंगा, शिव जी की जटाओं से शुरू हुईं।"
+   },
+   "verse": {
+    "ref": "Bhagavata 9.9.9",
+    "devanagari": "तथेति राज्ञाभिहितं सर्वलोकहित: शिव: । दधारावहितो गङ्गां पादपूतजलां हरे: ॥ ९ ॥",
+    "url": "https://vedabase.io/en/library/sb/9/9/9/"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Two household figures + a picture everyone knows (Ganga in Shiva's hair); respectful 'both are true' payoff. Ganga Dussehra tie."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "pur-arjuna-fire-brahmin-sons",
+   "title": "Arjuna Once Tried to Enter the Fire",
+   "hook": "Arjuna, the greatest archer, once gave up and walked toward a fire. Shri Krishna stopped him and took him beyond the universe itself.",
+   "hook_hi": "महान धनुर्धर अर्जुन ने भी, एक बार हार मानकर, आग में कूदने की ठानी! / और श्रीकृष्ण उन्हें, ब्रह्मांड के पार ले गए।",
+   "ref": "Bhagavata 10.89.32; 10.89.41-10.89.45; 10.89.58",
+   "why": "Arjuna is known as unbeatable; in Bhagavata 10.89 he vows to save a Dwarka brahmin's babies, fails, searches every world and prepares to enter fire, until Krishna takes him to Maha-Vishnu, who had taken the babies to see them both.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 4,
+    "festival": 1,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 3,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "character",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know this story of Arjuna? Yes or no in the comments.",
+    "hi": "क्या आप अर्जुन की ये कहानी जानते थे? कमेंट में हाँ या ना लिखिए।"
+   },
+   "verse": {
+    "ref": "Bhagavata 10.89.44",
+    "devanagari": "ततोऽलब्धद्विजसुतो ह्यनिस्तीर्णप्रतिश्रुत: । अग्निं विविक्षु: कृष्णेन प्रत्युक्त: प्रतिषेधता ॥ ४४ ॥",
+    "url": "https://vedabase.io/en/library/sb/10/89/43-44/"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "'Even X...' shape on Arjuna + Krishna, the pair behind our top Mahabharata views; long story: keep it to 3 beats."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "pur-krishna-naming-secret",
+   "title": "Shri Krishna Was Named in Secret",
+   "hook": "Shri Krishna's naming was done in secret, in a cow pen, hidden even from Nanda Baba's own family. And Garga Muni said this child had come before, in three other colours.",
+   "hook_hi": "श्रीकृष्ण का नामकरण, चोरी-छिपे, एक गौशाला में हुआ था! / और गर्ग मुनि बोले, ये बालक पहले, तीन और रंगों में आ चुका है।",
+   "ref": "Bhagavata 10.8.10; 10.8.13-10.8.15",
+   "why": "People picture a grand naming in Gokul; Bhagavata 10.8 says Nanda asked Garga to do it secretly in the cow pen (fear of Kansa), and Garga said the boy took white, red and yellow forms in past ages and is now dark: Krishna.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 3,
+    "proof": 5,
+    "festival": 4,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 2,
+    "share": 4,
+    "save": 4,
+    "comment": 4
+   },
+   "type": "festival",
+   "prompt": {
+    "type": "save",
+    "en": "Save this for Janmashtami and tell it to your family.",
+    "hi": "इसे जन्माष्टमी के लिए सेव कीजिए, और परिवार को सुनाइए।"
+   },
+   "verse": {
+    "ref": "Bhagavata 10.8.13",
+    "devanagari": "आसन् वर्णास्त्रयो ह्यस्य गृह्णतोऽनुयुगं तनू: । शुक्लो रक्तस्तथा पीत इदानीं कृष्णतां गत: ॥ १३ ॥",
+    "url": "https://vedabase.io/en/library/sb/10/8/13/"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Household figure + a Janmashtami picture everyone shares; weaker belief-bust than Kansa/Karna, so post near Janmashtami."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
   }
  ]
 }
