@@ -177,9 +177,11 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
 ## Idea bank: more scriptures (owner, Dec 2 2026)
 - Same channel, new series per scripture (Mahabharata CE + Bhagavad Gita + Harivamsha; Puranas: Shiva, Bhagavata, Vishnu, Skanda + Devi Mahatmya; owner approved Dec 2 2026). Ideas live in
   `studio/ideas/<scripture>.json` (rubric: `studio/ideas/README.md`), are scored for virality, and the owner approves them on the
-  Ideas page ("Claude's picks" → Make this). **Owner, Dec 2 2026: every bank idea is approved up front, don't ask**
-  (`channel.json → ideas.auto_approve`; push marks them approved). `python3 scripts/idea_bank.py push` after editing the bank; at session start
-  `python3 scripts/idea_bank.py approved` (approved ideas come before the plan order, after the request queue).
+  Ideas page. **Approve flow (owner, Dec 20 2026; replaces the Dec 2 auto-approve):** every new idea (Claude's bank ideas and the owner's
+  notes) lands in the **Ideas** tab; the owner presses Approve (→ **Approved** tab) or Reject (→ **Rejected**). Claude makes reels ONLY from
+  Approved (`python3 scripts/idea_bank.py approved`, after the request queue, before the plan order), links the reel (`idea_bank.py link`) and the
+  idea leaves the page for the Board as that reel. Each bank idea carries Claude's verdict from our own results (bank `"verdict": {"v": "make"|"skip",
+  "why": "..."}`, shown as a badge); write one for every new idea. `channel.json → ideas.auto_approve` is false. `idea_bank.py push` after editing the bank.
 - **Made ideas leave the picks, automatically (owner, Dec 19 2026):** a reel made from a bank idea is linked (`idea_bank.py link <slug> <ID>`;
   bank `"reel"` field or script.json `"idea"`); push/approved/top mark linked ideas made and list reels with no idea linked.
 - **Reject (owner, Dec 20 2026):** the Ideas page's Reject (optional reason) keeps the row (status dropped), shows it only in the

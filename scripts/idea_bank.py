@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Idea bank: story ideas from the scriptures, scored for virality AND engagement; the owner sees them on the Ideas page ("Claude's picks").
    python3 scripts/idea_bank.py push            upsert every studio/ideas/*.json into the app (keeps the owner's status: approved/dropped stay;
-                                                 with channel.json → "ideas": {"auto_approve": true} new ideas go straight to "approved")
+                                                 new ideas wait in the Ideas tab for the owner; bank "verdict" {"v","why"} shows as Claude's badge)
    python3 scripts/idea_bank.py approved        what to make next, highest PRIORITY first (priority = 0.6 score + 0.4 engage)
    python3 scripts/idea_bank.py top [N]         the N best waiting picks (default 15)
    python3 scripts/idea_bank.py inbox           the owner's own story notes Claude has not checked yet (do this at session start)
@@ -124,7 +124,9 @@ if cmd in ("push", "check"):
         rows.append({"source": "claude", "slug": i["slug"], "scripture": scr, "title": i["title"], "hook": i.get("hook"), "ref": i.get("ref"),
                      "why": i.get("why"), "score_parts": i.get("parts"), "score": s, "engage_parts": i.get("engage"), "engage": e,
                      "priority": priority(s, e), "story_type": i.get("type"), "prompt": i.get("prompt"), "body": body,
-                     "tags": [scr.lower().replace(" ", "-")] + ([i["type"]] if i.get("type") else []), "created_by": "claude"})
+                     "tags": [scr.lower().replace(" ", "-")] + ([i["type"]] if i.get("type") else []), "created_by": "claude",
+                     # Claude's verdict from our own results (bank "verdict": {"v": "make"|"skip", "why": "..."}); shown on the idea, the owner decides
+                     "verdict": (i.get("verdict") or {}).get("v"), "verdict_why": ((i.get("verdict") or {}).get("why") or None) and i["verdict"]["why"][:300]})
     for k in range(0, len(rows), 200):
         rest("POST", "ideas?on_conflict=slug", rows[k:k + 200], prefer="resolution=merge-duplicates,return=minimal")   # status not sent: the owner's ticks stay
     auto = (C.get("ideas") or {}).get("auto_approve")      # channel.json → ideas.auto_approve: the owner approves every bank idea up front
@@ -156,7 +158,9 @@ elif cmd == "inbox":
 elif cmd == "accept" and len(sys.argv) >= 4:
     slug = sys.argv[3]
     if not rest("GET", f"ideas?select=id&slug=eq.{slug}", prefer="return=representation"): sys.exit(f"{slug} is not in the app yet: add it to the bank and push first")
+    note = (rest("GET", f"ideas?select=status&id=eq.{sys.argv[2]}", prefer="return=representation") or [{}])[0]
     rest("PATCH", f"ideas?id=eq.{sys.argv[2]}&source=eq.owner", {"review": "accepted", "bank_slug": slug, "review_note": sys.argv[4] if len(sys.argv) > 4 else None})
+    if note.get("status") in ("approved", "dropped"): rest("PATCH", f"ideas?slug=eq.{slug}&status=eq.new", {"status": note["status"]})   # the owner's call on the note carries over
     print(f"accepted → {slug}")
 elif cmd == "drop" and len(sys.argv) >= 4:
     rest("PATCH", f"ideas?id=eq.{sys.argv[2]}&source=eq.owner", {"review": "dropped", "review_note": sys.argv[3]})

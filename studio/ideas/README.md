@@ -51,3 +51,9 @@ The bank keeps growing every session (target 100+ and on).
 The owner's Reject button keeps the row (status `dropped`, optional `reject_reason`) and hides it everywhere but the Rejected tab.
 Before adding ideas run `python3 scripts/idea_bank.py rejected`: never add the same story again, from any scripture. `check`/`push`
 refuse an idea that shares the slug, the optional `"story"` key (e.g. `"story": "sudama-name"`), the first ref, or most title/hook words of a rejected one.
+
+## Approve flow and Claude's verdict (owner, Dec 20 2026)
+New ideas (bank + the owner's notes) wait in the **Ideas** tab; the owner Approves (→ Approved) or Rejects (→ Rejected). Reels are made
+only from Approved. Every bank idea carries `"verdict": {"v": "make" | "skip", "why": "<one line from our own results>"}`: judge it against
+what our posted reels did (views, % still watching at 0:05/0:15, shares, saves on the Dashboard), e.g. a famous figure + a belief everyone
+holds did well, narrow detail hooks did not. The verdict is advice; the owner decides.
