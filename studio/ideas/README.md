@@ -57,3 +57,4 @@ New ideas (bank + the owner's notes) wait in the **Ideas** tab; the owner Approv
 only from Approved. Every bank idea carries `"verdict": {"v": "make" | "skip", "why": "<one line from our own results>"}`: judge it against
 what our posted reels did (views, % still watching at 0:05/0:15, shares, saves on the Dashboard), e.g. a famous figure + a belief everyone
 holds did well, narrow detail hooks did not. The verdict is advice; the owner decides.
+"Research more" sends an idea to the **Asked Claude** tab with the owner's feedback; `idea_bank.py research` lists them, `answer` replies.

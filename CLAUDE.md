@@ -182,6 +182,9 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   Approved (`python3 scripts/idea_bank.py approved`, after the request queue, before the plan order), links the reel (`idea_bank.py link`) and the
   idea leaves the page for the Board as that reel. Each bank idea carries Claude's verdict from our own results (bank `"verdict": {"v": "make"|"skip",
   "why": "..."}`, shown as a badge); write one for every new idea. `channel.json → ideas.auto_approve` is false. `idea_bank.py push` after editing the bank.
+  **Research more (owner, Dec 20 2026):** the owner can send an idea to the **Asked Claude** tab with feedback/a question. Session start:
+  `python3 scripts/idea_bank.py research`; read the episode in the text (and our results), fix the bank idea/verdict if needed, push, then
+  `idea_bank.py answer <slug> "what I found + my advice"` (plain English, ≤ 3000 chars). The idea stays there until the owner approves/rejects.
 - **Made ideas leave the picks, automatically (owner, Dec 19 2026):** a reel made from a bank idea is linked (`idea_bank.py link <slug> <ID>`;
   bank `"reel"` field or script.json `"idea"`); push/approved/top mark linked ideas made and list reels with no idea linked.
 - **Reject (owner, Dec 20 2026):** the Ideas page's Reject (optional reason) keeps the row (status dropped), shows it only in the
@@ -197,7 +200,7 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
 - Every new reel ends with ONE spoken interaction prompt before FOLLOW/SUBSCRIBE (script.json `engage`; types rotate:
   question, comment_word, debate, share, save, reply); caption + pinned comment carry it. Also: numbered parts, festival greeting reels
   people forward, and the best viewer questions turned into reels. Compare on the Dashboard → Engagement at 48 h.
-- Session start: `python3 scripts/idea_bank.py inbox` (the owner's "Add story" notes): verify, then accept into the bank or drop with a reason.
+- Session start: `python3 scripts/idea_bank.py inbox` (the owner's "Add story" notes): verify, then accept into the bank or drop with a reason; then `idea_bank.py research` (ideas the owner sent back with "Research more"): answer each.
 - Owner said "All auto" for this work: commit, push, merge, deploy without asking (major character looks/voices: still ask).
 
 ## English version (owner, Dec 3 2026: "Okay" to the plan)
