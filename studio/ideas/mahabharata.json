@@ -246,10 +246,11 @@
   },
   {
    "slug": "mbh-iravan-kali",
-   "verdict": {"v": "skip", "why": "Iravan is unknown to most Hindi viewers"},
-   "title": "Iravan was not sacrificed to Kali",
-   "hook": "Was Arjuna's son Iravan sacrificed before the war?",
-   "ref": "Bhishma 6.86",
+   "verdict": {"v": "make", "why": "Hook on Shri Krishna + the viral 'Krishna became Mohini and married Arjuna's son' story, like Karna/Kunti's ear; Iravan alone would flop. Absence claim: read the whole episode first."},
+   "title": "Krishna never married Iravan as Mohini",
+   "hook": "Lord Krishna's Mohini wedding to Arjuna's son is not in Vyasa's Mahabharata. That son's head fell on day 8, to a rakshasa.",
+   "hook_hi": "श्रीकृष्ण के मोहिनी बनकर, अर्जुन के बेटे से विवाह की कथा, व्यास जी के महाभारत में है ही नहीं! / और उस बेटे का सिर, युद्ध के आठवें दिन, एक राक्षस ने गिराया।",
+   "ref": "Bhishma 6.86 (6.86.69-70)",
    "why": "The sacrifice is a Tamil tradition (Koovagam); in the CE Iravan dies fighting on day 8.",
    "parts": {
     "surprise": 5,
@@ -408,10 +409,11 @@
   },
   {
    "slug": "mbh-bhishma-58-nights",
-   "verdict": {"v": "skip", "why": "A number detail, not a belief; narrow hooks underperform (A103, A34)"},
-   "title": "Bhishma waited 58 nights on the bed of arrows",
-   "hook": "How long did Bhishma lie on the arrows?",
-   "ref": "Anushasana 13.153",
+   "verdict": {"v": "make", "why": "Re-angled: Bhishma (fame 5) + a belief almost everyone holds (he died on Makar Sankranti). CE 13.153.28 puts his death in Magha's bright half, like Karna/Kansa myth-busts."},
+   "title": "Bhishma didn't die on Makar Sankranti",
+   "hook": "Bhishma Pitamah did not give up his life on Makar Sankranti. He counted 58 nights on the arrows.",
+   "hook_hi": "भीष्म पितामह ने, मकर संक्रांति के दिन प्राण नहीं त्यागे थे! / उन्होंने बाणों की शय्या पर, अट्ठावन रातें गिनी थीं, जो सौ बरस जैसी लगीं।",
+   "ref": "Anushasana 13.153 (13.153.26-28: 58 nights, month of Magha)",
    "why": "Makar Sankranti (Uttarayana) tie-in; the CE gives the count.",
    "parts": {
     "surprise": 3,

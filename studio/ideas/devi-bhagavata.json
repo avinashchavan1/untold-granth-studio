@@ -90,9 +90,10 @@
   },
   {
    "slug": "dbp-banyan-leaf",
-   "verdict": {"v": "skip", "why": "Little-known moment, no belief to bust; narrow stories like Sugriva's cave year (A103) got ~250 views"},
-   "title": "Baby Vishnu on a banyan leaf heard one half-verse",
-   "hook": "Who taught Lord Vishnu as a baby?",
+   "verdict": {"v": "make", "why": "Ties to a picture nearly everyone knows (baby on the banyan leaf) and turns the all-knowing Lord into a learner. Medium priority: a reveal, not a myth-bust."},
+   "title": "Even Lord Vishnu once had a teacher",
+   "hook": "Even Lord Vishnu was once taught by someone. The whole lesson was half a verse.",
+   "hook_hi": "भगवान विष्णु को भी, एक बार किसी ने पढ़ाया था! / और वो पूरा पाठ, सिर्फ़ आधे श्लोक का था।",
    "ref": "Devi Bhagavata 1.15.50-1.15.52",
    "why": "'All this is I alone': the Devi's half-verse to baby Vishnu. A two-texts surprise; respectful framing.",
    "verse": "सर्वं खल्विदमेवाहं नान्यदस्ति सनातनम् (1.15.52)",
