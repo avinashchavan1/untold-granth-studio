@@ -7,6 +7,8 @@
    python3 scripts/idea_bank.py inbox           the owner's own story notes Claude has not checked yet (do this at session start)
    python3 scripts/idea_bank.py accept <id> <bank-slug> ["note"]   an owner note became bank idea <bank-slug> (add it to the bank + push first)
    python3 scripts/idea_bank.py drop <id> "why"                    an owner note can't be made (e.g. no readable verse); the owner sees why
+   python3 scripts/idea_bank.py research        ideas the owner sent back with "Research more" (do this at session start): read the text, answer each
+   python3 scripts/idea_bank.py answer <slug-or-id> "what I found"  write the answer on the idea (stays in "Asked Claude"; the owner decides)
    python3 scripts/idea_bank.py link <slug> <REEL>  a reel was made from bank idea <slug>: writes "reel" into the bank file + marks it made
    python3 scripts/idea_bank.py made            mark every made idea (bank "reel" field, or script.json "idea": "<slug>") as made in the app;
                                                  push / approved / top run this first, so a made idea never shows as a pick again
@@ -149,6 +151,17 @@ elif cmd in ("approved", "top"):
     if not rows: print("nothing approved yet" if cmd == "approved" else "no picks waiting"); sys.exit()
     print("prio score engage  scripture        title")
     for r in rows: print(f"{r['priority'] or r['score']:>4} {r['score']:>5} {r['engage'] if r['engage'] is not None else '-':>6}  {r['scripture']:<16} {r['title']}   [{r['ref'] or ''}]  ({r['slug']})")
+elif cmd == "research":
+    rows = rest("GET", "ideas?select=id,slug,title,body,ref,research_ask,research_asked_at&status=eq.research&research_answer=is.null&order=research_asked_at.asc", prefer="return=representation") or []
+    if not rows: print("no research asks waiting"); sys.exit()
+    for r in rows: print(f"{r['slug'] or r['id']}  {(r['research_asked_at'] or '')[:10]}  {r['title'] or r['body'].splitlines()[0]}  [{r['ref'] or ''}]\n    owner: {r['research_ask']}")
+    print(f"\n{len(rows)} waiting: research each in the text (and our results), update the bank idea/verdict if needed, push, then\n"
+          "  idea_bank.py answer <slug-or-id> \"what I found, plainly, and my advice\"")
+elif cmd == "answer" and len(sys.argv) >= 4:
+    k = sys.argv[2]; key = f"slug=eq.{k}" if not re.fullmatch(r"[0-9a-f-]{36}", k) else f"id=eq.{k}"
+    import datetime
+    got = rest("PATCH", f"ideas?{key}&status=eq.research", {"research_answer": sys.argv[3][:3000], "research_answered_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}, prefer="return=representation") or []
+    print(f"answered {k}" if got else f"{k}: no idea waiting in Asked Claude")
 elif cmd == "inbox":
     rows = rest("GET", "ideas?select=id,body,created_at,review&source=eq.owner&review=eq.pending&order=created_at.asc", prefer="return=representation") or []
     if not rows: print("no owner story notes waiting"); sys.exit()

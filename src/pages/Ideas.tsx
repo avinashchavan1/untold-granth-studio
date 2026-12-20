@@ -1,4 +1,4 @@
-import { Check, Lightbulb, RotateCcw, Sparkles, Trash2, X } from "lucide-react";
+import { Check, Lightbulb, RotateCcw, Search, Sparkles, Trash2, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button, Card, Empty, ErrorNote, Spinner, fmtDate } from "../components/ui";
@@ -10,7 +10,7 @@ export default function Ideas() {
   const ideas = useIdeas();
   const { add } = useIdeaMutations();
   const [text, setText] = useState("");
-  type View = "new" | "approved" | "dropped";
+  type View = "new" | "research" | "approved" | "dropped";
   const [view, setView] = useState<View>("new");
   const [filters, setFilters] = useState(false);
   const [tag, setTag] = useState<string | null>(null);
@@ -33,7 +33,7 @@ export default function Ideas() {
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <div>
         <h1 className="font-display text-3xl font-extrabold tracking-wide">Ideas</h1>
-        <p className="mt-1 text-sm text-parchment/55"><b>Ideas</b>: new story ideas from Claude and from you, waiting for your call. Each shows Claude's verdict from our own results. <b>Approve</b> sends it to <b>Approved</b>: Claude makes reels only from there, and once a reel is made the idea moves to the <Link to="/reels" className="font-semibold underline">Board</Link>{madeCount ? ` (${madeCount} so far)` : ""}. <b>Reject</b> sends it to <b>Rejected</b> (Restore brings it back). Claude's ideas are stories from the scriptures, scored for how far they could travel. Each has a <b>virality</b> score and an <b>engage</b> score (will people comment, debate, share, save it?); the best of both go first. <b>Add your own story</b> below: Claude reads the text for it, scores it and adds it to the bank at the next session (or tells you why not). Add <code>#tags</code> to group your notes.</p>
+        <p className="mt-1 text-sm text-parchment/55"><b>Ideas</b>: new story ideas from Claude and from you, waiting for your call. Each shows Claude's verdict from our own results. <b>Approve</b> sends it to <b>Approved</b>: Claude makes reels only from there, and once a reel is made the idea moves to the <Link to="/reels" className="font-semibold underline">Board</Link>{madeCount ? ` (${madeCount} so far)` : ""}. <b>Reject</b> sends it to <b>Rejected</b> (Restore brings it back). Not sure? <b>Research more</b> sends it to <b>Asked Claude</b> with your feedback: Claude digs deeper at the next session, answers on the idea, and you decide. Claude's ideas are stories from the scriptures, scored for how far they could travel. Each has a <b>virality</b> score and an <b>engage</b> score (will people comment, debate, share, save it?); the best of both go first. <b>Add your own story</b> below: Claude reads the text for it, scores it and adds it to the bank at the next session (or tells you why not). Add <code>#tags</code> to group your notes.</p>
       </div>
       <Card>
         <form onSubmit={(e) => { e.preventDefault(); save(); }} className="grid gap-2">
@@ -51,10 +51,10 @@ export default function Ideas() {
 
       <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
         <div className="inline-flex rounded-xl bg-white/5 p-0.5 ring-1 ring-white/10" role="tablist">
-        {(["new", "approved", "dropped"] as const).map((s) => (
+        {(["new", "research", "approved", "dropped"] as const).map((s) => (
           <button key={s} role="tab" onClick={() => { setView(s); setTag(null); setScr(null); }} aria-selected={view === s}
             className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold ${view === s ? "bg-gold text-night-950" : "text-parchment/60 hover:text-parchment"}`}>
-            {s === "new" ? "Ideas" : s === "approved" ? "Approved" : "Rejected"} <span className="tabular opacity-70">{count(s)}</span>
+            {s === "new" ? "Ideas" : s === "research" ? "Asked Claude" : s === "approved" ? "Approved" : "Rejected"} <span className="tabular opacity-70">{count(s)}</span>
           </button>
         ))}
         </div>
@@ -70,7 +70,7 @@ export default function Ideas() {
         {allTags.map((t) => <button key={t} onClick={() => setTag(tag === t ? null : t)} aria-pressed={tag === t} className={`rounded-full px-2.5 py-1 text-xs font-semibold ${tag === t ? "bg-gold text-night-950" : "bg-white/5 text-ink-soft dark:text-parchment/70"}`}>#{t}</button>)}
       </div>}
 
-      {ideas.isLoading ? <Spinner size="sm" /> : ideas.error ? <ErrorNote error={ideas.error} /> : rows.length === 0 ? <Empty>{view === "new" ? "Nothing waiting for you. Add a story above; Claude also adds scored ideas from the scriptures here." : view === "approved" ? "Nothing approved yet. Approve ideas in the Ideas tab." : "Nothing rejected."}</Empty> : (
+      {ideas.isLoading ? <Spinner size="sm" /> : ideas.error ? <ErrorNote error={ideas.error} /> : rows.length === 0 ? <Empty>{view === "new" ? "Nothing waiting for you. Add a story above; Claude also adds scored ideas from the scriptures here." : view === "research" ? "Nothing sent to Claude. Press 'Research more' on an idea to ask Claude to look deeper." : view === "approved" ? "Nothing approved yet. Approve ideas in the Ideas tab." : "Nothing rejected."}</Empty> : (
         <ul className="grid gap-2">{rows.map((i) => isPick(i) && i.status !== "promoted" ? <PickRow key={i.id} idea={i} rank={view !== "dropped" ? rows.filter(isPick).indexOf(i) + 1 : 0} /> : <IdeaRow key={i.id} idea={i} />)}</ul>
       )}
     </div>
@@ -89,16 +89,40 @@ function IdeaRow({ idea }: { idea: Idea }) {
           {reel && <> · <Link to={`/reels/${reel.code}`} className="font-semibold text-gold-deep underline dark:text-gold">{reel.code} in the plan</Link></>}</span>
         <Review idea={idea} />
       </div>
+      <ResearchBox idea={idea} />
       <Actions idea={idea} extra={<Button size="sm" variant="danger" aria-label="Delete idea" onClick={() => { if (confirm("Delete this note?")) remove.mutate(idea.id); }}><Trash2 size={14} /></Button>} />
     </li>
   );
+}
+
+// "Research more" (owner, Dec 20 2026): the owner's feedback and Claude's answer (idea_bank.py research / answer)
+function ResearchBox({ idea }: { idea: Idea }) {
+  if (!idea.research_ask) return null;
+  return (
+    <div className="mt-2 grid gap-1.5 rounded-xl bg-sky-500/[.07] p-2.5 text-sm ring-1 ring-sky-500/20">
+      <div><span className="font-semibold text-sky-400">You asked{idea.research_asked_at ? ` ${fmtDate(idea.research_asked_at)}` : ""}:</span> {idea.research_ask}</div>
+      {idea.research_answer ? <div className="whitespace-pre-wrap leading-relaxed"><span className="font-semibold text-emerald-400">Claude's research{idea.research_answered_at ? ` ${fmtDate(idea.research_answered_at)}` : ""}:</span> {idea.research_answer}</div>
+        : <div className="text-amber-500">⏳ Waiting for Claude (next session)</div>}
+    </div>);
 }
 
 // Approve / Reject (Ideas), Back to Ideas / Reject (Approved), Restore (Rejected): the same for Claude's ideas and your notes
 function Actions({ idea, extra }: { idea: Idea; extra?: React.ReactNode }) {
   const { update } = useIdeaMutations();
   const [asking, setAsking] = useState(false), [why, setWhy] = useState("");
+  const [researching, setResearching] = useState(false), [ask, setAsk] = useState("");
   const set = (patch: Partial<Idea>) => update.mutate({ id: idea.id, patch });
+  const sendResearch = () => { if (!ask.trim()) return; set({ status: "research", research_ask: ask.trim().slice(0, 1000), research_asked_at: new Date().toISOString(), research_answer: null, research_answered_at: null }); setResearching(false); setAsk(""); };
+  if (researching) return (
+    <form className="mt-2 grid gap-1.5" onSubmit={(e) => { e.preventDefault(); sendResearch(); }}>
+      <textarea autoFocus value={ask} onChange={(e) => setAsk(e.target.value)} maxLength={1000} rows={2}
+        placeholder="Your feedback or question for Claude: e.g. Is this really in the text? Is there a stronger hook? Would people know this person?"
+        className="w-full rounded-lg bg-black/5 px-2.5 py-1.5 text-sm ring-1 ring-white/10 dark:bg-white/5" />
+      <div className="flex justify-end gap-1.5">
+        <Button size="sm" variant="primary" type="submit" disabled={update.isPending || !ask.trim()}><Search size={14} /> Send to Claude</Button>
+        <Button size="sm" variant="ghost" type="button" onClick={() => { setResearching(false); setAsk(""); }}>Cancel</Button>
+      </div>
+    </form>);
   const reject = () => { set({ status: "dropped", reject_reason: why.trim().slice(0, 300) || null, rejected_at: new Date().toISOString() }); setAsking(false); setWhy(""); };
   if (asking) return (
     <form className="mt-2 flex flex-wrap items-center justify-end gap-1.5" onSubmit={(e) => { e.preventDefault(); reject(); }}>
@@ -111,9 +135,10 @@ function Actions({ idea, extra }: { idea: Idea; extra?: React.ReactNode }) {
     <div className="mt-2 flex flex-wrap items-center justify-end gap-1.5">
       {idea.status === "approved" && <span className="mr-auto flex items-center gap-1 text-sm font-semibold text-emerald-400"><Sparkles size={14} /> Approved: Claude makes it next</span>}
       {idea.status === "dropped" && <span className="mr-auto text-sm text-parchment/55">Rejected{idea.rejected_at ? ` ${fmtDate(idea.rejected_at)}` : ""}{idea.reject_reason ? `: “${idea.reject_reason}”` : ""}. Claude won't suggest this story again.</span>}
-      {idea.status === "new" && <Button size="sm" variant="primary" disabled={update.isPending} onClick={() => set({ status: "approved" })}><Check size={14} /> Approve</Button>}
+      {(idea.status === "new" || idea.status === "research") && <Button size="sm" variant="primary" disabled={update.isPending} onClick={() => set({ status: "approved" })}><Check size={14} /> Approve</Button>}
       {idea.status === "approved" && <Button size="sm" variant="ghost" disabled={update.isPending} onClick={() => set({ status: "new" })}><RotateCcw size={14} /> Back to Ideas</Button>}
-      {(idea.status === "new" || idea.status === "approved") && <Button size="sm" variant="ghost" onClick={() => setAsking(true)}><X size={14} /> Reject</Button>}
+      {(idea.status === "new" || idea.status === "approved" || (idea.status === "research" && idea.research_answer)) && <Button size="sm" variant="ghost" onClick={() => setResearching(true)}><Search size={14} /> {idea.research_answer ? "Ask again" : "Research more"}</Button>}
+      {(idea.status === "new" || idea.status === "approved" || idea.status === "research") && <Button size="sm" variant="ghost" onClick={() => setAsking(true)}><X size={14} /> Reject</Button>}
       {idea.status === "dropped" && <Button size="sm" onClick={() => set({ status: "new", reject_reason: null, rejected_at: null })}><RotateCcw size={14} /> Restore</Button>}
       {extra}
     </div>);
@@ -144,6 +169,7 @@ function PickRow({ idea, rank }: { idea: Idea; rank: number }) {
             <span key={k} className="rounded-full bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300">{l} {idea.engage_parts?.[k]}/5</span>))}</div>}
         </div>
       </div>
+      <ResearchBox idea={idea} />
       <Actions idea={idea} />
     </li>
   );
