@@ -216,6 +216,82 @@
     "type": "save",
     "en": "Save these numbers 🔖"
    }
+  },
+  {
+   "slug": "gita-kalo-asmi-not-death",
+   "title": "Krishna never said 'I am become Death'",
+   "hook": "Shri Krishna never said 'I am Death' in the Gita. Yet that line became famous with the first atom bomb.",
+   "hook_hi": "श्रीकृष्ण ने गीता में, 'मैं मृत्यु हूँ' कभी नहीं कहा! / पर यही पंक्ति, दुनिया के पहले परमाणु बम के साथ मशहूर हो गई।",
+   "ref": "Gita 11.32; 11.33",
+   "why": "Most people know 11.32 through Oppenheimer's 'Now I am become Death'. The word Shri Krishna uses is kāla, Time, and the next verse (11.33) tells Arjuna he is only the instrument (nimitta-mātram). Say the word is काल (Time); don't claim it can never mean death.",
+   "parts": {
+    "surprise": 4,
+    "fame": 4,
+    "emotion": 3,
+    "proof": 5,
+    "festival": 0,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 3,
+    "share": 4,
+    "save": 4,
+    "comment": 3
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "comment_word",
+    "en": "Comment KAAL if you learned what this word really means today.",
+    "hi": "अगर आज 'काल' का असली अर्थ जाना, तो कमेंट में लिखिए 'काल'।"
+   },
+   "verse": {
+    "ref": "Bhagavad Gita 11.32",
+    "devanagari": "कालोऽस्मि लोकक्षयकृत्प्रवृद्धो लोकान्समाहर्तुमिह प्रवृत्तः। ऋतेऽपि त्वां न भविष्यन्ति सर्वे येऽवस्थिताः प्रत्यनीकेषु योधाः।।11.32।।",
+    "url": "https://www.gitasupersite.iitk.ac.in/srimad?language=dv&field_chapter_value=11&field_nsutra_value=32"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Same shape as Yada Yada (3,050): a famous Gita line read in its real meaning; Oppenheimer makes it known beyond devotees."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "gita-saar-poster-not-gita",
+   "title": "'Jo hua achha hua' is not in the Gita",
+   "hook": "Shri Krishna never said 'whatever happened, happened for good'. What the Gita really says is harder, and more useful.",
+   "hook_hi": "श्रीकृष्ण ने गीता में, 'जो हुआ अच्छा हुआ' कभी नहीं कहा! / गीता की असली बात, इससे कहीं ज़्यादा कठिन है।",
+   "ref": "Gita 2.14 (whole Gita: the 'Gita Saar' poster lines are absent)",
+   "why": "Millions believe the 'Gita Saar' poster ('jo hua achha hua... parivartan sansar ka niyam hai') quotes Shri Krishna; no verse says it. The closest, 2.14, says pleasure and pain come and go, so endure them (titikṣasva). Absence claim: confirm against the whole Gita before scripting.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 3,
+    "proof": 4,
+    "festival": 0,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 4,
+    "share": 5,
+    "save": 4,
+    "comment": 3
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "share",
+    "en": "Send this to the friend who has the Gita Saar poster at home.",
+    "hi": "ये उस दोस्त को भेजिए, जिसके घर 'गीता सार' का पोस्टर लगा है।"
+   },
+   "verse": {
+    "ref": "Bhagavad Gita 2.14",
+    "devanagari": "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत।।2.14।।",
+    "url": "https://www.gitasupersite.iitk.ac.in/srimad?language=dv&field_chapter_value=2&field_nsutra_value=14"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Busts a line nearly every home has seen (poster, WhatsApp); beliefs people repeat to each other won for Karna (2,900) and Kansa (2,300). Very shareable."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
   }
  ]
 }

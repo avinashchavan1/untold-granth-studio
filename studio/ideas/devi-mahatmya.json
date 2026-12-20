@@ -247,6 +247,44 @@
     "type": "question",
     "en": "Did you know the demons offered Vishnu a boon? 👇"
    }
+  },
+  {
+   "slug": "dm-shiva-messenger",
+   "title": "Lord Shiva carried Maa Durga's message",
+   "hook": "Lord Shiva once went as Maa Durga's messenger. And the message to the demons was: go to Patala, or die.",
+   "hook_hi": "भगवान शिव, एक बार माँ दुर्गा के दूत बनकर गए थे! / और संदेश था, पाताल जाओ, या मरो।",
+   "ref": "Devi Mahatmya (Markandeya Purana) 8.24-8.28",
+   "why": "Most people see the Devi acting at the gods' request; in the Devi Mahatmya the Shakti sends Lord Shiva himself as her envoy to Shumbha and Nishumbha, and so is called Shivaduti.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 3,
+    "proof": 5,
+    "festival": 4,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 4,
+    "share": 4,
+    "save": 3,
+    "comment": 4
+   },
+   "type": "little_known",
+   "prompt": {
+    "type": "comment_word",
+    "en": "Did you know this? Comment JAI MAA DURGA.",
+    "hi": "क्या आप ये जानते थे? कमेंट करें, जय माँ दुर्गा।"
+   },
+   "verse": {
+    "ref": "Devi Mahatmya 8.28",
+    "devanagari": "यतो नियुक्तो दौत्येन तया देव्या शिवः स्वयम्। शिवदूतीति लोकेऽस्मिंस्ततः सा ख्यातिमागता॥ २८॥",
+    "url": "https://devimahatmyam.aurobharati.in/devimahatmyam/episode-3/chapter-8/"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Two household figures + a flat surprise, Navratri tie; Maa Durga reels did well on Instagram (1,420). Same chapter as Raktabija but a different story."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
   }
  ]
 }

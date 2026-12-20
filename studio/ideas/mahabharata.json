@@ -542,6 +542,234 @@
     "type": "share",
     "en": "Send this to every dog lover you know 📤"
    }
+  },
+  {
+   "slug": "mbh-sari-finger-shishupala",
+   "title": "Draupadi never tied cloth on Krishna's finger",
+   "hook": "Draupadi tearing her sari to bandage Shri Krishna's cut finger is not in the Mahabharata. Shri Krishna killed Shishupala with the discus, and Shishupala's light rose and entered him.",
+   "hook_hi": "द्रौपदी ने श्रीकृष्ण की उंगली पर, कभी साड़ी नहीं बाँधी थी! / उस दिन चक्र चला, और शिशुपाल का तेज श्रीकृष्ण में समा गया।",
+   "ref": "Sabha 2.40.19-22 (promise to forgive 100 offences); 2.42.19-25 (the killing)",
+   "why": "Everyone links Raksha Bandhan to Draupadi's sari bandaging Krishna's finger after Shishupala's death; in the CE Krishna beheads him with the discus, no finger is cut, no cloth is torn and Draupadi is not in the scene (star and appendix lines checked too).",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 4,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 5,
+    "share": 5,
+    "save": 3,
+    "comment": 5
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "debate",
+    "en": "So where did the Raksha Bandhan story come from? Tell us in the comments.",
+    "hi": "तो रक्षाबंधन की ये कहानी कहाँ से आई? कमेंट में बताइए।"
+   },
+   "verse": {
+    "ref": "Mahabharata (CE) Sabha 2.42.21",
+    "devanagari": "तथा ब्रुवत एवास्य भगवान् मधुसूदनः । व्यपाहरच्छिरः क्रुद्धश्चक्रेणामित्रकर्षणः ॥",
+    "url": "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/mbh_02_u.htm"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Household figures + a festival belief, busted flat: the same pattern as our 2,370-3,100 hits (Krishna not in the dice hall, Draupadi/Karna). Post before Raksha Bandhan."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "mbh-swayamvara-no-fish",
+   "title": "Arjuna never shot a fish's eye",
+   "hook": "At Draupadi's swayamvara there was no fish and no reflection in oil. The target hung in the air behind the hole of a device, and it had to be hit with five arrows.",
+   "hook_hi": "अर्जुन ने स्वयंवर में, मछली की आँख नहीं भेदी थी! / ना पानी, ना परछाईं, निशाना हवा में टँगा था।",
+   "ref": "Adi 1.176.10-11, 1.176.34; 1.179.16-22",
+   "why": "The best-known picture of the swayamvara is Arjuna looking down at a fish's reflection; the CE describes an aerial device (yantra) with a hole and a golden target hit with five arrows (star lines checked too).",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 3,
+    "proof": 5,
+    "festival": 1,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 5,
+    "share": 4,
+    "save": 3,
+    "comment": 5
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "question",
+    "en": "Which version did you grow up with: the fish in the water, or something else?",
+    "hi": "आपने बचपन में कौन-सी कहानी सुनी थी? पानी में मछली, या कुछ और?"
+   },
+   "verse": {
+    "ref": "Mahabharata (CE) Adi 1.176.34",
+    "devanagari": "इदं धनुर्लक्ष्यमिमे च बाणाः शृण्वन्तु मे पार्थिवाः सर्व एव । यन्त्रच्छिद्रेणाभ्यतिक्रम्य लक्ष्यं समर्पयध्वं खगमैर्दशार्धैः ॥",
+    "url": "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/mbh_01_u.htm"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Arjuna + an image every viewer knows from TV, busted with a verse on screen; strong visual. Same episode as M08 (Draupadi/Karna, our #1) but a different belief."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "mbh-gandhari-gaze-nails",
+   "title": "Gandhari's gaze never made Duryodhana iron",
+   "hook": "Mata Gandhari never turned Duryodhana's body to iron with her gaze. But her glance did strike once, through a gap in her blindfold, at Yudhishthira's toes.",
+   "hook_hi": "माता गांधारी की नज़र ने, दुर्योधन को वज्र नहीं बनाया था! / पर उसी नज़र ने, युधिष्ठिर के नाखून जला दिए।",
+   "ref": "Stri 11.15.1-8; Shalya 9.55-9.62 (no gaze episode)",
+   "why": "Serials show Gandhari opening her blindfold to make Duryodhana's body unbreakable except his thighs; that scene is absent from the CE Shalya and Stri parvas, but her angry glance through the blindfold's gap spoiled Yudhishthira's toenails. Absence checked in books 9 and 11 only: read Udyoga too.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 4,
+    "proof": 4,
+    "festival": 0,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 5,
+    "share": 5,
+    "save": 3,
+    "comment": 5
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "comment_word",
+    "en": "Comment NAZAR if you had never heard this part.",
+    "hi": "अगर ये हिस्सा आपने पहली बार सुना, तो कमेंट में लिखिए 'नज़र'।"
+   },
+   "verse": {
+    "ref": "Mahabharata (CE) Stri 11.15.7",
+    "devanagari": "अङ्गुल्यग्राणि ददृशे देवी पट्टान्तरेण सा । ततः स कुनखीभूतो दर्शनीयनखो नृपः ॥",
+    "url": "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/mbh_11_u.htm"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Famous TV scene + a strange true twist (the toenails) as the stake line; matches the Karna-ear and Urmila winners."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "mbh-abhimanyu-final-blow",
+   "title": "Seven warriors did not kill Abhimanyu",
+   "hook": "Six great warriors broke Abhimanyu's chariot and bow. The blow that killed him came from Duhshasana's son, with a mace, as Abhimanyu rose from the ground.",
+   "hook_hi": "अभिमन्यु को, सात महारथियों ने नहीं मारा था! / आखिरी वार किया, एक ऐसे योद्धा ने, जिसका नाम कोई नहीं जानता।",
+   "ref": "Drona 7.47.28-34; 7.48.3-21",
+   "why": "The common telling: seven maharathis together killed Abhimanyu. The CE says six made him chariotless, and Duhshasana's son killed him with a mace blow to the head after both fell in a mace fight.",
+   "parts": {
+    "surprise": 4,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 5,
+    "festival": 0,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 4,
+    "share": 4,
+    "save": 4,
+    "comment": 5
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "question",
+    "en": "Did you know the name of the warrior who struck the last blow?",
+    "hi": "क्या आप उस योद्धा का नाम जानते थे, जिसने आखिरी वार किया?"
+   },
+   "verse": {
+    "ref": "Mahabharata (CE) Drona 7.48.12",
+    "devanagari": "दौःशासनिरथोत्थाय कुरूणां कीर्तिवर्धनः । प्रोत्तिष्ठमानं सौभद्रं गदया मूर्ध्न्यताडयत् ॥",
+    "url": "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/mbh_07_u.htm"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Household hero + a universal belief ('seven warriors') with a hidden-killer stake. Different from M07 (the womb story); space them apart."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "mbh-karna-knew-indra",
+   "title": "Karna knew the brahmin was Indra",
+   "hook": "Danveer Karna was not tricked out of his armour. Surya Dev warned him in a dream, and Karna told Indra Dev 'I know who you are', then traded the armour for the infallible spear.",
+   "hook_hi": "दानवीर कर्ण जानते थे, कि वो ब्राह्मण इंद्र देव हैं! / और सूर्य देव ने, सपने में आकर उन्हें रोका था।",
+   "ref": "Vana 3.284.8-39 (Surya's dream warning); 3.294.1-20 (the exchange)",
+   "why": "People believe Karna gave away his kavach-kundal unknowingly and asked nothing; in the CE Surya warns him in a dream, Karna first offers land and cows instead, then says 'you were known to me already' and asks for the Shakti spear in exchange.",
+   "parts": {
+    "surprise": 5,
+    "fame": 5,
+    "emotion": 5,
+    "proof": 5,
+    "festival": 0,
+    "fit": 5
+   },
+   "engage": {
+    "debate": 5,
+    "share": 5,
+    "save": 3,
+    "comment": 5
+   },
+   "type": "myth_buster",
+   "prompt": {
+    "type": "debate",
+    "en": "Was Karna still the greatest giver, or was this a deal? Tell us.",
+    "hi": "क्या कर्ण फिर भी सबसे बड़े दानवीर थे, या ये एक सौदा था? बताइए।"
+   },
+   "verse": {
+    "ref": "Mahabharata (CE) Vana 3.294.14",
+    "devanagari": "विदितो देवदेवेश प्रागेवासि मम प्रभो । न तु न्याय्यं मया दातुं तव शक्र वृथा वरम् ॥",
+    "url": "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/mbh_03_u.htm"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Karna is our proven draw (ear myth 2,900); turns his best-known quality into a flat surprise (the default hook shape) and invites debate."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
+  },
+  {
+   "slug": "mbh-akshaya-patra-ce",
+   "title": "No Akshaya Patra in the critical text",
+   "hook": "In the Critical Edition, Surya Dev promises Yudhishthira food for twelve years, but no pot. The vessel, and Shri Krishna eating one grain at Durvasa's visit, are only in some manuscripts.",
+   "hook_hi": "द्रौपदी का अक्षय पात्र, महाभारत के मूल पाठ में है ही नहीं! / और श्रीकृष्ण का वो एक दाना भी नहीं।",
+   "ref": "Vana 3.4.1-6 (Surya's boon; the pot is star passage *0021); Durvasa's visit: Appendix after 3.247.47",
+   "why": "Everyone knows Draupadi's Akshaya Patra and Krishna eating one leaf at Durvasa's visit; the CE main text has Surya promise food for 12 years with no vessel, and the pot line and the Durvasa episode were found only in some manuscripts. Needs one plain line on 'main text vs some manuscripts'.",
+   "parts": {
+    "surprise": 5,
+    "fame": 4,
+    "emotion": 3,
+    "proof": 4,
+    "festival": 2,
+    "fit": 4
+   },
+   "engage": {
+    "debate": 5,
+    "share": 4,
+    "save": 4,
+    "comment": 5
+   },
+   "type": "two_texts",
+   "prompt": {
+    "type": "reply",
+    "en": "Did your family tell the Durvasa story? Reply with where you heard it.",
+    "hi": "क्या आपके घर में दुर्वासा वाली कहानी सुनाई जाती थी? बताइए, कहाँ सुनी थी।"
+   },
+   "verse": {
+    "ref": "Mahabharata (CE) Vana 3.4.2",
+    "devanagari": "यत्ते ऽभिलषितं राजन् सर्वमेतदवाप्स्यसि । अहमन्नं प्रदास्यामि सप्त पञ्च च ते समाः ॥",
+    "url": "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/mbh_03_u.htm"
+   },
+   "verdict": {
+    "v": "make",
+    "why": "Big surprise about a story everyone knows (Akshaya Tritiya link); medium priority because it needs a 'manuscripts' explanation. Tell it with respect: 'told with devotion in many homes'."
+   },
+   "checked": "2026-12-20 verse read online (see verse.url); read the whole episode before scripting"
   }
  ]
 }
