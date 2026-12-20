@@ -5,6 +5,7 @@
  "ideas": [
   {
    "slug": "dbp-manidvipa",
+   "verdict": {"v": "skip", "why": "Abstract ranking of divine homes, no story; can read as sect vs sect"},
    "title": "The Devi's home is above Kailasa, Vaikuntha and Goloka",
    "hook": "Where does Maa Durga live?",
    "ref": "Devi Bhagavata 12.10.3-12.10.4",
@@ -89,6 +90,7 @@
   },
   {
    "slug": "dbp-banyan-leaf",
+   "verdict": {"v": "skip", "why": "Little-known moment, no belief to bust; narrow stories like Sugriva's cave year (A103) got ~250 views"},
    "title": "Baby Vishnu on a banyan leaf heard one half-verse",
    "hook": "Who taught Lord Vishnu as a baby?",
    "ref": "Devi Bhagavata 1.15.50-1.15.52",

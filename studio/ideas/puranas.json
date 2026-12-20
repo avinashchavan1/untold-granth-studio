@@ -85,6 +85,7 @@
   },
   {
    "slug": "pur-radha-bhagavata",
+   "verdict": {"v": "make", "why": "Huge debate magnet; handle with care and respect"},
    "title": "Is Radha named in the Bhagavata Purana?",
    "hook": "Where is Radha in the Bhagavata?",
    "ref": "Bhagavata 10.30 (the gopi 'anayaradhito'); Brahmavaivarta Purana",
@@ -191,6 +192,7 @@
   },
   {
    "slug": "pur-putana-moksha",
+   "verdict": {"v": "make", "why": "Big surprise: a demoness reached Krishna's own abode"},
    "title": "Putana reached Krishna's own abode",
    "hook": "What happened to Putana after Krishna killed her?",
    "ref": "Bhagavata 10.6.35-10.6.38",
@@ -217,6 +219,7 @@
   },
   {
    "slug": "pur-16108-wives",
+   "verdict": {"v": "make", "why": "Famous number people joke and debate about; strong comments"},
    "title": "Krishna's 16,100 wives: who they were",
    "hook": "Why did Krishna marry 16,100 women?",
    "ref": "Bhagavata 10.59",
@@ -243,6 +246,7 @@
   },
   {
    "slug": "pur-vamana-bali-sutala",
+   "verdict": {"v": "make", "why": "Busts a belief everyone holds (Bali sent to hell); Onam tie-in"},
    "title": "Bali was not pushed to hell",
    "hook": "Where did Vamana send King Bali?",
    "ref": "Bhagavata 8.22-8.23",
@@ -269,6 +273,7 @@
   },
   {
    "slug": "pur-govardhan-7-days",
+   "verdict": {"v": "skip", "why": "Govardhan already covered by M11 (Indra called him Govinda)"},
    "title": "Krishna held Govardhan for seven days",
    "hook": "How long did Krishna lift Govardhan?",
    "ref": "Bhagavata 10.25",
@@ -295,6 +300,7 @@
   },
   {
    "slug": "pur-sati-51-pieces",
+   "verdict": {"v": "make", "why": "Belief everyone holds (51 Shakti Peethas); a source check reveal"},
    "title": "The 51 pieces of Sati's body: which Purana says it?",
    "hook": "Where do the Shakti Peethas come from?",
    "ref": "Shiva Purana Rudra Samhita, Sati Khanda (check); Devi Bhagavata; later lists",
@@ -321,6 +327,7 @@
   },
   {
    "slug": "pur-markandeya-yama",
+   "verdict": {"v": "make", "why": "Famous story, strong stake (Shiva vs Yama); fix which Purana first"},
    "title": "Markandeya clung to the linga and Shiva kicked Yama",
    "hook": "Who saved Markandeya from death?",
    "ref": "Shiva Purana; Markandeya Purana; Padma Purana (check which)",
@@ -347,6 +354,7 @@
   },
   {
    "slug": "pur-dhruva-5-years",
+   "verdict": {"v": "skip", "why": "Most already know Dhruva was a child; narrow detail"},
    "title": "Dhruva was five",
    "hook": "How old was Dhruva when he did tapas?",
    "ref": "Bhagavata 4.8-4.9",
@@ -373,6 +381,7 @@
   },
   {
    "slug": "pur-gajendra",
+   "verdict": {"v": "skip", "why": "Past-life detail on a side story; narrow"},
    "title": "Gajendra was a king in his past life",
    "hook": "Who was the elephant Gajendra before?",
    "ref": "Bhagavata 8.4",
@@ -399,6 +408,7 @@
   },
   {
    "slug": "pur-kama-burnt",
+   "verdict": {"v": "make", "why": "Famous Shiva story + an ending most don't know"},
    "title": "Shiva burnt Kama, then gave him back",
    "hook": "Did Kamadeva stay ashes forever?",
    "ref": "Shiva Purana Rudra Samhita, Parvati Khanda 19",
@@ -425,6 +435,7 @@
   },
   {
    "slug": "pur-avatars-22-countless",
+   "verdict": {"v": "make", "why": "Busts a belief everyone holds (10 avatars)"},
    "title": "Not 10 avatars: the Bhagavata names 22, then says they are countless",
    "hook": "Does Lord Vishnu have only 10 avatars?",
    "ref": "Bhagavata 1.3.6-1.3.26",
@@ -481,6 +492,7 @@
   },
   {
    "slug": "pur-kunti-asked-suffering",
+   "verdict": {"v": "make", "why": "Striking prayer, emotional and shareable; say what it means"},
    "title": "Kunti asked Shri Krishna for more troubles",
    "hook": "Who prays for MORE suffering?",
    "ref": "Bhagavata 1.8.25",
@@ -509,6 +521,7 @@
   },
   {
    "slug": "pur-ajamila-one-name",
+   "verdict": {"v": "skip", "why": "Well-known katha; no belief to bust"},
    "title": "A sinner called his son 'Narayana' and was saved",
    "hook": "Can one name, said by accident, save a soul?",
    "ref": "Bhagavata 6.1.27; 6.2.14",
@@ -565,6 +578,7 @@
   },
   {
    "slug": "pur-bharata-deer",
+   "verdict": {"v": "skip", "why": "Jada Bharata is little known; no belief to bust"},
    "title": "A king became a deer because he loved a fawn",
    "hook": "Why was a great king reborn as a deer?",
    "ref": "Bhagavata 5.8.8; 5.8.27",
@@ -593,6 +607,7 @@
   },
   {
    "slug": "pur-vritrasura-prayer",
+   "verdict": {"v": "skip", "why": "Vritrasura is little known to most viewers"},
    "title": "The demon who prayed in the middle of battle",
    "hook": "Can a demon be a devotee?",
    "ref": "Bhagavata 6.11.24",
@@ -621,6 +636,7 @@
   },
   {
    "slug": "pur-kaliya-wives",
+   "verdict": {"v": "make", "why": "Famous Krishna scene + an unexpected angle"},
    "title": "Kaliya's wives thanked Shri Krishna for punishing him",
    "hook": "What did the serpent's wives say to Shri Krishna?",
    "ref": "Bhagavata 10.16.33-10.16.34; 10.16.64",
@@ -649,6 +665,7 @@
   },
   {
    "slug": "pur-parikshit-7-days",
+   "verdict": {"v": "skip", "why": "Known setup, mild twist; narrow"},
    "title": "Parikshit had exactly seven days to live, and he chose to listen",
    "hook": "What would you do with 7 days left?",
    "ref": "Bhagavata 1.18.37",
@@ -677,6 +694,7 @@
   },
   {
    "slug": "pur-28-hells",
+   "verdict": {"v": "make", "why": "Hell punishments draw big curiosity and saves; list the worst few, not all 28"},
    "title": "The Bhagavata names 28 hells",
    "hook": "How many hells does the Bhagavata name?",
    "ref": "Bhagavata 5.26.7 and the chapter",

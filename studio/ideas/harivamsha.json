@@ -57,6 +57,7 @@
   },
   {
    "slug": "hv-jarasandha-18",
+   "verdict": {"v": "make", "why": "Busts the 'Krishna ran away' (Ranchhod) belief; famous figure; check the count first"},
    "title": "Jarasandha attacked Mathura again and again: why Krishna left",
    "hook": "Why did Krishna leave Mathura and build Dwarka?",
    "ref": "Harivamsha 2.35-2.56 (check count)",
@@ -83,6 +84,7 @@
   },
   {
    "slug": "hv-balarama-transfer",
+   "verdict": {"v": "make", "why": "Famous Krishna family + surprising fact; Kansa reel (M02) got ~2,300"},
    "title": "Balarama was moved from Devaki's womb to Rohini's",
    "hook": "How was Balarama born to Rohini?",
    "ref": "Harivamsha 2.2-2.4",
@@ -135,6 +137,7 @@
   },
   {
    "slug": "hv-usha-aniruddha",
+   "verdict": {"v": "make", "why": "Huge stake: Krishna vs Shiva; both famous"},
    "title": "Krishna fought Shiva for his grandson's love",
    "hook": "Why did Krishna and Shiva fight at Banasura's city?",
    "ref": "Harivamsha 2.116-2.127",
@@ -161,6 +164,7 @@
   },
   {
    "slug": "hv-pradyumna-shambara",
+   "verdict": {"v": "skip", "why": "Minor figure (Pradyumna) few viewers know"},
    "title": "Krishna's son was stolen as a baby",
    "hook": "Who kidnapped Pradyumna, and who raised him?",
    "ref": "Harivamsha 2.99-2.104",

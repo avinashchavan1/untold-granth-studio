@@ -32,6 +32,7 @@
   },
   {
    "slug": "dm-mahishasura-forms",
+   "verdict": {"v": "make", "why": "Busts a belief everyone holds (the buffalo demon) about a famous story"},
    "title": "Mahishasura was not only a buffalo",
    "hook": "How many forms did Mahishasura take in the last fight?",
    "ref": "Devi Mahatmya 3.28-3.33",
@@ -58,6 +59,7 @@
   },
   {
    "slug": "dm-weapons-gifts",
+   "verdict": {"v": "skip", "why": "Most viewers already know the gods gave Durga her weapons; no surprise"},
    "title": "Every weapon in Durga's hands was a gift",
    "hook": "Who gave Durga her weapons?",
    "ref": "Devi Mahatmya 2.19-2.31",
@@ -84,6 +86,7 @@
   },
   {
    "slug": "dm-shumbha-proposal",
+   "verdict": {"v": "make", "why": "Strange stake (a demon king proposes to the Devi); good hook, Devi reels hold on Instagram"},
    "title": "The demon king proposed to the Devi",
    "hook": "Did Shumbha ask the Goddess to marry him?",
    "ref": "Devi Mahatmya 5.94-5.128",
@@ -110,6 +113,7 @@
   },
   {
    "slug": "dm-kaushiki-parvati",
+   "verdict": {"v": "make", "why": "Famous goddesses + a belief most hold (Durga = Parvati) turned on its head"},
    "title": "Durga came out of Parvati's body",
    "hook": "Is the Devi of the Saptashati Parvati herself?",
    "ref": "Devi Mahatmya 5.84-5.88",
@@ -136,6 +140,7 @@
   },
   {
    "slug": "dm-kali-forehead",
+   "verdict": {"v": "make", "why": "Famous goddess + surprising origin; Devi reels do well on Instagram (D01: 1,420)"},
    "title": "Kali was born from the Devi's frown",
    "hook": "Where did Kali come from?",
    "ref": "Devi Mahatmya 7.5-7.6",
@@ -162,6 +167,7 @@
   },
   {
    "slug": "dm-raktabija",
+   "verdict": {"v": "make", "why": "Explains a famous image (Kali's tongue); strong visual payoff"},
    "title": "Why Kali drank Raktabija's blood",
    "hook": "Why did every drop of Raktabija's blood matter?",
    "ref": "Devi Mahatmya 8.39-8.62",
@@ -188,6 +194,7 @@
   },
   {
    "slug": "dm-suratha-samadhi",
+   "verdict": {"v": "skip", "why": "Frame story about unknown figures; no belief to bust"},
    "title": "The Saptashati was first told to a king and a merchant who had lost everything",
    "hook": "Who first heard the story of Durga?",
    "ref": "Devi Mahatmya 1.1-1.45",
@@ -214,6 +221,7 @@
   },
   {
    "slug": "dm-madhu-kaitabha",
+   "verdict": {"v": "skip", "why": "Demons few viewers know; the twist needs too much setup for 40 s"},
    "title": "The demons who asked Vishnu for a boon",
    "hook": "How did Vishnu kill Madhu and Kaitabha?",
    "ref": "Devi Mahatmya 1.66-1.77",
