@@ -12,14 +12,16 @@ export default function Ideas() {
   const ideas = useIdeas();
   const { add } = useIdeaMutations();
   const [text, setText] = useState("");
-  type View = "todo" | "made" | "dropped";
+  type View = "todo" | "dropped";
   const [view, setView] = useState<View>("todo");
   const [filters, setFilters] = useState(false);
   const [tag, setTag] = useState<string | null>(null);
   const [scr, setScr] = useState<string | null>(null);
   const isPick = (i: Idea) => i.source === "claude";
-  // 3 tabs (owner, Dec 20 2026): To make = new + approved (your own notes on top), Made = promoted, Rejected = dropped
-  const inView = (i: Idea, v: View) => v === "todo" ? i.status === "new" || i.status === "approved" : v === "made" ? i.status === "promoted" : i.status === "dropped";
+  // owner, Dec 20 2026: an idea that became a reel leaves this page (it lives on the Board now; the row stays in the DB as promoted).
+  // Tabs: To make = new + approved (your own notes on top), Rejected = dropped
+  const inView = (i: Idea, v: View) => v === "todo" ? i.status === "new" || i.status === "approved" : i.status === "dropped";
+  const madeCount = (ideas.data ?? []).filter((i) => i.status === "promoted").length;
   const box = useRef<HTMLTextAreaElement>(null);
   const rows = useMemo(() => { const r = (ideas.data ?? []).filter((i) => inView(i, view) && (!tag || i.tags.includes(tag)) && (!scr || i.scripture === scr));
     return view === "todo" ? [...r].sort((a, b) => Number(isPick(a)) - Number(isPick(b)) || (b.priority ?? b.score ?? 0) - (a.priority ?? a.score ?? 0) || (b.score ?? 0) - (a.score ?? 0)) : r; }, [ideas.data, view, tag, scr]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -32,7 +34,7 @@ export default function Ideas() {
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <div>
         <h1 className="font-display text-3xl font-extrabold tracking-wide">Ideas</h1>
-        <p className="mt-1 text-sm text-parchment/55"><b>To make</b>: story ideas waiting for a reel (your own notes on top, then Claude's picks, best first). <b>Made</b>: ideas that already have a reel. <b>Rejected</b>: ideas you turned down (Restore brings them back). Claude's picks are story ideas from the scriptures, scored for how far they could travel. Each has a <b>virality</b> score and an <b>engage</b> score (will people comment, debate, share, save it?); the best of both go first. <b>Add your own story</b> below: Claude reads the text for it, scores it and adds it to the bank at the next session (or tells you why not). Add <code>#tags</code> to group your notes.</p>
+        <p className="mt-1 text-sm text-parchment/55"><b>To make</b>: story ideas waiting for a reel (your own notes on top, then Claude's picks, best first). Once an idea becomes a reel it leaves this page and lives on the <Link to="/reels" className="font-semibold underline">Board</Link>{madeCount ? ` (${madeCount} so far)` : ""}. <b>Rejected</b>: ideas you turned down (Restore brings them back). Claude's picks are story ideas from the scriptures, scored for how far they could travel. Each has a <b>virality</b> score and an <b>engage</b> score (will people comment, debate, share, save it?); the best of both go first. <b>Add your own story</b> below: Claude reads the text for it, scores it and adds it to the bank at the next session (or tells you why not). Add <code>#tags</code> to group your notes.</p>
       </div>
       <Card>
         <form onSubmit={(e) => { e.preventDefault(); save(); }} className="grid gap-2">
@@ -50,10 +52,10 @@ export default function Ideas() {
 
       <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
         <div className="inline-flex rounded-xl bg-white/5 p-0.5 ring-1 ring-white/10" role="tablist">
-        {(["todo", "made", "dropped"] as const).map((s) => (
+        {(["todo", "dropped"] as const).map((s) => (
           <button key={s} role="tab" onClick={() => { setView(s); setTag(null); setScr(null); }} aria-selected={view === s}
             className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold ${view === s ? "bg-gold text-night-950" : "text-parchment/60 hover:text-parchment"}`}>
-            {s === "todo" ? "To make" : s === "made" ? "Made" : "Rejected"} <span className="tabular opacity-70">{count(s)}</span>
+            {s === "todo" ? "To make" : "Rejected"} <span className="tabular opacity-70">{count(s)}</span>
           </button>
         ))}
         </div>
@@ -69,7 +71,7 @@ export default function Ideas() {
         {allTags.map((t) => <button key={t} onClick={() => setTag(tag === t ? null : t)} aria-pressed={tag === t} className={`rounded-full px-2.5 py-1 text-xs font-semibold ${tag === t ? "bg-gold text-night-950" : "bg-white/5 text-ink-soft dark:text-parchment/70"}`}>#{t}</button>)}
       </div>}
 
-      {ideas.isLoading ? <Spinner size="sm" /> : ideas.error ? <ErrorNote error={ideas.error} /> : rows.length === 0 ? <Empty>{view === "todo" ? "Nothing waiting. Add a story above; Claude also adds scored ideas from the scriptures here." : view === "made" ? "No reels made from ideas yet." : "Nothing rejected."}</Empty> : (
+      {ideas.isLoading ? <Spinner size="sm" /> : ideas.error ? <ErrorNote error={ideas.error} /> : rows.length === 0 ? <Empty>{view === "todo" ? "Nothing waiting. Add a story above; Claude also adds scored ideas from the scriptures here." : "Nothing rejected."}</Empty> : (
         <ul className="grid gap-2">{rows.map((i) => isPick(i) && i.status !== "promoted" ? <PickRow key={i.id} idea={i} rank={view === "todo" ? rows.filter(isPick).indexOf(i) + 1 : 0} /> : <IdeaRow key={i.id} idea={i} />)}</ul>
       )}
     </div>
