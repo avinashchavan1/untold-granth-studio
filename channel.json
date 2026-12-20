@@ -72,7 +72,7 @@
     }
   },
   "ideas": {
-    "auto_approve": true,
-    "note": "owner, Dec 2 2026: every bank idea is approved up front; make them highest score first"
+    "auto_approve": false,
+    "note": "owner, Dec 20 2026: ideas wait in the Ideas tab; the owner approves or rejects each (Claude's verdict shows on it); Claude makes reels only from Approved, highest priority first"
   }
 }
