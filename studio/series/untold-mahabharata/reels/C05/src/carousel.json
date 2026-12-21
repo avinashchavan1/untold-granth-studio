@@ -25,7 +25,8 @@
       "the": "the",
       "word": "Myth",
       "big": "Arjuna explained it. Subhadra slept. The baby *missed the exit*.",
-      "box": "We all heard it. Where is it from?"
+      "box": "We all heard it. Where is it from?",
+      "bg": "carousel/C05_2"
     },
     {
       "type": "text",
@@ -46,7 +47,8 @@
       "the": "the",
       "word": "War",
       "big": "Drona’s Chakravyuha. Yudhishthira: *none of us* can break it.",
-      "ref": "Mahabharata, Drona Parva 7.33–34"
+      "ref": "Mahabharata, Drona Parva 7.33–34",
+      "bg": "carousel/C05_4"
     },
     {
       "type": "verse",
@@ -110,7 +112,9 @@
   ],
   "photos": [
     "carousel/C05_1",
+    "carousel/C05_2",
     "carousel/C05_3",
+    "carousel/C05_4",
     "carousel/C05_6",
     "carousel/C05_7"
   ],

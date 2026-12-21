@@ -26,7 +26,8 @@
       "word": "Question",
       "big": "Shri Rama asked sage Agastya the *same question*.",
       "box": "Why didn’t he burn Vali like a creeper?",
-      "ref": "Valmiki Ramayana, Uttara Kanda 7.35.2"
+      "ref": "Valmiki Ramayana, Uttara Kanda 7.35.2",
+      "bg": "carousel/C10_2"
     },
     {
       "type": "text",
@@ -48,7 +49,8 @@
       "word": "Curse",
       "big": "The sages cursed him: you will *forget* your strength.",
       "box": "For a long, long time.",
-      "ref": "Valmiki Ramayana, Uttara Kanda 7.36.32–34"
+      "ref": "Valmiki Ramayana, Uttara Kanda 7.36.32–34",
+      "bg": "carousel/C10_4"
     },
     {
       "type": "verse",
@@ -112,7 +114,9 @@
   ],
   "photos": [
     "carousel/C10_1",
+    "carousel/C10_2",
     "carousel/C10_3",
+    "carousel/C10_4",
     "carousel/C10_6",
     "carousel/C10_7"
   ],

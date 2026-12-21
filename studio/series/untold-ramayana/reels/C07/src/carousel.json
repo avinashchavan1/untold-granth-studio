@@ -25,7 +25,8 @@
       "the": "the",
       "word": "Myth",
       "big": "She took Lakshmana ji’s sleep, so he could guard *for 14 years*.",
-      "box": "Beautiful story. Where is it from?"
+      "box": "Beautiful story. Where is it from?",
+      "bg": "carousel/C07_2"
     },
     {
       "type": "text",
@@ -47,7 +48,8 @@
       "the": "the",
       "word": "Awake",
       "big": "Yes, the first nights, Lakshmana ji stayed *awake*.",
-      "ref": "Valmiki Ramayana, Ayodhya Kanda 2.41, 2.45.9"
+      "ref": "Valmiki Ramayana, Ayodhya Kanda 2.41, 2.45.9",
+      "bg": "carousel/C07_4"
     },
     {
       "type": "verse",
@@ -109,7 +111,9 @@
   ],
   "photos": [
     "carousel/C07_1",
+    "carousel/C07_2",
     "carousel/C07_3",
+    "carousel/C07_4",
     "carousel/C07_6",
     "carousel/C07_7"
   ],
