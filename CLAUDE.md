@@ -216,11 +216,17 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
 - Image carousels (1080x1350, 7 slides) posted INDEPENDENTLY of reels: their own lane, one reel + one carousel a day (autopilot puts a
   reviewed carousel at 12:30 IST on Instagram + Facebook; never YouTube; never on a long-form Sunday). Codes C01, C02... (global), folder
   `reels/<C..>/src/carousel.json` in the source reel's series (`from` = the reel whose art it uses).
-- Theme: **1 Manuscript** for now (`studio/engine/js/carousel_themes.js`); 2 Museum label, 3 Big type, 5 Fact-check are saved for later.
-  Our own app colours/fonts get applied later, as a separate step.
+- Theme: **6 Editorial** (owner, Dec 21 2026: "I was expecting themes like this", a magazine-style reference): full-bleed REAL PHOTO
+  per slide, a colour mood that changes every slide, chapter label + small "the" over one giant serif word, white callout boxes,
+  cream verse slides, a big "comment WORD" ending (the word also in the caption). `studio/engine/js/carousel_themes.js`; the other themes
+  (manuscript, museum, bigtype, factcheck) are kept. Our own app colours/fonts get applied later, as a separate step.
 - **Copy: simple, catchy English for an Indian audience** (short punchy lines, everyday words, "Shocked? Swipe and see."), not writing
   for native English readers. Respect + accuracy rules unchanged; every verse ref in the caption and first comment.
-- Real photos: public-domain/CC0 only (`studio/assets/photos/`, Met open access), subtle in the background, credit in the caption only, never on a slide.
+- **Photos: real photographs only (owner, Dec 21 2026): never reel art, never paintings.** This machine can't reach photo sites, so
+  Claude writes a shot list (one photo per slide, vertical, top 40% clear for text, subject low; `docs/carousel_lab/PHOTO_SHOTLIST.md`)
+  and the owner sends the photos; Claude checks each one (size, fit, modern clutter, wrong culture) and asks for replacements.
+  Use free-licence photos only (Pexels: no credit; Wikimedia CC BY/BY-SA: one credit line in the caption, owner OK'd). Never a deity image
+  under headline text. Photos live in `studio/assets/photos/carousel/<C..>_<slide>.jpg`.
 - Build: `REEL=<carousel dir> python3 studio/engine/py/carousel.py`; put in review: `python3 scripts/carousel_upload.py C01 ...`.
 
 ## Full-length videos (owner, Nov 22 2026)
