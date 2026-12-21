@@ -6,7 +6,7 @@ Owner's method (Dec 21 2026). Every carousel follows it; the app shows this page
 - Claude writes the next 10 carousels at once (codes in order, e.g. C11–C20): 7 slides each, ~15 words max per slide, simple catchy
   English for an Indian audience, respect + accuracy rules, every verse ref in the caption and the first comment, a comment-a-word ending.
 - Mix: stories from our best reels, new stories, list posts ("5 things…"), festival posts. One carousel a day, its own lane.
-- Colour: ONE colour per scripture, the same on every slide (`series.json → carousel_palette`).
+- Colour: one colour on every slide of every carousel, the channel's saffron/orange for all scriptures (`series.json → carousel_palette`).
 
 ## 2. Which slides get a picture
 - Every slide gets a picture EXCEPT the one key proof slide (the main verse), which stays a deep colour slide so the proof stands out.
