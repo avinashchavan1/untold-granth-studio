@@ -25,7 +25,8 @@
       "the": "the",
       "word": "Myth",
       "big": "He drew a magic line to keep *Mata Sita* safe.",
-      "box": "Everyone knows it. But is it in Valmiki?"
+      "box": "Everyone knows it. But is it in Valmiki?",
+      "bg": "carousel/C04_2"
     },
     {
       "type": "text",
@@ -48,7 +49,8 @@
       "word": "Words",
       "big": "Mata Sita feared for Shri Rama. She spoke *harsh words*.",
       "box": "Lakshmana ji folded his hands, and went.",
-      "ref": "Valmiki Ramayana, Aranya Kanda 3.43.21–22"
+      "ref": "Valmiki Ramayana, Aranya Kanda 3.43.21–22",
+      "bg": "carousel/C04_4"
     },
     {
       "type": "verse",
@@ -111,7 +113,9 @@
   ],
   "photos": [
     "carousel/C04_1",
+    "carousel/C04_2",
     "carousel/C04_3",
+    "carousel/C04_4",
     "carousel/C04_6",
     "carousel/C04_7"
   ],

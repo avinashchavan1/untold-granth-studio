@@ -93,7 +93,8 @@
       ],
       "circles_top": 560,
       "box": "He still loved her like a sister.",
-      "box_bottom": 170
+      "box_bottom": 170,
+      "bg": "carousel/C01_5"
     },
     {
       "type": "verse",
@@ -148,6 +149,7 @@
     "carousel/C01_1",
     "carousel/C01_2",
     "carousel/C01_4",
+    "carousel/C01_5",
     "carousel/C01_6",
     "carousel/C01_7"
   ],

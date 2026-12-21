@@ -232,10 +232,13 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   no modern objects, no garbled text) and asks for a redo. Gemini images are our own: no credit line (owner, Dec 21 2026). Real photos (Pexels; Wikimedia CC BY/BY-SA with a caption credit) only where a
   plain place or object IS the slide. Images live in `studio/assets/photos/carousel/<C..>_<slide>.jpg`.
 - **Owner's carousel answers (Dec 21 2026):** goals = saves/shares + new followers + comments/debate; **7 slides**, always the same
-  Editorial look; ending = **comment a word**; **less text: ~15 words max per slide**, big letters (details go to the caption); **3–4 photo
-  slides per carousel**, the rest colour/cream text slides (fewer photos for the owner to find); **one carousel a day**; stories from our
+  Editorial look; ending = **comment a word**; **less text: ~15 words max per slide**, big letters (details go to the caption); ~~3–4 photo slides~~ **a picture on every slide except the key verse slide**
+  (owner, Dec 21 2026: "I'm in for more images"; list posts may have all 7); **one carousel a day**; stories from our
   best reels, new stories, list posts ("5 things you didn't know about…") and festivals. Send the owner ONE combined photo request per batch.
-- **STYLE TEST (owner, Dec 21 2026): two looks over the first 10 carousels, then keep the winner.** Odd codes (C01, C03, C05, C07, C09) = oil-painting images (Raja Ravi Varma tradition) + text theme `desiserif` (Desi Art Serif: deep scripture colours, warm glow, gold, Rozha One); even codes = graphic-novel images + `desiart` (same colours, Teko). carousel.json `style_test` = oil|graphic. Prompts: `docs/carousel_lab/GEMINI_PROMPTS_TEST10.md`. After all 10 are posted, compare saves, shares, comments, follows and reach per style and ask the owner to pick one.
+- **HOW WE MAKE CAROUSELS, 10 AT A TIME (owner, Dec 21 2026): `studio/CAROUSEL_RULES.md`** (app → Docs → Carousel rules): plan 10, one Gemini
+  prompt per picture in a fixed format (SCENE / LAYOUT / STYLE / MUST SHOW / AVOID) + a Check-it list + an If-wrong fix line, one combined file
+  per batch; the owner audits and fixes in Gemini, sends one zip; Claude audits again, places on slides, lists redos, builds, uploads.
+- **STYLE TEST (owner, Dec 21 2026): two looks over the first 10 carousels, then keep the winner.** Odd codes (C01, C03, C05, C07, C09) = oil-painting images (Raja Ravi Varma tradition) + text theme `desiserif` (Desi Art Serif: deep scripture colours, warm glow, gold, Rozha One); even codes = graphic-novel images + `desiart` (same colours, Teko). carousel.json `style_test` = oil|graphic. Prompts: `docs/carousel_lab/GEMINI_PROMPTS_C01_C10.md`. After all 10 are posted, compare saves, shares, comments, follows and reach per style and ask the owner to pick one.
 - Build: `REEL=<carousel dir> python3 studio/engine/py/carousel.py`; put in review: `python3 scripts/carousel_upload.py C01 ...`.
 
 ## Full-length videos (owner, Nov 22 2026)

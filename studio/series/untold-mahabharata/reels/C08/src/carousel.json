@@ -25,7 +25,8 @@
       "the": "the",
       "word": "Myth",
       "big": "We quote it as a big *promise*, all on its own.",
-      "box": "But Arjuna had asked something first."
+      "box": "But Arjuna had asked something first.",
+      "bg": "carousel/C08_2"
     },
     {
       "type": "text",
@@ -64,7 +65,8 @@
       "the": "the",
       "word": "Births",
       "big": "Lord Krishna: we both had *many births*. I remember them all.",
-      "ref": "Bhagavad Gita 4.5"
+      "ref": "Bhagavad Gita 4.5",
+      "bg": "carousel/C08_5"
     },
     {
       "type": "verse",
@@ -117,7 +119,9 @@
   ],
   "photos": [
     "carousel/C08_1",
+    "carousel/C08_2",
     "carousel/C08_3",
+    "carousel/C08_5",
     "carousel/C08_6",
     "carousel/C08_7"
   ],

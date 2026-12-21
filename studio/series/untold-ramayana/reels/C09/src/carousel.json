@@ -25,7 +25,8 @@
       "the": "the",
       "word": "Rekha",
       "big": "Lakshmana ji’s *line*. He left with a blessing.",
-      "ref": "Valmiki Ramayana, Aranya Kanda 3.43.30"
+      "ref": "Valmiki Ramayana, Aranya Kanda 3.43.30",
+      "bg": "carousel/C09_2"
     },
     {
       "type": "text",
@@ -46,7 +47,8 @@
       "the": "the",
       "word": "Sleep",
       "big": "Urmila’s *14-year sleep*. Lakshmana ji slept too.",
-      "ref": "Valmiki Ramayana, Ayodhya Kanda 2.50.1"
+      "ref": "Valmiki Ramayana, Ayodhya Kanda 2.50.1",
+      "bg": "carousel/C09_4"
     },
     {
       "type": "text",
@@ -67,7 +69,8 @@
       "the": "the",
       "word": "Navel",
       "big": "Ravana’s *navel* nectar. The arrow hit his heart.",
-      "ref": "Valmiki Ramayana, Yuddha Kanda 6.97.17"
+      "ref": "Valmiki Ramayana, Yuddha Kanda 6.97.17",
+      "bg": "carousel/C09_6"
     },
     {
       "type": "cta",
@@ -99,8 +102,11 @@
   ],
   "photos": [
     "carousel/C09_1",
+    "carousel/C09_2",
     "carousel/C09_3",
+    "carousel/C09_4",
     "carousel/C09_5",
+    "carousel/C09_6",
     "carousel/C09_7"
   ],
   "style_test": "oil"
