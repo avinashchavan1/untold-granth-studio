@@ -239,6 +239,7 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   prompt per picture in a fixed format (SCENE / LAYOUT / STYLE / MUST SHOW / AVOID) + a Check-it list + an If-wrong fix line, one combined file
   per batch; the owner audits and fixes in Gemini, sends one zip; Claude audits again, places on slides, lists redos, builds, uploads.
 - **STYLE TEST (owner, Dec 21 2026): two looks over the first 10 carousels, then keep the winner.** Odd codes (C01, C03, C05, C07, C09) = oil-painting images (Raja Ravi Varma tradition) + text theme `desiserif` (Desi Art Serif: deep scripture colours, warm glow, gold, Rozha One); even codes = graphic-novel images + `desiart` (same colours, Teko). carousel.json `style_test` = oil|graphic. Prompts: `docs/carousel_lab/GEMINI_PROMPTS_C01_C10.md`. After all 10 are posted, compare saves, shares, comments, follows and reach per style and ask the owner to pick one.
+- **No numbers on slides (owner, Dec 21 2026):** no "1/7", no "two of seven" labels, no giant numerals (hidden in desiart/desiserif).
 - Build: `REEL=<carousel dir> python3 studio/engine/py/carousel.py`; put in review: `python3 scripts/carousel_upload.py C01 ...`.
 
 ## Full-length videos (owner, Nov 22 2026)

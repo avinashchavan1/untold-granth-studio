@@ -54,3 +54,6 @@ Each picture has:
 - Odd codes: oil painting (Raja Ravi Varma tradition) + text style Desi Art Serif (`desiserif`).
 - Even codes: graphic novel art + text style Desi Art (`desiart`).
 - After all 10 are posted, compare saves, shares, comments, follows and reach per style; the owner keeps one for every later batch.
+
+## No numbers on the slides (owner, Dec 21 2026)
+No slide counter ("1/7"), no "02 · ONE" / "TWO" labels, no giant numeral on colour slides. Instagram already shows the swipe dots. Desi Art and Desi Art Serif hide them (`.num`/`.ch` in `engine/js/carousel_fill.js`). A list post may still say "5 things…" in its words.
