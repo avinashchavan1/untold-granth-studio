@@ -1,0 +1,117 @@
+{
+  "code": "C05",
+  "from": "M07",
+  "fps": 24,
+  "theme": "editorial",
+  "paper": "met_37903",
+  "handle": "@untoldgranth.official",
+  "tag": "Myth vs Text",
+  "title": "Abhimanyu Did Not Learn It in the Womb",
+  "slides": [
+    {
+      "type": "hook",
+      "mood": "ember",
+      "bg": "carousel/C05_1",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "word": "Abhimanyu",
+      "the": "did *not* learn it in the womb.",
+      "box": "The Chakravyuha truth. Swipe."
+    },
+    {
+      "type": "text",
+      "chapter": "ONE",
+      "mood": "crimson",
+      "the": "the",
+      "word": "Myth",
+      "big": "Arjuna explained it. Subhadra slept. The baby *missed the exit*.",
+      "box": "We all heard it. Where is it from?"
+    },
+    {
+      "type": "text",
+      "chapter": "TWO",
+      "mood": "sky",
+      "the": "the",
+      "word": "Teacher",
+      "big": "He learned archery as a boy, from his *father Arjuna*.",
+      "ref": "Mahabharata, Adi Parva 1.213",
+      "bg": "carousel/C05_3",
+      "bg_pos": "50% 60%",
+      "wash": 56
+    },
+    {
+      "type": "text",
+      "chapter": "THREE",
+      "mood": "night",
+      "the": "the",
+      "word": "War",
+      "big": "Drona’s Chakravyuha. Yudhishthira: *none of us* can break it.",
+      "ref": "Mahabharata, Drona Parva 7.33–34"
+    },
+    {
+      "type": "verse",
+      "chapter": "FOUR",
+      "mood": "cream",
+      "the": "the",
+      "word": "Own words",
+      "kicker": "What Abhimanyu said",
+      "source": "Mahabharata",
+      "ref": "Drona 7.34.19",
+      "lines": [
+        "उपदिष्टो हि मे पित्रा योगोऽनीकस्य भेदने।",
+        "नोत्सहे तु विनिर्गन्तुमहं कस्यांचिदापदि॥"
+      ],
+      "en": "“My father taught me to break in. I can’t come out if trouble comes.”",
+      "meaning": "His *father* taught him. Not the womb.",
+      "verse_top": 440,
+      "translit": "upadiṣṭo hi me pitrā yogo ’nīkasya bhedane, notsahe tu vinirgantum ahaṃ kasyāṃcid āpadi"
+    },
+    {
+      "type": "text",
+      "chapter": "FIVE",
+      "mood": "ember",
+      "the": "the",
+      "word": "Gate",
+      "big": "Jayadratha, by Lord Shiva’s boon, held the Pandavas at the *gate*.",
+      "box": "So Abhimanyu fought alone.",
+      "ref": "Mahabharata, Drona Parva 7.41.16–17",
+      "bg": "carousel/C05_6",
+      "bg_pos": "50% 60%",
+      "wash": 56
+    },
+    {
+      "type": "cta",
+      "chapter": "SIX",
+      "mood": "gold",
+      "bg": "carousel/C05_7",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "the": "so why was he alone?",
+      "word": "Alone",
+      "big": "Not the womb. His own people *couldn’t get in*.",
+      "comment_lead": "Knew this? Comment",
+      "word_cta": "ABHIMANYU",
+      "question": "Share with a friend who told you the womb story.",
+      "word_cta_size": 110
+    }
+  ],
+  "caption": "Abhimanyu did not learn the Chakravyuha in his mother's womb. The Mahabharata says something else. 🙏\n\nAbhimanyu learned archery as a boy from his father Arjuna. In the war, Dronacharya set up the Chakravyuha and Yudhishthira said none of them knew how to break it. Abhimanyu himself said: \"My father taught me how to break in. But I can't come out if trouble comes.\" Bhima was to follow him in, but Jayadratha, by a boon from Lord Shiva, held the Pandavas back at the gate. So Abhimanyu fought alone.\n\nKnew this? Comment ABHIMANYU 👇\n\nSources: Mahabharata (Critical Edition), Adi Parva 1.213; Drona Parva 7.33–34, 7.41.",
+  "first_comment": "📖 Verses: Mahabharata (CE) Adi 1.213.59–67 (Abhimanyu learns archery from Arjuna) · Drona 7.33.12, 7.34.14–15 (none can break it) · 7.34.19 (\"my father taught me to break in\") · 7.34.22–23 · 7.41.16–17 (Jayadratha's boon). The womb story is not in the Mahabharata. 🙏",
+  "hashtags": [
+    "#UntoldGranth",
+    "#Mahabharata",
+    "#Krishna",
+    "#HinduMythology",
+    "#MythVsText",
+    "#IndianHistory",
+    "#Abhimanyu",
+    "#Chakravyuha",
+    "#Arjuna"
+  ],
+  "photos": [
+    "carousel/C05_1",
+    "carousel/C05_3",
+    "carousel/C05_6",
+    "carousel/C05_7"
+  ]
+}

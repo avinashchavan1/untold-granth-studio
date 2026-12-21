@@ -1,0 +1,106 @@
+{
+  "code": "C09",
+  "from": "A01",
+  "fps": 24,
+  "theme": "editorial",
+  "paper": "met_37903",
+  "handle": "@untoldgranth.official",
+  "tag": "List",
+  "title": "5 Things Valmiki Never Wrote",
+  "slides": [
+    {
+      "type": "hook",
+      "mood": "ember",
+      "bg": "carousel/C09_1",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "word": "Valmiki",
+      "the": "*never* wrote these 5 things.",
+      "box": "You believe at least one. Swipe."
+    },
+    {
+      "type": "text",
+      "chapter": "ONE",
+      "mood": "crimson",
+      "the": "the",
+      "word": "Rekha",
+      "big": "Lakshmana ji’s *line*. He left with a blessing.",
+      "ref": "Valmiki Ramayana, Aranya Kanda 3.43.30"
+    },
+    {
+      "type": "text",
+      "chapter": "TWO",
+      "mood": "gold",
+      "the": "the",
+      "word": "Berries",
+      "big": "Shabari *tasting* the berries. She gave forest food.",
+      "ref": "Valmiki Ramayana, Aranya Kanda 3.70.13",
+      "bg": "carousel/C09_3",
+      "bg_pos": "50% 60%",
+      "wash": 56
+    },
+    {
+      "type": "text",
+      "chapter": "THREE",
+      "mood": "night",
+      "the": "the",
+      "word": "Sleep",
+      "big": "Urmila’s *14-year sleep*. Lakshmana ji slept too.",
+      "ref": "Valmiki Ramayana, Ayodhya Kanda 2.50.1"
+    },
+    {
+      "type": "text",
+      "chapter": "FOUR",
+      "mood": "sky",
+      "the": "the",
+      "word": "Name",
+      "big": "The name *Shravan*. Valmiki never names the boy.",
+      "ref": "Valmiki Ramayana, Ayodhya Kanda 2.57",
+      "bg": "carousel/C09_5",
+      "bg_pos": "50% 60%",
+      "wash": 56
+    },
+    {
+      "type": "text",
+      "chapter": "FIVE",
+      "mood": "ember",
+      "the": "the",
+      "word": "Navel",
+      "big": "Ravana’s *navel* nectar. The arrow hit his heart.",
+      "ref": "Valmiki Ramayana, Yuddha Kanda 6.97.17"
+    },
+    {
+      "type": "cta",
+      "chapter": "SIX",
+      "mood": "crimson",
+      "bg": "carousel/C09_7",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "the": "so where are they from?",
+      "word": "Later",
+      "big": "All five came later, told with *devotion*.",
+      "comment_lead": "Which one shocked you? Comment",
+      "word_cta": "VALMIKI",
+      "question": "Save this. Share it with your family group."
+    }
+  ],
+  "caption": "5 things Valmiki never wrote. 🙏\n\n1. The Lakshmana Rekha: Lakshmana ji left Mata Sita with a blessing, no line.\n2. Shabari tasting the berries: she offered forest food from the Pampa's banks.\n3. Urmila's 14-year sleep: Shri Rama woke Lakshmana ji, who had been asleep.\n4. The name \"Shravan Kumar\": Valmiki never names the boy King Dasharatha shot.\n5. Ravana's navel nectar: the Brahmastra pierced Ravana's heart.\n\nAll five came later, told with devotion. Which one shocked you? Comment VALMIKI 👇\n\nSources: Valmiki Ramayana (Critical Edition), Aranya 3.43, 3.70; Ayodhya 2.50, 2.57; Yuddha 6.97.",
+  "first_comment": "📖 Verses: Valmiki Ramayana (CE) Aranya 3.43.30–31 (blessing, no line) · Aranya 3.70.13 (forest food) · Ayodhya 2.50.1 (Lakshmana ji woken) · Ayodhya 2.57.14–19, 2.58.46 (the boy, never named) · Yuddha 6.97.17 (arrow to the heart). Jai Shri Ram! 🙏",
+  "hashtags": [
+    "#UntoldGranth",
+    "#Ramayana",
+    "#ValmikiRamayana",
+    "#JaiShriRam",
+    "#ShriRam",
+    "#HinduMythology",
+    "#MythVsText",
+    "#Valmiki",
+    "#Facts"
+  ],
+  "photos": [
+    "carousel/C09_1",
+    "carousel/C09_3",
+    "carousel/C09_5",
+    "carousel/C09_7"
+  ]
+}

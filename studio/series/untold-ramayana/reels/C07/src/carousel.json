@@ -1,0 +1,116 @@
+{
+  "code": "C07",
+  "from": "A17",
+  "fps": 24,
+  "theme": "editorial",
+  "paper": "met_37903",
+  "handle": "@untoldgranth.official",
+  "tag": "Myth vs Text",
+  "title": "Urmila Did Not Sleep for 14 Years",
+  "slides": [
+    {
+      "type": "hook",
+      "mood": "ember",
+      "bg": "carousel/C07_1",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "word": "Urmila",
+      "the": "did *not* sleep for 14 years.",
+      "box": "Not in Valmiki’s Ramayana. Swipe."
+    },
+    {
+      "type": "text",
+      "chapter": "ONE",
+      "mood": "crimson",
+      "the": "the",
+      "word": "Myth",
+      "big": "She took Lakshmana ji’s sleep, so he could guard *for 14 years*.",
+      "box": "Beautiful story. Where is it from?"
+    },
+    {
+      "type": "text",
+      "chapter": "TWO",
+      "mood": "gold",
+      "the": "the",
+      "word": "Wedding",
+      "big": "Valmiki names Urmila only at her *wedding*.",
+      "box": "King Janaka gave her to Lakshmana ji.",
+      "ref": "Valmiki Ramayana, Bala Kanda 1.70.21, 1.72.18",
+      "bg": "carousel/C07_3",
+      "bg_pos": "50% 60%",
+      "wash": 56
+    },
+    {
+      "type": "text",
+      "chapter": "THREE",
+      "mood": "night",
+      "the": "the",
+      "word": "Awake",
+      "big": "Yes, the first nights, Lakshmana ji stayed *awake*.",
+      "ref": "Valmiki Ramayana, Ayodhya Kanda 2.41, 2.45.9"
+    },
+    {
+      "type": "verse",
+      "chapter": "FOUR",
+      "mood": "cream",
+      "the": "the",
+      "word": "Morning",
+      "kicker": "A few days later",
+      "source": "Valmiki Ramayana",
+      "ref": "Ayodhya 2.50.1",
+      "lines": [
+        "अथ रात्र्यां व्यतीतायामवसुप्तमनन्तरम् ।",
+        "प्रबोधयामास शनैर्लक्ष्मणं रघुनन्दनः ॥"
+      ],
+      "en": "“As the night passed, Shri Rama gently woke Lakshmana, who was asleep.”",
+      "meaning": "Lakshmana ji *slept*. Shri Rama woke him.",
+      "verse_top": 440,
+      "translit": "atha rātryāṃ vyatītāyām avasuptam anantaram, prabodhayāmāsa śanair lakṣmaṇaṃ raghunandanaḥ"
+    },
+    {
+      "type": "text",
+      "chapter": "FIVE",
+      "mood": "sky",
+      "the": "the",
+      "word": "Watch",
+      "big": "He kept watch, and *he slept too*.",
+      "box": "A brother, not a man without sleep.",
+      "bg": "carousel/C07_6",
+      "bg_pos": "50% 60%",
+      "wash": 56
+    },
+    {
+      "type": "cta",
+      "chapter": "SIX",
+      "mood": "ember",
+      "bg": "carousel/C07_7",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "the": "so where is it from?",
+      "word": "Love",
+      "big": "Urmila’s sleep story came later, told with *love*.",
+      "comment_lead": "Knew this? Comment",
+      "word_cta": "URMILA",
+      "question": "Share with someone who loves Urmila."
+    }
+  ],
+  "caption": "Urmila did not sleep for 14 years. That story is not in Valmiki's Ramayana. 🙏\n\nValmiki names Urmila only at her wedding, when King Janaka gives her to Lakshmana ji. In the forest, Lakshmana ji stays awake on the first nights. But a few days later, as the night passed, Shri Rama gently woke Lakshmana ji, who had been asleep. He kept watch, and he slept too.\n\nUrmila's sleep story came later, told with love. Knew this? Comment URMILA 👇\n\nSources: Valmiki Ramayana (Critical Edition), Bala Kanda 1.70–72; Ayodhya Kanda 2.41, 2.45, 2.50.",
+  "first_comment": "📖 Verses: Valmiki Ramayana (CE) Bala Kanda 1.70.21–22, 1.72.18 (Urmila's wedding) · Ayodhya Kanda 2.41.12–14, 2.45.9 (Lakshmana ji awake) · 2.50.1–3 (Shri Rama wakes him). The whole text was searched: no 14-year sleep. Jai Shri Ram! 🙏",
+  "hashtags": [
+    "#UntoldGranth",
+    "#Ramayana",
+    "#ValmikiRamayana",
+    "#JaiShriRam",
+    "#ShriRam",
+    "#HinduMythology",
+    "#MythVsText",
+    "#Urmila",
+    "#Lakshmana"
+  ],
+  "photos": [
+    "carousel/C07_1",
+    "carousel/C07_3",
+    "carousel/C07_6",
+    "carousel/C07_7"
+  ]
+}
