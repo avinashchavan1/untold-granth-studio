@@ -229,14 +229,14 @@ AVOID: any text, letters, numbers, logos or watermark; any border or frame; mode
 
 ```
 Create ONE vertical image, aspect ratio 4:5 (1080 x 1350).
-SCENE: Old Shabari (white hair, bark-brown robe) holds out a ber fruit to Shri Rama with love; in her other hand she holds a ber she has just tasted. Shri Rama sits before her in a yellow dhoti with a red sash, bow on his shoulder, smiling gently.
+SCENE: Old Shabari (white hair, bark-brown robe) holds out a ber fruit to Shri Rama with love; in her other hand she holds a ber she has just tasted. Shri Rama (natural warm light-brown human skin, NOT blue) sits before her in a yellow dhoti with a red sash, bow on his shoulder, smiling gently.
 LAYOUT: Put every person and every face in the UPPER HALF of the picture. The lower half is calm, darker scenery with no faces, because words will be placed there.
 STYLE: Classical Indian oil painting in the 19th-century Raja Ravi Varma tradition: realistic, natural faces, glowing skin, rich silk folds, soft warm light, visible fine brushwork, deep jewel colours. Ancient India.
-MUST SHOW: Shabari offering a ber to Shri Rama, another ber in her other hand (the tasted one); Shri Rama sitting, yellow dhoti, red sash, bow, gentle smile.
+MUST SHOW: Shabari offering a ber to Shri Rama, another ber in her other hand (the tasted one); Shri Rama sitting, natural light-brown skin (NOT blue), yellow dhoti, red sash, bow, gentle smile.
 AVOID: any text, letters, numbers, logos or watermark; any border or frame; modern objects (no glasses, watches, plastic, electric lights); extra fingers, arms or heads; any god or person with more than two arms; blood or wounds; scary, mocking or cartoon-silly faces on divine or respected figures.
 ```
 
-**Check it:** ☐ Shabari offering a ber to Shri Rama, another ber in her other hand (the tasted one) · ☐ Shri Rama sitting, yellow dhoti, red sash, bow, gentle smile
+**Check it:** ☐ Shabari offering a ber to Shri Rama, another ber in her other hand (the tasted one) · ☐ Shri Rama sitting, natural light-brown skin (NOT blue), yellow dhoti, red sash, bow, gentle smile
 
 **If wrong, send in the same Gemini chat:** "Keep everything else exactly the same. Fix only this: Shabari holds one ber out to Shri Rama and another in her other hand."
 
@@ -244,14 +244,14 @@ AVOID: any text, letters, numbers, logos or watermark; any border or frame; mode
 
 ```
 Create ONE vertical image, aspect ratio 4:5 (1080 x 1350).
-SCENE: Shri Rama (yellow dhoti, red sash, bow and quiver) and Lakshmana ji (deep green dhoti, green sash, bow and quiver) walk through a misty forest, looking around with worried faces, searching.
+SCENE: Shri Rama (natural warm light-brown human skin, NOT blue; yellow dhoti, red sash, bow and quiver) and Lakshmana ji (deep green dhoti, green sash, bow and quiver) walk through a misty forest, looking around with worried faces, searching.
 LAYOUT: Put every person and every face in the UPPER HALF of the picture. The lower half is calm, darker scenery with no faces, because words will be placed there.
 STYLE: Classical Indian oil painting in the 19th-century Raja Ravi Varma tradition: realistic, natural faces, glowing skin, rich silk folds, soft warm light, visible fine brushwork, deep jewel colours. Ancient India.
-MUST SHOW: Shri Rama (yellow dhoti, red sash) and Lakshmana ji (deep GREEN dhoti) walking in a misty forest; worried, searching faces; both with bows and quivers.
+MUST SHOW: Shri Rama (natural warm light-brown human skin, NOT blue; yellow dhoti, red sash) and Lakshmana ji (deep GREEN dhoti) walking in a misty forest; worried, searching faces; both with bows and quivers.
 AVOID: any text, letters, numbers, logos or watermark; any border or frame; modern objects (no glasses, watches, plastic, electric lights); extra fingers, arms or heads; any god or person with more than two arms; blood or wounds; scary, mocking or cartoon-silly faces on divine or respected figures.
 ```
 
-**Check it:** ☐ Shri Rama (yellow dhoti, red sash) and Lakshmana ji (deep GREEN dhoti) walking in a misty forest · ☐ worried, searching faces · ☐ both with bows and quivers
+**Check it:** ☐ Shri Rama (natural warm light-brown human skin, NOT blue; yellow dhoti, red sash) and Lakshmana ji (deep GREEN dhoti) walking in a misty forest · ☐ worried, searching faces · ☐ both with bows and quivers
 
 **If wrong, send in the same Gemini chat:** "Keep everything else exactly the same. Fix only this: Lakshmana ji's dhoti must be deep green, and both must look worried, searching."
 
@@ -259,14 +259,14 @@ AVOID: any text, letters, numbers, logos or watermark; any border or frame; mode
 
 ```
 Create ONE vertical image, aspect ratio 4:5 (1080 x 1350).
-SCENE: Beside a lotus lake (Pampa) in a rocky forest, old Shabari offers a leaf plate of mixed forest food (fruits, roots, flowers) to Shri Rama (yellow dhoti, red sash) and Lakshmana ji (deep green dhoti), who sit on a rock with respect.
+SCENE: Beside a lotus lake (Pampa) in a rocky forest, old Shabari offers a leaf plate of mixed forest food (fruits, roots, flowers) to Shri Rama (natural warm light-brown human skin, NOT blue; yellow dhoti, red sash) and Lakshmana ji (deep green dhoti), who sit on a rock with respect.
 LAYOUT: Put every person and every face in the TOP THIRD of the picture. The bottom two-thirds is calm, darker scenery with no faces, because words will be placed there.
 STYLE: Classical Indian oil painting in the 19th-century Raja Ravi Varma tradition: realistic, natural faces, glowing skin, rich silk folds, soft warm light, visible fine brushwork, deep jewel colours. Ancient India.
-MUST SHOW: Shabari offering a leaf plate of MIXED forest food (fruits, roots, flowers), not only berries; Shri Rama and Lakshmana ji seated on a rock beside a lotus lake; all three in the top third.
+MUST SHOW: Shabari offering a leaf plate of MIXED forest food (fruits, roots, flowers), not only berries; Shri Rama (natural light-brown skin, NOT blue) and Lakshmana ji seated on a rock beside a lotus lake; all three in the top third.
 AVOID: any text, letters, numbers, logos or watermark; any border or frame; modern objects (no glasses, watches, plastic, electric lights); extra fingers, arms or heads; any god or person with more than two arms; blood or wounds; scary, mocking or cartoon-silly faces on divine or respected figures.
 ```
 
-**Check it:** ☐ Shabari offering a leaf plate of MIXED forest food (fruits, roots, flowers), not only berries · ☐ Shri Rama and Lakshmana ji seated on a rock beside a lotus lake · ☐ all three in the top third
+**Check it:** ☐ Shabari offering a leaf plate of MIXED forest food (fruits, roots, flowers), not only berries · ☐ Shri Rama (natural light-brown skin, NOT blue) and Lakshmana ji seated on a rock beside a lotus lake · ☐ all three in the top third
 
 **If wrong, send in the same Gemini chat:** "Keep everything else exactly the same. Fix only this: The plate must hold mixed forest food: fruits, roots and flowers."
 
