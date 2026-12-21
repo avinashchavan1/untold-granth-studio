@@ -2,7 +2,7 @@
   "code": "C04",
   "from": "A01",
   "fps": 24,
-  "theme": "desi",
+  "theme": "desiart",
   "paper": "met_37903",
   "handle": "@untoldgranth.official",
   "tag": "Myth vs Text",
@@ -114,5 +114,6 @@
     "carousel/C04_3",
     "carousel/C04_6",
     "carousel/C04_7"
-  ]
+  ],
+  "style_test": "graphic"
 }
