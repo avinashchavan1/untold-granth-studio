@@ -212,6 +212,17 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   narrator first (audition 3 ElevenLabs voices); compare reach with Hindi-only shorts. Instagram has no multi-audio: an English
   account only later, once the Hindi channel is stronger. Check whether the YouTube API can add the track; if not, Studio by hand.
 
+## Carousels (owner, Dec 21 2026)
+- Image carousels (1080x1350, 7 slides) posted INDEPENDENTLY of reels: their own lane, one reel + one carousel a day (autopilot puts a
+  reviewed carousel at 12:30 IST on Instagram + Facebook; never YouTube; never on a long-form Sunday). Codes C01, C02... (global), folder
+  `reels/<C..>/src/carousel.json` in the source reel's series (`from` = the reel whose art it uses).
+- Theme: **1 Manuscript** for now (`studio/engine/js/carousel_themes.js`); 2 Museum label, 3 Big type, 5 Fact-check are saved for later.
+  Our own app colours/fonts get applied later, as a separate step.
+- **Copy: simple, catchy English for an Indian audience** (short punchy lines, everyday words, "Shocked? Swipe and see."), not writing
+  for native English readers. Respect + accuracy rules unchanged; every verse ref in the caption and first comment.
+- Real photos: public-domain/CC0 only (`studio/assets/photos/`, Met open access), subtle in the background, credit in the caption only, never on a slide.
+- Build: `REEL=<carousel dir> python3 studio/engine/py/carousel.py`; put in review: `python3 scripts/carousel_upload.py C01 ...`.
+
 ## Full-length videos (owner, Nov 22 2026)
 - **Posting (owner, Dec 5 2026): a long-form video goes to ALL platforms (YouTube, Instagram, Facebook) on Sunday 11:00 IST and gets the day to itself: no short that day** (autopilot, best slot and the scheduler all follow it). No extra gap: our shorts get ~all their views within 24 h (stats_log), so Monday's evening short (~32 h later) is fine.
 - NEW 16:9 full-length videos (~10–12 min), never stitched from old reels; 4–6 reels are DERIVED from each. Plan, method and the
