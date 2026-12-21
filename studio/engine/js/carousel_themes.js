@@ -30,7 +30,7 @@ const manuscript = {
     .pill{display:inline-block;border:3px solid #2a1d12;border-radius:40px;padding:14px 28px;font:800 26px Mont;margin-right:16px}
     .pill.on{background:#a3311a;border-color:#a3311a;color:#fff}`,
   frame: (c, i, n, inner) => `<div class="paper"></div><div class="veil"></div>
-    <div class="top"><span>${c.esc(c.C.brand || 'Untold Granth')}</span><span>${pad(i + 1)} / ${pad(n)}</span></div><div class="rule" style="top:104px"></div>
+    <div class="top"><span>${c.esc(c.C.brand || '')}</span><span>${pad(i + 1)} / ${pad(n)}</span></div><div class="rule" style="top:104px"></div>
     ${inner}<div class="rule" style="bottom:110px"></div><div class="foot"><span>${c.esc(c.C.handle || '')}</span><span>${c.esc(c.C.tag || 'Myth vs Text')}</span></div>`,
   hook: (c, s) => `
     <div class="b" style="top:170px"><h1>${c.rich(s.title)}</h1>${s.sub ? `<p class="sub" style="margin-top:34px;max-width:860px">${c.richb(s.sub)}</p>` : ''}</div>
