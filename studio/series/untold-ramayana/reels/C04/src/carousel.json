@@ -1,0 +1,118 @@
+{
+  "code": "C04",
+  "from": "A01",
+  "fps": 24,
+  "theme": "editorial",
+  "paper": "met_37903",
+  "handle": "@untoldgranth.official",
+  "tag": "Myth vs Text",
+  "title": "Lakshmana ji Never Drew a Line",
+  "slides": [
+    {
+      "type": "hook",
+      "mood": "ember",
+      "bg": "carousel/C04_1",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "word": "Lakshmana",
+      "the": "ji *never* drew a line.",
+      "box": "No Lakshmana Rekha in Valmiki. Swipe."
+    },
+    {
+      "type": "text",
+      "chapter": "ONE",
+      "mood": "crimson",
+      "the": "the",
+      "word": "Myth",
+      "big": "He drew a magic line to keep *Mata Sita* safe.",
+      "box": "Everyone knows it. But is it in Valmiki?"
+    },
+    {
+      "type": "text",
+      "chapter": "TWO",
+      "mood": "night",
+      "the": "the",
+      "word": "Cry",
+      "big": "A cry came, in Shri Rama’s voice: *“Ha Lakshmana!”*",
+      "box": "It was Maricha’s trick.",
+      "ref": "Valmiki Ramayana, Aranya Kanda 3.42",
+      "bg": "carousel/C04_3",
+      "bg_pos": "50% 60%",
+      "wash": 62
+    },
+    {
+      "type": "text",
+      "chapter": "THREE",
+      "mood": "ember",
+      "the": "the",
+      "word": "Words",
+      "big": "Mata Sita feared for Shri Rama. She spoke *harsh words*.",
+      "box": "Lakshmana ji folded his hands, and went.",
+      "ref": "Valmiki Ramayana, Aranya Kanda 3.43.21–22"
+    },
+    {
+      "type": "verse",
+      "chapter": "FOUR",
+      "mood": "cream",
+      "the": "the",
+      "word": "Blessing",
+      "kicker": "What he said as he left",
+      "source": "Valmiki Ramayana",
+      "ref": "Aranya 3.43.30",
+      "lines": [
+        "गमिष्ये यत्र काकुत्स्थः स्वस्ति ते ऽस्तु वरानने ।",
+        "रक्षन्तु त्वां विशालाक्षि समग्रा वनदेवताः ॥"
+      ],
+      "en": "“I go to Shri Rama. May all the forest gods protect you.”",
+      "meaning": "A *blessing*. No line. No mantra.",
+      "verse_top": 440,
+      "translit": "gamiṣye yatra kākutsthaḥ svasti te ’stu varānane, rakṣantu tvāṃ viśālākṣi samagrā vanadevatāḥ"
+    },
+    {
+      "type": "text",
+      "chapter": "FIVE",
+      "mood": "gold",
+      "the": "the",
+      "word": "Guest",
+      "big": "Then Ravana came, dressed as a *holy man*.",
+      "box": "No line stopped him. There was none.",
+      "ref": "Valmiki Ramayana, Aranya Kanda 3.44",
+      "bg": "carousel/C04_6",
+      "bg_pos": "50% 60%",
+      "wash": 56
+    },
+    {
+      "type": "cta",
+      "chapter": "SIX",
+      "mood": "crimson",
+      "bg": "carousel/C04_7",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "the": "so where is it from?",
+      "word": "Later",
+      "big": "The rekha came in *later* retellings, told with devotion.",
+      "comment_lead": "Knew this? Comment",
+      "word_cta": "REKHA",
+      "question": "Send this to someone who believes in the line."
+    }
+  ],
+  "caption": "Lakshmana ji never drew a line. There is no Lakshmana Rekha in Valmiki's Ramayana. 🙏\n\nIn the Aranya Kanda, Maricha, dying as the golden deer, cries out in Shri Rama's voice. Mata Sita fears for Shri Rama and speaks harsh words to Lakshmana ji. He folds his hands and leaves with a blessing: \"May all the forest gods protect you.\" No line, no mantra. Then Ravana arrives, dressed as a holy man.\n\nThe Lakshmana Rekha comes from later retellings, told with devotion. Knew this? Comment REKHA 👇\n\nSources: Valmiki Ramayana (Critical Edition), Aranya Kanda 3.42–44.",
+  "first_comment": "📖 Verses: Valmiki Ramayana (CE) Aranya Kanda 3.42 (Maricha's cry) · 3.43.21–22 (Mata Sita's words) · 3.43.30–31 (Lakshmana ji's blessing, no line) · 3.44 (Ravana as a holy man). Read 3.42–47: no line is drawn. Jai Shri Ram! 🙏",
+  "hashtags": [
+    "#UntoldGranth",
+    "#Ramayana",
+    "#ValmikiRamayana",
+    "#JaiShriRam",
+    "#ShriRam",
+    "#HinduMythology",
+    "#MythVsText",
+    "#Lakshmana",
+    "#MataSita"
+  ],
+  "photos": [
+    "carousel/C04_1",
+    "carousel/C04_3",
+    "carousel/C04_6",
+    "carousel/C04_7"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "code": "C06",
+  "from": "A53",
+  "fps": 24,
+  "theme": "editorial",
+  "paper": "met_37903",
+  "handle": "@untoldgranth.official",
+  "tag": "Myth vs Text",
+  "title": "Ravana Was Not Killed by a Navel Arrow",
+  "slides": [
+    {
+      "type": "hook",
+      "mood": "ember",
+      "bg": "carousel/C06_1",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "word": "Ravana",
+      "the": "was *not* killed by a navel arrow.",
+      "box": "Valmiki says something else. Swipe."
+    },
+    {
+      "type": "text",
+      "chapter": "ONE",
+      "mood": "crimson",
+      "the": "the",
+      "word": "Myth",
+      "big": "Vibhishana told Shri Rama: shoot the *navel*, the nectar is there.",
+      "box": "Famous. But where is it from?"
+    },
+    {
+      "type": "text",
+      "chapter": "TWO",
+      "mood": "night",
+      "the": "the",
+      "word": "Heads",
+      "big": "Shri Rama cut Ravana’s head. A *new one* grew back.",
+      "ref": "Valmiki Ramayana, Yuddha Kanda 6.96.20–24",
+      "bg": "carousel/C06_3",
+      "bg_pos": "50% 60%",
+      "wash": 62
+    },
+    {
+      "type": "text",
+      "chapter": "THREE",
+      "mood": "sky",
+      "the": "the",
+      "word": "Matali",
+      "big": "Not Vibhishana. *Matali*, Indra’s charioteer, said: use the Brahmastra.",
+      "ref": "Valmiki Ramayana, Yuddha Kanda 6.97.1–3"
+    },
+    {
+      "type": "verse",
+      "chapter": "FOUR",
+      "mood": "cream",
+      "the": "the",
+      "word": "Arrow",
+      "kicker": "Where it struck",
+      "source": "Valmiki Ramayana",
+      "ref": "Yuddha 6.97.17",
+      "lines": [
+        "स विसृष्टो महावेगः शरीरान्तकरः शरः ।",
+        "बिभेद हृदयं तस्य रावणस्य दुरात्मनः ॥"
+      ],
+      "en": "“That swift arrow pierced the heart of the wicked Ravana.”",
+      "meaning": "His *heart*. Not the navel.",
+      "verse_top": 440,
+      "translit": "sa visṛṣṭo mahāvegaḥ śarīrāntakaraḥ śaraḥ, bibheda hṛdayaṃ tasya rāvaṇasya durātmanaḥ"
+    },
+    {
+      "type": "text",
+      "chapter": "FIVE",
+      "mood": "gold",
+      "the": "the",
+      "word": "Source",
+      "big": "The navel nectar is from Tulsidas’s *Ramcharitmanas*.",
+      "box": "Both are told with devotion.",
+      "ref": "Ramcharitmanas, Lanka Kand 101.3",
+      "bg": "carousel/C06_6",
+      "bg_pos": "50% 60%",
+      "wash": 56
+    },
+    {
+      "type": "cta",
+      "chapter": "SIX",
+      "mood": "ember",
+      "bg": "carousel/C06_7",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "the": "so what killed him?",
+      "word": "Heart",
+      "big": "One Brahmastra, *straight to the heart*.",
+      "comment_lead": "Knew this? Comment",
+      "word_cta": "BRAHMASTRA",
+      "question": "Save this for Dussehra.",
+      "word_cta_size": 104
+    }
+  ],
+  "caption": "Ravana was not killed by an arrow to the navel. Not in Valmiki's Ramayana. 🙏\n\nIn the Yuddha Kanda, Shri Rama cuts off Ravana's head and a new one grows back. It is not Vibhishana but Matali, Indra's charioteer, who reminds Shri Rama of the Brahmastra. The arrow pierces Ravana's heart.\n\nThe nectar in the navel comes from Goswami Tulsidas's Ramcharitmanas (Lanka Kand). Both are told with devotion. Knew this? Comment BRAHMASTRA 👇\n\nSources: Valmiki Ramayana (Critical Edition), Yuddha Kanda 6.96–97; Ramcharitmanas, Lanka Kand 101.3.",
+  "first_comment": "📖 Verses: Valmiki Ramayana (CE) Yuddha Kanda 6.96.20–24 (heads grow back) · 6.97.1–3 (Matali: the Brahmastra) · 6.97.16–17 (the arrow pierces his heart). Ramcharitmanas, Lanka Kand 101.3 (navel nectar). Jai Shri Ram! 🙏",
+  "hashtags": [
+    "#UntoldGranth",
+    "#Ramayana",
+    "#ValmikiRamayana",
+    "#JaiShriRam",
+    "#ShriRam",
+    "#HinduMythology",
+    "#MythVsText",
+    "#Ravana",
+    "#Dussehra"
+  ],
+  "photos": [
+    "carousel/C06_1",
+    "carousel/C06_3",
+    "carousel/C06_6",
+    "carousel/C06_7"
+  ]
+}

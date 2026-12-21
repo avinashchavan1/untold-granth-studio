@@ -1,0 +1,119 @@
+{
+  "code": "C10",
+  "from": "A38",
+  "fps": 24,
+  "theme": "editorial",
+  "paper": "met_37903",
+  "handle": "@untoldgranth.official",
+  "tag": "Myth vs Text",
+  "title": "Why Hanuman ji Did Not Defeat Vali",
+  "slides": [
+    {
+      "type": "hook",
+      "mood": "ember",
+      "bg": "carousel/C10_1",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "word": "Hanuman",
+      "the": "ji *could* beat Vali. So why not?",
+      "box": "The Uttara Kanda answers. Swipe."
+    },
+    {
+      "type": "text",
+      "chapter": "ONE",
+      "mood": "crimson",
+      "the": "the",
+      "word": "Question",
+      "big": "Shri Rama asked sage Agastya the *same question*.",
+      "box": "Why didn’t he burn Vali like a creeper?",
+      "ref": "Valmiki Ramayana, Uttara Kanda 7.35.2"
+    },
+    {
+      "type": "text",
+      "chapter": "TWO",
+      "mood": "gold",
+      "the": "the",
+      "word": "Child",
+      "big": "As a child, full of boons, he *troubled* the sages.",
+      "ref": "Valmiki Ramayana, Uttara Kanda 7.36.27–31",
+      "bg": "carousel/C10_3",
+      "bg_pos": "50% 60%",
+      "wash": 56
+    },
+    {
+      "type": "text",
+      "chapter": "THREE",
+      "mood": "night",
+      "the": "the",
+      "word": "Curse",
+      "big": "The sages cursed him: you will *forget* your strength.",
+      "box": "For a long, long time.",
+      "ref": "Valmiki Ramayana, Uttara Kanda 7.36.32–34"
+    },
+    {
+      "type": "verse",
+      "chapter": "FOUR",
+      "mood": "cream",
+      "the": "the",
+      "word": "Answer",
+      "kicker": "Agastya told Shri Rama",
+      "source": "Valmiki Ramayana",
+      "ref": "Uttara 7.36.39",
+      "lines": [
+        "एष शापवशादेव न वेद बलमात्मनः ।",
+        "वालिसुग्रीवयोर्वैरं यदा राम समुत्थितम् ॥"
+      ],
+      "en": "“Because of the curse, he did not know his strength when Vali and Sugriva fought.”",
+      "meaning": "He *didn’t know* his own strength.",
+      "verse_top": 440,
+      "translit": "eṣa śāpavaśād eva na veda balam ātmanaḥ, vālisugrīvayor vairaṃ yadā rāma samutthitam"
+    },
+    {
+      "type": "text",
+      "chapter": "FIVE",
+      "mood": "sky",
+      "the": "the",
+      "word": "Reminder",
+      "big": "Years later, Jambavan *reminded* him. Then he leapt the ocean.",
+      "ref": "Valmiki Ramayana, Kishkindha Kanda 4.65.7, 4.66.1",
+      "bg": "carousel/C10_6",
+      "bg_pos": "50% 60%",
+      "wash": 56
+    },
+    {
+      "type": "cta",
+      "chapter": "SIX",
+      "mood": "ember",
+      "bg": "carousel/C10_7",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "the": "so what’s the lesson?",
+      "word": "Remember",
+      "big": "Strength you forget is still *yours*.",
+      "comment_lead": "Jai Bajrangbali! Comment",
+      "word_cta": "JAI HANUMAN",
+      "question": "Send this to someone who needs a reminder.",
+      "word_cta_size": 112
+    }
+  ],
+  "caption": "Hanuman ji could have defeated Vali. So why didn't he? 🙏\n\nIn the Uttara Kanda, Shri Rama asks sage Agastya this very question. Agastya explains: as a child, full of the gods' boons, Hanuman ji troubled the sages' hermitages. The sages cursed him to forget his strength for a long time. So when Vali and Sugriva fought, he did not know his own power. Years later, Jambavan reminded him, and he leapt across the ocean.\n\nStrength you forget is still yours. Comment JAI HANUMAN 👇\n\nSources: Valmiki Ramayana (Critical Edition), Uttara Kanda 7.35–36; Kishkindha Kanda 4.65–66.",
+  "first_comment": "📖 Verses: Valmiki Ramayana (CE) Uttara Kanda 7.35.2, 7.35.11 (Shri Rama's question) · 7.36.27–31 (the child troubles the sages) · 7.36.32–34 (the curse) · 7.36.39–40 (he did not know his strength) · Kishkindha 4.65.7 (Jambavan) · 4.66.1. Jai Hanuman! 🙏",
+  "hashtags": [
+    "#UntoldGranth",
+    "#Ramayana",
+    "#ValmikiRamayana",
+    "#JaiShriRam",
+    "#ShriRam",
+    "#HinduMythology",
+    "#MythVsText",
+    "#Hanuman",
+    "#JaiHanuman",
+    "#Bajrangbali"
+  ],
+  "photos": [
+    "carousel/C10_1",
+    "carousel/C10_3",
+    "carousel/C10_6",
+    "carousel/C10_7"
+  ]
+}

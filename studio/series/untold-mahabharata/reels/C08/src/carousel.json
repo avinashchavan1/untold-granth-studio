@@ -1,0 +1,124 @@
+{
+  "code": "C08",
+  "from": "M06",
+  "fps": 24,
+  "theme": "editorial",
+  "paper": "met_37903",
+  "handle": "@untoldgranth.official",
+  "tag": "Myth vs Text",
+  "title": "Yada Yada Was an Answer",
+  "slides": [
+    {
+      "type": "hook",
+      "mood": "ember",
+      "bg": "carousel/C08_1",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "word": "Yada Yada",
+      "the": "was an *answer* to a question.",
+      "box": "Everyone quotes it. Few know why. Swipe."
+    },
+    {
+      "type": "text",
+      "chapter": "ONE",
+      "mood": "crimson",
+      "the": "the",
+      "word": "Myth",
+      "big": "We quote it as a big *promise*, all on its own.",
+      "box": "But Arjuna had asked something first."
+    },
+    {
+      "type": "text",
+      "chapter": "TWO",
+      "mood": "gold",
+      "the": "the",
+      "word": "Sun",
+      "big": "Lord Krishna said: I first taught this yoga to *the Sun*.",
+      "ref": "Bhagavad Gita 4.1",
+      "bg": "carousel/C08_3",
+      "bg_pos": "50% 60%",
+      "wash": 56
+    },
+    {
+      "type": "verse",
+      "chapter": "THREE",
+      "mood": "cream",
+      "the": "the",
+      "word": "Question",
+      "kicker": "Arjuna was puzzled",
+      "source": "Bhagavad Gita",
+      "ref": "4.4",
+      "lines": [
+        "अपरं भवतो जन्म परं जन्म विवस्वतः।",
+        "कथमेतद्विजानीयां त्वमादौ प्रोक्तवानिति॥"
+      ],
+      "en": "“You were born recently, the Sun long ago. How did you teach him first?”",
+      "meaning": "Arjuna’s *doubt* came first.",
+      "verse_top": 440,
+      "translit": "aparaṃ bhavato janma paraṃ janma vivasvataḥ, katham etad vijānīyāṃ tvam ādau proktavān iti"
+    },
+    {
+      "type": "text",
+      "chapter": "FOUR",
+      "mood": "night",
+      "the": "the",
+      "word": "Births",
+      "big": "Lord Krishna: we both had *many births*. I remember them all.",
+      "ref": "Bhagavad Gita 4.5"
+    },
+    {
+      "type": "verse",
+      "chapter": "FIVE",
+      "mood": "ember",
+      "the": "the",
+      "word": "Answer",
+      "kicker": "Then came the famous lines",
+      "source": "Bhagavad Gita",
+      "ref": "4.8",
+      "lines": [
+        "परित्राणाय साधूनां विनाशाय च दुष्कृताम्।",
+        "धर्मसंस्थापनार्थाय संभवामि युगे युगे॥"
+      ],
+      "en": "“To protect the good and set dharma right, I come, age after age.”",
+      "meaning": "*That’s why* he was there, long before.",
+      "verse_top": 400,
+      "translit": "paritrāṇāya sādhūnāṃ vināśāya ca duṣkṛtām, dharmasaṃsthāpanārthāya saṃbhavāmi yuge yuge",
+      "bg": "carousel/C08_6",
+      "bg_pos": "50% 75%",
+      "wash": 74
+    },
+    {
+      "type": "cta",
+      "chapter": "SIX",
+      "mood": "sky",
+      "bg": "carousel/C08_7",
+      "bg_pos": "50% 60%",
+      "wash": 48,
+      "the": "so what’s the lesson?",
+      "word": "Context",
+      "big": "Every famous line has a *question* before it.",
+      "comment_lead": "Knew this? Comment",
+      "word_cta": "GITA",
+      "question": "Send this to someone who quotes Yada Yada."
+    }
+  ],
+  "caption": "\"Yada yada hi dharmasya\" was an answer to Arjuna's question. 🙏\n\nIn Gita chapter 4, Lord Krishna says he first taught this yoga to Vivasvan, the Sun. Arjuna is puzzled: \"You were born recently, the Sun long ago. How did you teach him first?\" Lord Krishna answers: we both have had many births, I remember them all. Then come the famous lines: whenever dharma declines, I come, to protect the good and set dharma right, age after age.\n\nKnew this? Comment GITA 👇\n\nSources: Bhagavad Gita 4.1–9 (Mahabharata, Bhishma Parva 6.26, Critical Edition).",
+  "first_comment": "📖 Verses: Bhagavad Gita 4.1 (taught to Vivasvan) · 4.4 (Arjuna's question) · 4.5 (many births) · 4.7–8 (yada yada… sambhavami yuge yuge) · 4.9. In the Mahabharata CE: Bhishma Parva 6.26.1–9. 🙏",
+  "hashtags": [
+    "#UntoldGranth",
+    "#Mahabharata",
+    "#Krishna",
+    "#HinduMythology",
+    "#MythVsText",
+    "#IndianHistory",
+    "#BhagavadGita",
+    "#YadaYada",
+    "#Gita"
+  ],
+  "photos": [
+    "carousel/C08_1",
+    "carousel/C08_3",
+    "carousel/C08_6",
+    "carousel/C08_7"
+  ]
+}
