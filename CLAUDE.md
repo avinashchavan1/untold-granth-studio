@@ -214,7 +214,7 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
 
 ## Carousels (owner, Dec 21 2026)
 - Image carousels (1080x1350, 7 slides) posted INDEPENDENTLY of reels: their own lane, one reel + one carousel a day (autopilot puts a
-  reviewed carousel at 12:30 IST on Instagram + Facebook; never YouTube; never on a long-form Sunday). Codes C01, C02... (global), folder
+  reviewed carousel on Instagram + Facebook, **at least 12 h from every reel on the same platform** (owner, Dec 21 2026: "minimum 12 hr of gap"; the time farthest from them, ~10:00 IST when the reels are at 22:00; a released/placed-again carousel if a reel lands within 12 h); never YouTube; never on a long-form Sunday). Codes C01, C02... (global), folder
   `reels/<C..>/src/carousel.json` in the source reel's series (`from` = the reel whose art it uses).
 - Theme: **Desi Poster** (owner, Dec 21 2026: "for now we start with desi poster"): Teko + Eczar, full-bleed images, text auto-fitted
   to fill its zone (no empty space), photo-less slides = one colour field + a giant numeral. ONE colour on every slide of every carousel: **saffron/orange for ALL scriptures** (owner, Dec 21 2026:
