@@ -115,8 +115,7 @@
       "wash": 74,
       "the": "the",
       "word": "Chariot",
-      "verse_top": 400,
-      "bg_css": "transform:scale(1.35) translateY(-17%);transform-origin:50% 0"
+      "verse_top": 400
     },
     {
       "type": "cta",
