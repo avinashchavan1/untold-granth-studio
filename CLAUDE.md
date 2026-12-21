@@ -235,6 +235,7 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   Editorial look; ending = **comment a word**; **less text: ~15 words max per slide**, big letters (details go to the caption); **3–4 photo
   slides per carousel**, the rest colour/cream text slides (fewer photos for the owner to find); **one carousel a day**; stories from our
   best reels, new stories, list posts ("5 things you didn't know about…") and festivals. Send the owner ONE combined photo request per batch.
+- **STYLE TEST (owner, Dec 21 2026): two looks over the first 10 carousels, then keep the winner.** Odd codes (C01, C03, C05, C07, C09) = oil-painting images (Raja Ravi Varma tradition) + text theme `desiserif` (Desi Art Serif: deep scripture colours, warm glow, gold, Rozha One); even codes = graphic-novel images + `desiart` (same colours, Teko). carousel.json `style_test` = oil|graphic. Prompts: `docs/carousel_lab/GEMINI_PROMPTS_TEST10.md`. After all 10 are posted, compare saves, shares, comments, follows and reach per style and ask the owner to pick one.
 - Build: `REEL=<carousel dir> python3 studio/engine/py/carousel.py`; put in review: `python3 scripts/carousel_upload.py C01 ...`.
 
 ## Full-length videos (owner, Nov 22 2026)

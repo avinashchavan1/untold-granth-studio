@@ -2,7 +2,7 @@
   "code": "C03",
   "from": "A02",
   "fps": 24,
-  "theme": "desi",
+  "theme": "desiserif",
   "paper": "met_37903",
   "handle": "@untoldgranth.official",
   "tag": "Myth vs Text",
@@ -133,5 +133,6 @@
     "carousel/C03_5",
     "carousel/C03_6",
     "carousel/C03_7"
-  ]
+  ],
+  "style_test": "oil"
 }
