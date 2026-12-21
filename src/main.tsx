@@ -8,6 +8,7 @@ import "./index.css";
 import Dashboard from "./pages/Dashboard";
 import Home from "./pages/Home";
 import Docs from "./pages/Docs";
+import CarouselStyles from "./pages/CarouselStyles";
 import Ideas from "./pages/Ideas";
 import Longform from "./pages/Longform";
 import Plan from "./pages/Plan";
@@ -61,6 +62,7 @@ createRoot(document.getElementById("root")!).render(
               <Route path="docs" element={<Docs />} />
               <Route path="docs/:slug" element={<Docs />} />
               <Route path="settings" element={<SettingsPage />} />
+              <Route path="carousel-styles" element={<CarouselStyles />} />
               <Route path="live" element={<WorkPage />} />
               <Route path="work" element={<Navigate to="/live" replace />} />
               <Route path="*" element={<div className="py-20 text-center">Page not found.</div>} />
