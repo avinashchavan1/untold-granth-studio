@@ -57,3 +57,6 @@ Each picture has:
 
 ## No numbers on the slides (owner, Dec 21 2026)
 No slide counter ("1/7"), no "02 · ONE" / "TWO" labels, no giant numeral on colour slides. Instagram already shows the swipe dots. Desi Art and Desi Art Serif hide them (`.num`/`.ch` in `engine/js/carousel_fill.js`). A list post may still say "5 things…" in its words.
+
+## Posting time: 12 hours from the reels (owner, Dec 21 2026)
+Each platform's carousel goes out at least 12 hours from every reel on that platform (Instagram from Instagram reels, Facebook from Facebook reels), at the time farthest from them (about 10:00 IST when the reels are at 22:00). A day with no such time gets no carousel; a carousel that a reel later lands near is released and placed again by the autopilot.
