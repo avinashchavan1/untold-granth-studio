@@ -216,17 +216,21 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
 - Image carousels (1080x1350, 7 slides) posted INDEPENDENTLY of reels: their own lane, one reel + one carousel a day (autopilot puts a
   reviewed carousel at 12:30 IST on Instagram + Facebook; never YouTube; never on a long-form Sunday). Codes C01, C02... (global), folder
   `reels/<C..>/src/carousel.json` in the source reel's series (`from` = the reel whose art it uses).
-- Theme: **6 Editorial** (owner, Dec 21 2026: "I was expecting themes like this", a magazine-style reference): full-bleed REAL PHOTO
-  per slide, a colour mood that changes every slide, chapter label + small "the" over one giant serif word, white callout boxes,
-  cream verse slides, a big "comment WORD" ending (the word also in the caption). `studio/engine/js/carousel_themes.js`; the other themes
-  (manuscript, museum, bigtype, factcheck) are kept. Our own app colours/fonts get applied later, as a separate step.
+- Theme: **Desi Poster** (owner, Dec 21 2026: "for now we start with desi poster"): Teko + Eczar, full-bleed images, text auto-fitted
+  to fill its zone (no empty space), photo-less slides = one colour field + a giant numeral. ONE colour per scripture, the same on every slide
+  (owner: "consistent colour and theme per post", "per scripture"): `series.json → carousel_palette` (Mahabharata saffron, Ramayana peacock,
+  Devi crimson, Puranas indigo). Every other look (8 type-led in `engine/js/carousel_fill.js`, 10 in `carousel_styles.js`, editorial and the
+  first four in `carousel_themes.js`) is KEPT and browsable in the app (Settings → Carousel styles; Storage `reel-media/carousel_styles/`,
+  refresh with `python3 scripts/carousel_styles.py`). Our own app colours/fonts get applied later, as a separate step.
 - **Copy: simple, catchy English for an Indian audience** (short punchy lines, everyday words, "Shocked? Swipe and see."), not writing
   for native English readers. Respect + accuracy rules unchanged; every verse ref in the caption and first comment.
-- **Photos: real photographs only (owner, Dec 21 2026): never reel art, never paintings.** This machine can't reach photo sites, so
-  Claude writes a shot list (one photo per slide, vertical, top 40% clear for text, subject low; `docs/carousel_lab/PHOTO_SHOTLIST.md`)
-  and the owner sends the photos; Claude checks each one (size, fit, modern clutter, wrong culture) and asks for replacements.
-  Use free-licence photos only (Pexels: no credit; Wikimedia CC BY/BY-SA: one credit line in the caption, owner OK'd). Never a deity image
-  under headline text. Photos live in `studio/assets/photos/carousel/<C..>_<slide>.jpg`.
+- **Images: show EXACTLY what the slide says (owner, Dec 21 2026: "when I asked Surya Dev you show cloud, when asked for ear you show jhumka").**
+  The owner generates the images in Gemini (Nano Banana Pro) from Claude's prompts: one prompt per photo slide, the literal scene of that
+  slide's words, characters in their APPROVED looks (series.json → character_looks, art/chars.js; ask first for any major character with no
+  look yet), people in the upper half (Desi Poster's words sit on the lower half; verse slides: top third), no text/logos, respectful faces.
+  Prompts: `docs/carousel_lab/GEMINI_PROMPTS_<codes>.md`; send ONE combined batch. Claude checks each image (matches the words, look, era,
+  no modern objects, no garbled text) and asks for a redo. Real photos (Pexels; Wikimedia CC BY/BY-SA with a caption credit) only where a
+  plain place or object IS the slide. Images live in `studio/assets/photos/carousel/<C..>_<slide>.jpg`.
 - **Owner's carousel answers (Dec 21 2026):** goals = saves/shares + new followers + comments/debate; **7 slides**, always the same
   Editorial look; ending = **comment a word**; **less text: ~15 words max per slide**, big letters (details go to the caption); **3–4 photo
   slides per carousel**, the rest colour/cream text slides (fewer photos for the owner to find); **one carousel a day**; stories from our
