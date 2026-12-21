@@ -172,7 +172,7 @@ const editorial = {
     .h{font:700 54px/1.1 Play;letter-spacing:-.01em}
     .sub{font:600 44px/1.18 Mont;letter-spacing:-.015em;margin-top:26px;text-shadow:0 2px 14px #0007}
     .sub b,.p b{font-weight:800}
-    .p{font:500 34px/1.3 Mont;margin-top:22px;letter-spacing:-.01em}
+    .p{font:500 34px/1.3 Mont;margin-top:22px;letter-spacing:-.01em;text-shadow:0 2px 12px #0006}
     .box{display:inline-block;background:#fff;color:#111;font:600 34px/1.28 Mont;padding:22px 30px;letter-spacing:-.01em}
     .box b{font-weight:800}
     .box.dark{background:#111;color:#fff}
@@ -180,21 +180,23 @@ const editorial = {
     .circ div{width:262px;height:262px;border-radius:50%;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:600 28px/1.1 Mont;padding:0 18px}
     .circ div b{font:800 36px/1.08 Mont;margin-top:6px}
     .deva{font:700 50px/1.45 Mukta}
-    .ref{font:700 22px Mont;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
-    .en{font:400 44px/1.25 PlayI;margin-top:18px}
+    .ref{font:700 22px Mont;letter-spacing:.24em;text-transform:uppercase;opacity:.85;text-shadow:0 2px 10px #0008}
+    .en{font:400 44px/1.25 PlayI;margin-top:18px;text-shadow:0 2px 12px #0008}
     .swipe{position:absolute;right:72px;bottom:72px;background:#fff;color:#111;font:800 28px Mont;padding:16px 32px;border-radius:40px}
     .hdl{position:absolute;left:72px;bottom:84px;font:700 24px Mont;opacity:.9}
     .big{font:800 190px/.9 Mont;letter-spacing:-.04em;color:#ff5a1f;text-shadow:0 6px 30px #0008}`,
-  bg: (c, s) => s.bg ? `<div class="bg" style="background-image:url(${c.pic(s.bg)});background-size:${Math.round(1080 * (s.bg_zoom || 1))}px auto;background-position:${s.bg_pos || '50% 50%'}"></div>` : '',
+  bg: (c, s) => { if (!s.bg) return ''; const pos = s.bg_pos || '50% 50%';   // fills the slide (cover) at any photo shape; bg_zoom > 1 zooms in at bg_pos
+    return `<img class="bg" src="${c.pic(s.bg)}" style="width:100%;height:100%;object-fit:cover;object-position:${pos};transform:scale(${s.bg_zoom || 1});transform-origin:${pos};filter:${s.bg_filter || 'saturate(1.08) contrast(1.04)'}">`; },
   wash: (s) => { const m = s.mood || 'night', [a, b] = MOODS[m] || MOODS.night, cut = s.wash ?? 52;
     return m === 'cream' ? `<div class="wash" style="background:${a}"></div>`
-      : `<div class="wash" style="background:linear-gradient(180deg,${a} 0%,${b}f2 ${cut * 0.55}%,${b}00 ${cut}%,#0000 70%,#000a 100%)"></div>`; },
+      : `<div class="wash" style="background:linear-gradient(180deg,${a} 0%,${b}f0 ${cut * 0.7}%,${b}00 ${cut}%,#0000 70%,#000a 100%)"></div>`; },
   frame: (c, i, n, inner, s) => { const cream = s.mood === 'cream';
     return `${cream ? '' : editorial.bg(c, s)}${editorial.wash(s)}<div style="position:absolute;inset:0;color:${cream ? '#141414' : '#fff'}">
       ${s.chapter ? `<div class="ch"><span>${c.esc(s.chapter)}</span><i></i></div>` : ''}<div class="cnt">${i + 1}/${n}</div>${inner}
       ${i === 0 ? '' : `<div class="hdl" style="${cream ? '' : 'text-shadow:0 2px 10px #000c'}">${c.esc(c.C.handle || '')}</div>`}</div>`; },
   head: (c, s, top) => `<div class="b" style="top:${top}px">${s.the ? `<div class="the">${c.rich(s.the)}</div>` : ''}${s.word ? `<div class="word">${c.rich(s.word)}</div>` : ''}
-      ${s.big ? `<div class="sub">${c.richb(s.big)}</div>` : ''}${(s.text || []).map((p) => `<p class="p">${c.richb(p)}</p>`).join('')}</div>`,
+      ${s.big ? `<div class="sub">${c.richb(s.big)}</div>` : ''}${(s.text || []).map((p) => `<p class="p">${c.richb(p)}</p>`).join('')}
+      ${s.ref ? `<div class="ref" style="margin-top:20px;opacity:.75">${c.esc(s.ref)}</div>` : ''}</div>`,
   hook: (c, s) => `
     <div class="b" style="top:120px;text-align:center"><div class="ref">${c.esc(c.C.brand || '')} &nbsp;·&nbsp; ${c.esc(c.C.tag || 'Myth vs Text')}</div>
       <div class="word" style="font-size:${s.word_size || 190}px;margin-top:26px;text-shadow:0 6px 30px #0006">${c.rich(s.word || s.title)}</div>
@@ -209,9 +211,9 @@ const editorial = {
       <div class="deva" style="margin-top:12px;color:${s.mood === 'cream' ? '#a3311a' : '#ffd27a'}">${s.lines.map(c.esc).join('<br>')}</div>
       <div class="en">${c.esc(s.en)}</div></div>
     <div class="b" style="bottom:${s.box_bottom ?? 150}px"><span class="box${s.mood === 'cream' ? ' dark' : ''}">${c.richb(s.meaning)}</span></div>`,
-  cta: (c, s) => `${editorial.head(c, s, 150)}
+  cta: (c, s) => `<div style="position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(#0000,#000d 55%)"></div>${editorial.head(c, s, 150)}
     <div class="b" style="bottom:170px;text-align:center"><div style="font:700 52px Mont;text-shadow:0 3px 16px #000a">${c.esc(s.comment_lead || 'comment')}</div>
-      <div class="big">${c.esc(s.word_cta || 'YES')}</div>
+      <div class="big" style="${s.word_cta_size ? `font-size:${s.word_cta_size}px` : ''}">${c.esc(s.word_cta || 'YES')}</div>
       <div style="font:600 34px/1.3 Mont;margin-top:14px;text-shadow:0 3px 16px #000c">${c.richb(s.question || '')}</div></div>`,
 };
 

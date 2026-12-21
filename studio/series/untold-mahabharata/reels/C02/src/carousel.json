@@ -2,7 +2,7 @@
   "code": "C02",
   "from": "M03",
   "fps": 24,
-  "theme": "manuscript",
+  "theme": "editorial",
   "paper": "met_37903",
   "handle": "@untoldgranth.official",
   "tag": "Myth vs Text",
@@ -10,43 +10,53 @@
   "slides": [
     {
       "type": "hook",
-      "title": "Karna was *not* born from Mata Kunti's ear.",
-      "sub": "The Mahabharata tells his birth twice. No ear, either time. Swipe and see.",
-      "inset": "met_37933"
+      "mood": "ember",
+      "bg": "carousel/C02_1",
+      "bg_pos": "50% 60%",
+      "wash": 38,
+      "word": "Karna",
+      "the": "was *not* born from Mata Kunti’s ear.",
+      "box": "The Mahabharata tells his birth twice. No ear, either time."
     },
     {
       "type": "text",
-      "kicker": "What we all heard",
+      "chapter": "ONE",
+      "mood": "crimson",
+      "bg": "carousel/C02_2",
+      "bg_pos": "50% 60%",
+      "wash": 52,
+      "the": "the",
+      "word": "Myth",
       "big": "“Karna” means *ear*. So he came out of her ear.",
-      "text": [
-        "Sounds right, no?",
-        "But the Mahabharata says something else."
-      ],
-      "inset": "art:7s",
-      "inset_h": 420
+      "box": "Sounds right, no? But the Mahabharata says something else."
     },
     {
       "type": "text",
-      "kicker": "How it started",
+      "chapter": "TWO",
+      "mood": "night",
+      "bg": "carousel/C02_3",
+      "bg_pos": "50% 70%",
+      "wash": 60,
+      "the": "the",
+      "word": "Mantra",
       "big": "Sage Durvasa gave young Kunti a *secret mantra*.",
       "text": [
         "“Call any god. He will come and give you a son.”"
       ],
-      "ref": "Mahabharata, Adi Parva 1.104.4–7",
-      "inset": "art:14s",
-      "inset_h": 400,
-      "inset_pos": "50% 44%"
+      "ref": "Mahabharata, Adi Parva 1.104.4–7"
     },
     {
       "type": "text",
-      "kicker": "Just to test it",
-      "big": "Mata Kunti called Surya Dev. And he *really came!*",
-      "text": [
-        "She was still a young, unmarried princess."
-      ],
-      "ref": "Mahabharata, Vana Parva 3.290",
-      "inset": "art:2s",
-      "inset_h": 420
+      "chapter": "THREE",
+      "mood": "sky",
+      "bg": "carousel/C02_4",
+      "bg_pos": "50% 60%",
+      "wash": 56,
+      "the": "just to test it",
+      "word": "Surya Dev",
+      "big": "Mata Kunti called him. And he *really came!*",
+      "box": "She was still a young, unmarried princess.",
+      "ref": "Mahabharata, Vana Parva 3.290"
     },
     {
       "type": "verse",
@@ -59,7 +69,13 @@
       ],
       "translit": "tathety uktvā tu tāṃ kuntīm āviveśa vihaṃgamaḥ, svarbhānuśatrur yogātmā nābhyāṃ pasparśa caiva tām",
       "en": "“Saying ‘so be it’, the Sun entered Kunti by yoga, and touched her at the navel.”",
-      "meaning": "Surya Dev touched her *navel*, by his yogic power. Not her ear."
+      "meaning": "Surya Dev touched her *navel*, by his yogic power. Not her ear.",
+      "chapter": "FOUR",
+      "mood": "cream",
+      "the": "the",
+      "word": "Proof",
+      "lead": null,
+      "verse_top": 440
     },
     {
       "type": "verse",
@@ -72,19 +88,33 @@
       ],
       "translit": "tataḥ kālena sā garbhaṃ suṣuve varavarṇinī, kanyaiva tasya devasya prasādād amaraprabham",
       "en": "“In time she gave birth to the child, shining like a god, and by the god's grace she was still a maiden.”",
-      "meaning": "A baby boy, glowing like a god. And by Surya Dev's blessing, Mata Kunti *stayed a maiden*."
+      "meaning": "A baby boy, glowing like a god. And Mata Kunti *stayed a maiden*.",
+      "chapter": "FIVE",
+      "mood": "night",
+      "bg": "carousel/C02_6",
+      "bg_pos": "50% 70%",
+      "wash": 72,
+      "the": "the",
+      "word": "Birth",
+      "lead": null,
+      "verse_top": 420
     },
     {
       "type": "cta",
-      "kicker": "The real miracle",
+      "chapter": "SIX",
+      "mood": "gold",
+      "bg": "carousel/C02_7",
+      "bg_pos": "50% 50%",
+      "wash": 44,
+      "the": "the real",
+      "word": "Miracle",
       "big": "Not the ear. He was born with *golden armour and earrings*.",
-      "text": [
-        "And his mother stayed a maiden. (Vana Parva 3.292.4–5)"
-      ],
-      "question": "Had you heard the ear story? Tell us in the comments!"
+      "comment_lead": "Heard the ear story? Comment",
+      "word_cta": "EAR",
+      "question": "and share this with a friend who believes it."
     }
   ],
-  "caption": "Karna was NOT born from Mata Kunti's ear. 😮\n\nThe Mahabharata (Critical Edition) tells Karna's birth twice, and neither time is there an ear. Sage Durvasa gave young Kunti a mantra to call any god for a son. Just to test it, she called Surya Dev, and he came. He touched her at the navel by his yogic power. In time a shining baby was born, wearing golden armour and earrings, and by Surya Dev's blessing she stayed a maiden.\n\nHad you heard the ear story? Tell us below 👇 Save this and share it with a Mahabharata fan.\n\nSources: Mahabharata, Critical Edition (BORI): Adi Parva 1.104.4–13; Vana Parva 3.290–292.\nBackground art: Bhagavata Purana and Mahabharata folios, The Met (public domain).",
+  "caption": "Karna was NOT born from Mata Kunti's ear. 😮\n\nThe Mahabharata (Critical Edition) tells Karna's birth twice, and neither time is there an ear. Sage Durvasa gave young Kunti a mantra to call any god for a son. Just to test it, she called Surya Dev, and he came. He touched her at the navel by his yogic power. In time a shining baby was born, wearing golden armour and earrings, and by Surya Dev's blessing she stayed a maiden.\n\nHeard the ear story? Comment EAR 👇 Save this and share it with a Mahabharata fan.\n\nSources: Mahabharata, Critical Edition (BORI): Adi Parva 1.104.4–13; Vana Parva 3.290–292.\nPhotos: Nis2040 (slide 1), Ananya5234 (slide 3), Jakub Hałun (slide 4), CC BY-SA 4.0.",
   "first_comment": "📖 Verses: Adi Parva 1.104.4–7 (Durvasa's mantra) · 1.104.10–12 (still a maiden) · Vana Parva 3.290.1–5 (Kunti calls Surya) · 3.291.23 (touched at the navel) · 3.292.4–5 (birth, armour and earrings). Jai Surya Dev! 🙏",
   "hashtags": [
     "#UntoldGranth",
@@ -97,7 +127,11 @@
     "#MythVsText"
   ],
   "photos": [
-    "met_37903",
-    "met_37933"
+    "carousel/C02_1",
+    "carousel/C02_2",
+    "carousel/C02_3",
+    "carousel/C02_4",
+    "carousel/C02_6",
+    "carousel/C02_7"
   ]
 }
