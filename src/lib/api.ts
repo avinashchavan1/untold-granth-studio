@@ -12,7 +12,7 @@ const REEL_LIST = "id,series_id,code,plan_no,title,kind,stage,source_ref,art_cos
 
 // the pipeline: every reel except dropped / merged ones
 export const useReels = (opts?: { longform?: boolean }) =>
-  useQuery({ queryKey: ["reels", opts?.longform ? "with-longform" : "reels-only"], refetchInterval: 60e3, queryFn: async () => (await must<Reel[]>(supabase.from("reels").select(REEL_LIST).neq("stage", "dropped").order("plan_no", { ascending: true, nullsFirst: false }))).filter((r) => opts?.longform || r.kind !== "longform") });   // long-form rows stay out of reel lists unless asked for (For you, Board)
+  useQuery({ queryKey: ["reels", opts?.longform ? "with-longform" : "reels-only"], refetchInterval: 60e3, queryFn: async () => (await must<Reel[]>(supabase.from("reels").select(REEL_LIST).neq("stage", "dropped").order("plan_no", { ascending: true, nullsFirst: false }))).filter((r) => opts?.longform || (r.kind !== "longform" && r.kind !== "carousel")) });   // long-form and carousel rows stay out of reel lists unless asked for (For you, Board)
 export const useDroppedReels = () =>
   useQuery({ queryKey: ["reels", "dropped"], queryFn: () => must<Reel[]>(supabase.from("reels").select(REEL_LIST).eq("stage", "dropped").order("plan_no", { ascending: true })) });
 
