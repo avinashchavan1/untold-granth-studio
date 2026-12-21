@@ -20,6 +20,7 @@ Each picture has:
   - `SCENE`: exactly what the slide's words say, as a literal scene: who, where, when, light, action, faces.
     Show the thing itself (if the slide says Surya Dev, show Surya Dev, not clouds; an ear, not an earring).
   - Characters always in their APPROVED looks (`series.json → character_looks`, `art/chars.js`), written out in full every time.
+    Always give skin colour too (Gemini otherwise paints Shri Rama blue: his approved skin is natural warm light-brown; only Lord Krishna is deep blue).
     Ask the owner before showing a MAJOR character who has no approved look; say at the top which looks Claude chose for minor characters.
   - `LAYOUT`: every face in the upper half (verse slides: the top third); the lower part calm and darker, for the words.
   - `STYLE`: the batch's image style, word for word, in every prompt.
