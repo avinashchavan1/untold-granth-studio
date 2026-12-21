@@ -1,0 +1,105 @@
+{
+  "code": "C03",
+  "from": "A02",
+  "fps": 24,
+  "theme": "manuscript",
+  "paper": "met_37903",
+  "handle": "@untoldgranth.official",
+  "tag": "Myth vs Text",
+  "title": "Shabari Never Tasted the Berries",
+  "slides": [
+    {
+      "type": "hook",
+      "title": "Shabari *never* tasted the berries.",
+      "sub": "It's not in Valmiki's Ramayana. Swipe and see what is.",
+      "inset": "met_37910"
+    },
+    {
+      "type": "text",
+      "kicker": "What we all heard",
+      "big": "Shabari tasted every *ber* first, and gave Shri Rama only the sweet ones.",
+      "text": [
+        "A beautiful story of love. But where is it from?"
+      ],
+      "inset": "art:20s",
+      "inset_h": 400,
+      "inset_pos": "50% 50%"
+    },
+    {
+      "type": "text",
+      "kicker": "What Valmiki says",
+      "big": "Shri Rama and Lakshmana ji were searching for *Mata Sita*.",
+      "text": [
+        "They reached sage Matanga's ashram near Lake Pampa. An old woman was waiting there: Shabari."
+      ],
+      "ref": "Valmiki Ramayana, Aranya Kanda 3.69–70",
+      "inset": "art:14s",
+      "inset_h": 380,
+      "inset_pos": "50% 50%"
+    },
+    {
+      "type": "verse",
+      "kicker": "When she saw them",
+      "source": "Valmiki Ramayana",
+      "ref": "Aranya 3.70.6",
+      "lines": [
+        "तौ तु दृष्ट्वा तदा सिद्धा समुत्थाय कृताञ्जलिः ।",
+        "पादौ जग्राह रामस्य लक्ष्मणस्य च धीमतः ॥"
+      ],
+      "translit": "tau tu dṛṣṭvā tadā siddhā samutthāya kṛtāñjaliḥ, pādau jagrāha rāmasya lakṣmaṇasya ca dhīmataḥ",
+      "en": "“Seeing them, she rose with folded hands and touched the feet of Rama and wise Lakshmana.”",
+      "meaning": "She stood up, joined her hands and touched the *feet* of both brothers."
+    },
+    {
+      "type": "verse",
+      "kicker": "What did she give?",
+      "lead": "Then she told Shri Rama:",
+      "source": "Valmiki Ramayana",
+      "ref": "Aranya 3.70.13",
+      "lines": [
+        "मया तु विविधं वन्यं संचितं पुरुषर्षभ ।",
+        "तवार्थे पुरुषव्याघ्र पम्पायास्तीरसंभवम् ॥"
+      ],
+      "translit": "mayā tu vividhaṃ vanyaṃ saṃcitaṃ puruṣarṣabha, tavārthe puruṣavyāghra pampāyās tīrasaṃbhavam",
+      "en": "“I have gathered many kinds of forest food for you, from the banks of the Pampa.”",
+      "meaning": "Just forest food from the Pampa banks. *No berries named. No tasting.*"
+    },
+    {
+      "type": "text",
+      "kicker": "Her real story",
+      "big": "She waited her *whole life* for Shri Rama.",
+      "text": [
+        "Her gurus told her: he will come. After meeting him, she entered the fire and went to her gurus' world."
+      ],
+      "ref": "Aranya Kanda 3.70",
+      "inset": "art:62s",
+      "inset_h": 380,
+      "inset_pos": "50% 48%"
+    },
+    {
+      "type": "cta",
+      "kicker": "So where are the berries from?",
+      "big": "Later devotional stories, told with *love*.",
+      "text": [
+        "They came centuries after Valmiki. Both are told with devotion."
+      ],
+      "question": "Which version did you grow up with? Tell us in the comments!"
+    }
+  ],
+  "caption": "Shabari never tasted the berries. Not in Valmiki's Ramayana. 🙏\n\nIn the Aranya Kanda, Shri Rama and Lakshmana ji reach sage Matanga's ashram near Lake Pampa, while searching for Mata Sita. Old Shabari has waited her whole life, because her gurus told her Shri Rama would come. She touches their feet and offers forest food she gathered from the Pampa's banks. No berries are named, and there is no tasting. Then, with Shri Rama's blessing, she enters the fire and goes to her gurus' world.\n\nThe tasted-berries story comes from later devotional retellings, told with love. Which version did you grow up with? Tell us below 👇\n\nSources: Valmiki Ramayana (Critical Edition), Aranya Kanda 3.69–70.\nBackground art: Ramayana and Bhagavata Purana folios, The Met (public domain).",
+  "first_comment": "📖 Verses: Valmiki Ramayana (CE) Aranya Kanda 3.69 (Kabandha sends them to Pampa) · 3.70.6 (she touches their feet) · 3.70.7–8 (Shri Rama's questions) · 3.70.10–13 (her gurus' promise; forest food from the Pampa) · end of 3.70 (she enters the fire). Jai Shri Ram! 🙏",
+  "hashtags": [
+    "#UntoldGranth",
+    "#Ramayana",
+    "#Shabari",
+    "#JaiShriRam",
+    "#ValmikiRamayana",
+    "#ShriRam",
+    "#HinduMythology",
+    "#MythVsText"
+  ],
+  "photos": [
+    "met_37903",
+    "met_37910"
+  ]
+}
