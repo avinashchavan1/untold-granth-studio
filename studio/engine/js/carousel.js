@@ -9,6 +9,7 @@ const THEMES = require('./carousel_themes');
 const REEL = path.resolve(process.env.REEL || process.argv[2]);
 const ENGINE = path.dirname(__dirname), FONTS = path.join(ENGINE, 'fonts'), PHOTOS = path.join(path.dirname(ENGINE), 'assets', 'photos');
 const C = JSON.parse(fs.readFileSync(path.join(REEL, 'src', 'carousel.json'), 'utf8'));
+if (!C.brand) { try { C.brand = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 'channel.json'), 'utf8')).name; } catch (e) { C.brand = ''; } }   // header text: the channel's name
 const SRC = path.resolve(REEL, '..', C.from);
 const W = 1080, H = 1350, N = C.slides.length, TN = process.env.THEME || C.theme || 'manuscript', TH = THEMES[TN];
 if (!TH) throw new Error(`unknown theme ${TN}: ${Object.keys(THEMES).join(', ')}`);
