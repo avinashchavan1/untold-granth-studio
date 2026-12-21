@@ -1,0 +1,36 @@
+{
+  "code": "C01",
+  "from": "M02",
+  "fps": 24,
+  "handle": "@untoldgranth.official",
+  "header": "Untold Granth · Myth vs Text",
+  "slides": [
+    {
+      "type": "hook",
+      "art": "32s",
+      "y": 0,
+      "lines": [
+        "Kansa was not",
+        "Mata Devaki's",
+        "own brother."
+      ],
+      "sub": "The family tree in the *Harivamsha* tells it differently.",
+      "parchment_y": 300,
+      "split_y": 260
+    },
+    {
+      "type": "verse",
+      "art": "12s",
+      "kicker": "What the text says",
+      "lead": "Mata Devaki was King Devaka's daughter. Kansa was the son of King Ugrasena:",
+      "source": "The Harivamsha",
+      "ref": "27.28 · Critical Edition",
+      "lines": [
+        "नवोग्रसेनस्य सुतास्तेषां कंसस्तु पूर्वजः"
+      ],
+      "translit": "navograsenasya sutās teṣāṃ kaṃsas tu pūrvajaḥ",
+      "en": "“Ugrasena had nine sons; Kansa was the eldest.”",
+      "meaning": "Devaka and Ugrasena were brothers. So Kansa was Mata Devaki's *cousin*."
+    }
+  ]
+}
