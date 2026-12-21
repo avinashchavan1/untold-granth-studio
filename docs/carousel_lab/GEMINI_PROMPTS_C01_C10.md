@@ -338,7 +338,7 @@ AVOID: any text, letters, numbers, logos or watermark; any border or frame; mode
 
 ```
 Create ONE vertical image, aspect ratio 4:5 (1080 x 1350).
-SCENE: Deep forest at dusk. Struck by an arrow, the golden deer with silver spots turns back into its true form, the demon Maricha (dark green-grey skin, black clothes, wild black hair), who cries out loudly with his hand at his mouth. Far behind him stands Shri Rama (yellow pitambar dhoti, red sash, bow and quiver), bow lowered. No blood.
+SCENE: Deep forest at dusk. Struck by an arrow, the golden deer with silver spots turns back into its true form, the demon Maricha (dark green-grey skin, black clothes, wild black hair), who cries out loudly with his hand at his mouth. Far behind him stands Shri Rama (natural warm light-brown human skin, NOT blue; yellow pitambar dhoti, red sash, bow and quiver), bow lowered. No blood.
 LAYOUT: Put every person and every face in the UPPER HALF of the picture. The lower half is calm, darker scenery with no faces, because words will be placed there.
 STYLE: Modern graphic novel art: confident ink lines, bold shadows, flat colour with a few gradients, a dramatic camera angle, rich saturated colours. Ancient India.
 MUST SHOW: the demon Maricha (dark green-grey skin, black clothes) crying out, hand at mouth; the golden deer form fading from him; Shri Rama far behind, bow lowered; no blood.
@@ -511,7 +511,7 @@ AVOID: any text, letters, numbers, logos or watermark; any border or frame; mode
 
 ```
 Create ONE vertical image, aspect ratio 4:5 (1080 x 1350).
-SCENE: Battle of Lanka. Shri Rama (yellow pitambar dhoti, red sash, bow and quiver) draws his bow and aims at Ravana (ten crowned heads in a row, dark brown skin, red dhoti with a gold belt, heavy gold ornaments, a great bow), who stands on his chariot; a small glowing golden pot of nectar shines at Ravana's navel, like a fairy-tale secret. Only Shri Rama and Ravana in the picture.
+SCENE: Battle of Lanka. Shri Rama (natural warm light-brown human skin, NOT blue; yellow pitambar dhoti, red sash, bow and quiver) draws his bow and aims at Ravana (ten crowned heads in a row, dark brown skin, red dhoti with a gold belt, heavy gold ornaments, a great bow), who stands on his chariot; a small glowing golden pot of nectar shines at Ravana's navel, like a fairy-tale secret. Only Shri Rama and Ravana in the picture.
 LAYOUT: Put every person and every face in the UPPER HALF of the picture. The lower half is calm, darker scenery with no faces, because words will be placed there.
 STYLE: Modern graphic novel art: confident ink lines, bold shadows, flat colour with a few gradients, a dramatic camera angle, rich saturated colours. Ancient India.
 MUST SHOW: Shri Rama aiming his bow at Ravana; a small glowing golden POT of nectar at Ravana's navel; only Shri Rama and Ravana.
@@ -526,7 +526,7 @@ AVOID: any text, letters, numbers, logos or watermark; any border or frame; mode
 
 ```
 Create ONE vertical image, aspect ratio 4:5 (1080 x 1350).
-SCENE: Battle of Lanka. On his chariot, Ravana (ten crowned heads, dark brown skin, red and gold) has a NEW crowned head appearing in a burst of light where one had been. No blood, no cut head shown. In the foreground Shri Rama (yellow pitambar dhoti, red sash, bow and quiver) holds his bow, amazed.
+SCENE: Battle of Lanka. On his chariot, Ravana (ten crowned heads, dark brown skin, red and gold) has a NEW crowned head appearing in a burst of light where one had been. No blood, no cut head shown. In the foreground Shri Rama (natural warm light-brown human skin, NOT blue; yellow pitambar dhoti, red sash, bow and quiver) holds his bow, amazed.
 LAYOUT: Put every person and every face in the UPPER HALF of the picture. The lower half is calm, darker scenery with no faces, because words will be placed there.
 STYLE: Modern graphic novel art: confident ink lines, bold shadows, flat colour with a few gradients, a dramatic camera angle, rich saturated colours. Ancient India.
 MUST SHOW: a NEW crowned head appearing on Ravana in a burst of light; NO blood, no cut-off head; Shri Rama amazed, holding his bow.
@@ -541,7 +541,7 @@ AVOID: any text, letters, numbers, logos or watermark; any border or frame; mode
 
 ```
 Create ONE vertical image, aspect ratio 4:5 (1080 x 1350).
-SCENE: Battle of Lanka. On Indra's shining golden chariot drawn by green horses, the charioteer Matali (white and gold clothes, white turban, short beard) turns to speak to Shri Rama (yellow pitambar dhoti, red sash, bow and quiver), pointing at a glowing golden arrow in Shri Rama's quiver.
+SCENE: Battle of Lanka. On Indra's shining golden chariot drawn by green horses, the charioteer Matali (white and gold clothes, white turban, short beard) turns to speak to Shri Rama (natural warm light-brown human skin, NOT blue; yellow pitambar dhoti, red sash, bow and quiver), pointing at a glowing golden arrow in Shri Rama's quiver.
 LAYOUT: Put every person and every face in the UPPER HALF of the picture. The lower half is calm, darker scenery with no faces, because words will be placed there.
 STYLE: Modern graphic novel art: confident ink lines, bold shadows, flat colour with a few gradients, a dramatic camera angle, rich saturated colours. Ancient India.
 MUST SHOW: Indra's golden chariot with GREEN horses; Matali (white + gold, white turban, short beard) turning to speak, pointing at a glowing arrow; Shri Rama on the chariot.
@@ -571,7 +571,7 @@ AVOID: any text, letters, numbers, logos or watermark; any border or frame; mode
 
 ```
 Create ONE vertical image, aspect ratio 4:5 (1080 x 1350).
-SCENE: Shri Rama (yellow pitambar dhoti, red sash, bow and quiver) stands on the celestial chariot driven by Matali (charioteer in white and gold with a turban), releasing a blazing golden arrow, the Brahmastra, that flies like fire across the sky toward Ravana's distant chariot. No impact shown.
+SCENE: Shri Rama (natural warm light-brown human skin, NOT blue; yellow pitambar dhoti, red sash, bow and quiver) stands on the celestial chariot driven by Matali (charioteer in white and gold with a turban), releasing a blazing golden arrow, the Brahmastra, that flies like fire across the sky toward Ravana's distant chariot. No impact shown.
 LAYOUT: Put every person and every face in the UPPER HALF of the picture. The lower half is calm, darker scenery with no faces, because words will be placed there.
 STYLE: Modern graphic novel art: confident ink lines, bold shadows, flat colour with a few gradients, a dramatic camera angle, rich saturated colours. Ancient India.
 MUST SHOW: Shri Rama releasing a BLAZING golden arrow from his bow; Matali driving the celestial chariot; the arrow flying toward Ravana's distant chariot, no impact shown.
@@ -823,7 +823,7 @@ AVOID: any text, letters, numbers, logos or watermark; any border or frame; mode
 
 ```
 Create ONE vertical image, aspect ratio 4:5 (1080 x 1350).
-SCENE: Dawn in the forest. Lakshmana ji (young, black hair tied up, deep green dhoti and green sash, bow and quiver) lies asleep on a bed of leaves, bow beside him; Shri Rama (yellow pitambar dhoti, red sash, bow and quiver) kneels and gently wakes him with a hand on his shoulder.
+SCENE: Dawn in the forest. Lakshmana ji (young, black hair tied up, deep green dhoti and green sash, bow and quiver) lies asleep on a bed of leaves, bow beside him; Shri Rama (natural warm light-brown human skin, NOT blue; yellow pitambar dhoti, red sash, bow and quiver) kneels and gently wakes him with a hand on his shoulder.
 LAYOUT: Put every person and every face in the UPPER HALF of the picture. The lower half is calm, darker scenery with no faces, because words will be placed there.
 STYLE: Classical Indian oil painting in the 19th-century Raja Ravi Varma tradition: realistic, natural faces, glowing skin, rich silk folds, soft warm light, visible fine brushwork, deep jewel colours. Ancient India.
 MUST SHOW: Lakshmana ji ASLEEP on a bed of leaves at dawn; Shri Rama gently waking him, hand on his shoulder.
@@ -902,7 +902,7 @@ AVOID: any text, letters, numbers, logos or watermark; any border or frame; mode
 
 ```
 Create ONE vertical image, aspect ratio 4:5 (1080 x 1350).
-SCENE: The royal court of Ayodhya after the coronation. Shri Rama (yellow pitambar dhoti, red sash, bow and quiver), now king with a gold crown, sits on the throne leaning forward to ask a question. Before him sits sage Agastya (short, sturdy, elderly sage, long white beard, white hair in a top-knot, saffron cloth, rudraksha beads, water pot), explaining with a raised hand.
+SCENE: The royal court of Ayodhya after the coronation. Shri Rama (natural warm light-brown human skin, NOT blue; yellow pitambar dhoti, red sash, bow and quiver), now king with a gold crown, sits on the throne leaning forward to ask a question. Before him sits sage Agastya (short, sturdy, elderly sage, long white beard, white hair in a top-knot, saffron cloth, rudraksha beads, water pot), explaining with a raised hand.
 LAYOUT: Put every person and every face in the UPPER HALF of the picture. The lower half is calm, darker scenery with no faces, because words will be placed there.
 STYLE: Modern graphic novel art: confident ink lines, bold shadows, flat colour with a few gradients, a dramatic camera angle, rich saturated colours. Ancient India.
 MUST SHOW: Shri Rama as KING: gold crown, yellow pitambar, red sash, on the throne, leaning forward; sage Agastya: short, sturdy, long white beard, saffron, water pot, explaining.
