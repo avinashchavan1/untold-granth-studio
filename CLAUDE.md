@@ -227,6 +227,10 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   and the owner sends the photos; Claude checks each one (size, fit, modern clutter, wrong culture) and asks for replacements.
   Use free-licence photos only (Pexels: no credit; Wikimedia CC BY/BY-SA: one credit line in the caption, owner OK'd). Never a deity image
   under headline text. Photos live in `studio/assets/photos/carousel/<C..>_<slide>.jpg`.
+- **Owner's carousel answers (Dec 21 2026):** goals = saves/shares + new followers + comments/debate; **7 slides**, always the same
+  Editorial look; ending = **comment a word**; **less text: ~15 words max per slide**, big letters (details go to the caption); **3–4 photo
+  slides per carousel**, the rest colour/cream text slides (fewer photos for the owner to find); **one carousel a day**; stories from our
+  best reels, new stories, list posts ("5 things you didn't know about…") and festivals. Send the owner ONE combined photo request per batch.
 - Build: `REEL=<carousel dir> python3 studio/engine/py/carousel.py`; put in review: `python3 scripts/carousel_upload.py C01 ...`.
 
 ## Full-length videos (owner, Nov 22 2026)

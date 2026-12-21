@@ -16,7 +16,7 @@
       "wash": 44,
       "word": "Shabari",
       "the": "*never* tasted the berries.",
-      "box": "It’s not in Valmiki’s Ramayana. Swipe and see what is."
+      "box": "Not in Valmiki’s Ramayana. Swipe."
     },
     {
       "type": "text",
@@ -27,8 +27,8 @@
       "wash": 50,
       "the": "the",
       "word": "Myth",
-      "big": "She tasted every *ber* first, and gave Shri Rama only the sweet ones.",
-      "box": "A beautiful story of love. But where is it from?"
+      "big": "She tasted each *ber*, gave Shri Rama only sweet ones.",
+      "box": "Lovely story. But where is it from?"
     },
     {
       "type": "text",
@@ -41,7 +41,7 @@
       "word": "Search",
       "big": "Shri Rama and Lakshmana ji were searching for *Mata Sita*.",
       "text": [
-        "They reached sage Matanga’s ashram near Lake Pampa. An old woman was waiting: Shabari."
+        "At Matanga’s ashram, old Shabari was waiting."
       ],
       "ref": "Valmiki Ramayana, Aranya Kanda 3.69–70"
     },
@@ -55,8 +55,8 @@
         "पादौ जग्राह रामस्य लक्ष्मणस्य च धीमतः ॥"
       ],
       "translit": "tau tu dṛṣṭvā tadā siddhā samutthāya kṛtāñjaliḥ, pādau jagrāha rāmasya lakṣmaṇasya ca dhīmataḥ",
-      "en": "“Seeing them, she rose with folded hands and touched the feet of Rama and wise Lakshmana.”",
-      "meaning": "She stood up, joined her hands and touched the *feet* of both brothers.",
+      "en": "“She rose with folded hands and touched their feet.”",
+      "meaning": "She touched the *feet* of both brothers.",
       "chapter": "THREE",
       "mood": "cream",
       "the": "the",
@@ -74,8 +74,8 @@
         "तवार्थे पुरुषव्याघ्र पम्पायास्तीरसंभवम् ॥"
       ],
       "translit": "mayā tu vividhaṃ vanyaṃ saṃcitaṃ puruṣarṣabha, tavārthe puruṣavyāghra pampāyās tīrasaṃbhavam",
-      "en": "“I have gathered many kinds of forest food for you, from the banks of the Pampa.”",
-      "meaning": "Forest food from the Pampa banks. *No berries named. No tasting.*",
+      "en": "“I gathered forest food for you, from the Pampa’s banks.”",
+      "meaning": "Forest food. *No berries named. No tasting.*",
       "chapter": "FOUR",
       "mood": "sky",
       "bg": "carousel/C03_5",
@@ -95,7 +95,7 @@
       "the": "her",
       "word": "Wait",
       "big": "She waited her *whole life* for Shri Rama.",
-      "box": "Her gurus said: he will come. After meeting him, she entered the fire and went to her gurus’ world.",
+      "box": "Then she entered the fire and went to her gurus’ world.",
       "ref": "Valmiki Ramayana, Aranya Kanda 3.70"
     },
     {
@@ -105,13 +105,13 @@
       "bg": "carousel/C03_7",
       "bg_pos": "40% 60%",
       "wash": 48,
-      "the": "so where are they from?",
+      "the": "so where is it from?",
       "word": "Later",
-      "big": "From later devotional stories, told with *love*.",
+      "big": "The berry story came later, told with *love*.",
       "comment_lead": "Knew this? Comment",
       "word_cta": "JAI SHRI RAM",
       "word_cta_size": 118,
-      "question": "and share it with someone who loves this story."
+      "question": "Share with someone who loves this story."
     }
   ],
   "caption": "Shabari never tasted the berries. Not in Valmiki's Ramayana. 🙏\n\nIn the Aranya Kanda, Shri Rama and Lakshmana ji reach sage Matanga's ashram near Lake Pampa, while searching for Mata Sita. Old Shabari has waited her whole life, because her gurus told her Shri Rama would come. She touches their feet and offers forest food she gathered from the Pampa's banks. No berries are named, and there is no tasting. Then, with Shri Rama's blessing, she enters the fire and goes to her gurus' world.\n\nThe tasted-berries story comes from later devotional retellings, told with love. Knew this? Comment JAI SHRI RAM 👇\n\nSources: Valmiki Ramayana (Critical Edition), Aranya Kanda 3.69–70.\nPhotos: Abhijitgogoi22 (slide 2), iMahesh (slide 5), CC BY-SA 4.0.",
