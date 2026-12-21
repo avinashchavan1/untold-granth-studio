@@ -217,9 +217,9 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   reviewed carousel at 12:30 IST on Instagram + Facebook; never YouTube; never on a long-form Sunday). Codes C01, C02... (global), folder
   `reels/<C..>/src/carousel.json` in the source reel's series (`from` = the reel whose art it uses).
 - Theme: **Desi Poster** (owner, Dec 21 2026: "for now we start with desi poster"): Teko + Eczar, full-bleed images, text auto-fitted
-  to fill its zone (no empty space), photo-less slides = one colour field + a giant numeral. ONE colour per scripture, the same on every slide
-  (owner: "consistent colour and theme per post", "per scripture"): `series.json → carousel_palette` (Mahabharata saffron, Ramayana peacock,
-  Devi crimson, Puranas indigo). Every other look (8 type-led in `engine/js/carousel_fill.js`, 10 in `carousel_styles.js`, editorial and the
+  to fill its zone (no empty space), photo-less slides = one colour field + a giant numeral. ONE colour on every slide of every carousel: **saffron/orange for ALL scriptures** (owner, Dec 21 2026:
+  "orange looks good, shall we not use that for all?"; replaces the earlier one-colour-per-scripture rule): `series.json → carousel_palette` = saffron
+  in every series (peacock, crimson, indigo stay available in the style library). Every other look (8 type-led in `engine/js/carousel_fill.js`, 10 in `carousel_styles.js`, editorial and the
   first four in `carousel_themes.js`) is KEPT and browsable in the app (Settings → Carousel styles; Storage `reel-media/carousel_styles/`,
   refresh with `python3 scripts/carousel_styles.py`). Our own app colours/fonts get applied later, as a separate step.
 - **Copy: simple, catchy English for an Indian audience** (short punchy lines, everyday words, "Shocked? Swipe and see."), not writing
