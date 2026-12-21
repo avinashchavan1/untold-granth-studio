@@ -1,0 +1,105 @@
+{
+  "code": "C01",
+  "from": "M02",
+  "fps": 24,
+  "theme": "manuscript",
+  "paper": "met_37903",
+  "handle": "@untoldgranth.official",
+  "tag": "Myth vs Text",
+  "title": "Kansa Was Not Mata Devaki's Real Brother",
+  "slides": [
+    {
+      "type": "hook",
+      "title": "Kansa was *not* Mata Devaki's real brother.",
+      "sub": "Shocked? Her family tree says so. Swipe and see.",
+      "inset": "met_37929"
+    },
+    {
+      "type": "text",
+      "kicker": "What we all heard",
+      "big": "Kansa killed his own *sister's* babies.",
+      "text": [
+        "Every one of us grew up with this story.",
+        "But was Mata Devaki really his sister?"
+      ],
+      "inset": "art:6s",
+      "inset_h": 420,
+      "inset_pos": "50% 28%"
+    },
+    {
+      "type": "verse",
+      "kicker": "Start with the family",
+      "source": "Harivamsha",
+      "ref": "27.25",
+      "lines": [
+        "आहुकस्य तु काश्यायां द्वौ पुत्रौ संबभूवतुः ।",
+        "देवकश्चोग्रसेनश्च देवगर्भसमावुभौ ॥"
+      ],
+      "translit": "āhukasya tu kāśyāyāṃ dvau putrau saṃbabhūvatuḥ, devakaś cograsenaś ca devagarbhasamāv ubhau",
+      "en": "“King Ahuka had two sons: Devaka and Ugrasena.”",
+      "meaning": "Two brothers. Keep these two names in mind: *Devaka* and *Ugrasena*."
+    },
+    {
+      "type": "verse",
+      "kicker": "Now the children",
+      "lead": "Mata Devaki was the daughter of *Devaka* (27.26–27). And Kansa?",
+      "source": "Harivamsha",
+      "ref": "27.28",
+      "lines": [
+        "नवोग्रसेनस्य सुतास्तेषां कंसस्तु पूर्वजः"
+      ],
+      "translit": "navograsenasya sutās teṣāṃ kaṃsas tu pūrvajaḥ",
+      "en": "“Ugrasena had nine sons. Kansa was the eldest.”",
+      "meaning": "Devaki's father and Kansa's father were brothers. So they were *cousins*!"
+    },
+    {
+      "type": "text",
+      "kicker": "So the truth is",
+      "big": "Kansa and Mata Devaki were *cousins*.",
+      "text": [
+        "Children of two brothers.",
+        "And he still loved her like his own sister. The Bhagavata even calls her his sister."
+      ],
+      "inset": "art:27s",
+      "inset_h": 400
+    },
+    {
+      "type": "verse",
+      "kicker": "How much he loved her",
+      "source": "Srimad Bhagavatam",
+      "ref": "10.1.30",
+      "lines": [
+        "उग्रसेनसुतः कंसः स्वसुः प्रियचिकीर्षया ।",
+        "रश्मीन् हयानां जग्राह रौक्मै रथशतैर्वृतः ॥"
+      ],
+      "translit": "ugrasena-sutaḥ kaṁsaḥ svasuḥ priya-cikīrṣayā, raśmīn hayānāṁ jagrāha raukmai ratha-śatair vṛtaḥ",
+      "en": "“Kansa, Ugrasena's son, took the horses' reins himself, to make his sister happy.”",
+      "meaning": "On her wedding day, Kansa himself drove her chariot. *Like a loving brother.*"
+    },
+    {
+      "type": "cta",
+      "kicker": "Then everything changed",
+      "big": "A voice from the sky: “Her 8th child will kill you.”",
+      "text": [
+        "In one moment, love turned into *fear*. (Bhagavatam 10.1.34)"
+      ],
+      "question": "Did you know they were cousins? Tell us in the comments!"
+    }
+  ],
+  "caption": "Kansa was NOT Mata Devaki's real brother. 😮\n\nThe Harivamsha gives the full family tree. King Ahuka had two sons, Devaka and Ugrasena. Mata Devaki was Devaka's daughter. Kansa was Ugrasena's eldest son. So they were cousins!\n\nBut he loved her like a real sister. On her wedding day, Kansa drove her chariot himself, to make her happy. Then a voice from the sky said her 8th child would kill him, and love turned into fear.\n\nDid you know this? Tell us below 👇 Save this post and share it with someone who loves Shri Krishna's stories.\n\nSources: Harivamsha (Critical Edition) 27.25–28; Srimad Bhagavatam 9.24.21–24, 10.1.30, 10.1.34.\nBackground art: Bhagavata Purana folios, The Met (public domain).",
+  "first_comment": "📖 Verses: Harivamsha (CE) 27.25 (Ahuka's two sons) · 27.26–27 (Devaki, Devaka's daughter) · 27.28 (Kansa, Ugrasena's eldest) · Bhagavatam 9.24.21–24 (same family tree) · 10.1.30 (Kansa drives the chariot) · 10.1.34 (the voice from the sky). Jai Shri Krishna! 🙏",
+  "hashtags": [
+    "#UntoldGranth",
+    "#Krishna",
+    "#Kansa",
+    "#Devaki",
+    "#Harivamsha",
+    "#Bhagavatam",
+    "#JaiShriKrishna",
+    "#HinduMythology"
+  ],
+  "photos": [
+    "met_37903",
+    "met_37929"
+  ]
+}

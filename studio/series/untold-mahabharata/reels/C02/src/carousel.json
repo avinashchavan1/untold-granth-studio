@@ -1,0 +1,103 @@
+{
+  "code": "C02",
+  "from": "M03",
+  "fps": 24,
+  "theme": "manuscript",
+  "paper": "met_37903",
+  "handle": "@untoldgranth.official",
+  "tag": "Myth vs Text",
+  "title": "Karna Was Not Born From Mata Kunti's Ear",
+  "slides": [
+    {
+      "type": "hook",
+      "title": "Karna was *not* born from Mata Kunti's ear.",
+      "sub": "The Mahabharata tells his birth twice. No ear, either time. Swipe and see.",
+      "inset": "met_37933"
+    },
+    {
+      "type": "text",
+      "kicker": "What we all heard",
+      "big": "“Karna” means *ear*. So he came out of her ear.",
+      "text": [
+        "Sounds right, no?",
+        "But the Mahabharata says something else."
+      ],
+      "inset": "art:7s",
+      "inset_h": 420
+    },
+    {
+      "type": "text",
+      "kicker": "How it started",
+      "big": "Sage Durvasa gave young Kunti a *secret mantra*.",
+      "text": [
+        "“Call any god. He will come and give you a son.”"
+      ],
+      "ref": "Mahabharata, Adi Parva 1.104.4–7",
+      "inset": "art:14s",
+      "inset_h": 400,
+      "inset_pos": "50% 44%"
+    },
+    {
+      "type": "text",
+      "kicker": "Just to test it",
+      "big": "Mata Kunti called Surya Dev. And he *really came!*",
+      "text": [
+        "She was still a young, unmarried princess."
+      ],
+      "ref": "Mahabharata, Vana Parva 3.290",
+      "inset": "art:2s",
+      "inset_h": 420
+    },
+    {
+      "type": "verse",
+      "kicker": "Here is the proof",
+      "source": "Mahabharata, Vana Parva",
+      "ref": "3.291.23",
+      "lines": [
+        "तथेत्युक्त्वा तु तां कुन्तीमाविवेश विहंगमः।",
+        "स्वर्भानुशत्रुर्योगात्मा नाभ्यां पस्पर्श चैव ताम्॥"
+      ],
+      "translit": "tathety uktvā tu tāṃ kuntīm āviveśa vihaṃgamaḥ, svarbhānuśatrur yogātmā nābhyāṃ pasparśa caiva tām",
+      "en": "“Saying ‘so be it’, the Sun entered Kunti by yoga, and touched her at the navel.”",
+      "meaning": "Surya Dev touched her *navel*, by his yogic power. Not her ear."
+    },
+    {
+      "type": "verse",
+      "kicker": "And then",
+      "source": "Mahabharata, Vana Parva",
+      "ref": "3.292.4",
+      "lines": [
+        "ततः कालेन सा गर्भं सुषुवे वरवर्णिनी।",
+        "कन्यैव तस्य देवस्य प्रसादादमरप्रभम्॥"
+      ],
+      "translit": "tataḥ kālena sā garbhaṃ suṣuve varavarṇinī, kanyaiva tasya devasya prasādād amaraprabham",
+      "en": "“In time she gave birth to the child, shining like a god, and by the god's grace she was still a maiden.”",
+      "meaning": "A baby boy, glowing like a god. And by Surya Dev's blessing, Mata Kunti *stayed a maiden*."
+    },
+    {
+      "type": "cta",
+      "kicker": "The real miracle",
+      "big": "Not the ear. He was born with *golden armour and earrings*.",
+      "text": [
+        "And his mother stayed a maiden. (Vana Parva 3.292.4–5)"
+      ],
+      "question": "Had you heard the ear story? Tell us in the comments!"
+    }
+  ],
+  "caption": "Karna was NOT born from Mata Kunti's ear. 😮\n\nThe Mahabharata (Critical Edition) tells Karna's birth twice, and neither time is there an ear. Sage Durvasa gave young Kunti a mantra to call any god for a son. Just to test it, she called Surya Dev, and he came. He touched her at the navel by his yogic power. In time a shining baby was born, wearing golden armour and earrings, and by Surya Dev's blessing she stayed a maiden.\n\nHad you heard the ear story? Tell us below 👇 Save this and share it with a Mahabharata fan.\n\nSources: Mahabharata, Critical Edition (BORI): Adi Parva 1.104.4–13; Vana Parva 3.290–292.\nBackground art: Bhagavata Purana and Mahabharata folios, The Met (public domain).",
+  "first_comment": "📖 Verses: Adi Parva 1.104.4–7 (Durvasa's mantra) · 1.104.10–12 (still a maiden) · Vana Parva 3.290.1–5 (Kunti calls Surya) · 3.291.23 (touched at the navel) · 3.292.4–5 (birth, armour and earrings). Jai Surya Dev! 🙏",
+  "hashtags": [
+    "#UntoldGranth",
+    "#Mahabharata",
+    "#Karna",
+    "#Kunti",
+    "#SuryaDev",
+    "#Mahabharat",
+    "#HinduMythology",
+    "#MythVsText"
+  ],
+  "photos": [
+    "met_37903",
+    "met_37933"
+  ]
+}
