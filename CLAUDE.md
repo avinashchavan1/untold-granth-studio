@@ -229,7 +229,7 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   slide's words, characters in their APPROVED looks (series.json → character_looks, art/chars.js; ask first for any major character with no
   look yet), people in the upper half (Desi Poster's words sit on the lower half; verse slides: top third), no text/logos, respectful faces.
   Prompts: `docs/carousel_lab/GEMINI_PROMPTS_<codes>.md`; send ONE combined batch. Claude checks each image (matches the words, look, era,
-  no modern objects, no garbled text) and asks for a redo. Real photos (Pexels; Wikimedia CC BY/BY-SA with a caption credit) only where a
+  no modern objects, no garbled text) and asks for a redo. Gemini images are our own: no credit line (owner, Dec 21 2026). Real photos (Pexels; Wikimedia CC BY/BY-SA with a caption credit) only where a
   plain place or object IS the slide. Images live in `studio/assets/photos/carousel/<C..>_<slide>.jpg`.
 - **Owner's carousel answers (Dec 21 2026):** goals = saves/shares + new followers + comments/debate; **7 slides**, always the same
   Editorial look; ending = **comment a word**; **less text: ~15 words max per slide**, big letters (details go to the caption); **3–4 photo
