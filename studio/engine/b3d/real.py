@@ -1,6 +1,6 @@
 """REALISTIC finish for the 3D figures (owner, Dec 22 2026: "make real looking 3d models"): photo skin with pores and light under the surface,
 wet eyes with a photo iris, hair as tens of thousands of true strands, stubble hair by hair, real studio light. No ink, no paint filter.
-Assets (all CC0): MakeHuman community skins02 (normal maps), Poly Haven studio HDRIs, in $B3D_HOME/real (setup_real.sh)."""
+Assets (all CC0): MakeHuman community skins02 (normal maps), Poly Haven studio HDRIs, in $B3D_HOME/real (setup.sh)."""
 from outfit import *
 import wear
 RD = os.path.join(HOME, 'real'); LENS = {}
@@ -132,7 +132,7 @@ def cloth(s, skip=('gold', 'gold2', 'ruby', 'amber', 'green', 'pearl', 'hairm', 
             for ax in 'XZ':
                 w = N('ShaderNodeTexWave'); w.bands_direction = ax; w.inputs['Scale'].default_value = 420; w.inputs['Distortion'].default_value = .6; L(tc.outputs['Object'], w.inputs['Vector']); hs.append(w.outputs[1])
             n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 22; n.inputs['Detail'].default_value = 5; L(tc.outputs['Object'], n.inputs['Vector']); h = math_(N, L, 'MULTIPLY_ADD', math_(N, L, 'MULTIPLY', *hs), .00022, math_(N, L, 'MULTIPLY', n.outputs[0], .003)); b = N('ShaderNodeBump'); b.inputs['Distance'].default_value = 1; b.inputs['Strength'].default_value = .8; L(h, b.inputs['Height'])
-            q = p.inputs['Normal']; (L(q.links[0].from_socket, b.inputs['Normal']) if q.links else None); L(b.outputs[0], q); p.inputs['Roughness'].default_value = .5; p.inputs['Sheen Weight'].default_value = .35; p.inputs['Sheen Roughness'].default_value = .4; p.inputs['Anisotropic'].default_value = .4
+            q = p.inputs['Normal']; (L(q.links[0].from_socket, b.inputs['Normal']) if q.links else None); L(b.outputs[0], q); p.inputs['Roughness'].default_value = .5; p.inputs['Sheen Weight'].default_value = .06; p.inputs['Sheen Roughness'].default_value = .4; p.inputs['Anisotropic'].default_value = .4
     return done
 def tilak_real(s, r=.0042):   # kumkum pressed on the skin, not a button: painted into the skin itself
     e = s.j('l-eye'); nt, N, L = nodes(s.skinmat); p = nt.nodes['Principled BSDF']; a = N('ShaderNodeAttribute'); a.attribute_name = 'rp'; x = N('ShaderNodeSeparateXYZ'); L(a.outputs['Vector'], x.inputs[0]); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 700; L(a.outputs['Vector'], n.inputs['Vector']); X = math_(N, L, 'MULTIPLY', x.outputs[0], 1.5); Z = math_(N, L, 'MULTIPLY', math_(N, L, 'SUBTRACT', x.outputs[2], e.z + .035), .62); d = math_(N, L, 'SQRT', math_(N, L, 'ADD', math_(N, L, 'MULTIPLY', X, X), math_(N, L, 'MULTIPLY', Z, Z))); d = math_(N, L, 'ADD', d, math_(N, L, 'MULTIPLY', math_(N, L, 'SUBTRACT', n.outputs[0], .5), .0022)); f = math_(N, L, 'MULTIPLY', math_(N, L, 'LESS_THAN', x.outputs[1], -.05), math_(N, L, 'DIVIDE', math_(N, L, 'SUBTRACT', r, d), .0009, clamp=True)); old = p.inputs['Base Color'].links[0].from_socket; m = N('ShaderNodeMix'); m.data_type = 'RGBA'; L(math_(N, L, 'MULTIPLY', f, .92), m.inputs[0]); L(old, m.inputs[6]); m.inputs[7].default_value = (*srgb('#a8160e'), 1); L(m.outputs[2], p.inputs['Base Color'])

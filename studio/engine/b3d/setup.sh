@@ -5,3 +5,6 @@ set -e; H=${B3D_HOME:-$HOME/.b3d}; mkdir -p $H/dl; pip install -q bpy==5.3.1; cd
 export BLENDER_USER_RESOURCES=$H/blhome; python3 -c "import bpy; bpy.ops.extensions.package_install_files(filepath='$H/dl/mpfb.zip', repo='user_default', enable_on_install=True); bpy.ops.wm.save_userpref()"
 D=$H/blhome/extensions/.user/user_default/mpfb/data; mkdir -p $D; F=https://files.makehumancommunity.org
 for u in asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip functional/faceunits01.zip; do curl -sL -o $(basename $u) $F/$u; unzip -qo $(basename $u) -d $D; done; echo ready: $H
+# realistic finish (real.py): CC0 studio light (Poly Haven) + body normal map (MakeHuman community skins02)
+mkdir -p $H/real; for n in studio_small_09 brown_photostudio_02; do [ -f $H/real/$n.hdr ] || curl -sL -o $H/real/$n.hdr "$(curl -s https://api.polyhaven.com/files/$n | python3 -Ic "import json,sys;print(json.load(sys.stdin)['hdri']['1k']['hdr']['url'])")"; done
+[ -f $H/real/skin_male_african_middleage_NRM.png ] || { curl -sL -o skins02.zip $F/asset_packs/skins02/skins02_cc0.zip; unzip -qjo skins02.zip '*mindfront_skin_male_african_middleage/*NRM.png' -d $H/real; }
