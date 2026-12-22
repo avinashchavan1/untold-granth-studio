@@ -12,5 +12,5 @@ const _figureBody3 = figureBody;
 figureBody = function (x, ch, p) {
   const s = B3D.find(q => q.shot === NOW_SH.id && CH[q.ch] === ch); B3D_ON = !!s; if (!s) return _figureBody3(x, ch, p);
   const i = Math.max(0, Math.min(s.n - 1, Math.floor(NOW_U * s.fps + 1e-6))), [a, b, c, d] = s.box; x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(s.im[i], a, b, c - a, d - b);
-  return { hip: [0, -0.5], N: [0, -0.86], HC: [0.01, -0.93], handN: [0.1, -0.45], handF: [-0.15, -0.45], ftN: null, ftF: null };
+  return { hip: [0, -0.5], N: [0, -0.86], HC: [0.01, -0.985], handN: [0.1, -0.45], handF: [-0.15, -0.45], ftN: null, ftF: null };
 };

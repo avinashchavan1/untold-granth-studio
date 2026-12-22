@@ -51,6 +51,11 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   (5) never build a reel by stitching fragments of an old recording: a short is WRITTEN as a short (fresh 40 s script, recorded new);
   (6) read it aloud start to finish as a stranger would hear it; if any line needs the previous video to make sense, rewrite it;
   (7) after any quoted verse or striking line, say in plain words what it MEANS (owner: "what did Mata Sita mean?").
+- **3D CHARACTERS (owner, Dec 22 2026: "Go with 3D"):** characters become Blender models finished in OUR illustrated style (ink outline, painted planes, vibrant),
+  on our painted sets; never Gemini faces on our bodies (rejected). Setup `studio/engine/b3d/setup.sh`; body + tools `wear.py`, wardrobe `outfit.py`; one file per
+  character in `studio/series/<series>/art/b3d/`; frames go to `reel/src/b3d/` (git-ignored) + `b3d.json`, shown with `LOOK=rich` (`engine/art/b3d.js`).
+  Karna wears real plate ARMOUR with covered shoulders, never anything like a blouse (owner's reference picture). Still a trial: no reel uses it until the
+  owner approves each major character's 3D look. ~25 s a frame per process here, two at a time.
 - **HOOK RULES (owner, Dec 17 2026, from "The Instagram Hook Guide" + our own views): state the myth-bust as a FLAT CLAIM, not a yes/no question**
   ("Kansa was not Mata Devaki's own brother." 1,915 IG views vs "Did Mata Sita really have a swayamvara?" 340), and BROADEN it: line 1 names a figure
   almost everyone knows + a belief everyone holds; the narrow detail after 3 s (narrow hooks like Sugriva's cave year got 177). script.json `hook_broad`
