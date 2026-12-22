@@ -17,9 +17,10 @@ const cards = (c, sh, u, st, y0 = 250, gap = 120, size = 100) => (sh.card || [])
 const near3 = (x, y, s) => typeof B3D !== 'undefined' && B3D.length && s < 1200 ? [540 + (x - 540) * 1.1, y + 215, s * 1.2] : [x, y, s];
 const fc = (c, key, pose, x0, y0, s0, face, light = L_COURT) => { const [x, y, s] = near3(x0, y0, s0); return drawFigure(c, CH[key], P(Object.assign({ eye: 1 }, pose)), { x, y, s, face }, light); };
 const lamp = (c, x, y, s, t, k = 1) => { c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y - s * 0.6, s * 3, '#ffc070', 0.22 * k); c.restore(); dab(c, x, y, s * 0.5, s * 0.18, 0, '#c89a40'); dab(c, x, y - s * 0.45, s * 0.12, s * 0.3, 0, '#ffd070', 0.95 * k); dab(c, x, y - s * 0.4, s * 0.06, s * 0.16, 0, '#fff6d0', k); stroke(c, x, y, x, y + s * 4, s * 0.16, '#8a6020'); };
-const hall = (ctx, cam, t, mid) => set(ctx, BG.court, cam, t, c => { lamp(c, 120, 1180, 46, t); lamp(c, 960, 1180, 46, t); mid(c); });
+const hall = (ctx, cam, t, mid) => (typeof hall3 === 'function' && hall3(ctx, 'day', cam, t, mid)) || set(ctx, BG.court, cam, t, c => { lamp(c, 120, 1180, 46, t); lamp(c, 960, 1180, 46, t); mid(c); });
 // night: the same palace hall, lamps low, a deep blue wash; a few stars through the high window side
 function nightHall(ctx, cam, t, mid) {
+  if (typeof hall3 === 'function' && hall3(ctx, 'night', cam, t, mid)) return;
   set(ctx, BG.court, cam, t, c => { lamp(c, 120, 1180, 46, t, 0.35); lamp(c, 960, 1180, 46, t, 0.35); });
   ctx.save(); ctx.fillStyle = rgba('#070c2a', 0.55); ctx.fillRect(0, 0, W, H); ctx.restore();
   for (let i = 0; i < 26; i++) { const x = hash(i * 7) * W, y = 120 + hash(i * 13) * 520, tw = 0.5 + 0.5 * Math.sin(t * 2 + i); dab(ctx, x, y, 3, 3, 0, '#dfe8ff', 0.35 + 0.4 * tw); }
