@@ -9,6 +9,7 @@ async function b3dLoad() {
 }
 let B3D_ON = false;   // the figure being drawn is a 3D frame: it is already lit, so the drawn figures' shading pass is skipped
 if (typeof hfShade === 'function') { const _hf = hfShade; hfShade = function (...a) { if (!B3D_ON) _hf(...a); }; }
+if (typeof hfFaceLight === 'function') { const _fl = hfFaceLight; hfFaceLight = function (...a) { if (!B3D_ON) _fl(...a); }; }   // no cream glow over a face that Blender has lit
 // which shot is being drawn, and when in it: the closing CTA and the verse bands redraw other shots, so this follows the SHOTS call, not the timeline
 let B3D_AT = [0, 0], B3D_GIFT = 1;   // B3D_GIFT: 0..1, the gift is on his palm (3D props are part of the frames)
 function b3dHook() { for (const id of Object.keys(SHOTS)) { const f = SHOTS[id]; SHOTS[id] = function (ctx, u, ...a) { const o = B3D_AT; B3D_AT = [+id, u]; try { return f(ctx, u, ...a); } finally { B3D_AT = o; } }; } }

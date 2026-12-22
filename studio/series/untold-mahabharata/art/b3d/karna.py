@@ -21,5 +21,5 @@ def act1(s, t):   # M22 shot 1: he looks away, turns to us with a knowing smile,
     s.turn('neck02', 2 * nod, 0, 14 * (1 - k)); s.turn('head', 7 + 5 * nod, 4 * k, 20 * (1 - k) + 3 * k)
     gz = 10 * (1 - sm(t, 0.35, 0.8)) - 15 * k
     for e in ('eye.L', 'eye.R'): s.turn(e, 0, 0, gz)
-    bl = max(0, *[1 - abs(t - c) / 0.11 for c in (0.62, 2.7, 4.5)]); expr(s, eyeBlink=min(1, bl * 1.25), mouthSmile=0.18 + 0.5 * sm(t, 1.2, 2.2), cheekSquint=0.3 * sm(t, 1.2, 2.2), browOuterUp=0.1 + 0.3 * k, browInnerUp=0.12 * nod)
+    bl = max(0, *[1 - abs(t - c) / 0.11 for c in (0.62, 2.7, 4.5)]); expr(s, eyeBlink=max(-0.14, min(1, bl * 1.25)), mouthSmile=0.18 + 0.5 * sm(t, 1.2, 2.2), cheekSquint=0.15 * sm(t, 1.2, 2.2), browOuterUp=0.1 + 0.3 * k, browInnerUp=0.12 * nod)
 if __name__ == '__main__': run(karna, dict(act1=act1))

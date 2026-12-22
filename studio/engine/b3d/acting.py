@@ -7,7 +7,7 @@ from bpy_extras.object_utils import world_to_camera_view as w2c
 # upper arm, forearm, hand, where the palm faces, finger curl
 G = {'rest': ((.33, .05, -1), (.13, -.32, -1), (.03, -.25, -1), (-1, .1, 0), 16), 'offer': ((-.02, -.62, -.85), (-.62, -1, .06), (-.6, -1, .02), (0, .05, 1), 9), 'hold': ((.3, -.15, -1), (-.3, -1, -.12), (-.3, -1, -.05), (0, .05, 1), 12), 'open2': ((.05, -.45, -.9), (-.45, -1, .12), (-.4, -1, .0), (.1, -.1, 1), 8), 'open': ((.34, -.3, -.9), (.45, -1, .1), (.35, -1, .0), (.15, -.1, 1), 8),
      'heart': ((.42, -.42, -.9), (-.95, -.42, .42), (-1, -.05, .12), (0, 1, .1), 10), 'think': ((.12, -.62, -.8), (-.42, -.28, 1), (-.3, .12, 1), (-.4, 1, 0), 58), 'warn': ((.02, -.68, -.8), (-.55, -.9, .42), (-.12, -.25, 1), (-.45, -1, .1), 4),
-     'explain': ((.05, -.45, -.9), (-.5, -1, .3), (-.5, -1, .1), (-.05, -.2, 1), 9), 'beg': ((.05, -.4, -.9), (-.5, -1, .0), (-.5, -1, -.02), (0, .05, 1), 14), 'low': ((.3, -.05, -1), (.05, -.6, -1), (0, -.5, -1), (-1, .1, 0), 20)}
+     'explain': ((.05, -.45, -.9), (-.5, -1, .3), (-.5, -1, .1), (-.05, -.2, 1), 9), 'side': ((.3, -.1, -1), (-.15, -1, -.25), (-.15, -1, -.1), (.1, -.1, 1), 10), 'beg': ((.05, -.4, -.9), (-.5, -1, .0), (-.5, -1, -.02), (0, .05, 1), 14), 'low': ((.3, -.05, -1), (.05, -.6, -1), (0, -.5, -1), (-1, .1, 0), 20)}
 def mix(a, b, k): return a * (1 - k) + b * k if not isinstance(a, tuple) else tuple(mix(x, y, k) for x, y in zip(a, b))
 def track(K, t, f=lambda v: v):
     if t <= K[0][0]: return f(K[0][1])
@@ -73,7 +73,11 @@ def pack(root, dst, jobs, who, q=90):   # finished frames -> the reel's b3d fold
         d = os.path.join(root, J_['dir']); o = os.path.join(dst, 'b3d', J_['dir']); os.makedirs(o, exist_ok=True); have = sorted(int(os.path.basename(f)[:4]) for f in glob.glob(d + '/[0-9][0-9][0-9][0-9].png'))
         if not have: continue
         P = [json.load(open('%s/%04d.json' % (d, min(have, key=lambda k: abs(k - i))))) for i in range(J_['n'])]
-        for i in range(J_['n']): j_ = min(have, key=lambda k: abs(k - i)); cv2.imwrite('%s/%04d.webp' % (o, i), cv2.imread('%s/%04d.png' % (d, j_), -1), [cv2.IMWRITE_WEBP_QUALITY, q])
+        import shutil
+        for i in range(J_['n']):   # encode only what is new; a frame still missing borrows its nearest neighbour
+            j_ = min(have, key=lambda k: abs(k - i)); src, own, t = '%s/%04d.png' % (d, j_), '%s/%04d.webp' % (o, j_), '%s/%04d.webp' % (o, i)
+            if not os.path.exists(own) or os.path.getmtime(own) < os.path.getmtime(src): cv2.imwrite(own, cv2.imread(src, -1), [cv2.IMWRITE_WEBP_QUALITY, q]); os.utime(own)
+            if i != j_: shutil.copyfile(own, t); os.utime(t, (1, 1))
         out.append(dict(shot=J_['shot'], ch=who, dir='b3d/' + J_['dir'], fps=J_['fps'], n=J_['n'], box=J_['win'].box(), hand=[p['hand'] for p in P], head=[p['head'] for p in P], **({'gift': J_['gift']} if J_.get('gift') is not None else {})))
         print(J_['dir'], '%d of %d frames' % (len(have), J_['n']))
     return out
