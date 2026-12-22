@@ -4,7 +4,7 @@
 const B3D = [];
 async function b3dLoad() {
   if (typeof RICH !== 'function' || !RICH()) return; const r = await fetch('b3d.json'); if (!r.ok) return;
-  for (const s of (await r.json()).sprites) { s.im = await Promise.all([...Array(s.n)].map(async (_, i) => { const m = new Image(); m.src = `${s.dir}/${String(i).padStart(4, '0')}.webp`; await m.decode(); return m; })); B3D.push(s); }
+  for (const s of (await r.json()).sprites) try { s.im = await Promise.all([...Array(s.n)].map(async (_, i) => { const m = new Image(); m.src = `${s.dir}/${String(i).padStart(4, '0')}.webp`; await m.decode(); return m; })); B3D.push(s); } catch (e) { console.log('3D frames missing, drawn figure used:', s.dir); }
 }
 let B3D_ON = false;   // the figure being drawn is a 3D frame: it is already lit, so the drawn figures' shading pass is skipped
 if (typeof hfShade === 'function') { const _hf = hfShade; hfShade = function (...a) { if (!B3D_ON) _hf(...a); }; }

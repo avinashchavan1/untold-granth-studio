@@ -32,3 +32,5 @@ studio/**/flow/takes/
 studio/**/flow/sheets/
 studio/**/flow/clips_v2/
 studio/**/flow/takes_v2/
+# 3D figure frames: rendered from series/*/art/b3d (engine/b3d), never by hand
+studio/series/*/reels/*/src/b3d/
