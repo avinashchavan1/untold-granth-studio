@@ -10,7 +10,7 @@ Object.assign(CH, {
 });
 function buildScenes() { BG.court = buildCourt(); }
 const L_COURT = { rim: '#ffe6b0', rimA: 0.8, dir: 1, tint: '#3a2a14', tintA: 0.05 };
-const L_NIGHT = { rim: '#9ab8ff', rimA: 0.7, dir: -1, tint: '#101a40', tintA: 0.22 };
+const L_NIGHT22 = { rim: '#9ab8ff', rimA: 0.7, dir: -1, tint: '#101a40', tintA: 0.22 };
 const set = (ctx, bg, cam, t, mid) => { bg.layers.forEach(L => { if (L !== bg.fg) drawLayer(ctx, cam, L); }); if (mid) withCam(ctx, cam, 0.6, mid); drawLayer(ctx, cam, bg.fg); };
 const cards = (c, sh, u, st, y0 = 250, gap = 120, size = 100) => (sh.card || []).forEach(([s, col], i) => { const at = st[Math.min(i, st.length - 1)]; const q = ease(u, at - 0.05, at + 0.35); if (q > 0) textFit(c, s, 540, y0 + i * gap + (1 - q) * 22, { size, weight: 900, color: col || C_IVORY, ls: 6, alpha: q, stroke: 10, shadow: 34 }, 980); });
 const fc = (c, key, pose, x, y, s, face, light = L_COURT) => drawFigure(c, CH[key], P(Object.assign({ eye: 1 }, pose)), { x, y, s, face }, light);
@@ -24,13 +24,21 @@ function nightHall(ctx, cam, t, mid) {
   withCam(ctx, cam, 0.6, mid);
 }
 const ka = (c, x, y, s, face, t, pose = {}, light) => fc(c, 'karna', Object.assign({ eye: blink(t + 1.1, 3.8), smile: 0.3 }, pose), x, y, s, face, light);
-const su = (c, x, y, s, face, t, pose = {}, k = 1) => { c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y - s * 0.8, s * 0.7, '#ffd070', 0.5 * k); c.restore(); return fc(c, 'surya', Object.assign({ eye: blink(t + 2, 4.5), smile: 0.3 }, pose), x, y, s, face); };
+// Surya Dev: a radiant sun-disc halo behind his head so viewers tell the god from Karna (they share a look by design: father and son).
+// The halo uses the head position from the previous frame (drawFigure returns it), first frame: an estimate.
+const SU_HC = {};
+function sunHalo(c, x, y, r, t, k) { c.save(); c.globalAlpha = k; c.globalCompositeOperation = 'lighter'; glow(c, x, y, r * 2.2, '#ffb84a', 0.35); c.restore();
+  c.save(); c.globalAlpha = k; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + t * 0.15; stroke(c, x + Math.cos(a) * r * 1.05, y + Math.sin(a) * r * 1.05, x + Math.cos(a) * r * 1.55, y + Math.sin(a) * r * 1.55, r * 0.07, i % 2 ? '#ffd36a' : '#ff9e2e'); }
+  dab(c, x, y, r, r, 0, '#ffb53a', 0.95); dab(c, x, y, r * 0.82, r * 0.82, 0, '#ffd770', 0.95); c.restore(); }
+const su = (c, x, y, s, face, t, pose = {}, k = 1) => { const key = `${x}|${y}|${s}`, hc = SU_HC[key] || [x - face * s * 0.02, y - s * 0.95];
+  sunHalo(c, hc[0], hc[1] - s * 0.01, s * 0.13, t, Math.min(1, k));
+  const f = fc(c, 'surya', Object.assign({ eye: blink(t + 2, 4.5), smile: 0.3 }, pose), x, y, s, face); if (f && f.HC) SU_HC[key] = f.HC; return f; };
 const br = (c, x, y, s, face, t, pose = {}) => fc(c, 'brahmana', Object.assign({ eye: blink(t + 2.2, 4), smile: 0.2 }, pose), x, y, s, face);
 // gold earrings + a small gold breastplate held out in the hand (the gift), with a soft gold light
 function gift(c, x, y, s, k = 1) { c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, s * 0.09, '#ffe08a', 0.5 * k); c.restore();
   dab(c, x, y, s * 0.04, s * 0.03, 0, '#e6b450'); dab(c, x - s * 0.03, y - s * 0.03, s * 0.011, s * 0.013, 0, '#f6c244'); dab(c, x + s * 0.03, y - s * 0.03, s * 0.011, s * 0.013, 0, '#f6c244'); }
 // a dream: a soft round halo of warm light opening in the dark, the Sun god inside it
-function dreamRing(c, x, y, r, a) { if (a <= 0) return; c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, r, '#ffcf80', 0.32 * a); glow(c, x, y, r * 0.55, '#fff0c0', 0.22 * a); c.restore(); }
+function dreamRing(c, x, y, r, a) { if (a <= 0) return; c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, r, '#ffcf80', 0.18 * a); glow(c, x, y, r * 0.55, '#fff0c0', 0.1 * a); c.restore(); }
 const XF = {};
 function over(ctx, a, draw, key = 'a') {
   if (a <= 0) return; if (a >= 1) { draw(ctx); return; }
@@ -61,14 +69,14 @@ const SHOTS = {
     const st = sentenceStarts(sh, 2), a = ease(u, 0.8, 2.2), w = ease(u, st[1] - 0.2, st[1] + 0.5);
     const cam = { z: lerp(1.0, 1.07, p), x: 20 * p, y: 40 - 30 * p }; post.ownCam = true;
     nightHall(ctx, cam, t, c => {
-      ka(c, 290, 1860, 1000, 1, t, { eye: 0.08, head: 0.14, brow: 0.2, smile: 0.05, lean: 0.04 }, L_NIGHT);
+      ka(c, 290, 1860, 1000, 1, t, { eye: 0.08, head: 0.14, brow: 0.2, smile: 0.05, lean: 0.04 }, L_NIGHT22);
       dreamRing(c, 770, 1150, 620, a);
       if (a > 0) { c.save(); c.globalAlpha = a; su(c, 780, 1820, 980, -1, t, w > 0.5 ? Object.assign({}, ACT.shield, { gaze: [-0.5, 0.1], smile: 0, brow: 0.55 }) : Object.assign({}, ACT.explain, { gaze: [-0.5, 0.1] }), a); c.restore(); } });
   },
   // 4 — series ask: Karna in the dark hall, awake now, thinking; the episode card
   4(ctx, u, p, sh, t, post) {
     const cam = { z: lerp(1.05, 1.1, p), x: -10 * p, y: 30 }; post.ownCam = true;
-    nightHall(ctx, cam, t, c => { ka(c, 540, 2000, 1300, 1, t, Object.assign({}, ACT.think, { gaze: [0.4, -0.4] }), L_NIGHT); });
+    nightHall(ctx, cam, t, c => { ka(c, 540, 2000, 1300, 1, t, Object.assign({}, ACT.think, { gaze: [0.4, -0.4] }), L_NIGHT22); });
     post.ui = c => cards(c, sh, u, [0.1, 0.35], 260, 110, 84);
   },
   // 5 — Karna refuses (hand on heart: his vow to brahmins); then the Sun god: ask for the spear in return
@@ -78,7 +86,7 @@ const SHOTS = {
     nightHall(ctx, cam, t, c => {
       dreamRing(c, 780, 1150, 560, 1);
       su(c, 780, 1820, 980, -1, t, b > 0.5 ? Object.assign({}, ACT.explain, { gaze: [-0.5, 0.1], smile: 0.35 }) : { gaze: [-0.5, 0.1], brow: 0.5, smile: 0 });
-      ka(c, 300, 1840, 1000, 1, t, Object.assign({}, ACT.heart, { gaze: [0.6, -0.1], brow: 0.25, smile: lerp(0.3, 0.15, b) }), L_NIGHT); });
+      ka(c, 300, 1840, 1000, 1, t, Object.assign({}, ACT.heart, { gaze: [0.6, -0.1], brow: 0.25, smile: lerp(0.3, 0.15, b) }), L_NIGHT22); });
   },
   // 6 — day: the brahmana comes; Karna offers villages, cows, land (open palms); the brahmana shakes his head, a palm raised
   6(ctx, u, p, sh, t, post) {

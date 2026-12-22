@@ -128,11 +128,11 @@
    "tail": 0.12,
    "id": 2,
    "voice": "narrator",
-   "hi": "हम सुनते आए हैं: इंद्र देव ब्राह्मण बनकर आए, और भोले कर्ण से, छल से कवच-कुंडल ले गए।",
+   "hi": "हम सुनते हैं: इंद्र देव ने, ब्राह्मण बनकर, कर्ण को ठग लिया।",
    "units": [
-    "[storytelling] हम सुनते आए हैं: इंद्र देव ब्राह्मण बनकर आए, और भोले कर्ण से, छल से कवच-कुंडल ले गए।"
+    "[storytelling] हम सुनते हैं: इंद्र देव ने, ब्राह्मण बनकर, कर्ण को ठग लिया।"
    ],
-   "en": "We've always heard it: Indra Dev came as a brahmin and tricked the trusting Karna out of his armour and earrings.",
+   "en": "We've always heard it: Indra Dev came as a brahmin and tricked Karna.",
    "cite": "the popular story"
   },
   {
@@ -141,9 +141,9 @@
    "tail": 0.12,
    "id": 3,
    "voice": "narrator",
-   "hi": "पर महाभारत में, उससे पहले की रात, सूर्य देव, कर्ण के सपने में आए। बोले: इंद्र देव, ब्राह्मण के वेश में आएँगे। उन्हें कुंडल मत देना!",
+   "hi": "पर महाभारत में, एक रात पहले, सूर्य देव कर्ण के सपने में आए। बोले: इंद्र देव, ब्राह्मण के वेश में आएँगे। उन्हें कुंडल मत देना!",
    "units": [
-    "[engaged] पर महाभारत में, उससे पहले की रात, सूर्य देव, कर्ण के सपने में आए।",
+    "[engaged] पर महाभारत में, एक रात पहले, सूर्य देव कर्ण के सपने में आए।",
     "[intense] बोले: इंद्र देव, ब्राह्मण के वेश में आएँगे। उन्हें कुंडल मत देना!"
    ],
    "en": "But in the Mahabharata, the night before, the Sun god came to Karna in a dream. He said: Indra Dev will come disguised as a brahmin. Don't give him the earrings!",
@@ -167,11 +167,11 @@
    "id": 4,
    "voice": "narrator",
    "series_ask": true,
-   "hi": "ये है अनटोल्ड महाभारत, भाग बाईस। ऐसे सच हर रोज़, चैनल से जुड़े रहिए।",
+   "hi": "अनटोल्ड महाभारत, भाग बाईस। जुड़े रहिए!",
    "units": [
-    "[warmly] ये है अनटोल्ड महाभारत, भाग बाईस। ऐसे सच हर रोज़, चैनल से जुड़े रहिए।"
+    "[warmly] अनटोल्ड महाभारत, भाग बाईस। जुड़े रहिए!"
    ],
-   "en": "This is Untold Mahabharata, episode 22. Stay with the channel for truths like this every day.",
+   "en": "Untold Mahabharata, episode 22. Stay with us!",
    "card": [
     [
      "UNTOLD MAHABHARATA",
@@ -189,12 +189,12 @@
    "tail": 0.12,
    "id": 5,
    "voice": "narrator",
-   "hi": "कर्ण नहीं माने। बोले, ब्राह्मण माँगे, तो मैं प्राण भी दे दूँ। तब सूर्य देव बोले: तो बदले में, कभी न चूकने वाली शक्ति माँग लेना।",
+   "hi": "कर्ण नहीं माने: ब्राह्मण माँगे, तो मैं प्राण भी दे दूँ! तब सूर्य देव बोले: बदले में, कभी न चूकने वाली शक्ति माँग लेना।",
    "units": [
-    "[storytelling] कर्ण नहीं माने। बोले, ब्राह्मण माँगे, तो मैं प्राण भी दे दूँ।",
-    "[serious] तब सूर्य देव बोले: तो बदले में, कभी न चूकने वाली शक्ति माँग लेना।"
+    "[storytelling] कर्ण नहीं माने: ब्राह्मण माँगे, तो मैं प्राण भी दे दूँ!",
+    "[serious] तब सूर्य देव बोले: बदले में, कभी न चूकने वाली शक्ति माँग लेना।"
    ],
-   "en": "Karna refused. He said: if a brahmin asks, I would give even my life. Then the Sun god said: then ask for the spear that never misses in return.",
+   "en": "Karna refused: if a brahmin asks, I would give even my life! Then the Sun god said: ask for the spear that never misses in return.",
    "cite": "Mahabharata 3.284.24-29, 3.286.13-14 (CE)"
   },
   {
@@ -203,11 +203,11 @@
    "tail": 0.12,
    "id": 6,
    "voice": "narrator",
-   "hi": "फिर ब्राह्मण आए। कर्ण ने गाँव, गायें, ज़मीन देनी चाही, पर ब्राह्मण ने, सिर्फ़ कवच-कुंडल माँगे।",
+   "hi": "अगले दिन ब्राह्मण आए, और सिर्फ़ कवच-कुंडल माँगे।",
    "units": [
-    "[storytelling] फिर ब्राह्मण आए। कर्ण ने गाँव, गायें, ज़मीन देनी चाही, पर ब्राह्मण ने, सिर्फ़ कवच-कुंडल माँगे।"
+    "[storytelling] अगले दिन ब्राह्मण आए, और सिर्फ़ कवच-कुंडल माँगे।"
    ],
-   "en": "Then the brahmin came. Karna offered villages, cows and land, but the brahmin asked only for the armour and earrings.",
+   "en": "Next day the brahmin came, and asked only for the armour and earrings.",
    "cite": "Mahabharata 3.294.2-6 (CE)"
   },
   {
@@ -240,12 +240,11 @@
    "tail": 0.12,
    "id": 8,
    "voice": "narrator",
-   "hi": "यानी, कर्ण ठगे नहीं गए। उन्होंने बदले में अमोघ शक्ति माँगी, और अपने हाथों से, कवच काटकर दे दिया।",
+   "hi": "कर्ण ठगे नहीं गए! बदले में अमोघ शक्ति माँगी, और अपने हाथों से कवच काटकर दे दिया।",
    "units": [
-    "[engaged] यानी, कर्ण ठगे नहीं गए।",
-    "[storytelling] उन्होंने बदले में अमोघ शक्ति माँगी, और अपने हाथों से, कवच काटकर दे दिया।"
+    "[confident] कर्ण ठगे नहीं गए! बदले में अमोघ शक्ति माँगी, और अपने हाथों से कवच काटकर दे दिया।"
    ],
-   "en": "So Karna was not fooled. He asked for the unfailing spear in return, and with his own hands cut off his armour and gave it.",
+   "en": "Karna was not fooled! He asked for the unfailing spear in return, and cut off his armour with his own hands.",
    "cite": "Mahabharata 3.294.21, 3.294.38 (CE)"
   },
   {
@@ -256,19 +255,19 @@
    "lead": 0.1,
    "tail": 0.3,
    "min": 2.6,
-   "en": "Was Karna still the greatest giver, or was it a deal? Tell us.",
-   "hi": "क्या कर्ण फिर भी सबसे बड़े दानवीर थे, या ये एक सौदा था? बताइए। ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।",
+   "en": "Was Karna a true giver, or was it a deal? Tell us.",
+   "hi": "कर्ण दानवीर थे, या ये सौदा था? बताइए। ऐसे सच के लिए, फ़ॉलो करें।",
    "units": [
-    "[curious] क्या कर्ण फिर भी सबसे बड़े दानवीर थे, या ये एक सौदा था? बताइए।",
-    "[warmly] ऐसी और अनसुनी कहानियों के लिए, फ़ॉलो करें।"
+    "[curious] कर्ण दानवीर थे, या ये सौदा था? बताइए।",
+    "[warmly] ऐसे सच के लिए, फ़ॉलो करें।"
    ],
-   "hi_youtube": "क्या कर्ण फिर भी सबसे बड़े दानवीर थे, या ये एक सौदा था? बताइए। ऐसी और अनसुनी कहानियों के लिए, सब्सक्राइब करें।"
+   "hi_youtube": "कर्ण दानवीर थे, या ये सौदा था? बताइए। ऐसे सच के लिए, सब्सक्राइब करें।"
   }
  ],
  "engage": {
   "prompt": "debate",
-  "hi": "क्या कर्ण फिर भी सबसे बड़े दानवीर थे, या ये एक सौदा था? बताइए।",
-  "en": "Was Karna still the greatest giver, or was it a deal? Tell us 👇"
+  "hi": "कर्ण दानवीर थे, या ये सौदा था? बताइए।",
+  "en": "Was Karna a true giver, or was it a deal? Tell us 👇"
  },
  "thumbnail": {
   "frame": "1.0s",
@@ -294,11 +293,11 @@
   "tight": true,
   "cta_over_art": true,
   "music": "night_mystery",
-  "format": "SHORT40 growth-test cut: written for ~55 s; nothing dropped"
+  "format": "SHORT40 growth-test cut: under 60 s (docs/GROWTH_TEST.md); lines 2, 4, 5, 6, 9 tightened Dec 22"
  },
- "caption": "Indra Dev did not trick Karna. In the Mahabharata Critical Edition, the night before, the Sun god came to Karna at the end of a dream and warned him that Shakra would come “disguised as a brahmin” (ब्राह्मणच्छद्मना) to take his earrings, and that he must not give them (Vana 3.284.8-15). Karna refused to break his vow to brahmins (3.284.24-29), so the Sun god told him to ask for Indra's unfailing spear in return (3.286.13-14). When the brahmin came, Karna laughed: “Lord of the gods, you were known to me already” (विदितो देवदेवेश प्रागेवासि मम प्रभो, 3.294.14). He asked for the spear in exchange (3.294.21), then cut the armour from his body and gave it, with the earrings (3.294.38). Was Karna still the greatest giver, or was it a deal? Tell us 👇 Untold Mahabharata #22",
+ "caption": "Indra Dev did not trick Karna. In the Mahabharata Critical Edition, the night before, the Sun god came to Karna at the end of a dream and warned him that Shakra would come “disguised as a brahmin” (ब्राह्मणच्छद्मना) to take his earrings, and that he must not give them (Vana 3.284.8-15). Karna refused to break his vow to brahmins (3.284.24-29), so the Sun god told him to ask for Indra's unfailing spear in return (3.286.13-14). When the brahmin came, Karna laughed: “Lord of the gods, you were known to me already” (विदितो देवदेवेश प्रागेवासि मम प्रभो, 3.294.14). He asked for the spear in exchange (3.294.21), then cut the armour from his body and gave it, with the earrings (3.294.38). Was Karna a true giver, or was it a deal? Tell us 👇 Untold Mahabharata #22",
  "youtube_title": "Karna ko Indra ne dhokha nahi diya | Untold Mahabharata #22 #Shorts",
- "comment_prompt": "Was Karna still the greatest giver, or was it a deal? Tell us 👇",
+ "comment_prompt": "Was Karna a true giver, or was it a deal? Tell us 👇",
  "hashtags": [
   "#UntoldGranth",
   "#Mahabharata",
