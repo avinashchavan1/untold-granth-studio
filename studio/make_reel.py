@@ -107,7 +107,17 @@ def check(reel):
         if not c.get("verified"): probs.append(f"UNVERIFIED claim: {c['claim']} ({c.get('ref')})")
         if not CHN.get("source", {}).get("verse_url") and not any(str(x).startswith("http") for x in c.get("sources", [])):   # no single base text (e.g. a facts channel): every claim links its source
             probs.append(f"claim without a source link: {c['claim']} (add 'sources': [url, ...])")
-    print(f"{s['reel']} — {s['title']}\n  shots {len(s['shots'])} · est. length {est:.0f}s (target 60-90, up to ~120 when the evidence needs it) · ElevenLabs chars/take {narr}")
+    # real-pace length (owner, Dec 22 2026: "keep all in mind and then write the script so you don't have to take too many takes"):
+    # our narrator runs 0.43-0.46 s per Hindi word in shorts (30 reels) and ~0.50 in full-length reels; the old chars/14.5 guess ran ~30% short
+    _drop = set((s.get("short") or {}).get("drop", []))
+    words = sum(len(re.sub(r"\[[^\]]*\]", "", sh["hi"]).split()) for sh in s["shots"] if sh.get("voice") and sh["id"] not in _drop)
+    is_short = bool(s.get("short")); real = words * (0.445 if is_short else 0.5)
+    cap = (s.get("short") or {}).get("max_s", 60) if is_short else None
+    est_line = f"real-pace est. {real:.0f}s ({words} words × {0.445 if is_short else 0.5} s)"
+    too_long = None
+    if cap and real > cap + 1.5: too_long = (f"too long for a short: ~{real:.0f}s at our narrator's pace, limit {cap}s → cut ~{(real - cap) / 0.445:.0f} words BEFORE recording (≈{int(cap / 0.445)} words max)")
+    print(f"{s['reel']} — {s['title']}\n  shots {len(s['shots'])} · {est_line} · ElevenLabs chars/take {narr}")
+    if too_long: print("  ⏱", too_long)
     for p in probs: print("  ⚠", p)
     for w in hook_check(s): print("  🪝", w)      # hook rules (STYLE_GUIDE 3a; a warning)
     for w in colour_check(reel): print("  🎨", w)   # owner, Dec 13 2026: characters always look good and vibrant (a warning: locked looks need the owner)
