@@ -95,7 +95,7 @@ def build(night):
         for q in (-1, 1): curtain(q * (PX + .0), y + .34, .5, 4.6, 1.15, Vector((0, 1, 0)), m['teal'], .4, 1) if 0 < k < N - 1 else None
     for k in (1, 3):   # teal drapes across the side aisles, tied back
         for q in (-1, 1): curtain(q * (PX + .28), Y0 + BAY * k + .05, .25, 5.9, 2.7, Vector((q, 0, 0)), m['teal'], .45, 1); box('rod', (min(q * PX, q * 5.5), Y0 + BAY * k, 5.86), (max(q * PX, q * 5.5), Y0 + BAY * k + .1, 5.96), m['gold'])
-    hz = mat('hz', '#7f93b8' if not night else '#34487e', 1); hz.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0
+    hz = bpy.data.materials.new('hz'); hz.use_nodes = True; nt = hz.node_tree; nt.nodes.clear(); e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (*srgb('#26356e' if night else '#8fa6cf'), 1); nt.links.new(e.outputs[0], nt.nodes.new('ShaderNodeOutputMaterial').inputs[0])   # flat, misty silhouettes
     for x, y, h, w in ((-5, 105, 9, 2.0), (1.5, 125, 15, 2.6), (6.5, 110, 8, 1.8), (-14, 120, 11, 2.4), (-26, 110, 9, 2.4), (-40, 115, 13, 3), (17, 115, 11, 2.4), (28, 110, 8, 2.2), (42, 120, 13, 3)):   # temple towers far away
         lathe('tower', (x, y, -4), [(0, w), (4, w), (4.2, w * .92)] + [(4.2 + (h - .8) * i / 12, w * .9 * (1 - (i / 12) ** 2.2) + .25) for i in range(13)] + [(h + 3.6, .6), (h + 4, .5), (h + 4.4, .12), (h + 6, 0)], hz, 20)
     box('ceil', (-9, -2, TOP), (9, yE + .2, TOP + .2), m['ceil'])
