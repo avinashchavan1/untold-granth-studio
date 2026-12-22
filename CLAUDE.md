@@ -54,8 +54,9 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
 - **3D CHARACTERS (owner, Dec 22 2026: "Go with 3D"):** characters become Blender models finished in OUR illustrated style (ink outline, painted planes, vibrant),
   on our painted sets; never Gemini faces on our bodies (rejected). Setup `studio/engine/b3d/setup.sh`; body + tools `wear.py`, wardrobe `outfit.py`; one file per
   character in `studio/series/<series>/art/b3d/`; frames go to `reel/src/b3d/` (git-ignored) + `b3d.json`, shown with `LOOK=rich` (`engine/art/b3d.js`).
-  Karna wears real plate ARMOUR with covered shoulders, never anything like a blouse (owner's reference picture). Still a trial: no reel uses it until the
-  owner approves each major character's 3D look. ~25 s a frame per process here, two at a time.
+  Karna wears real plate ARMOUR with covered shoulders, never anything like a blouse (owner's reference picture). **Approved Dec 22 2026: Karna (crimson dhoti) and Surya Dev**
+  (`character_looks.<who>.b3d`); every other major character's 3D look needs the owner's OK first. Acting: `engine/b3d/acting.py` + one file per reel (`art/b3d/m22.py`);
+  frames render coarse to fine with four workers (~5 s a frame overall). M22 is the first full 3D reel (trial; its reviewed 2D version is untouched).
 - **HOOK RULES (owner, Dec 17 2026, from "The Instagram Hook Guide" + our own views): state the myth-bust as a FLAT CLAIM, not a yes/no question**
   ("Kansa was not Mata Devaki's own brother." 1,915 IG views vs "Did Mata Sita really have a swayamvara?" 340), and BROADEN it: line 1 names a figure
   almost everyone knows + a belief everyone holds; the narrow detail after 3 s (narrow hooks like Sugriva's cave year got 177). script.json `hook_broad`
