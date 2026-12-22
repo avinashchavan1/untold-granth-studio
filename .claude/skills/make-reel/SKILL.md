@@ -47,11 +47,6 @@ S = `series/<series id>` (channel.json → series.id); R = `S/reels/<ID>`. Keep 
 - Budget: `curl -sS -H "xi-api-key: proxy-injected" https://api.elevenlabs.io/v1/user/subscription`.
 - `ELEVENLABS_API_KEY=proxy-injected nohup sh -c "python3 make_reel.py narration R api 2 && python3 make_reel.py narration R import" > R/out/narr.log 2>&1 &`
   (record the verse's 3 takes first so `api` skips them).
-- **No service secret in the session (e.g. a Claude Duet workspace that has only the Supabase connector; owner, Dec 22 2026):**
-  `python3 make_reel.py narration R jobs 2` writes one-use voice jobs to `/tmp/voice_jobs/<ID>.sql` (text + token hashes only); run that
-  file's SQL with the Supabase connector's `execute_sql`, then `python3 make_reel.py narration R fetch` within 30 min, then `narration R import`.
-  The studio's `voice` function makes each line once with the key saved on Connections → Voices; the key never reaches the session.
-  A failed or expired line: run `jobs` again (it skips takes that exist). Never print or copy `/tmp/voice_jobs/<ID>.json` (the tokens).
 - New MAJOR character → audition 3 library voices on one of its lines (`/v1/shared-voices` search), send them, the owner picks. Minor: you pick.
 - Music (default, 0 credits): `python3 ../scripts/music_lib.py use <ID> <style>` → fits a library track to the reel (PLAYBOOK 43); then `make_reel.py audio`.
   Only for a reel-specific score: `nohup python3 engine/py/gen_score.py R 2 &` → `R/audio/score_takes/take{1,2}.mp3`; pick by the energy curve vs. the story beats

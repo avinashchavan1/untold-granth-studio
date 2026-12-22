@@ -4,7 +4,7 @@
   python3 make_reel.py new      <series> <reel_id> "<title>"   scaffold a reel from the series template
   python3 make_reel.py check    <reel dir>      lint script.json (lengths, citations, cast, units)
   python3 make_reel.py voices   <reel dir> [takes] [shots]     character takes with Chatterbox (local, free)
-  python3 make_reel.py narration <reel dir> list|api|jobs|fetch|import|chars   narrator lines (ElevenLabs; jobs/fetch: through the studio's voice function)
+  python3 make_reel.py narration <reel dir> list|api|import|chars   narrator lines (ElevenLabs)
   python3 make_reel.py draft    <reel dir>      silent timeline from estimated line lengths (preview visuals before any voice work)
   python3 make_reel.py pick     <reel dir>      choose the best take per line, build timeline.json
   python3 make_reel.py stills   <reel dir> 1s,10s,...          preview frames into <reel>/frames

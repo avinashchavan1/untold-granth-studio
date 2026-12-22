@@ -5,14 +5,9 @@
              file name it must be saved as. Use this when generating through the ElevenLabs connector.
   api     -> generates them directly with the ElevenLabs HTTP API (needs ELEVENLABS_API_KEY, or a network
              secret for api.elevenlabs.io injected by the environment proxy). Skips files that exist.
-  jobs    -> no key or service secret here (e.g. a Claude Duet workspace with only the Supabase connector)? Writes one-use voice
-             jobs: writes one SQL insert (text, voice, sha256 of a random token per line) to /tmp/voice_jobs/<reel>.sql, to run with the connector's execute_sql;
-             the tokens stay in /tmp/voice_jobs/ (mode 600), never printed. `jobs N` forces N takes per line.
-  fetch   -> after that insert: asks the studio's `voice` function to make each job (key saved on Connections → Voices) and
-             saves the audio to the listed take path. Each token works once and expires 30 min after the insert.
   import  -> converts audio/narrator/sXX_i_tK.mp3 into audio/cb/sXX_i_tK.wav for the take picker.
   chars   -> character count (ElevenLabs bills per character)."""
-import os, sys, json, subprocess, urllib.request, urllib.error
+import os, sys, json, subprocess, urllib.request
 import localenv  # noqa: E402,F401  keys from .env.local off the cloud (same folder)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from reel import *
@@ -56,42 +51,6 @@ elif cmd == "api":
             _u, _h = localenv.eleven(f"/v1/text-to-speech/{c['voice_id']}?output_format=mp3_44100_128")   # cloud: via the app's relay (key saved in the app)
             rq = urllib.request.Request(_u, body, {**_h, "Content-Type": "application/json"})
             data = urllib.request.urlopen(rq, timeout=120).read(); open(p, "wb").write(data); print("saved", p, flush=True)   # fetch first: a refused request must not leave an empty file
-elif cmd in ("jobs", "fetch"):
-    import hashlib, secrets, uuid
-    jdir = "/tmp/voice_jobs"; os.makedirs(jdir, mode=0o700, exist_ok=True)
-    jfile = os.path.join(jdir, os.path.basename(os.path.normpath(REEL)) + ".json")
-    if cmd == "jobs":
-        force = int(sys.argv[2]) if len(sys.argv) > 2 else None
-        jobs, rows = [], []
-        q = lambda x: "null" if x is None else "'" + str(x).replace("'", "''") + "'"
-        for sid, i, v, say, var in narr_units():
-            c = CAST[v]
-            for k in range(1, (force or takes_for(sid, i)) + 1):
-                p = take_path(sid, i, k, "mp3", "narrator", var)
-                if os.path.exists(p): continue
-                jid, tok = str(uuid.uuid4()), secrets.token_hex(32)
-                jobs.append({"id": jid, "token": tok, "file": p})
-                vs = json.dumps(c["voice_settings"]) if c.get("voice_settings") else None
-                rows.append(f"({q(jid)}, {q(say)}, {q(c['voice_id'])}, {q(c['model'])}, {q(c.get('language', 'hi'))}, "
-                            f"{q(vs)}::jsonb, {q(hashlib.sha256(tok.encode()).hexdigest())}, 'narration jobs')")
-        if not rows: print("-- nothing to make: every take file exists"); sys.exit(0)
-        fd = os.open(jfile, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        with os.fdopen(fd, "w") as f: json.dump(jobs, f)
-        sql = jfile[:-5] + ".sql"   # text + hashes only, safe to read and pass to the connector
-        open(sql, "w", encoding="utf-8").write("insert into public.voice_jobs (id, text, voice_id, model_id, language_code, voice_settings, token_hash, requested_by) values\n"
-                                               + ",\n".join(rows) + ";\n")
-        print(f"{len(rows)} jobs, {sum(len(say) for sid, i, v, say, var in narr_units())} chars per take. Run the SQL in {sql} with the Supabase connector's execute_sql, then `narration fetch` within 30 min")
-    else:
-        url = json.load(open(os.path.join(localenv.ROOT, "channel.json")))["infra"]["supabase_url"].rstrip("/")
-        jobs = json.load(open(jfile)) if os.path.exists(jfile) else []
-        for j in jobs:
-            rq = urllib.request.Request(f"{url}/functions/v1/voice/{j['id']}", b"", {"x-job-token": j["token"]}, method="POST")
-            try:
-                data = urllib.request.urlopen(rq, timeout=180).read()
-                os.makedirs(os.path.dirname(j["file"]), exist_ok=True); open(j["file"], "wb").write(data); print("saved", j["file"], flush=True)
-            except urllib.error.HTTPError as e:
-                print("failed", j["file"], e.code, e.read()[:300].decode("utf-8", "replace"), flush=True)   # 401 = spent/expired/unknown
-        os.remove(jfile)   # every token is spent once tried: for anything that failed, run `narration jobs` again for a fresh one
 elif cmd == "import":
     n = 0
     for f in sorted(os.listdir(os.path.join(AUD, "narrator"))):
