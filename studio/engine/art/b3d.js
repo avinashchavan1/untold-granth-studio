@@ -34,3 +34,6 @@ figureBody = function (x, ch, p) {
   B3D_GIFT = s.gift === undefined ? 0 : clamp((u - s.gift) / 0.5 + (s.gift ? 0 : 1));
   return { hip: [0, -0.5], N: [0, -0.86], HC: s.head ? s.head[i] : [0.01, -0.91], handN: s.hand ? s.hand[i] : [0.1, -0.45], handF: [-0.15, -0.45], ftN: null, ftF: null };
 };
+// a 3D figure fades with the scene (ctx.globalAlpha); drawn figures keep ignoring it, as they always have
+const _drawFigure3 = drawFigure;
+drawFigure = function (ctx, ch, pose, pl, light = {}) { return _drawFigure3(ctx, ch, pose, pl, light.alpha === undefined && ctx.globalAlpha < 1 && B3D.some(q => q.shot === B3D_AT[0] && CH[q.ch] === ch) ? Object.assign({}, light, { alpha: ctx.globalAlpha }) : light); };
