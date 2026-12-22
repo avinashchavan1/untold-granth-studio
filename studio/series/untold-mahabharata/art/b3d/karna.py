@@ -126,6 +126,12 @@ def karna():
             u = random.random(); x0 = ex0 - 0.007 + (ex1 - ex0 + 0.017) * u; zc = eye.z + 0.0195 + 0.0055 * math.sin(min(1, u / 0.68) * math.pi / 2) - 0.0085 * max(0, u - 0.62) / 0.38; th = 0.0031 * min(1, 0.35 + u * 4) * (1 - 0.78 * u) + 0.0005; z0 = zc + (random.random() - 0.5) * 2 * th; path = []
             for k in range(5): a = k / 4; x = x0 + 0.0065 * a; z = z0 + (0.0042 * (1 - u * 1.7)) * a; h, nn = s.cast((q * x, -0.6, z), (0, 1, 0), 0.0004 + 0.0009 * math.sin(a * 3)); path.append(h if h else path[-1])
             B.append(path)
+    er = [p for p in s.group('ears') if p.x > 0]; ey = min(p.y for p in er); et = max(p.z for p in er)
+    for q in (-1, 1):   # sideburns: hair at the temple, down to the middle of the ear
+        for i in range(260):
+            u = random.random(); z0 = et + 0.03 - 0.062 * random.random(); lo = min(1, max(0, (z0 - et + 0.035) / 0.05)); y0 = ey + 0.004 - (0.010 + 0.022 * lo) * u; path = []
+            for k in range(5): a = k / 4; h, nn = s.cast((q * 0.6, y0 + 0.004 * a, z0 - 0.013 * a), (-q, 0, 0), 0.0006 + 0.0016 * math.sin(a * 3)); path.append(h if h else (path[-1] if path else Vector((q * 0.08, y0, z0))))
+            B.append(path)
     s.brow = s.strands('brow', B, 0.0003, hairm); K = []
     for sd in 'lr':   # kajal: a dark line on the upper lid, drawn out a little at the corner
         q = 1 if sd == 'l' else -1; e = sorted(s.group('helper-%s-eyelashes-2' % sd), key=lambda p: abs(p.x)); x0, x1 = abs(e[0].x), abs(e[-1].x); L = []
@@ -142,7 +148,7 @@ def stand(s):   # arms relaxed beside the body, feet under the hips
 def lights(bg=(0.30, 0.24, 0.24), k=1.0):
     w = bpy.data.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True; nt = w.node_tree; b = nt.nodes['Background']; b.inputs[1].default_value = 0.9 * k; g = nt.nodes.new('ShaderNodeTexGradient'); g.gradient_type = 'EASING'; tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, math.radians(90), 0); mp.inputs['Location'].default_value = (0.5, 0, 0); r = nt.nodes.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = (0.10, 0.06, 0.05, 1); r.color_ramp.elements[1].color = (0.75, 0.62, 0.5, 1)
     nt.links.new(tc.outputs['Generated'], mp.inputs[0]); nt.links.new(mp.outputs[0], g.inputs[0]); nt.links.new(g.outputs[0], r.inputs[0]); nt.links.new(r.outputs[0], b.inputs[0])
-    light('AREA', (-1.7, -2.4, 2.7), 95 * k, 1.3, '#ffdcae'); light('AREA', (0.5, -2.6, 1.7), 34 * k, 1.6, '#ffd8b0'); light('AREA', (1.4, 1.8, 2.5), 120 * k, 0.8, '#ffe6b8'); light('AREA', (-1.6, 1.7, 2.2), 30 * k, 0.8, '#a8bcf0')
+    light('AREA', (-1.7, -2.4, 2.7), 95 * k, 1.3, '#ffdcae'); light('AREA', (0.5, -2.6, 1.7), 34 * k, 1.6, '#ffd8b0'); light('AREA', (1.4, 1.8, 2.5), 120 * k, 0.8, '#ffe6b8'); light('AREA', (-1.6, 1.7, 2.2), 16 * k, 0.8, '#ffd9b0')
 def reset(s):
     for b in s.rig.pose.bones: b.matrix_basis = Matrix()
     s.rig.pose.bones['head'].scale = (1.1,) * 3
@@ -156,11 +162,11 @@ def act1(s, t):   # M22 shot 1: he looks away, turns to us with a knowing smile,
     for q, S_ in ((1, 'L'), (-1, 'R')):
         s.aim('upperleg01.' + S_, (-q * 0.03, -0.02, -1)); s.aim('lowerleg01.' + S_, (q * 0.02, 0.05, -1)); s.aim('foot.' + S_, (q * 0.25, -1, -0.45)); h = g if q < 0 else 0; L = lambda a, b: Vector(a).lerp(Vector(b), h)
         s.aim('upperarm01.' + S_, L((q * (0.33 + 0.01 * br), 0.05, -1), (q * 0.42, -0.42, -0.9))); s.aim('lowerarm01.' + S_, L((q * 0.13, -0.32, -1), (-q * 0.95, -0.42, 0.42))); s.aim('wrist.' + S_, L((q * 0.03, -0.25, -1), (-q * 1, -0.05, 0.12))); curl(s, S_, 16 - 6 * h)
-    s.turn('neck02', 2 * nod, 0, 14 * (1 - k)); s.turn('head', 4 * (1 - k) + 5 * nod, 3 * k, 20 * (1 - k) - 8 * k)
-    gz = 10 * (1 - sm(t, 0.35, 0.8)) - 9 * k * 0.6
+    s.turn('neck02', 2 * nod, 0, 14 * (1 - k)); s.turn('head', 7 + 5 * nod, 4 * k, 20 * (1 - k) + 3 * k)
+    gz = 10 * (1 - sm(t, 0.35, 0.8)) - 15 * k
     for e in ('eye.L', 'eye.R'): s.turn(e, 0, 0, gz)
     bl = max(0, *[1 - abs(t - c) / 0.11 for c in (0.62, 2.7, 4.5)]); expr(s, eyeBlink=min(1, bl * 1.25), mouthSmile=0.18 + 0.5 * sm(t, 1.2, 2.2), cheekSquint=0.3 * sm(t, 1.2, 2.2), browOuterUp=0.1 + 0.3 * k, browInnerUp=0.12 * nod)
-ZC, HH, WW, U = 1.3, 1.7, 1.2, 1.9   # the sprite window (metres) and one figure height
+ZC, HH, WW, U = 1.135, 2.05, 1.2, 1.9   # the sprite window (metres) and one figure height
 def sprite_cam(yaw=14):
     a = math.radians(yaw); d = 5.4; c = camera((-math.sin(a) * d, -math.cos(a) * d, ZC), (0, 0, ZC), 50); c.data.sensor_height = 24; c.data.lens = 24 * d / HH; return c
 if __name__ == '__main__':   # karna.py face|full out.png   |   karna.py act out_dir fps first last step height

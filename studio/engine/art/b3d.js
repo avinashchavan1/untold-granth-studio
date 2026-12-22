@@ -6,9 +6,11 @@ async function b3dLoad() {
   if (typeof RICH !== 'function' || !RICH()) return; const r = await fetch('b3d.json'); if (!r.ok) return;
   for (const s of (await r.json()).sprites) { s.im = await Promise.all([...Array(s.n)].map(async (_, i) => { const m = new Image(); m.src = `${s.dir}/${String(i).padStart(4, '0')}.webp`; await m.decode(); return m; })); B3D.push(s); }
 }
+let B3D_ON = false;   // the figure being drawn is a 3D frame: it is already lit, so the drawn figures' shading pass is skipped
+if (typeof hfShade === 'function') { const _hf = hfShade; hfShade = function (...a) { if (!B3D_ON) _hf(...a); }; }
 const _figureBody3 = figureBody;
 figureBody = function (x, ch, p) {
-  const s = B3D.find(q => q.shot === NOW_SH.id && CH[q.ch] === ch); if (!s) return _figureBody3(x, ch, p);
+  const s = B3D.find(q => q.shot === NOW_SH.id && CH[q.ch] === ch); B3D_ON = !!s; if (!s) return _figureBody3(x, ch, p);
   const i = Math.max(0, Math.min(s.n - 1, Math.floor(NOW_U * s.fps + 1e-6))), [a, b, c, d] = s.box; x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(s.im[i], a, b, c - a, d - b);
   return { hip: [0, -0.5], N: [0, -0.86], HC: [0.01, -0.93], handN: [0.1, -0.45], handF: [-0.15, -0.45], ftN: null, ftF: null };
 };
