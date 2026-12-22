@@ -256,7 +256,8 @@ def garland(s, name, drop, r, m, side=0.085, step=1.9, top=0.05, gem=None):   # 
     for _ in range(5):
         pts = [snap(q) for q in pts]
         for _ in range(3): pts = [(pts[i - 1] + 2 * pts[i] + pts[(i + 1) % n]) / 4 for i in range(n)]
-    pts = [snap(q) for q in pts]
+    pts = [snap(q) for q in pts]; C_ = Vector((0, -0.03, 0))
+    for _ in range(6): sm_ = [(pts[i - 1] + 2 * pts[i] + pts[(i + 1) % n]) / 4 for i in range(n)]; pts = [m_ if (m_ - C_).xy.length >= (p_ - C_).xy.length else p_.lerp(m_, 0.35) for p_, m_ in zip(pts, sm_)]   # hangs evenly: bridges the folds, never sinks
     s.trim(name, pts, r, m, r * step, 'near', True, 0.0, 10)
     if gem: p = min(pts, key=lambda q: q.z + abs(q.x)); s.balls(name + 'g', [p + Vector((0, -0.004, -r * 1.6))], r * 2.1, gem, 'near', sc=(1, 0.7, 1.25), seg=16)
 def drape(s, col, border=None, w=0.17, side=1, folds=5, hip=0.0, off=0.012, tail=0.5):   # uttariya: over one shoulder, across the chest to the other hip, round the back

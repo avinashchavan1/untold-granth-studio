@@ -35,7 +35,7 @@ const su = (c, x, y, s, face, t, pose = {}, k = 1) => { const key = `${x}|${y}|$
   const f = fc(c, 'surya', Object.assign({ eye: blink(t + 2, 4.5), smile: 0.3 }, pose), x, y, s, face); if (f && f.HC) SU_HC[key] = f.HC; return f; };
 const br = (c, x, y, s, face, t, pose = {}) => fc(c, 'brahmana', Object.assign({ eye: blink(t + 2.2, 4), smile: 0.2 }, pose), x, y, s, face);
 // gold earrings + a small gold breastplate held out in the hand (the gift), with a soft gold light
-function gift(c, x, y, s, k = 1) { c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, s * 0.09, '#ffe08a', 0.5 * k); c.restore();
+function gift(c, x, y, s, k = 1) { const d3 = typeof B3D_ON !== 'undefined' && B3D_ON; if (d3) k *= B3D_GIFT; c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, s * 0.09, '#ffe08a', 0.5 * k); c.restore(); if (d3) return;   // 3D: the earrings are modelled, only the light is added
   dab(c, x, y, s * 0.04, s * 0.03, 0, '#e6b450'); dab(c, x - s * 0.03, y - s * 0.03, s * 0.011, s * 0.013, 0, '#f6c244'); dab(c, x + s * 0.03, y - s * 0.03, s * 0.011, s * 0.013, 0, '#f6c244'); }
 // a dream: a soft round halo of warm light opening in the dark, the Sun god inside it
 function dreamRing(c, x, y, r, a) { if (a <= 0) return; c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, r, '#ffcf80', 0.18 * a); glow(c, x, y, r * 0.55, '#fff0c0', 0.1 * a); c.restore(); }
