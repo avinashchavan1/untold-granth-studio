@@ -57,14 +57,6 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   says who + which belief; `make_reel.py check` prints 🪝 warnings. Details: STYLE_GUIDE 3a.
   **Default hook shape (owner, Dec 18 2026, liked M15):** line 1 turns the figure's best-known quality into a flat surprise ("धर्मराज युधिष्ठिर ने भी,
   एक बार झूठ बोला था!"), line 2 adds a strange stake the story pays off ("और धरती ने, उसी पल गवाही दी।"). Never a Sanskrit phrase as the hook. STYLE_GUIDE 3a rule 5.
-- **GROWTH TEST (owner, Dec 22 2026: "Can you commit this to repo as testing - so that I can test in on Like next 5 reels ?"): the next 5 NEW reels
-  made after Dec 22 2026 (any series) carry four changes, details and how to judge them in `docs/GROWTH_TEST.md`:** (1) one platform-neutral
-  series ask (2-3 s) right after the first reveal, shot marked `"series_ask": true`, e.g. "ये है अनटोल्ड महाभारत, भाग <n>। ऐसे सच हर रोज़,
-  चैनल से जुड़े रहिए।" (the end FOLLOW/SUBSCRIBE stays); (2) series name + episode number on the cover stamp and at the end of the title;
-  (3) `engage.prompt = "debate"` with two named sides; (4) test reels 1, 3, 5 get a Hinglish YouTube title (test exception to the English rule,
-  titles only), 2 and 4 stay English. Add each code to `series.json → experiments.growth_test.test_reels` ({"<ID>": "hinglish"|"en"}) as it is made.
-  Reels already rendered or scheduled are not changed. Why: ~1.5 YouTube subscribers and ~0.4 Instagram followers per 1,000 views (Dec 22),
-  and the only ask sits in the last 2-3 s, which 13-29% of viewers reach.
 - **SAFE ZONE + BUILD-UP MUSIC (owner, Dec 17 2026, from a creator's retention video; approved after a NOW vs PROPOSED test on P02):** the verse
   band moved up out of Instagram's username/caption zone (it sat under them), just above the captions; captions lifted to 1450 and kept clear
   of the like/comment rail; the band's reference always names the text once + the verse number (A107 had shipped without numbers: fixed).
