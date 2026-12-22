@@ -51,22 +51,24 @@ function rSkinSh(sk, sh) { const c = rgb(sk), m = c[2] > c[0] ? [0.5, 0.5, 0.68]
 function rWarm(ch) { const F = ch.rich && FACES[ch.rich.face]; if (F) { if (!F.ch) F.ch = Object.assign({}, ch, { skin: F.skin, skinSh: mix(F.skin, '#4a1c0a', 0.62), cloth: mix(ch.cloth, '#8a5a14', 0.3), clothSh: mix(ch.clothSh, '#3a1c08', 0.4), sash: mix(ch.sash || ch.cloth, '#3a0a0a', 0.25) }); return Object.assign(F.ch, { rich: ch.rich }); } const c = (ch._rich && ch._rich.rich === ch.rich && ch._rich) || (ch._rich = Object.assign({}, ch, { skin: rgb(ch.skin)[2] > rgb(ch.skin)[0] ? mix(ch.skin, '#5a7ad8', 0.25) : mix(ch.skin, '#e8a068', 0.22) })); if (!c._ok) { c.skinSh = rSkinSh(c.skin, ch.skinSh); c._ok = 1; } return c; }
 
 // ---------- the head (head space: 1 = the height of the face, facing +x, three-quarter) ----------
-function rFacePts(R) { const j = R.jaw - 1, r = R.round; return [[-0.05, -0.5], [0.2, -0.47], [0.36, -0.31], [0.4, -0.12], [0.385, -0.01], [0.41 + r * 0.03, 0.11], [0.385 + j * 0.12 + r * 0.05, 0.25], [0.3 + j * 0.2 + r * 0.03, 0.405 - r * 0.02], [0.2 + j * 0.06, 0.495 - r * 0.02], [0.08 - j * 0.05, 0.495 - r * 0.02], [-0.1 - j * 0.14 - r * 0.03, 0.41], [-0.275 - j * 0.1 - r * 0.02, 0.24], [-0.345, 0.03], [-0.39, -0.2], [-0.29, -0.42]]; }
+function rFacePts(R) { const j = R.jaw - 1, r = R.round; return [[-0.05, -0.5], [0.2, -0.47], [0.36, -0.33], [0.392, -0.2], [0.386, -0.12], [0.362, -0.045], [0.38, 0.02], [0.394 + r * 0.012, 0.085], [0.378 + r * 0.03, 0.16], [0.35 + j * 0.05 + r * 0.045, 0.26], [0.325 + j * 0.1 + r * 0.03, 0.36], [0.285 + j * 0.1, 0.445], [0.225 + j * 0.06, 0.498], [0.14, 0.506], [0.06 - j * 0.06, 0.488], [-0.08 - j * 0.08 - r * 0.02, 0.41], [-0.215 - j * 0.12, 0.305 + j * 0.05], [-0.275 - j * 0.07, 0.19], [-0.32, 0.03], [-0.385, -0.2], [-0.29, -0.42]]; }
+// one crisp shadow or light plane (the channel's illustrated look: shapes, not blur)
+function rPlane(x, pts, col, a, t = 0.4) { x.save(); x.globalAlpha = a; x.fillStyle = col; x.fill(rPath(pts, t)); x.restore(); }
 function rEye(x, ex, ey, w, h, p, R, far, ch) {
   const open = clamp(p.eye, 0, 1.25), lash = '#17100f', dir = far ? 1 : -1, in_ = ex - dir * w, out = ex + dir * w;
-  if (open < 0.18) { line(x, [[in_, ey + 0.004], [ex, ey + h * 0.75], [out, ey - 0.004]], 0.024, lash); line(x, [[in_ + dir * 0.02, ey - h * 0.6], [ex, ey - h * 0.35], [out - dir * 0.01, ey - h * 0.55]], 0.008, ch.skinSh, 0.6); return; }
+  if (open < 0.18) { line(x, [[in_, ey + 0.004], [ex, ey + h * 0.75], [out, ey - 0.004]], 0.017, lash); line(x, [[in_ + dir * 0.02, ey - h * 0.6], [ex, ey - h * 0.35], [out - dir * 0.01, ey - h * 0.55]], 0.008, ch.skinSh, 0.6); return; }
   const T = ey - h * 1.75 * open, B = ey + h * 1.15 * open, shape = () => { x.beginPath(); x.moveTo(in_, ey + 0.012); x.bezierCurveTo(in_ + dir * w * 0.45, T, out - dir * w * 0.55, T, out, ey - 0.012); x.bezierCurveTo(out - dir * w * 0.5, B, in_ + dir * w * 0.6, B, in_, ey + 0.012); x.closePath(); };
-  x.save(); shape(); x.fillStyle = '#f7f1e8'; x.fill(); x.clip();
-  const ix = ex + p.gaze[0] * w * 0.36, iy = ey - h * 0.08 + p.gaze[1] * h * 0.6, ir = h * 1.12, g = x.createRadialGradient(ix, iy + ir * 0.35, ir * 0.1, ix, iy, ir), ic = R.iris || '#4a2410';
+  x.save(); shape(); x.fillStyle = '#f1e7da'; x.fill(); x.clip();
+  const ix = ex + p.gaze[0] * w * 0.36, iy = ey - h * 0.08 + p.gaze[1] * h * 0.6, ir = h * 1.3, g = x.createRadialGradient(ix, iy + ir * 0.35, ir * 0.1, ix, iy, ir), ic = R.iris || '#4a2410';
   g.addColorStop(0, mix(ic, '#e09a50', 0.6)); g.addColorStop(0.6, ic); g.addColorStop(1, '#120705'); x.fillStyle = g; x.beginPath(); x.ellipse(ix, iy, ir * 0.94, ir, 0, 0, TAU); x.fill();
   dab(x, ix, iy, ir * 0.44, ir * 0.46, 0, '#050304'); dab(x, ix - ir * 0.32, iy - ir * 0.36, ir * 0.25, ir * 0.25, 0, '#ffffff'); dab(x, ix + ir * 0.34, iy + ir * 0.36, ir * 0.1, ir * 0.1, 0, '#ffffff', 0.7);
   const s = x.createLinearGradient(0, T, 0, T + h * 1.7); s.addColorStop(0, 'rgba(50,20,24,0.55)'); s.addColorStop(1, 'rgba(50,20,24,0)'); x.fillStyle = s; x.fillRect(ex - w * 1.3, T - 0.03, w * 2.6, h * 2);
   dab(x, in_ + dir * 0.012, ey + 0.01, 0.014, 0.011, 0, '#d88a80', 0.8); x.restore();
-  x.lineCap = 'round'; x.strokeStyle = lash; x.lineWidth = 0.027; x.beginPath(); x.moveTo(in_, ey + 0.012); x.bezierCurveTo(in_ + dir * w * 0.45, T, out - dir * w * 0.55, T, out + dir * 0.012, ey - 0.018); x.stroke();
+  x.lineCap = 'round'; x.strokeStyle = lash; x.lineWidth = 0.0185; x.beginPath(); x.moveTo(in_, ey + 0.012); x.bezierCurveTo(in_ + dir * w * 0.45, T, out - dir * w * 0.55, T, out + dir * 0.012, ey - 0.018); x.stroke();
   x.lineWidth = 0.009; x.globalAlpha = 0.6; x.beginPath(); x.moveTo(in_ + dir * 0.02, ey + 0.02); x.bezierCurveTo(in_ + dir * w * 0.6, B, out - dir * w * 0.5, B, out, ey - 0.006); x.stroke();
-  x.strokeStyle = ch.skinSh; x.lineWidth = 0.011; x.globalAlpha = 0.7; x.beginPath(); x.moveTo(in_ + dir * 0.015, ey - h * 0.75 * open - 0.012); x.bezierCurveTo(in_ + dir * w * 0.5, T - 0.032, out - dir * w * 0.5, T - 0.03, out + dir * 0.012, ey - 0.048); x.stroke(); x.globalAlpha = 1;
+  x.strokeStyle = ch.skinSh; x.lineWidth = 0.011; x.globalAlpha = 0.7; x.beginPath(); x.moveTo(in_ + dir * 0.015, ey - h * 0.7 * open - 0.01); x.bezierCurveTo(in_ + dir * w * 0.5, T - 0.02, out - dir * w * 0.5, T - 0.022, out + dir * 0.016, ey - 0.032); x.stroke(); x.globalAlpha = 1;
 }
-function rBrow(x, pts, w, col) { const t = rTube(pts, [w * 0.75, w, w * 0.8, w * 0.22], 14); rFill(x, t, col); for (let i = 1; i < 12; i++) { const q = t.mid[i]; stroke(x, q[0] - 0.008, q[1] + w * 0.35, q[0] + 0.012, q[1] - w * 0.5, 0.005, mix(col, '#7a5a48', 0.35), 0.5); } }
+function rBrow(x, pts, w, col) { const t = rTube(pts, [w * 0.62, w * 0.95, w * 0.72, w * 0.14], 14); rFill(x, t, col); }
 function rHairBack(x, ch, p, R) {
   const t = typeof NOW_T === 'number' ? NOW_T : 0, sw = 0.02 * Math.sin(t * 1.2) + (p.swing || 0) * 0.05, h = ch.hair, hi = mix(h, ch.elder || rgb(h)[0] > 120 ? '#8a8078' : '#6a6490', 0.4), len = ch.kind === 'monk' ? 0.82 : 0.76;
   rFill(x, rPath([[-0.3, -0.45], [-0.53, -0.2], [-0.6, 0.15], [-0.63 + sw, 0.5], [-0.56 + sw, len], [-0.36 + sw, len + 0.06], [-0.12, len - 0.04], [0.0, 0.42], [0.1, 0.2], [0.2, -0.1], [0.1, -0.4]]), h);
@@ -103,22 +105,22 @@ function rCrown(x, ch, R) {
 }
 function rBeard(x, ch, p, R) {
   const h = ch.hair, lite = rgb(h)[0] > 120, hi = lite ? '#ffffff' : '#5a5068', lo = lite ? '#a89c90' : '#000000', dn = clamp(p.mouth) * 0.05;
-  if (R.beard === 'stubble') { rClip(x, rPath(rFacePts(R)), () => { rSoft(x, [[-0.33, 0.12], [-0.2, 0.36], [0.06, 0.5], [0.24, 0.49], [0.38, 0.3]], 0.2, h, 0.36); }); }
+  if (R.beard === 'stubble') { rClip(x, rPath(rFacePts(R)), () => { for (const k of [0, 0.03]) rPlane(x, [[-0.36, 0.02], [-0.27 + k, 0.08], [-0.18 + k, 0.2], [-0.05, 0.262 + k], [0.03, 0.27 + k], [0.075, 0.36 + k], [0.17, 0.39 + k], [0.26, 0.36 + k], [0.3, 0.26 + k], [0.42, 0.17 + k], [0.44, 0.6], [-0.4, 0.6]], h, 0.1); }); }
   if (R.beard === 'short') { rFill(x, rPath([[-0.345, 0.0], [-0.27, 0.16], [-0.12, 0.27], [0.02, 0.265], [0.08, 0.375], [0.2, 0.385], [0.29, 0.27], [0.38, 0.17], [0.4, 0.27], [0.32, 0.46], [0.2, 0.585 + dn], [0.06, 0.58 + dn], [-0.12, 0.47], [-0.3, 0.27]], 0.4), h); for (let i = 0; i < 16; i++) { const u = i / 15, px = lerp(-0.26, 0.34, u), py = 0.3 + 0.14 * Math.sin(u * Math.PI); stroke(x, px, py, px + 0.015, py + 0.085, 0.008, hi, 0.4); } }
   if (R.beard === 'long') {
     const t = typeof NOW_T === 'number' ? NOW_T : 0, sw = 0.012 * Math.sin(t * 1.1);
     rFill(x, rPath([[-0.36, -0.04], [-0.29, 0.13], [-0.14, 0.24], [0.02, 0.23], [0.09, 0.375], [0.21, 0.385], [0.28, 0.25], [0.39, 0.13], [0.42, 0.27], [0.4, 0.5], [0.33 + sw, 0.8], [0.2 + sw, 1.02 + dn], [0.1 + sw, 0.98], [-0.06, 0.82], [-0.22, 0.58], [-0.34, 0.3]], 0.42), h);
     for (let i = 0; i < 17; i++) { const u = i / 16, x0 = lerp(-0.29, 0.38, u), y0 = 0.24 + 0.12 * Math.sin(u * Math.PI); line(x, [[x0, y0], [lerp(x0, 0.14, 0.25) + 0.02 * Math.sin(i * 2), 0.52 + 0.02 * (i % 3)], [lerp(x0, 0.15, 0.62) + sw, 0.72 + 0.2 * Math.sin(u * Math.PI)]], i % 3 ? 0.01 : 0.016, i % 2 ? lo : hi, i % 2 ? 0.4 : 0.6); }
   }
-  if (R.mous) { const w = R.mous === 2 ? 0.062 : 0.036, m = lite || R.mous === 2 ? 0.03 : 0.0; for (const s of [-1, 1]) { const L = s < 0 ? 0.155 : 0.115, tb = rTube([[0.172 + s * 0.006, 0.225], [0.172 + s * L * 0.5, 0.232], [0.172 + s * L * 0.92, 0.262 + m], [0.172 + s * L * 1.16, 0.25 + m - (R.mous === 1.5 ? 0.05 : 0)]], [w * 0.7, w, w * 0.62, w * 0.16], 12); rFill(x, tb, h); for (let i = 1; i < 9; i += 2) stroke(x, tb.mid[i][0], tb.mid[i][1] - w * 0.25, tb.mid[i + 2][0], tb.mid[i + 2][1] + w * 0.12, 0.006, hi, 0.4); } }
+  if (R.mous) { const w = R.mous === 2 ? 0.062 : 0.05, m = lite || R.mous === 2 ? 0.03 : 0.0; for (const s of [-1, 1]) { const L = s < 0 ? 0.158 : 0.122, tb = rTube([[0.174 + s * 0.004, 0.236], [0.172 + s * L * 0.5, 0.232], [0.172 + s * L * 0.88, 0.272 + m], [0.172 + s * L * 1.16, 0.25 + m - (R.mous === 1.5 ? 0.05 : 0)]], [w * 0.7, w, w * 0.62, w * 0.16], 12); rFill(x, tb, h); for (let i = 1; i < 9; i += 2) stroke(x, tb.mid[i][0], tb.mid[i][1] - w * 0.25, tb.mid[i + 2][0], tb.mid[i + 2][1] + w * 0.12, 0.006, hi, 0.4); } }
 }
 function rMouth(x, ch, p, R) {
   const rd = clamp(p.rnd || 0), wd = clamp(p.wid || 0), o = clamp(p.mouth, 0, 1.1), s = p.smile, vf = (1 - 0.38 * rd + 0.2 * wd), cx = 0.17, cy = 0.315, wN = (0.108 + 0.018 * clamp(s)) * vf, wF = (0.084 + 0.01 * clamp(s)) * vf, blue = rgb(ch.skin)[2] > rgb(ch.skin)[0];
-  const lip = mix(ch.skin, blue ? '#8a2a5a' : '#a43a34', 0.5), up = mix(lip, '#3a0c14', 0.28), L = [cx - wN, cy - s * 0.058], Q = [cx + wF, cy - s * 0.055 - 0.004], dn = o * 0.1 * (1 + 0.4 * rd - 0.3 * wd), f = R.lip;
+  const lip = mix(ch.skin, blue ? '#8a2a5a' : '#a43a34', 0.42), up = mix(lip, '#3a0c14', 0.28), L = [cx - wN, cy - s * 0.058], Q = [cx + wF, cy - s * 0.055 - 0.004], dn = o * 0.1 * (1 + 0.4 * rd - 0.3 * wd), f = R.lip;
   if (o > 0.06) { x.beginPath(); x.moveTo(L[0], L[1]); x.quadraticCurveTo(cx, cy - 0.018, Q[0], Q[1]); x.quadraticCurveTo(cx + 0.005, cy + dn * 2 + 0.012, L[0], L[1]); x.save(); x.clip(); x.fillStyle = '#2a0810'; x.fillRect(L[0], cy - 0.06, wN + wF, 0.3); x.fillStyle = '#f3ece0'; x.fillRect(cx - wN * 0.72, cy - 0.05, (wN + wF) * 0.74, 0.05 + 0.012 * Math.min(1, o * 2)); dab(x, cx, cy + dn + 0.04, 0.07, 0.04, 0, '#b8505a', 0.9); x.restore(); }
   x.fillStyle = up; x.beginPath(); x.moveTo(L[0], L[1]); x.bezierCurveTo(cx - wN * 0.5, cy - 0.036 * f, cx - 0.03, cy - 0.046 * f, cx, cy - 0.028 * f); x.bezierCurveTo(cx + 0.025, cy - 0.046 * f, cx + wF * 0.5, cy - 0.036 * f, Q[0], Q[1]); x.quadraticCurveTo(cx, cy + s * 0.028 + (o > 0.06 ? -0.016 : 0.008), L[0], L[1]); x.fill();
   const b0 = cy + (o > 0.06 ? dn : s * 0.012); x.fillStyle = lip; x.beginPath(); x.moveTo(L[0] + 0.012, L[1] + (o > 0.06 ? dn * 0.5 : 0.004)); x.quadraticCurveTo(cx, b0 + s * 0.02 + (o > 0.06 ? dn * 0.55 : 0.01), Q[0] - 0.008, Q[1] + (o > 0.06 ? dn * 0.5 : 0.004)); x.quadraticCurveTo(cx + 0.005, b0 + s * 0.026 + 0.082 * f + dn * 0.5, L[0] + 0.012, L[1] + (o > 0.06 ? dn * 0.5 : 0.004)); x.fill();
-  dab(x, cx + 0.005, b0 + 0.034 * f + s * 0.012 + dn * 0.4, 0.035, 0.009, 0, '#ffffff', 0.22);
+  dab(x, cx + 0.005, b0 + 0.034 * f + s * 0.012 + dn * 0.4, 0.035, 0.008, 0, '#fff0e0', 0.16);
   if (o <= 0.06) { x.strokeStyle = '#3c1016'; x.lineWidth = 0.012; x.lineCap = 'round'; x.beginPath(); x.moveTo(L[0] - 0.006, L[1] - 0.004 * s); x.quadraticCurveTo(cx, cy + s * 0.03 + 0.008, Q[0] + 0.004, Q[1] - 0.004 * s); x.stroke(); }
   if (s > 0.25) { const k = clamp((s - 0.25) * 1.4); line(x, [[L[0] - 0.03, L[1] - 0.05], [L[0] - 0.045, L[1]], [L[0] - 0.03, L[1] + 0.045]], 0.01, ch.skinSh, 0.5 * k); line(x, [[Q[0] + 0.022, Q[1] - 0.045], [Q[0] + 0.034, Q[1]], [Q[0] + 0.024, Q[1] + 0.035]], 0.009, ch.skinSh, 0.45 * k); }
 }
@@ -129,33 +131,40 @@ function rHead(x, ch, p) {
   rEar(x, ch, R, (p.swing || 0) * 0.07);
   rFill(x, face, sk);
   rClip(x, face, () => {
-    rSoft(x, [[-0.42, -0.35], [-0.38, 0.05], [-0.26, 0.32], [-0.05, 0.5], [0.16, 0.56]], 0.24, sh, 0.6);                 // the near side turns away
-    glow(x, -0.12, 0.2, 0.2, sh, 0.32); rSoft(x, [[0.42, -0.3], [0.43, 0.1], [0.36, 0.34]], 0.07, sh, 0.35);              // under the cheekbone, the far edge
-    glow(x, 0.02, -0.1, 0.15, sh, 0.28); glow(x, 0.28, -0.1, 0.11, sh, 0.28);                                              // eye sockets
-    glow(x, 0.1, -0.3, 0.22, '#fff4e0', blue ? 0.16 : 0.26); glow(x, -0.04, 0.1, 0.12, '#fff0dc', blue ? 0.12 : 0.2); glow(x, 0.17, 0.44, 0.08, '#fff0dc', blue ? 0.1 : 0.18);
-    glow(x, -0.06, 0.13, 0.15, blue ? '#8a4a9a' : '#d8503c', 0.22); glow(x, 0.33, 0.12, 0.09, blue ? '#8a4a9a' : '#d8503c', 0.2);
-    glow(x, 0.17, 0.385, 0.075, sh, 0.5);
+    const j = R.jaw - 1, rd = R.round, bl = blue ? '#8a4a9a' : '#d8503c', lt = '#ffeccc', la = blue ? 0.5 : 1;
+    rPlane(x, [[-0.5, -0.5], [-0.27, -0.42], [-0.235, -0.22], [-0.215, -0.06], [-0.2, 0.06], [-0.1 + rd * -0.05, 0.135], [-0.035 - rd * 0.08, 0.2], [-0.075 - rd * 0.04, 0.29], [-0.03, 0.385], [0.06, 0.45], [0.16, 0.482], [0.24, 0.47], [0.3, 0.42], [0.36, 0.5], [0.15, 0.7], [-0.4, 0.6]], sh, 0.34);   // temple, under the cheekbone, under the jaw
+    rPlane(x, [[-0.5, -0.4], [-0.33, -0.3], [-0.3, -0.05], [-0.265, 0.12], [-0.2 - j * 0.1, 0.25], [-0.06 - j * 0.06, 0.375], [0.07, 0.462], [0.2, 0.492], [0.2, 0.7], [-0.5, 0.6]], sh, 0.34);      // the core of the shadow along the jaw
+    rPlane(x, [[0.45, -0.2], [0.372, -0.13], [0.348, -0.04], [0.366, 0.05], [0.352, 0.16], [0.325, 0.27], [0.31, 0.36], [0.36, 0.42], [0.46, 0.3]], sh, 0.2);                                          // the far cheek turns away
+    rPlane(x, [[-0.125, -0.1], [-0.04, -0.128], [0.06, -0.122], [0.125, -0.13], [0.142, -0.075], [0.112, -0.03], [0.06, -0.07], [-0.04, -0.085], [-0.11, -0.045]], sh, 0.32); rPlane(x, [[0.225, -0.13], [0.29, -0.125], [0.35, -0.1], [0.345, -0.05], [0.29, -0.08], [0.245, -0.045]], sh, 0.32);   // sockets under the brow bone
+    rPlane(x, [[-0.16, 0.055], [-0.08, 0.028], [0.02, 0.045], [0.045, 0.075], [-0.03, 0.115], [-0.13, 0.105]], lt, 0.17 * la); rPlane(x, [[0.29, 0.04], [0.345, 0.03], [0.355, 0.075], [0.31, 0.11], [0.285, 0.085]], lt, 0.15 * la); glow(x, -0.06, 0.07, 0.11, lt, 0.3 * la);   // cheekbones
+    rPlane(x, [[0.0, -0.335], [0.17, -0.36], [0.31, -0.31], [0.3, -0.225], [0.17, -0.2], [0.03, -0.235]], lt, 0.15 * la); rPlane(x, [[0.125, 0.425], [0.18, 0.41], [0.235, 0.425], [0.225, 0.462], [0.175, 0.472], [0.13, 0.46]], lt, 0.16 * la);   // forehead, chin
+    glow(x, -0.03, 0.13, 0.13, bl, 0.2); glow(x, 0.325, 0.12, 0.07, bl, 0.18);
+    rPlane(x, [[0.115, 0.374], [0.175, 0.386], [0.235, 0.372], [0.215, 0.402], [0.17, 0.412], [0.135, 0.402]], sh, 0.42);   // under the lower lip
+    line(x, [[0.022, 0.062], [0.052, 0.082], [0.082, 0.082]], 0.007, sh, 0.35);                                             // tear trough
     if (ch.elder) for (let i = 0; i < 3; i++) line(x, [[-0.1, -0.27 + i * 0.042], [0.1, -0.285 + i * 0.042], [0.3, -0.275 + i * 0.04]], 0.009, sh, 0.55);
   });
-  // nose: a shaded side plane, a lit bridge, the wing and the nostrils
-  const n = R.nose, tip = [0.215 + 0.012 * n, 0.165 * (0.94 + 0.06 * n)];
-  rClip(x, face, () => { x.fillStyle = sh; x.globalAlpha = 0.34; x.beginPath(); x.moveTo(0.115, -0.13); x.quadraticCurveTo(0.14, 0.02, 0.105, 0.14); x.quadraticCurveTo(0.12, 0.2, 0.2, 0.195); x.quadraticCurveTo(0.175, 0.05, 0.165, -0.13); x.fill(); x.globalAlpha = 1; });
-  rSoft(x, [[0.185, -0.1], [0.2, 0.03], [tip[0] - 0.005, 0.12]], 0.032, '#fff4e0', blue ? 0.28 : 0.46); glow(x, tip[0] - 0.01, 0.14, 0.05, '#fff4e0', 0.35);
-  line(x, [[0.115, 0.13], [0.098, 0.165], [0.122, 0.195], [0.155, 0.19]], 0.013, mix(sh, '#3a1410', 0.35), 0.85); line(x, [[0.155, 0.19], [0.195, 0.208], [tip[0] + 0.02, 0.196], [tip[0] + 0.04, 0.165]], 0.013, mix(sh, '#3a1410', 0.35), 0.8); dab(x, 0.153, 0.193, 0.017, 0.008, 0.2, '#3a1410', 0.65); dab(x, 0.228, 0.192, 0.012, 0.006, -0.3, '#3a1410', 0.5);
-  line(x, [[0.236, -0.13], [0.226, -0.05], [0.236, 0.04], [tip[0] + 0.03, 0.13]], 0.009, sh, 0.55);
+  // nose: bridge, side plane, ball, wing: drawn as planes with one clean contour
+  const n = R.nose, nl = mix(sh, '#3a1410', 0.4), lt = '#ffeccc', tx_ = 0.236 + 0.014 * n, ty_ = 0.15 * (0.94 + 0.06 * n);
+  rPlane(x, [[0.142, -0.13], [0.168, -0.1], [0.176, -0.02], [0.186, 0.07], [0.182, 0.125], [0.158, 0.15], [0.15, 0.188], [0.108, 0.186], [0.092, 0.152], [0.112, 0.11], [0.13, 0.03], [0.128, -0.05]], sh, 0.36);
+  rPlane(x, [[0.186, -0.12], [0.206, -0.115], [0.208, -0.04], [0.222, 0.04], [0.236, 0.105], [0.222, 0.135], [0.2, 0.118], [0.194, 0.04], [0.186, -0.04]], lt, blue ? 0.3 : 0.55);
+  rPlane(x, [[0.13, 0.186], [0.165, 0.172], [0.2, 0.184], [tx_ - 0.008, 0.176], [0.262, 0.168], [0.258, 0.19], [0.205, 0.208], [0.15, 0.2]], sh, 0.55);
+  { const t = rTube([[0.232, -0.105], [0.219, -0.06], [0.226, 0.0], [0.244, 0.075], [tx_ + 0.012, ty_ - 0.03], [tx_ + 0.008, ty_ + 0.012], [tx_ - 0.022, ty_ + 0.046]], [0.003, 0.008, 0.007, 0.007, 0.01, 0.011, 0.006], 20); rFill(x, t, nl); }
+  rFill(x, rTube([[0.112, 0.108], [0.09, 0.142], [0.096, 0.18], [0.128, 0.192]], [0.003, 0.011, 0.011, 0.004], 14), nl); rFill(x, rTube([[0.276, 0.13], [0.284, 0.158], [0.264, 0.182]], [0.003, 0.008, 0.004], 10), nl);
+  dab(x, 0.162, 0.191, 0.019, 0.0085, 0.12, '#2e0e0c', 0.8); dab(x, 0.24, 0.187, 0.012, 0.006, -0.3, '#2e0e0c', 0.7); dab(x, 0.226, 0.122, 0.012, 0.014, 0, '#ffffff', blue ? 0.3 : 0.5);
+  line(x, [[0.176, 0.215], [0.174, 0.25]], 0.012, sh, 0.35);   // philtrum
   if (R.beard !== 'none') rBeard(x, ch, p, Object.assign({}, R, { mous: 0 }));
   // eyes and brows
-  const e = R.eye, by = -0.175 - (p.browUp || 0) * 0.045, b = p.brow, bc = mix(ch.hair, '#1a1010', ch.elder ? 0.05 : 0.3), bw = 0.042 * R.brow;
-  rEye(x, 0.012, -0.04, 0.108 * e, 0.047 * e, p, R, false, ch); rEye(x, 0.293, -0.045, 0.07 * Math.min(e, 1.06), 0.045 * e, p, R, true, ch);
-  rBrow(x, [[0.108, by + 0.02 - b * 0.035], [0.05, by - 0.022 - b * 0.012], [-0.04, by - 0.035], [-0.135, by + 0.015 + b * 0.03]], bw, bc);
-  rBrow(x, [[0.236, by + 0.018 - b * 0.035], [0.275, by - 0.022 - b * 0.012], [0.32, by - 0.03], [0.366, by + 0.012 + b * 0.025]], bw * 0.92, bc);
+  const e = R.eye, by = -0.15 - (p.browUp || 0) * 0.045, b = p.brow, bc = mix(ch.hair, '#1a1010', ch.elder ? 0.05 : 0.3), bw = 0.042 * R.brow, soft = clamp((R.brow - 0.9) * 5, -1.1, 1);
+  rEye(x, 0.012, -0.03, 0.095 * e, 0.0345 * e, p, R, false, ch); rClip(x, face, () => rEye(x, 0.284, -0.034, 0.058 * Math.min(e, 1.04), 0.033 * e, p, R, true, ch));
+  rBrow(x, [[0.122, by + 0.016 * soft - b * 0.035], [0.06, by - 0.008 - b * 0.012], [-0.045, by - 0.034], [-0.142, by + 0.018 + b * 0.03]], bw, bc);
+  rBrow(x, [[0.238, by + 0.012 * soft - b * 0.035], [0.278, by - 0.012 - b * 0.012], [0.325, by - 0.026], [0.37, by + 0.01 + b * 0.025]], bw * 0.92, bc);
   if (b < -0.3) { line(x, [[0.15, by - 0.01], [0.155, by + 0.05]], 0.01, sh, 0.7); line(x, [[0.195, by - 0.01], [0.19, by + 0.045]], 0.01, sh, 0.6); }
   rMouth(x, ch, p, R); if (R.mous) rBeard(x, ch, p, Object.assign({}, R, { beard: 'none' }));
   // hair over the forehead and temples, then the crown
   const h = ch.hair, hi = mix(h, rgb(h)[0] > 120 ? '#ffffff' : '#7a74a8', 0.4);
-  rFill(x, rPath([[-0.5, 0.02], [-0.525, -0.24], [-0.38, -0.5], [-0.06, -0.605], [0.24, -0.555], [0.4, -0.34], [0.39, -0.21], [0.33, -0.3], [0.14, -0.365], [-0.08, -0.325], [-0.22, -0.22], [-0.275, -0.07], [-0.315, 0.09], [-0.345, -0.08], [-0.42, -0.1], [-0.455, 0.06]], 0.4), h);
-  for (let i = 0; i < 9; i++) { const u = i / 8; line(x, [[0.13 - u * 0.02, -0.58], [lerp(0.3, -0.36, u), lerp(-0.47, -0.4, u)], [lerp(0.37, -0.36, u), lerp(-0.33, -0.12, u) - 0.05 * Math.sin(u * Math.PI)]], 0.009, i % 2 ? hi : mix(h, '#000000', 0.4), 0.42); }
-  if (R.hairCurl > 0.4) { line(x, [[-0.3, 0.04], [-0.27, 0.13], [-0.31, 0.19], [-0.335, 0.15]], 0.026, h); }
+  const hp = rPath([[-0.5, 0.02], [-0.525, -0.24], [-0.38, -0.5], [-0.06, -0.605], [0.24, -0.555], [0.4, -0.34], [0.39, -0.21], [0.33, -0.3], [0.14, -0.365], [-0.08, -0.325], [-0.22, -0.22], [-0.275, -0.07], [-0.315, 0.09], [-0.345, -0.08], [-0.42, -0.1], [-0.455, 0.06]], 0.4); rFill(x, hp, h); rClip(x, hp, () => {
+  for (let i = 0; i < 9; i++) { const u = i / 8; line(x, [[0.13 - u * 0.02, -0.58], [lerp(0.3, -0.36, u), lerp(-0.47, -0.4, u)], [lerp(0.37, -0.36, u), lerp(-0.33, -0.12, u) - 0.05 * Math.sin(u * Math.PI)]], 0.009, i % 2 ? hi : mix(h, '#000000', 0.4), 0.42); } });
+  rFill(x, rTube([[-0.31, -0.06], [-0.295, 0.06], [-0.268, 0.17]], [0.07, 0.05, 0.006], 12, false), h);
   rCrown(x, ch, R);
   const tx = 0.158, ty = -0.235; if (R.tilak === 'u') { line(x, [[tx - 0.03, ty - 0.06], [tx - 0.022, ty + 0.03], [tx + 0.002, ty + 0.055], [tx + 0.024, ty + 0.03], [tx + 0.028, ty - 0.06]], 0.014, '#fff0c8'); line(x, [[tx, ty - 0.055], [tx + 0.002, ty + 0.02]], 0.014, '#d8301e'); }
   else if (R.tilak === 'tri') for (let i = 0; i < 3; i++) line(x, [[tx - 0.1, ty - 0.045 + i * 0.034], [tx, ty - 0.04 + i * 0.034], [tx + 0.09, ty - 0.05 + i * 0.034]], 0.013, '#f2ece0', 0.9);
@@ -284,7 +293,7 @@ function richBody_(x, ch, p) {
   if (typeof LK !== 'undefined' && LK && LK.props && ch.flute && p.flute !== 0) drawFlute(x, tq([0.1, -0.085]), tq([-0.085, 0.03]));
   if (farFront) arm(aF, sF, true, hF);
   // --- neck, head
-  if (!F_) { const nk = rTube([tq([0.006, -0.285]), add(HC, rot([-0.012, 0.045], hr))], [0.1 * (0.6 + 0.4 * B), 0.078 * (0.6 + 0.4 * B)], 8, false); rFill(x, nk, sk); rClip(x, nk, () => { const c = add(HC, rot([0.01, 0.085], hr)); rSoft(x, [[c[0] - 0.05, c[1] - 0.012], [c[0], c[1]], [c[0] + 0.05, c[1] - 0.012]], 0.05, mix(sh, '#2a1018', 0.12), 0.85); });
+  if (!F_) { const nk = rTube([tq([0.006, -0.285]), add(HC, rot([-0.004, 0.012], hr))], [0.1 * (0.6 + 0.4 * B), 0.078 * (0.6 + 0.4 * B)], 8, false); rFill(x, nk, sk); rClip(x, nk, () => { const c = add(HC, rot([0.01, 0.085], hr)), q = (a, b) => [c[0] + a, c[1] + b]; rPlane(x, [q(-0.09, -0.06), q(0.06, -0.03), q(0.052, 0.0), q(0.02, 0.014), q(-0.012, 0.03), q(-0.032, 0.056), q(-0.05, 0.07), q(-0.09, 0.05)], sh, 0.42); rPlane(x, [q(-0.09, -0.06), q(0.06, -0.04), q(0.045, -0.012), q(0.01, -0.002), q(-0.03, 0.006), q(-0.05, 0.036), q(-0.09, 0.03)], sh, 0.4); line(x, [q(-0.026, 0.01), q(-0.008, 0.045), q(0.012, 0.078)], 0.0028, sh, 0.6); line(x, [q(0.034, 0.012), q(0.028, 0.045), q(0.02, 0.078)], 0.0022, sh, 0.5); });
   inHead(() => rHead(x, ch, p)); }
   // --- near arm and what it holds
   if (ch.bow && p.bow === 'N') drawBow(x, aN.hand, p.bowAng);
