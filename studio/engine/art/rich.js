@@ -31,14 +31,24 @@ function rSoft(x, pts, w, col, a) { const n = 10, q = 1 - Math.pow(1 - Math.min(
 function rTubeShade(x, path, w, sh, li, k = 1) {   // round: dark on the back edge, a light ridge toward the front
   rClip(x, path, () => { const m = path.mid, off = s => m.filter((_, i) => i % 3 === 0 || i === m.length - 1).map(q => [q[0] + s, q[1] + Math.abs(s) * 0.15]); rSoft(x, off(-w * 0.5), w * 0.75, sh, 0.62 * k); rSoft(x, off(w * 0.16), w * 0.34, li, 0.3 * k); });
 }
-function rGold(x, x0, y0, x1, y1) { const g = x.createLinearGradient(x0, y0, x1, y1); [[0, '#8c5a16'], [0.2, '#d99a2e'], [0.42, '#ffe9a0'], [0.58, '#f2bd48'], [0.82, '#b9781f'], [1, '#7a4a12']].forEach(s => g.addColorStop(s[0], s[1])); return g; }
+let RPAINT = false;   // true while a figure with a painted face is drawn: antique gold, deeper modelling, brush texture
+const RGP = [[0, '#3e210a'], [0.18, '#8a5a1e'], [0.38, '#d9ab52'], [0.47, '#f0d089'], [0.6, '#b98030'], [0.82, '#7a4a18'], [1, '#381c08']];
+function rGold(x, x0, y0, x1, y1) { const g = x.createLinearGradient(x0, y0, x1, y1); (RPAINT ? RGP : [[0, '#8c5a16'], [0.2, '#d99a2e'], [0.42, '#ffe9a0'], [0.58, '#f2bd48'], [0.82, '#b9781f'], [1, '#7a4a12']]).forEach(s => g.addColorStop(s[0], s[1])); return g; }
+const rG = (bright, painted) => RPAINT ? painted : bright;
 function rGem(x, px, py, r, col = '#c4162a') { dab(x, px, py, r * 1.32, r * 1.45, 0, '#8c5a16'); dab(x, px, py, r * 1.18, r * 1.3, 0, '#ffe08a'); dab(x, px, py, r, r * 1.12, 0, mix(col, '#200008', 0.35)); dab(x, px, py + r * 0.15, r * 0.8, r * 0.85, 0, col); dab(x, px - r * 0.3, py - r * 0.4, r * 0.28, r * 0.22, -0.5, '#ffffff', 0.9); }
 function rPearl(x, px, py, r) { dab(x, px, py, r, r, 0, '#c9b698'); dab(x, px - r * 0.12, py - r * 0.15, r * 0.8, r * 0.8, 0, '#fbf4e4'); dab(x, px - r * 0.3, py - r * 0.35, r * 0.28, r * 0.28, 0, '#ffffff'); }
-function rBand(x, pts, w, col = null) { line(x, pts, w, '#7a4a12'); line(x, pts, w * 0.82, col || '#e0a636'); line(x, pts, w * 0.26, '#ffeeb0', 0.85); }
+function rBand(x, pts, w, col = null) {
+  if (!RPAINT) { line(x, pts, w, '#7a4a12'); line(x, pts, w * 0.82, col || '#e0a636'); line(x, pts, w * 0.26, '#ffeeb0', 0.85); return; }
+  line(x, pts, w * 1.06, '#2e1606'); line(x, pts, w * 0.9, '#7c4e1a'); line(x, pts.map(q => [q[0], q[1] - w * 0.08]), w * 0.6, '#b98434'); line(x, pts.map(q => [q[0], q[1] - w * 0.17]), w * 0.22, '#ecca80', 0.9);
+  const t = rTube(pts, pts.map(() => w), 26, false).mid; for (let i = 1; i < t.length - 1; i++) { dab(x, t[i][0], t[i][1] + w * 0.12, w * 0.15, w * 0.15, 0, '#4a280c', 0.8); dab(x, t[i][0] - w * 0.03, t[i][1] + w * 0.07, w * 0.09, w * 0.09, 0, '#f0d490', 0.85); }
+}
+// a still brush texture laid on a painted figure's body (generated once, moves with the figure, never boils)
+let RBRUSH = null;
+function rBrush() { if (RBRUSH) return RBRUSH; const c = mk(512, 512), x = c.getContext('2d'), q = rng(77); for (let i = 0; i < 1500; i++) { const a = 1.1 + (q() - 0.5) * 1.3, L = 14 + q() * 46, px = q() * 512, py = q() * 512, l = q() < 0.5; for (const [ox, oy] of [[0, 0], [512, 0], [-512, 0], [0, 512], [0, -512]]) stroke(x, px + ox, py + oy, px + ox + Math.cos(a) * L, py + oy + Math.sin(a) * L, 1.5 + q() * 5, l ? '#ffe2b0' : '#2a1004', 0.03 + q() * 0.05, (q() - 0.5) * 0.3); } return RBRUSH = c; }
 
 // a skin shadow that stays warm and clean (the old rig's shade colours are greyish-mauve and made limbs look like clay)
 function rSkinSh(sk, sh) { const c = rgb(sk), m = c[2] > c[0] ? [0.5, 0.5, 0.68] : [0.7, 0.52, 0.42]; return mix(toHex(c.map((v, i) => v * m[i])), sh, 0.22); }
-function rWarm(ch) { const c = (ch._rich && ch._rich.rich === ch.rich && ch._rich) || (ch._rich = Object.assign({}, ch, { skin: rgb(ch.skin)[2] > rgb(ch.skin)[0] ? mix(ch.skin, '#5a7ad8', 0.25) : mix(ch.skin, '#e8a068', 0.22) })); if (!c._ok) { c.skinSh = rSkinSh(c.skin, ch.skinSh); c._ok = 1; } return c; }
+function rWarm(ch) { const F = ch.rich && FACES[ch.rich.face]; if (F) { if (!F.ch) F.ch = Object.assign({}, ch, { skin: F.skin, skinSh: mix(F.skin, '#4a1c0a', 0.62), cloth: mix(ch.cloth, '#8a5a14', 0.3), clothSh: mix(ch.clothSh, '#3a1c08', 0.4), sash: mix(ch.sash || ch.cloth, '#3a0a0a', 0.25) }); return Object.assign(F.ch, { rich: ch.rich }); } const c = (ch._rich && ch._rich.rich === ch.rich && ch._rich) || (ch._rich = Object.assign({}, ch, { skin: rgb(ch.skin)[2] > rgb(ch.skin)[0] ? mix(ch.skin, '#5a7ad8', 0.25) : mix(ch.skin, '#e8a068', 0.22) })); if (!c._ok) { c.skinSh = rSkinSh(c.skin, ch.skinSh); c._ok = 1; } return c; }
 
 // ---------- the head (head space: 1 = the height of the face, facing +x, three-quarter) ----------
 function rFacePts(R) { const j = R.jaw - 1, r = R.round; return [[-0.05, -0.5], [0.2, -0.47], [0.36, -0.31], [0.4, -0.12], [0.385, -0.01], [0.41 + r * 0.03, 0.11], [0.385 + j * 0.12 + r * 0.05, 0.25], [0.3 + j * 0.2 + r * 0.03, 0.405 - r * 0.02], [0.2 + j * 0.06, 0.495 - r * 0.02], [0.08 - j * 0.05, 0.495 - r * 0.02], [-0.1 - j * 0.14 - r * 0.03, 0.41], [-0.275 - j * 0.1 - r * 0.02, 0.24], [-0.345, 0.03], [-0.39, -0.2], [-0.29, -0.42]]; }
@@ -153,12 +163,30 @@ function rHead(x, ch, p) {
   if (p.tear > 0.02) { const a = clamp(p.tear); line(x, [[-0.02, 0.03], [-0.03, 0.1 + 0.08 * a], [-0.02, 0.17 + 0.12 * a]], 0.018, '#dcefff', 0.8 * a); dab(x, -0.02, 0.18 + 0.12 * a, 0.018, 0.026, 0, '#f0f8ff', 0.9 * a); }
 }
 
+// ---------- a painted face (owner, Dec 22 2026: "more real facial structure"; Gemini face + our body) ----------
+// ch.rich.face = '<key>': series/<s>/art/faces/<key>/ made by engine/py/face_pack.py from 4 aligned pictures. Loaded before the first frame.
+const FACES = {};
+async function richLoadFaces() {
+  if (!RICH()) return; const keys = [...new Set(Object.values(CH).map(c => c.rich && c.rich.face).filter(Boolean))];
+  await Promise.all(keys.map(async k => { const P_ = await (await fetch(`faces/${k}/pack.json`)).json(), im = async n => { const i = new Image(); i.src = `faces/${k}/${n}.webp`; await i.decode(); return i; };
+    P_.base = await im('base'); for (const n in P_.parts) P_.parts[n].im = await im(n); P_.cv = mk(P_.w, P_.h); FACES[k] = P_; }));
+}
+function rFacePaint(F, p) {   // the head with today's eyes, mouth and smile, on its own small canvas
+  const c = F.cv.getContext('2d'), put = (n, v) => { const q = F.parts[n], f = clamp(v) * q.n, i = Math.floor(f), g = f - i, at = (j, a) => { if (j < 1 || a <= 0.01) return; c.globalAlpha = a; c.drawImage(q.im, 0, (j - 1) * q.h, q.w, q.h, q.x, q.y, q.w, q.h); c.globalAlpha = 1; };
+    if (n === 'eyes') return at(Math.round(f), 1); at(i, 1); if (i < q.n) at(i + 1, g); };
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, F.w, F.h); c.imageSmoothingQuality = 'high'; c.drawImage(F.base, 0, 0);
+  const o = clamp((p.mouth - 0.05) / 0.7) * (1 - 0.25 * clamp(p.rnd || 0)), sm_ = clamp((p.smile - 0.2) / 0.55) * (1 - 0.8 * Math.min(1, o * 1.6)); put('smile', sm_); put('mouth', o); put('eyes', clamp((0.86 - p.eye) / 0.7));
+  return F.cv;
+}
+function rFaceDraw(x, F, p) { const cv = rFacePaint(F, hfExpr(p, null)); x.save(); x.scale(1 / F.unit, 1 / F.unit); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(cv, -F.cx, -F.cy); x.restore(); }
+
 // ---------- the body ----------
 function rFlowerGarland(x, pt, R) {   // a real garland: marigolds and jasmine, a double row, a tassel
   const n = 46; for (let i = 0; i < n; i++) { const u = i / (n - 1), q = pt(u); for (let k = 0; k < 6; k++) { const a = k / 6 * TAU + i; dab(x, q[0] + Math.cos(a) * 0.0085, q[1] + Math.sin(a) * 0.0085, 0.0075, 0.0065, a, i % 4 === 3 ? '#efe6d2' : i % 2 ? '#e8801c' : '#c8301c'); } dab(x, q[0], q[1], 0.0075, 0.0075, 0, i % 4 === 3 ? '#fffaf0' : i % 2 ? '#ffb83a' : '#f0583a'); }
 }
-function richBody(x, ch, p) {
-  const R = richOf(ch), monk = ch.kind === 'monk', B = R.build * (monk ? 0.96 : 1), TH = 0.245, SHN = 0.245, UA = 0.168, FA = 0.155;
+function richBody(x, ch, p) { RPAINT = !!(ch.rich && FACES[ch.rich.face]); try { return richBody_(x, ch, p); } finally { RPAINT = false; } }
+function richBody_(x, ch, p) {
+  const R = richOf(ch), F_ = R.face && FACES[R.face], monk = ch.kind === 'monk', B = R.build * (monk ? 0.96 : 1), TH = 0.245, SHN = 0.245, UA = 0.168, FA = 0.155;
   const sk = ch.skin, sh = ch.skinSh, li = mix(sk, '#fff4e0', 0.6), cl = ch.cloth, cs = ch.clothSh, chi = mix(cl, '#ffffff', 0.42), skF = mix(sk, sh, 0.18), sash = ch.sash || mix(cl, '#ffffff', 0.25), sashS = mix(sash, '#14060a', 0.45), jew = !ch.plain && !ch.poor && !monk;
   const leg = (off, a, b) => { const kn = [off + Math.sin(a) * TH, Math.cos(a) * TH], ft = [kn[0] + Math.sin(a - b) * SHN, kn[1] + Math.cos(a - b) * SHN]; return { kn, ft }; };
   const ox = 0.048 * B; let LN = leg(-ox, p.lN[0] * 0.92 - 0.02, p.lN[1]), LF = leg(ox * 0.86, p.lF[0] * 0.92 + 0.13, p.lF[1]);
@@ -174,17 +202,17 @@ function richBody(x, ch, p) {
   const aN = ik(sN, add(N, out(pN, -0.085 * B)), UA, FA, p.elN), aF = ik(sF, add(N, out(pF, 0.085 * B)), UA, FA, pF[1] > 0.2 ? -p.elF : p.elF);
   const hr = p.head + lean * 0.45, HS = 0.152, HC = add(N, rot([0.014, -0.107], lean * 0.8 + p.head * 0.3)), inHead = fn => { x.save(); x.translate(HC[0], HC[1]); x.rotate(hr); x.scale(HS, HS); fn(); x.restore(); };
   const mid = (a, b, t, o = 0) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [lerp(a[0], b[0], t) - dy / l * o, lerp(a[1], b[1], t) + dx / l * o]; };
-  const ring = (a, b, t, w, gem) => { const c = mid(a, b, t), an = Math.atan2(b[1] - a[1], b[0] - a[0]); x.save(); x.translate(c[0], c[1]); x.rotate(an); const g = x.createLinearGradient(0, -w / 2, 0, w / 2); [[0, '#8c5a16'], [0.3, '#ffe9a0'], [0.6, '#f0b840'], [1, '#8a5210']].forEach(s => g.addColorStop(...s)); x.fillStyle = g; x.beginPath(); x.ellipse(0, 0, 0.0125, w / 2, 0, 0, TAU); x.fill(); x.fillRect(-0.009, -w / 2, 0.018, w); x.strokeStyle = '#6a3e0e'; x.lineWidth = 0.002; x.strokeRect(-0.009, -w / 2, 0.018, w); if (gem) rGem(x, 0, w * 0.08, 0.008); x.restore(); };
+  const ring = (a, b, t, w, gem) => { const c = mid(a, b, t), an = Math.atan2(b[1] - a[1], b[0] - a[0]); x.save(); x.translate(c[0], c[1]); x.rotate(an); const g = x.createLinearGradient(0, -w / 2, 0, w / 2); (RPAINT ? [[0, '#3e210a'], [0.3, '#e6bf70'], [0.6, '#a87430'], [1, '#381c08']] : [[0, '#8c5a16'], [0.3, '#ffe9a0'], [0.6, '#f0b840'], [1, '#8a5210']]).forEach(s => g.addColorStop(...s)); x.fillStyle = g; x.beginPath(); x.ellipse(0, 0, 0.0125, w / 2, 0, 0, TAU); x.fill(); x.fillRect(-0.009, -w / 2, 0.018, w); x.strokeStyle = '#6a3e0e'; x.lineWidth = 0.002; x.strokeRect(-0.009, -w / 2, 0.018, w); if (RPAINT) { for (const e of [-0.0075, 0.0075]) for (let i = 0; i < 9; i++) { const y = lerp(-w / 2, w / 2, (i + 0.5) / 9); dab(x, e, y, 0.0022, 0.0022, 0, '#f0d490', 0.9); } } if (gem) rGem(x, 0, w * 0.08, 0.008); x.restore(); };
   const arm = (a, s, far, type) => {
     const c = far ? skF : sk, m = 0.96 + (B - 1) * 1.2, path = rTube([s, mid(s, a.el, 0.45, 0.002), a.el, mid(a.el, a.hand, 0.32, -0.001), a.hand], [0.074 * m, 0.068 * m, 0.047 * m, 0.053 * m, 0.031 * m]);
-    rFill(x, path, c); rTubeShade(x, path, 0.066 * m, sh, li, far ? 0.75 : 1);
+    rFill(x, path, c); rTubeShade(x, path, 0.066 * m, sh, li, far ? 0.75 : 1); if (RPAINT) rClip(x, path, () => { const f = path.mid.filter((_, i) => i % 3 === 0); rSoft(x, f.map(q => [q[0] + 0.036 * m, q[1]]), 0.03 * m, sh, 0.6); glow(x, ...mid(s, a.el, 0.3, -0.008), 0.032, li, 0.5); glow(x, ...mid(a.el, a.hand, 0.25, -0.004), 0.024, li, 0.4); rSoft(x, [mid(s, a.el, 0.78, -0.02), mid(s, a.el, 0.92, 0), mid(a.el, a.hand, 0.1, 0.02)], 0.016, sh, 0.5); });
     if (monk) { for (const [q, r, t] of [[s, a.el, 0.55]]) ring2(q, r, t); } else if (!ch.poor) { ring(s, a.el, 0.52, 0.071 * m, true); ring(a.el, a.hand, 0.84, 0.042 * m); if (jew) ring(a.el, a.hand, 0.74, 0.045 * m); }
     if (type !== 'namaste') { x.save(); x.translate(a.hand[0], a.hand[1]); x.scale(1.06, 1.06); x.translate(-a.hand[0], -a.hand[1]); drawHand(x, a.hand, a.el, type, c, sh); x.restore(); }
   };
   const ring2 = (a, b, t) => { for (let i = -2; i <= 2; i++) { const q = mid(a, b, t, i * 0.013); dab(x, q[0], q[1], 0.0075, 0.0075, 0, '#4a2414'); dab(x, q[0] - 0.002, q[1] - 0.002, 0.003, 0.003, 0, '#a86a40'); } };
   const NT = typeof NOW_T === 'number' ? NOW_T : 0, sw = (p.swing || 0), br = 0.008 * Math.sin(NT * 1.4 + hip[0]);
   // --- behind: hair, a long scarf over both shoulders falling behind
-  inHead(() => rHairBack(x, ch, p, R));
+  if (!F_) inHead(() => rHairBack(x, ch, p, R));
   if (!monk && !ch.poor && p.sit < 0.5) { const sc = R.scarf || mix(sash, cs, 0.3), pts = [tq([-0.085, -0.285]), tq([-0.15, -0.13]), add(hip, [-0.165 * B - 0.05 * sw + br, 0.06]), add(hip, [-0.185 * B - 0.09 * sw + br * 2, 0.24])], t = rTube(pts, [0.03, 0.06, 0.07, 0.085], 22, false); rFill(x, t, sc);
     rClip(x, t, () => { for (let i = -2; i <= 2; i++) line(x, pts.map((q, j) => [q[0] + i * 0.014 * (0.5 + j * 0.25), q[1]]), 0.006, i % 2 ? mix(sc, '#ffffff', 0.35) : mix(sc, '#000000', 0.45), 0.55); const e = pts[3]; rBand(x, [[e[0] - 0.06, e[1] + 0.012], [e[0], e[1] + 0.02], [e[0] + 0.06, e[1] + 0.012]], 0.022); }); }
   if (ch.bow && p.quiver !== 0) { const q0 = tq([-0.16, -0.4]), q1 = tq([-0.05, -0.1]); limb(x, q1, q0, 0.044, 0.06, '#5c3a2a'); rBand(x, [mid(q0, q1, 0.02, 0.03), mid(q0, q1, 0.02, -0.03)], 0.014); for (let i = 0; i < 4; i++) { const e = add(q0, rot([-0.03 + i * 0.016, -0.07 - (i % 2) * 0.012], lean)); stroke(x, q0[0] + (i - 1.5) * 0.01, q0[1], e[0], e[1], 0.005, '#3a2a22'); dab(x, e[0], e[1], 0.009, 0.022, -0.3, i % 2 ? '#c4261e' : '#ece4d4'); } }
@@ -202,7 +230,7 @@ function richBody(x, ch, p) {
       for (let i = -2; i <= 2; i++) line(x, [mid(k, f, -0.05, i * 0.024), mid(k, f, 0.3, i * 0.021), mid(k, f, 0.62, i * 0.023)], 0.005, i % 2 ? chi : cs, 0.5);
       if (jew) for (let i = 0; i < 4; i++) for (let j = -1; j <= 1; j++) { const q = mid(h, k, 0.2 + i * 0.22 + (j & 1) * 0.1, j * 0.036); dab(x, q[0], q[1], 0.0042, 0.0042, 0, GOLD, 0.8); }   // woven gold butis
     });
-    const e0 = mid(k, f, 0.575, 0.054 * m), e1 = mid(k, f, 0.6, 0), e2 = mid(k, f, 0.575, -0.054 * m); if (jew) { line(x, [e0, e1, e2], 0.026, mix(sash, '#000000', 0.12)); line(x, [e0, e1, e2].map(q => [q[0], q[1] + 0.007]), 0.009, '#f0c050'); line(x, [e0, e1, e2].map(q => [q[0], q[1] - 0.009]), 0.004, '#ffe49a'); } else line(x, [e0, e1, e2], 0.014, sash);
+    const e0 = mid(k, f, 0.575, 0.054 * m), e1 = mid(k, f, 0.6, 0), e2 = mid(k, f, 0.575, -0.054 * m); if (jew) { line(x, [e0, e1, e2], 0.026, mix(sash, '#000000', 0.12)); line(x, [e0, e1, e2].map(q => [q[0], q[1] + 0.007]), 0.009, rG('#f0c050', '#b98434')); line(x, [e0, e1, e2].map(q => [q[0], q[1] - 0.009]), 0.004, '#ffe49a'); } else line(x, [e0, e1, e2], 0.014, sash);
   };
   if (p.sit < 0.5 && !monk) { legD(LF, true); legD(LN, false); }
   if (monk && p.sit < 0.5) {   // a sage's long robe down to the ankles
@@ -219,14 +247,15 @@ function richBody(x, ch, p) {
     if (!ch.elder) for (let i = 0; i < 2; i++) { line(x, tp([[-0.03, -0.115 + i * 0.045], [0.0, -0.107 + i * 0.045], [0.02, -0.112 + i * 0.045]]), 0.006, sh, 0.45); line(x, tp([[0.024, -0.112 + i * 0.045], [0.046, -0.107 + i * 0.045], [0.064, -0.117 + i * 0.045]]), 0.006, sh, 0.4); }
     line(x, tp([[-0.092, -0.287], [-0.03, -0.276], [0.012, -0.264]]), 0.007, sh, 0.7); line(x, tp([[0.03, -0.264], [0.06, -0.276], [0.1, -0.286]]), 0.007, sh, 0.6);
   });
+  if (F_) { x.save(); x.translate(HC[0], HC[1]); x.rotate(hr * 0.6); x.scale(HS, HS); rFaceDraw(x, F_, p); x.restore(); }   // head, neck and collarbones in one painting; armour and necklaces go over its lower edge
   if (!monk && p.sit < 0.98) {   // hip wrap, front pleats with the woven border, the tied sash and belt
     const wr = rPath(tp([[-0.093, -0.045], [-0.112, 0.045], [-0.1, 0.1], [0, 0.118], [0.1, 0.1], [0.108, 0.045], [0.092, -0.045], [0, -0.03]]), 0.4); if (p.sit < 0.5) { rFill(x, wr, cl); rClip(x, wr, () => { rSoft(x, tp([[-0.12, -0.04], [-0.12, 0.1]]), 0.09, cs, 0.8); for (let i = 0; i < 5; i++) { line(x, tp([[0.05, -0.02 + i * 0.012], [-0.02, 0.022 + i * 0.022], [-0.11, 0.03 + i * 0.026]]), 0.0055, i % 2 ? chi : cs, 0.6); line(x, tp([[0.04, -0.015 + i * 0.014], [0.08, 0.02 + i * 0.022], [0.11, 0.025 + i * 0.026]]), 0.005, i % 2 ? chi : cs, 0.5); } }); }
     const pl = lerp(0.36, 0.07, clamp(p.sit * 2 - 0.4)), px = p.pleat + (LN.kn[0] + LF.kn[0]) * 0.22, fan = [], nF = 6, c0 = add(hip, [0.02, -0.02]); for (let i = 0; i <= nF * 2; i++) { const u = i / (nF * 2); fan.push([hip[0] + px + lerp(-0.05, 0.078, u), hip[1] + pl - 0.03 * Math.abs(u - 0.5) + (i % 2 ? 0.012 : 0)]); }
     const F = new Path2D(); F.moveTo(c0[0] - 0.022, c0[1]); F.quadraticCurveTo(c0[0] - 0.035, c0[1] + pl * 0.5, fan[0][0], fan[0][1]); fan.forEach(q => F.lineTo(q[0], q[1])); F.quadraticCurveTo(c0[0] + 0.045, c0[1] + pl * 0.5, c0[0] + 0.028, c0[1]); F.closePath();
     rFill(x, F, mix(cl, '#ffffff', 0.1)); x.save(); x.strokeStyle = cs; x.lineWidth = 0.003; x.globalAlpha = 0.7; x.stroke(F); x.restore();
-    rClip(x, F, () => { fan.forEach((q, i) => { const a = [c0[0] + lerp(-0.02, 0.026, i / (nF * 2)), c0[1]]; line(x, [a, [lerp(a[0], q[0], 0.45), lerp(a[1], q[1], 0.5)], q], i % 2 ? 0.0085 : 0.005, i % 2 ? cs : chi, i % 2 ? 0.7 : 0.65); }); if (jew) { line(x, fan.map(q => [q[0], q[1] - 0.012]), 0.03, mix(sash, '#000000', 0.1), 1, false); line(x, fan.map(q => [q[0], q[1] - 0.006]), 0.009, '#f0c050', 1, false); line(x, fan.map(q => [q[0], q[1] - 0.026]), 0.004, '#ffe49a', 1, false); } });
+    rClip(x, F, () => { fan.forEach((q, i) => { const a = [c0[0] + lerp(-0.02, 0.026, i / (nF * 2)), c0[1]]; line(x, [a, [lerp(a[0], q[0], 0.45), lerp(a[1], q[1], 0.5)], q], i % 2 ? 0.0085 : 0.005, i % 2 ? cs : chi, i % 2 ? 0.7 : 0.65); }); if (jew) { line(x, fan.map(q => [q[0], q[1] - 0.012]), 0.03, mix(sash, '#000000', 0.1), 1, false); line(x, fan.map(q => [q[0], q[1] - 0.006]), 0.009, rG('#f0c050', '#b98434'), 1, false); line(x, fan.map(q => [q[0], q[1] - 0.026]), 0.004, rG('#ffe49a', '#e0b868'), 1, false); } });
     // sash tails
-    for (const [dx, L_, c] of [[-0.075, 0.2, sashS], [-0.052, 0.25, sash]]) { const t = rTube([tq([dx + 0.01, -0.01]), add(hip, [dx * B - 0.012 - 0.03 * sw, L_ * 0.5]), add(hip, [dx * B - 0.004 - 0.06 * sw + br, L_])], [0.022, 0.034, 0.042], 14, false); if (p.sit < 0.5) { rFill(x, t, c); rClip(x, t, () => { const e = t.mid; line(x, e.filter((_, i) => i % 3 === 0).map(q => [q[0] - 0.007, q[1]]), 0.004, sashS, 0.7); line(x, e.filter((_, i) => i % 3 === 0).map(q => [q[0] + 0.006, q[1]]), 0.004, mix(sash, '#ffffff', 0.45), 0.6); const q = e[e.length - 1]; line(x, [[q[0] - 0.03, q[1] + 0.004], [q[0] + 0.03, q[1] + 0.004]], 0.016, '#f0c050'); }); } }
+    for (const [dx, L_, c] of [[-0.075, 0.2, sashS], [-0.052, 0.25, sash]]) { const t = rTube([tq([dx + 0.01, -0.01]), add(hip, [dx * B - 0.012 - 0.03 * sw, L_ * 0.5]), add(hip, [dx * B - 0.004 - 0.06 * sw + br, L_])], [0.022, 0.034, 0.042], 14, false); if (p.sit < 0.5) { rFill(x, t, c); rClip(x, t, () => { const e = t.mid; line(x, e.filter((_, i) => i % 3 === 0).map(q => [q[0] - 0.007, q[1]]), 0.004, sashS, 0.7); line(x, e.filter((_, i) => i % 3 === 0).map(q => [q[0] + 0.006, q[1]]), 0.004, mix(sash, '#ffffff', 0.45), 0.6); const q = e[e.length - 1]; line(x, [[q[0] - 0.03, q[1] + 0.004], [q[0] + 0.03, q[1] + 0.004]], 0.016, rG('#f0c050', '#b98434')); }); } }
     const wst = tp([[-0.092, -0.034], [-0.03, -0.014], [0.03, -0.012], [0.092, -0.036]]); line(x, wst, 0.046, sashS); line(x, wst.map(q => [q[0], q[1] - 0.004]), 0.037, sash); for (let i = -1; i <= 1; i++) line(x, wst.map(q => [q[0], q[1] + i * 0.011 - 0.003]), 0.0035, i ? sashS : mix(sash, '#ffffff', 0.5), 0.7);
     if (jew) { rBand(x, wst.map(q => [q[0], q[1] - 0.001]), 0.017); const q = tq([0.026, -0.012]); dab(x, q[0], q[1], 0.024, 0.021, 0, '#8c5a16'); dab(x, q[0], q[1], 0.021, 0.018, 0, '#f6c650'); rGem(x, q[0], q[1], 0.0095); for (let i = 0; i < 5; i++) { const s = tq([-0.03 + i * 0.028, 0.012 + 0.004 * Math.sin(i)]); line(x, [[s[0] - 0.011, s[1] - 0.008], [s[0], s[1] + 0.008], [s[0] + 0.011, s[1] - 0.008]], 0.003, '#f0c050'); rPearl(x, s[0], s[1] + 0.012, 0.0042); } }
   }
@@ -235,9 +264,18 @@ function richBody(x, ch, p) {
     for (const [d, r, n] of [[0.1, 0.0082, 17], [0.165, 0.0098, 21]]) for (let i = 0; i < n; i++) { const u = i / (n - 1), q = tq([lerp(-0.058, 0.07, u), -0.3 + Math.sin(u * Math.PI) * d]); dab(x, q[0], q[1], r, r, 0, '#3a1a0e'); dab(x, q[0] - r * 0.25, q[1] - r * 0.3, r * 0.5, r * 0.45, 0, '#9a5a34'); } }
   else if (R.armor && p.armor !== 0) {   // Karna's kavacha: a golden breastplate with scales, a sun on the chest, shoulder plates
     const A = rPath(tp([[-0.094, -0.05], [-0.09, -0.12], [-0.112, -0.19], [-0.118, -0.262], [-0.07, -0.3], [-0.04, -0.275], [0.02, -0.252], [0.06, -0.278], [0.085, -0.3], [0.118, -0.262], [0.115, -0.19], [0.093, -0.12], [0.094, -0.05], [0, -0.028]]), 0.35), a = tq([-0.12, -0.3]), b = tq([0.13, -0.05]); rFill(x, A, rGold(x, a[0], a[1], b[0], b[1]));
+    if (RPAINT) rClip(x, A, () => {
+      const E_ = (pts, w) => { line(x, tp(pts.map(q => [q[0] + 0.0014, q[1] + 0.0018])), w, '#f4d998', 0.8); line(x, tp(pts), w, '#3e210a', 0.85); };   // an engraved line: a dark cut with a lit lower lip
+      for (let j = 7; j >= 0; j--) for (let i = 0; i < 15; i++) { const q = tq([-0.118 + i * 0.017 + (j % 2) * 0.0085, -0.15 + j * 0.0155]), r_ = 0.0102, g = x.createLinearGradient(q[0] - r_, q[1] - r_, q[0] + r_ * 0.6, q[1] + r_); g.addColorStop(0, '#4a280c'); g.addColorStop(0.5, '#a06c28'); g.addColorStop(0.8, '#e2ba68'); g.addColorStop(1, '#5a3410'); x.fillStyle = g; x.strokeStyle = '#2e1606'; x.lineWidth = 0.0014; x.beginPath(); x.moveTo(q[0] - r_, q[1] - 0.006); x.lineTo(q[0] + r_, q[1] - 0.006); x.quadraticCurveTo(q[0] + r_, q[1] + 0.006, q[0], q[1] + 0.0125); x.quadraticCurveTo(q[0] - r_, q[1] + 0.006, q[0] - r_, q[1] - 0.006); x.fill(); x.stroke(); }
+      const br_ = rPath(tp([[-0.13, -0.31], [0.13, -0.31], [0.13, -0.19], [0.105, -0.163], [0.062, -0.152], [0.021, -0.166], [-0.035, -0.148], [-0.09, -0.16], [-0.125, -0.19]]), 0.4), u0 = tq([-0.12, -0.3]), u1 = tq([0.12, -0.15]); rFill(x, br_, rGold(x, u0[0], u0[1], u1[0], u1[1]));   // the breast plate
+      glow(x, ...tq([-0.045, -0.222]), 0.052, '#f6dda0', 0.75); glow(x, ...tq([0.074, -0.222]), 0.038, '#f6dda0', 0.65); rSoft(x, tp([[0.021, -0.25], [0.021, -0.165]]), 0.03, '#3e210a', 0.5); rSoft(x, tp([[-0.12, -0.2], [-0.085, -0.163], [-0.035, -0.152], [0.021, -0.17], [0.062, -0.156], [0.112, -0.18]]), 0.026, '#3e210a', 0.7);
+      for (const s_ of [-1, 1]) { const k = s_ < 0 ? 1.12 : 0.86, X = v => 0.021 + s_ * v * k; for (const [v0, y0, z] of [[0.052, -0.2, 1], [0.072, -0.236, 0.85], [0.045, -0.24, 0.6]]) { const c_ = []; for (let i = 0; i <= 14; i++) { const a_ = i / 14 * 4.6 - 0.6, r2 = 0.0155 * z * (1 - i / 17); c_.push([X(v0 + Math.cos(a_) * r2), y0 + Math.sin(a_) * r2]); } E_(c_, 0.0021); } E_([[X(0.03), -0.178], [X(0.055), -0.172], [X(0.085), -0.186], [X(0.1), -0.215]], 0.0023); E_([[X(0.088), -0.2], [X(0.094), -0.23], [X(0.084), -0.262]], 0.0019); }
+      line(x, tp([[-0.118, -0.193], [-0.087, -0.16], [-0.035, -0.148], [0.021, -0.166], [0.062, -0.152], [0.104, -0.163], [0.124, -0.193]]), 0.0095, '#2e1606'); line(x, tp([[-0.118, -0.195], [-0.087, -0.162], [-0.035, -0.15], [0.021, -0.168], [0.062, -0.154], [0.104, -0.165], [0.124, -0.195]]), 0.0055, '#d9ab52');
+      rSoft(x, tp([[-0.135, -0.29], [-0.105, -0.14], [-0.1, -0.03]]), 0.085, '#2a1004', 0.78); rSoft(x, tp([[0.135, -0.28], [0.108, -0.14], [0.1, -0.03]]), 0.04, '#2a1004', 0.6); rSoft(x, tp([[-0.1, -0.03], [0, -0.012], [0.1, -0.03]]), 0.05, '#2a1004', 0.6);
+    }); else
     rClip(x, A, () => { for (let j = 0; j < 6; j++) for (let i = 0; i < 12; i++) { const q = tq([-0.115 + i * 0.021 + (j % 2) * 0.0105, -0.142 + j * 0.019]); x.strokeStyle = '#7a4a12'; x.globalAlpha = 0.75; x.lineWidth = 0.0026; x.beginPath(); x.arc(q[0], q[1], 0.0108, 0.1, Math.PI - 0.1); x.stroke(); x.globalAlpha = 1; dab(x, q[0], q[1] + 0.004, 0.0032, 0.0028, 0, '#fff4c0', 0.7); } rSoft(x, tp([[-0.095, -0.17], [-0.04, -0.15], [0.02, -0.165], [0.07, -0.15], [0.11, -0.175]]), 0.018, '#6a3a0a', 0.7); rSoft(x, tp([[-0.13, -0.28], [-0.1, -0.05]]), 0.07, '#5a300a', 0.6); glow(x, ...tq([-0.04, -0.225]), 0.05, '#fffbe0', 0.7); glow(x, ...tq([0.075, -0.225]), 0.036, '#fffbe0', 0.6); });
     x.strokeStyle = '#6a3e0e'; x.lineWidth = 0.0045; x.stroke(A); rBand(x, tp([[-0.07, -0.298], [-0.04, -0.273], [0.02, -0.25], [0.06, -0.276], [0.085, -0.298]]), 0.013);
-    const c = tq([0.02, -0.196]); for (let i = 0; i < 16; i++) { const an = i / 16 * TAU, r = i % 2 ? 0.03 : 0.039; poly(x, [[c[0] + Math.cos(an - 0.16) * 0.02, c[1] + Math.sin(an - 0.16) * 0.02], [c[0] + Math.cos(an) * r, c[1] + Math.sin(an) * r], [c[0] + Math.cos(an + 0.16) * 0.02, c[1] + Math.sin(an + 0.16) * 0.02]], i % 2 ? '#8c4a10' : '#fff0b4'); } dab(x, c[0], c[1], 0.022, 0.022, 0, '#8c5a16'); dab(x, c[0], c[1], 0.0195, 0.0195, 0, '#ffdf80'); rGem(x, c[0], c[1], 0.0105, '#d8401a'); }
+    const c = tq([0.02, -0.196]); for (let i = 0; i < 16; i++) { const an = i / 16 * TAU, r = i % 2 ? 0.03 : 0.039; poly(x, [[c[0] + Math.cos(an - 0.16) * 0.02, c[1] + Math.sin(an - 0.16) * 0.02], [c[0] + Math.cos(an) * r, c[1] + Math.sin(an) * r], [c[0] + Math.cos(an + 0.16) * 0.02, c[1] + Math.sin(an + 0.16) * 0.02]], i % 2 ? rG('#8c4a10', '#5a3410') : rG('#fff0b4', '#ecca80')); } dab(x, c[0], c[1], 0.022, 0.022, 0, '#8c5a16'); dab(x, c[0], c[1], 0.0195, 0.0195, 0, rG('#ffdf80', '#c8944a')); rGem(x, c[0], c[1], 0.0105, '#d8401a'); }
   else if (jew) {   // necklaces on the bare chest + the silk uttariya across it
     const dr = rTube(tp([[0.105, -0.29], [0.045, -0.18], [-0.04, -0.09], [-0.088, -0.03]]), [0.036, 0.05, 0.05, 0.04]); rFill(x, dr, sash); rClip(x, dr, () => { const m = dr.mid.filter((_, i) => i % 3 === 0); for (const [o, c, w] of [[-0.018, '#f0c050', 0.007], [-0.006, sashS, 0.004], [0.006, mix(sash, '#ffffff', 0.4), 0.004], [0.018, '#f0c050', 0.007]]) line(x, m.map(q => [q[0] + o, q[1] + o * 0.8]), w, c, 0.9); });
     for (let i = 0; i < 15; i++) { const u = i / 14, q = tq([lerp(-0.056, 0.074, u), -0.302 + Math.sin(u * Math.PI) * 0.078]); rPearl(x, q[0], q[1], 0.0066); } rBand(x, tp([[-0.066, -0.3], [-0.03, -0.215], [0.016, -0.188], [0.056, -0.215], [0.084, -0.3]]), 0.013); for (let i = 1; i < 8; i++) { const u = i / 8, q = tq([lerp(-0.058, 0.078, u), -0.3 + Math.sin(u * Math.PI) * 0.117]); dab(x, q[0], q[1] + 0.006, 0.005, 0.008, 0, '#e0a636'); } const g = tq([0.016, -0.172]); dab(x, g[0], g[1], 0.02, 0.022, 0, '#8c5a16'); dab(x, g[0], g[1], 0.017, 0.019, 0, '#f6c650'); rGem(x, g[0], g[1], 0.0095, R.gem || '#1a7a5a'); }
@@ -246,16 +284,27 @@ function richBody(x, ch, p) {
   if (typeof LK !== 'undefined' && LK && LK.props && ch.flute && p.flute !== 0) drawFlute(x, tq([0.1, -0.085]), tq([-0.085, 0.03]));
   if (farFront) arm(aF, sF, true, hF);
   // --- neck, head
-  const nk = rTube([tq([0.006, -0.285]), add(HC, rot([-0.012, 0.045], hr))], [0.1 * (0.6 + 0.4 * B), 0.078 * (0.6 + 0.4 * B)], 8, false); rFill(x, nk, sk); rClip(x, nk, () => { const c = add(HC, rot([0.01, 0.085], hr)); rSoft(x, [[c[0] - 0.05, c[1] - 0.012], [c[0], c[1]], [c[0] + 0.05, c[1] - 0.012]], 0.05, mix(sh, '#2a1018', 0.12), 0.85); });
-  inHead(() => rHead(x, ch, p));
+  if (!F_) { const nk = rTube([tq([0.006, -0.285]), add(HC, rot([-0.012, 0.045], hr))], [0.1 * (0.6 + 0.4 * B), 0.078 * (0.6 + 0.4 * B)], 8, false); rFill(x, nk, sk); rClip(x, nk, () => { const c = add(HC, rot([0.01, 0.085], hr)); rSoft(x, [[c[0] - 0.05, c[1] - 0.012], [c[0], c[1]], [c[0] + 0.05, c[1] - 0.012]], 0.05, mix(sh, '#2a1018', 0.12), 0.85); });
+  inHead(() => rHead(x, ch, p)); }
   // --- near arm and what it holds
   if (ch.bow && p.bow === 'N') drawBow(x, aN.hand, p.bowAng);
   if (p.pot) { const h = aN.hand; dab(x, h[0] + 0.03, h[1] + 0.005, 0.042, 0.04, 0, '#8a4e3a'); dab(x, h[0] + 0.03, h[1] - 0.034, 0.024, 0.009, 0, '#6a3628'); }
   if (typeof LK !== 'undefined' && LK && LK.props && ch.mace && p.mace !== 0 && p.sit < 0.5 && maceCarry(p, ch)) { const tg = add(sN, rot([-0.1, -0.17], lean)), d = [tg[0] - aN.hand[0], tg[1] - aN.hand[1]], l = Math.hypot(d[0], d[1]) || 1; drawMace(x, aN.hand, [d[0] / l, d[1] / l], 0.36); }
   arm(aN, sN, false, hN);
-  if (R.armor && p.armor !== 0) { const c = add(sN, rot([-0.002, 0.004], lean)); for (let i = 2; i >= 0; i--) { const q = add(c, rot([-0.004 * i, 0.017 * i], lean)); dab(x, q[0], q[1], 0.049 - i * 0.002, 0.036, lean - 0.12, '#6a3e0e'); dab(x, q[0], q[1] - 0.002, 0.046 - i * 0.002, 0.033, lean - 0.12, i % 2 ? '#d99a2e' : '#edb644'); dab(x, q[0] + 0.01, q[1] - 0.014, 0.02, 0.008, -0.2, '#fff2b8', 0.7); } rGem(x, c[0], c[1] - 0.002, 0.0095); }
+  if (R.armor && p.armor !== 0) { const c = add(sN, rot([-0.002, 0.004], lean)); for (let i = 2; i >= 0; i--) { const q = add(c, rot([-0.004 * i, 0.017 * i], lean)); dab(x, q[0], q[1], 0.049 - i * 0.002, 0.036, lean - 0.12, '#6a3e0e'); if (RPAINT) { const g = x.createRadialGradient(q[0] + 0.008, q[1] - 0.012, 0.002, q[0], q[1], 0.05); g.addColorStop(0, '#f2d590'); g.addColorStop(0.35, '#c08c3c'); g.addColorStop(0.75, '#7a4a18'); g.addColorStop(1, '#3e210a'); x.fillStyle = g; x.beginPath(); x.ellipse(q[0], q[1] - 0.002, 0.046 - i * 0.002, 0.033, lean - 0.12, 0, TAU); x.fill(); for (let k = 0; k < 22; k++) { const a_ = k / 22 * TAU; dab(x, q[0] + Math.cos(a_) * 0.0415, q[1] - 0.002 + Math.sin(a_) * 0.0288, 0.0021, 0.0021, 0, '#f0d490', 0.85); } if (!i) for (let k = 0; k < 10; k++) { const a_ = k / 10 * TAU; line(x, [[q[0] + Math.cos(a_ - 0.2) * 0.016, q[1] + Math.sin(a_ - 0.2) * 0.012], [q[0] + Math.cos(a_) * 0.031, q[1] + Math.sin(a_) * 0.0215], [q[0] + Math.cos(a_ + 0.2) * 0.016, q[1] + Math.sin(a_ + 0.2) * 0.012]], 0.0018, '#3e210a', 0.8); } }
+      else { dab(x, q[0], q[1] - 0.002, 0.046 - i * 0.002, 0.033, lean - 0.12, i % 2 ? '#d99a2e' : '#edb644'); dab(x, q[0] + 0.01, q[1] - 0.014, 0.02, 0.008, -0.2, '#fff2b8', 0.7); } } rGem(x, c[0], c[1] - 0.002, 0.0095); }
   if (p.handN === 'namaste') { const h = aN.hand; x.save(); x.translate(h[0], h[1]); x.rotate(0.12); rFill(x, rPath([[-0.024, 0.03], [-0.026, -0.02], [-0.014, -0.072], [0.001, -0.094], [0.014, -0.072], [0.024, -0.02], [0.022, 0.03]], 0.4), sk); stroke(x, 0.002, -0.088, 0.0, 0.022, 0.004, sh, 0.85); for (const o of [-0.013, 0.013]) stroke(x, o, -0.055, o * 1.1, -0.02, 0.0025, sh, 0.5); x.restore(); }
+  if (F_) {   // brush strokes + a painter's light on everything but the face
+    const c = [HC[0] + 0.01, HC[1] - 0.03]; x.save(); const k = new Path2D(); k.rect(-1.2, -1.6, 2.4, 1.9); k.ellipse(c[0], c[1], 0.105, 0.135, hr, 0, TAU, true); x.clip(k, 'evenodd');
+    x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 0.55; const S_ = 0.42; for (let i = -2; i < 2; i++) for (let j = -3; j < 1; j++) x.drawImage(rBrush(), i * S_, j * S_, S_, S_); x.restore();
+    x.save(); x.globalCompositeOperation = 'source-atop'; const g2 = x.createLinearGradient(0, hip[1] - 0.05, 0, 0); g2.addColorStop(0, 'rgba(50,20,8,0)'); g2.addColorStop(1, 'rgba(50,20,8,0.42)'); x.fillStyle = g2; x.fillRect(-1.2, hip[1] - 0.05, 2.4, 1.2); x.restore();
+  }
   return { hip, N, HC, handN: g > 0.5 ? aF.hand : aN.hand, handF: g > 0.5 ? aN.hand : aF.hand, ftN: p.sit < 0.5 ? LN.ft : null, ftF: p.sit < 0.5 ? LF.ft : null };
 }
 const _figureBodyR = figureBody;
 figureBody = function (x, ch, p) { return richCan(ch) ? richBody(x, rWarm(ch), p) : _figureBodyR(x, ch, p); };
+
+const _drawFigureR = drawFigure;
+drawFigure = function (ctx, ch, pose, pl, light = {}) {   // a painting has no ink line round it
+  return _drawFigureR(ctx, ch, pose, pl, richCan(ch) && ch.rich && FACES[ch.rich.face] ? Object.assign({}, light, { outline: 0, rimA: (light.rimA === undefined ? 0.8 : light.rimA) * 0.3 }) : light);
+};
