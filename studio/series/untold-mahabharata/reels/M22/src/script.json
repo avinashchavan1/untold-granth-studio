@@ -271,8 +271,8 @@
  },
  "thumbnail": {
   "frame": "1.0s",
-  "hook": "Karna wasn't fooled?",
-  "stamp": "Untold Mahabharata #22",
+  "hook": "Did Indra Dev really fool Karna?",
+  "stamp": "Episode #22",
   "line": "The Mahabharata",
   "badge": "Vana 3.294.14",
   "zoom": 1.2,
@@ -293,7 +293,12 @@
   "tight": true,
   "cta_over_art": true,
   "music": "night_mystery",
-  "format": "SHORT40 growth-test cut: under 60 s (docs/GROWTH_TEST.md); lines 2, 4, 5, 6, 9 tightened Dec 22"
+  "format": "SHORT40 growth-test cut: under 60 s (docs/GROWTH_TEST.md); lines 2, 4, 5, 6, 9 tightened Dec 22",
+  "score": {
+   "style": "night_mystery",
+   "track": "night_mystery_01",
+   "from_s": 53.0
+  }
  },
  "caption": "Indra Dev did not trick Karna. In the Mahabharata Critical Edition, the night before, the Sun god came to Karna at the end of a dream and warned him that Shakra would come “disguised as a brahmin” (ब्राह्मणच्छद्मना) to take his earrings, and that he must not give them (Vana 3.284.8-15). Karna refused to break his vow to brahmins (3.284.24-29), so the Sun god told him to ask for Indra's unfailing spear in return (3.286.13-14). When the brahmin came, Karna laughed: “Lord of the gods, you were known to me already” (विदितो देवदेवेश प्रागेवासि मम प्रभो, 3.294.14). He asked for the spear in exchange (3.294.21), then cut the armour from his body and gave it, with the earrings (3.294.38). Was Karna a true giver, or was it a deal? Tell us 👇 Untold Mahabharata #22",
  "youtube_title": "Karna ko Indra ne dhokha nahi diya | Untold Mahabharata #22 #Shorts",
