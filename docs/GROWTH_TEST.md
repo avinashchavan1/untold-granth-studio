@@ -1,54 +1,35 @@
-# Growth test: turn viewers into followers (owner, Dec 22 2026)
+# Test reel: turn viewers into followers (Dec 22 2026)
 
-The owner asked (Dec 22 2026) to try the growth plan on the next 5 reels as a test.
-Plan doc: "Untold Granth growth plan" (Claude Doc, Dec 22 2026).
+We are making ONE test reel based on the growth analysis ("Untold Granth growth plan", Dec 22 2026).
+Make it with the normal studio flow (make-reel skill). Nothing else in the studio changes for this test.
 
-## Why
+## What the analysis found
 
-Stats refreshed Dec 21-22 2026:
+- **Keep it under 60 s.** On our Shorts under a minute, about 46% of viewers are still watching at the halfway
+  point, but only 13-29% reach the last seconds.
+- **Myth-busting a famous moment works best.** Our best reels check a well-known belief against the text
+  (Karna's birth, Abhimanyu and the Chakravyuha, Draupadi and Karna, Yada Yada, Urmila).
+- **Facebook is effectively dead:** 37 reels, 4 views in total, 0 followers.
+- **Few viewers follow:** about 1.5 YouTube subscribers and 0.4 Instagram followers per 1,000 views. The only
+  ask comes in the last 2-3 s, which most viewers never hear.
 
-| | YouTube | Instagram |
-|---|---|---|
-| Views, all posts | 20,437 | 37,435 |
-| Followers on Dec 22 | 30 | 14 |
-| Followers per 1,000 views, lifetime | about 1.5 | about 0.4 |
-| Followers per 1,000 views, Dec 14-22 | about 1.1 (+6 on 5,422 views) | 2 new |
+## What the test reel changes
 
-The only ask to follow comes in the last 2-3 s. On YouTube Shorts under 60 s, about 46% of viewers are still
-watching at the halfway point and only 13-29% in the last 5%, so most viewers never hear it.
+1. **Mid-reel follow line:** one short, platform-neutral line (2-3 s) right after the first surprise, naming
+   the series and episode, e.g. "ये है अनटोल्ड महाभारत, भाग <n>। ऐसे सच हर रोज़, चैनल से जुड़े रहिए।"
+   The end follow/subscribe line stays.
+2. **Episode number:** series name + episode number on the cover and at the end of the title
+   ("Untold Mahabharata #22"). The reel still tells a complete story on its own.
+3. **Two-choice end question:** end with a question that has two named sides, not an open one.
+4. **Hinglish title A/B:** give this reel a Hinglish YouTube title (Roman Hindi, the way people search) and
+   compare it with English-titled reels. Cards, captions and subtitles stay English.
 
-## Which reels
+## Suggested story (only a suggestion)
 
-The next 5 NEW reels made after Dec 22 2026 (any series). Reels already rendered or scheduled keep their audio:
-changing them would mean new takes and a new render. Add each test reel's code to
-`studio/series/untold-ramayana/series.json → experiments.growth_test.test_reels` as it is made, with its title type
-(`en` or `hinglish`).
+Karna was not tricked by Indra Dev: Surya Dev warned him in a dream the night before, and Karna tells the
+disguised brahmin he knew who he was (Mahabharata, Vana Parva 3.284 and 3.294.14). Verify the verses before use.
 
-## What changes in each test reel
+## How to judge it
 
-1. **Series ask in the middle.** One short narrator line (2-3 s) right after the first reveal (about 40-50% in),
-   naming the series and episode and asking viewers to stay with the channel. Platform-neutral wording, so one take
-   serves YouTube and Instagram (the engine splits follow/subscribe only for the end `cta` shot), for example:
-   "ये है अनटोल्ड महाभारत, भाग <n>। ऐसे सच हर रोज़, चैनल से जुड़े रहिए।"
-   Mark the shot `"series_ask": true` (not `cta`). Keep the clarity rule: the line must not break the story's flow.
-   The end CTA (follow / subscribe) stays as it is.
-2. **Episode number.** Series name + episode number on the cover stamp and at the end of the title, like a show
-   ("Untold Mahabharata #12"). Each episode stays a complete story on its own (no split parts).
-3. **Two-choice end prompt.** `engage.prompt = "debate"` with two named sides (e.g. "Valmiki's Sita or Tulsidas's?").
-   The Dec 18 reel with this kind of question got 8 Instagram comments; every other reel got 0-1.
-4. **Title language.** Test reels 1, 3 and 5 get a Hinglish YouTube title (Roman Hindi, as people search, e.g.
-   "Karna ka janm kaan se nahi hua | Mahabharata #Shorts"); reels 2 and 4 keep English. This is a test exception
-   to the "English for every written word" rule for these titles only; cards, captions and subtitles stay English.
-
-## How to judge it (after the 5th test reel has had 48 h)
-
-- Main number: new followers per 1,000 views on YouTube and Instagram over the days the test reels are the newest
-  posts, against the 5 days before (`follower_daily`; per-reel follower counts aren't stored).
-- Views and avg % viewed: Hinglish titles vs English titles.
-- Comments per 1,000 views on the test reels vs the Engagement table.
-- Watch the retention curve at the series-ask line: if viewers drop there, shorten or move it.
-
-Then ask the owner which changes to keep.
-
-Not part of this test (owner's own steps or separate decisions): pinning the 3 best reels on the Instagram grid,
-a collab post, and pausing Facebook posting.
+After 48 h, compare new followers per 1,000 views (YouTube and Instagram), views and average % viewed with
+recent reels, and check the retention curve at the mid-reel line.

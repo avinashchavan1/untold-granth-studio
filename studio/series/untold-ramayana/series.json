@@ -323,18 +323,6 @@
     "script.json engage = {prompt, hi, en}; en leads the pinned comment and ends the caption"
    ],
    "compare": "Dashboard → Engagement: likes, comments, shares, saves per 1,000 views by prompt type, at 48 h"
-  },
-  "growth_test": {
-   "started": "2026-12-22",
-   "owner": "asked Dec 22 2026: try the growth plan on the next 5 reels as a test",
-   "question": "Do a mid-reel series ask, an episode number, a two-choice end prompt and (on 3 of 5) a Hinglish title bring more followers per 1,000 views?",
-   "applies_to": "the next 5 NEW reels made after 2026-12-22, any series; already rendered or scheduled reels keep their audio",
-   "test_reels": {},
-   "title_types": {
-    "_note": "test reels 1, 3, 5 = hinglish YouTube title; 2, 4 = en"
-   },
-   "details": "docs/GROWTH_TEST.md",
-   "compare": "after the 5th test reel's 48 h: new followers per 1,000 views (follower_daily) on YouTube and Instagram vs the 5 days before; views and avg % viewed by title type; comments per 1,000 views"
   }
  },
  "source_title": "Valmiki Ramayana",
