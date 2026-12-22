@@ -354,11 +354,11 @@
   },
   {
    "slug": "pur-dhruva-5-years",
-   "verdict": {"v": "make", "why": "Busts a belief everyone holds about a famous figure: 'pure child bhakta' Dhruva asked for the throne, then felt ashamed. Same shape as Draupadi/Karna."},
-   "title": "Dhruva asked God for a throne",
-   "hook": "Bhakta Dhruva asked God for a throne, not devotion. When he met Lord Vishnu, he was ashamed of his wish.",
-   "hook_hi": "भक्त ध्रुव ने, भगवान से भक्ति नहीं, राजगद्दी माँगी थी! / और भगवान विष्णु के मिलते ही, उसे अपने ही वरदान पर शर्म आई।",
-   "ref": "Bhagavata 4.8-4.9 (4.8.12, 4.9.29-35)",
+   "verdict": {"v": "make", "why": "Lead with Dhruva Tara (every Indian knows the Pole Star), not the name alone. Belief bust: the 'pure bhakta' child asked for a throne, then felt ashamed. Fits ~40-45 s."},
+   "title": "The Pole Star boy asked God for a throne",
+   "hook": "The boy the Pole Star is named after asked God for a throne, not devotion. When he met Lord Vishnu, he was ashamed of his wish.",
+   "hook_hi": "ध्रुव तारा जिस बच्चे के नाम पर है, उसने भगवान से भक्ति नहीं, राजगद्दी माँगी थी! / और भगवान विष्णु के मिलते ही, उसे अपने ही वरदान पर शर्म आई।",
+   "ref": "Bhagavata 4.8-4.9 (4.8.12, 4.8.37, 4.8.65, 4.9.20-21, 4.9.30, 4.9.35)",
    "why": "Child devotion; surprise in the age and the stepmother's words.",
    "parts": {
     "surprise": 3,
