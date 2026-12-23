@@ -153,6 +153,32 @@ class Actor:
                 if c['n'] == 'fan': z1 = float(np.median(G[-1, :, 2])); zk = z1 + .55; lo = max(A.hem_, z1); G[..., 2] = np.where(G[..., 2] < zk, zk - (zk - G[..., 2]) * (zk - lo) / (zk - z1), G[..., 2])   # the pleats end just above the feet
                 for _ in range(2): need = np.maximum(G[..., 1] - (look_(front, G) - (.014 if c['n'] == 'fan' else .032)), 0).astype('f'); rw = max(3, int(.10 / 1.0 * nv) | 1); need = cv2.GaussianBlur(cv2.dilate(need, np.ones((rw, 21))), (0, 0), sigmaX=6, sigmaY=max(1.0, rw / 4)); G[..., 1] -= need   # wide and soft: the pleats keep their shape
             me = c['o'].data; me.vertices.foreach_set('co', G.reshape(-1, 3).astype('f').ravel()); me.update()
+    def tuck(A):   # seen from behind: what lies under the cape (shoulder plates, their rims) or under the mantle (hair) is left out, so nothing can prick through the cloth
+        from mathutils.bvhtree import BVHTree
+        s = A.s; cape = next((c for c in A.cl if c['n'] == 'cape'), None); dg = bpy.context.evaluated_depsgraph_get(); bpy.context.view_layer.update()
+        def posed(o): e = o.evaluated_get(dg); me = e.to_mesh(); q = np.zeros(len(me.vertices) * 3, 'f'); me.vertices.foreach_get('co', q); F = [p.vertices[:] for p in me.polygons]; e.to_mesh_clear(); return q.reshape(-1, 3).astype('d'), F
+        def cut(o, bad):
+            g = o.vertex_groups.get('tuck') or o.vertex_groups.new(name='tuck'); g.remove(list(range(len(o.data.vertices)))); i = np.nonzero(bad)[0].tolist(); i and g.add(i, 1.0, 'REPLACE')
+            if 'tuck' not in o.modifiers: m = o.modifiers.new('tuck', 'MASK'); m.vertex_group = 'tuck'; m.invert_vertex_group = True; o.modifiers.move(len(o.modifiers) - 1, 1)
+        def bare(o):   # the posed points themselves: only the skeleton at work
+            L = [(m, m.show_viewport) for m in o.modifiers if m.type != 'ARMATURE']; [setattr(m, 'show_viewport', False) for m, _ in L]; bpy.context.view_layer.update(); q = posed(o)[0]; [setattr(m, 'show_viewport', x) for m, x in L]; return q
+        if cape is not None:
+            G = np.zeros(len(cape['o'].data.vertices) * 3, 'f'); cape['o'].data.vertices.foreach_get('co', G); G = G.reshape(cape['nv'], cape['nu'], 3); zz = G[..., 2].mean(1); od = np.argsort(zz); x0, x1 = G[..., 0].min(1)[od], G[..., 0].max(1)[od]; zz = zz[od]; cy_ = np.full((160, 160), -9.0, 'f'); ij = lambda q: (np.clip((q[..., 2] / .0125).astype(int), 0, 159), np.clip(((q[..., 0] + 1) / .0125).astype(int), 0, 159)); np.maximum.at(cy_, ij(G), G[..., 1]); cy_ = A.cv.dilate(cy_, np.ones((5, 5)))
+            for o in s.parts:
+                if o.name.split('.')[0] not in ('lame', 'lrim', 'rivet', 'rim', 'plate', 'curl', 'pad'): continue
+                q = bare(o); cut(o, (q[:, 1] > cy_[ij(q)] - .055) & (q[:, 2] < zz[-1] + .004) & (q[:, 0] > np.interp(q[:, 2], zz, x0) + .010) & (q[:, 0] < np.interp(q[:, 2], zz, x1) - .010))
+        mn = next((o for o in s.parts if o.name.split('.')[0] == 'mantle'), None)
+        if mn is not None:
+            V, F = posed(mn); tr = BVHTree.FromPolygons([tuple(v) for v in V], F); c = V.mean(0); C = Vector((float(c[0]), float(c[1]), float(V[:, 2].min()) - .02)); zt, zb = V[:, 2].max() + .02, V[:, 2].min() + .02
+            def hide(Q):   # real.hairs asks for every lock: the first point that must not be seen (None = all of it is free)
+                for i, q in enumerate(Q):
+                    if q[2] > zt: continue
+                    v = Vector(q); rear = q[1] > c[1] - .02; d = v - C; l = d.length; h = tr.ray_cast(C + d / l * .6, -d / l, .6)
+                    out = l - (h[0] - C).length if h[0] is not None else None
+                    if (out is not None and (out > -.014 if rear else abs(out) < .012)) or (rear and q[2] < zb): return i   # it goes down inside the collar and never comes out again
+                return None
+            import real; s.hidehair = hide; bpy.context.view_layer.update(); real.hairs(s, s.hm); s.hidehair = None
+        bpy.context.view_layer.update()
 def rigged(turn_of):   # every lamp hangs on one ring that turns against his heading, and the sky with it, so the light stays still in the world
     e = bpy.data.objects.get('lampring')
     if e is None: e = bpy.data.objects.new('lampring', None); bpy.context.collection.objects.link(e)
@@ -200,7 +226,7 @@ def film_actor(M, who, root, ask='all', w=720, h=1280, spl=5):
                 for S_, tr in K.items(): a = track(tr, t, lambda n: G[n] if isinstance(n, str) else n); arms[S_] = [(0, mix(a, arms[S_][0][1], w_))]
                 kw = dict(shake=q.get('shake', ((0, 0),)), lean=q.get('lean', ((0, 0),))); sp = track(q.get('chest', ((0, 0),)), t)
                 def body(s, t_): s.turn('spine02', 0, 0, sp); A.legs(R, t, P, hd, v)
-                MD.act(s, t, tuple(gz), q['mood'], life, lips, head=(3 + pi_ * hk + hn[0], hn[1], ya * hk + hn[2]), yaw=((0, 0),), arms=arms, body=body, **kw); A.cloth(R, t, sw, q.get('gust', .15)); l, a, f, fo, ro = cam_at(c, t); aimcam(bpy.context.scene.camera, loc_(l), loc_(a), f, ro, A_ if q.get('tilt') else None); hk_ = getattr(M, 'moment', None); hk_ and hk_(s, who, c, q, t)
+                MD.act(s, t, tuple(gz), q['mood'], life, lips, head=(3 + pi_ * hk + hn[0], hn[1], ya * hk + hn[2]), yaw=((0, 0),), arms=arms, body=body, **kw); A.cloth(R, t, sw, q.get('gust', .15)); A.s.hidehair = None; [setattr(m_, 'show_render', bool(q.get('tuck'))) or setattr(m_, 'show_viewport', bool(q.get('tuck'))) for o_ in s.parts for m_ in o_.modifiers if m_.name == 'tuck']; q.get('tuck') and A.tuck(); l, a, f, fo, ro = cam_at(c, t); aimcam(bpy.context.scene.camera, loc_(l), loc_(a), f, ro, A_ if q.get('tilt') else None); hk_ = getattr(M, 'moment', None); hk_ and hk_(s, who, c, q, t)
                 if fl_: fl_.data.energy = 60 * track(q['flood'], t)
             nf = c['n'] if not at_ else len(TT); SP.queue3(s, act, nf, M.FPS if not at_ else 1, ((0, -5, 1), (0, 0, 1), 50), d, *((360, 640) if at_ else (w, h)), spl); print(c['id'], who, 'done %.0f s' % (time.time() - T0), flush=True)
 if __name__ == '__main__':   # cine3.py <module> <who> <root> [shots]

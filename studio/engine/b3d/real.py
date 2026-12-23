@@ -156,10 +156,12 @@ def hairs(s, m, only=None):   # every ribbon of the drawn hair becomes a bundle 
         ln = LENS[o.name][0]; ev = o.evaluated_get(dg); me = ev.to_mesh(); V = np.empty(len(me.vertices) * 3, 'f'); me.vertices.foreach_get('co', V); V = V.reshape(-1, 3); ev.to_mesh_clear(); mw = np.array(o.matrix_world); V = V @ mw[:3, :3].T + mw[:3, 3]; q = 0; n, sp, rad, np_, wv = SPLIT[b]; P = []
         if len(V) != sum(ln) * 5: print('ring mismatch', o.name, len(V), sum(ln) * 5); continue
         for k in ln:
-            C = V[q:q + 5 * k].reshape(k, 5, 3).mean(1); q += 5 * k; C = smooth(C, np_); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None] + 1e-9; U = np.cross(T, (0.3, 0.2, 0.93)); U /= np.linalg.norm(U, axis=1)[:, None] + 1e-9; W_ = np.cross(T, U); t = np.linspace(0, 1, np_)
+            C = V[q:q + 5 * k].reshape(k, 5, 3).mean(1); q += 5 * k; C = smooth(C, np_); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None] + 1e-9; U = np.cross(T, (0.3, 0.2, 0.93)); U /= np.linalg.norm(U, axis=1)[:, None] + 1e-9; W_ = np.cross(T, U); t = np.linspace(0, 1, np_); cut = s.hidehair(C) if b == 'locks' and getattr(s, 'hidehair', None) else None   # where this lock goes under the collar
             for _ in range(n):
                 a = rg.random() * math.tau; r = sp * math.sqrt(rg.random()) * (0.75 + 0.5 * np.sin(math.pi * np.clip(t * .8 + .2, 0, 1))) * (1 - 0.55 * t ** 2); f1, f2 = rg.random(2) * math.tau; fr = rg.uniform(4, 11); g = t * (3 if rg.random() < .06 else 1); e = max(4, int(np_ * rg.uniform(.72, 1)))
-                X = C + U * (r * math.cos(a) + wv * g * np.sin(fr * t + f1))[:, None] + W_ * (r * math.sin(a) + wv * g * np.sin(fr * .8 * t + f2))[:, None]; P.append(X[:e])
+                X = C + U * (r * math.cos(a) + wv * g * np.sin(fr * t + f1))[:, None] + W_ * (r * math.sin(a) + wv * g * np.sin(fr * .8 * t + f2))[:, None]; 
+                if cut is not None and cut < e: c_ = max(1, cut); X[c_:] = X[c_ - 1] + np.arange(1, np_ - c_ + 1)[:, None] * np.array([0, 0, -2e-6])
+                P.append(X[:e])
         curves('h_' + o.name, P, rad, m); o.hide_render = True
 def scalp(s, m, n=None):   # hair combed back from the hairline into the crown, and stubble hair by hair; built on the resting head, parented to the head bone
     rg = np.random.default_rng(5); e = s.j('l-eye'); C = Vector((0, -0.045, e.z)); P = []; n = n or getattr(s, 'hln', 16000); HL = lambda t: np.interp(t, (0, 25, 50, 66, 78, 95, 115, 180), getattr(s, 'hl', (.066, .064, .052, .030, .004, .012, -.04, -.075)))   # s.hl = height of the hairline above the eye, from the brow round to the nape
