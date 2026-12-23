@@ -124,10 +124,10 @@ def kavacha(s, pad='#8c1220', mantle='#86101c', emblem='sun'):   # emblem: 'sun'
     if V: s.add('rays', V, F, metal2('sunray', '#f0b848', 0.24), bn)
     C_ = []
     if emblem == 'scroll': C_ += scrolls(on, zt, cz)
-    for q in ((-1, 1) if emblem == 'sun' else ()):   # vines along the ribs and the lower edge
+    for q in ((-1, 1) if emblem == 'sun' and not getattr(s, 'plain', 0) else ()):   # vines along the ribs and the lower edge (s.plain = none: on the realistic polished plate they read as stray wires)
         for (x0, zz, r0, up) in ((0.098, cz + 0.045, 0.016, 1), (0.112, cz - 0.03, 0.015, -1), (0.088, zt + 0.075, 0.016, 1), (0.1, zt + 0.038, 0.012, -1)): C_.append([on(q * (x0 + r0 * (1 - k / 34) * math.sin(k / 26 * 5.4)), zz + up * (r0 - r0 * (1 - k / 34) * math.cos(k / 26 * 5.4))) for k in range(27)])
         C_.append([on(q * (0.09 + 0.022 * math.sin(k / 24 * 6)), zt + 0.03 + (cz + 0.05 - zt - 0.03) * k / 24) for k in range(25)])
-    s.strands('curl', C_, 0.002 if emblem == 'sun' else 0.0036, bronze if emblem == 'sun' else gold, bn)
+    if C_: s.strands('curl', C_, 0.002 if emblem == 'sun' else 0.0036, bronze if emblem == 'sun' else gold, bn)
     if emblem == 'scroll':
         for x, z, r, m in ((0, cz + 0.052, .0125, ruby), (0, cz - 0.075, .0075, g['green']), (0.074, cz + 0.012, .0065, g['green']), (-0.074, cz + 0.012, .0065, g['green'])): c = on(x, z, 0.0105); nr = (c - Vector((0, cy, z))).normalized(); s.sun('boss', c, nr, r * 2.0, gold, m, bn, 14)
     for q in (-1, 1):   # shoulder guards: start under the yoke's edge, bound to the arm

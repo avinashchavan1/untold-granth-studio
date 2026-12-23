@@ -16,7 +16,7 @@ FACE = [
 def karna_real():
     s = Body(dict(gender=1.0, age=0.585, muscle=0.8, weight=0.52, proportions=0.9, height=0.62, cupsize=0.5, firmness=0.5, race=dict(asian=0.0, caucasian=0.80, african=0.20)),
         FACE + [('torso/torso-vshape-incr', 0.4), ('LR:arms/{}-upperarm-shoulder-muscle-incr', 0.4)], tone='#b5825a', keep=0.75, hair='long01', brow='eyebrow006', stubble=0.42)
-    s.crownz = 0.053; s.padstep = .0014; s.drape = 1; s.fuller = 1.10; slim(s, .0035); e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); seat(s); fold(s); fit(s); aperture(s); facemm(s)
+    s.plain = 1; s.crownz = 0.053; s.padstep = .0014; s.drape = 1; s.fuller = 1.10; slim(s, .0035); e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); seat(s); fold(s); fit(s); aperture(s); facemm(s)
     s.facecfg = dict(brow=dict(n=1000), stache=dict(n=950, thick=1.06, reach=.0150, lift=.0050, curl=1.25), beard=dict(n=56000, lo=.0020, hi=.0058), hair=dict(wave=1.7), haircol=(1.0, .06, .24), beardcol=(.97, .12, .28),
         iris=dict(dark=(.010, .0036, .0015), mid=(.072, .0225, .0056), warm=(.175, .060, .015)), look=dict(eyeBlink=.14, eyeSquint=.12))
     tuck(s); skin(s, tone='#815d44', red=.07, oil=.22, lipc=(.76, .50, .50)); detail(s, age=.38, shade=.62); deepen(s); eyes(s); kit(s); kajal(s); wet(s); jewels(s)
