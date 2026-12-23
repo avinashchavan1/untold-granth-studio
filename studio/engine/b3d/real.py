@@ -39,6 +39,7 @@ def skin(s, tex='young_asian_male/*diffuse*.png', tone='#86624c', keep=0.9, oil=
     ml = math_(N, L, 'MULTIPLY', math_(N, L, 'SUBTRACT', noise(34, 5, .65), 0.5), 1.0); col = mix(math_(N, L, 'MULTIPLY', ml, 1.5, clamp=True), col, tuple(x * .66 for x in c)); fr = math_(N, L, 'MULTIPLY', math_(N, L, 'GREATER_THAN', noise(420, 2), 0.71), 0.22); col = mix(fr, col, tuple(x * .4 for x in c)); col = mix(math_(N, L, 'MULTIPLY', A('lip'), 0.6), col, tuple(c[i] * lipc[i] for i in range(3)))   # uneven pigment, tiny marks, lips
     col = mix(math_(N, L, 'MULTIPLY', A('stub'), 0.55), col, tuple(c[i] * (.42, .47, .55)[i] for i in range(3)))
     if 'cav' in me.attributes: cv = A('cav'); col = mix(math_(N, L, 'MULTIPLY', math_(N, L, 'MULTIPLY', cv, -1.0), .62, clamp=True), col, tuple(c[i] * (.50, .40, .36)[i] for i in range(3))); col = mix(math_(N, L, 'MULTIPLY', cv, .20, clamp=True), col, tuple(min(1, x * 1.35) for x in c))   # a trained body: hollows between the muscles warm and dark, ridges a little lighter
+    bed = math_(N, L, 'MULTIPLY', A('hairbed'), 0.0); s.bedmix = bed.node.inputs[1]; col = mix(bed, col, (.010, .007, .006))   # the skin under thick hair lies in its shadow (switched on by tophair)
     L(col, p.inputs['Base Color'])
     p.inputs['Subsurface Weight'].default_value = 1.0; p.inputs['Subsurface Radius'].default_value = (1.0, 0.36, 0.2); p.inputs['Subsurface Scale'].default_value = 0.003; p.subsurface_method = 'RANDOM_WALK_SKIN'; p.inputs['Subsurface Anisotropy'].default_value = 0.8; p.inputs['IOR'].default_value = 1.4
     ro = math_(N, L, 'MULTIPLY_ADD', noise(700, 2), 0.22, 0.40); ro = math_(N, L, 'SUBTRACT', ro, math_(N, L, 'MULTIPLY', A('oil'), 0.12)); ro = math_(N, L, 'SUBTRACT', ro, math_(N, L, 'MULTIPLY', A('lip'), 0.05)); L(ro, p.inputs['Roughness']); p.inputs['Coat Weight'].default_value = 0.08; L(math_(N, L, 'MULTIPLY_ADD', A('oil'), oil, 0.05), p.inputs['Coat Weight']); p.inputs['Coat Roughness'].default_value = 0.32; p.inputs['Coat IOR'].default_value = 1.4
@@ -179,6 +180,20 @@ def scalp(s, m, n=None):   # hair combed back from the hairline into the crown, 
     for i in (rg.choice(len(fs), 15000, p=ar / ar.sum()) if len(fs) else ()):
         f = fs[i]; v = [s.co[j] for j in f.vertices]; a_, b_ = rg.random(2); w = ((1 - a_) * (1 - b_), a_ * (1 - b_), a_ * b_, (1 - a_) * b_); c = sum((a * float(b) for a, b in zip(v, w)), Vector()) if len(v) == 4 else sum(v, Vector()) / len(v); nn = (v[1] - v[0]).cross(v[2] - v[0]).normalized(); d = (nn * .55 + Vector((0, .15, -.8)) + Vector(rg.normal(0, .25, 3))).normalized(); l = rg.uniform(.0012, .0034); P.append(np.array([tuple(c + d * l * k / 3 - nn * .0001) for k in range(4)]))
     o2 = curves('stub', P, .00004, m) if P else None; hb = s.rig.pose.bones['head']; bpy.context.view_layer.update(); R0 = s.rig.data.bones['head'].matrix_local.copy(); s.stuck = [(x, R0) for x in (o1, o2) if x]
+def tophair(s, on=True, n=26000):   # no crown, or the crown bowed toward us: the top of the head is thick with hair too, combed from the parting down to both sides
+    if getattr(s, 'caphair', None) is None:
+        if not on: return
+        rg = np.random.default_rng(9); e = s.j('l-eye'); P = []; HL = lambda t: np.interp(t, (0, 25, 50, 66, 78, 95, 115, 180), (.066, .064, .052, .030, .004, .012, -.04, -.075)); me = s.b.data; at = me.attributes.new('hairbed', 'FLOAT', 'POINT'); hd = [i for i in s.bidx if s.co[i].z > e.z]; zz = e.z + .02; ys = [s.co[i].y for i in hd]; y0, y1 = min(ys) + .010, max(ys) - .008
+        for i in hd: c = s.co[i]; v = (c.z - e.z - float(HL(abs(math.degrees(math.atan2(c.x, -(c.y + .045)))))) - .001) / .008; v = min(1, max(0, v)); at.data[i].value = v * v * (3 - 2 * v)
+        for _ in range(n):
+            q = rg.choice((-1, 1)); y = rg.uniform(y0, y1); f0 = rg.uniform(.008, 1.25) ** 1.15; ln = rg.uniform(.45, .85); back = rg.uniform(.012, .034); lay = rg.random(); w = rg.random() * math.tau; L_ = []
+            for k in range(10):
+                a = k / 9; f = f0 + ln * a; d = Vector((q * math.sin(f), 0, math.cos(f))); yy = y + back * a; h, nn = s.cast(Vector((0, yy, zz)) + d * .3, -d, dist=.3)
+                if h is None or (k == 0 and h.z < e.z + float(HL(abs(math.degrees(math.atan2(h.x, -(h.y + .045)))))) + .002): break
+                L_.append(tuple(h + nn * (.0002 + (.0020 + .0034 * lay) * math.sin(min(1, a * 1.8) * math.pi / 2) + .0004 * math.sin(a * 5 + w))))
+            if len(L_) > 5: P.append(np.array(L_))
+        s.caphair = curves('tophair', P, .00005, s.hm); s.stuck.append((s.caphair, s.rig.data.bones['head'].matrix_local.copy())); nr = bpy.data.collections.get('norim'); nr and nr.objects.link(s.caphair); print('top of the head:', len(P), 'strands', flush=True)
+    s.caphair.hide_render = not on; s.bedmix.default_value = .97 if on else 0.0
 def stick(s):   # strands built at rest follow the head bone
     bpy.context.view_layer.update()
     for o, R0 in s.stuck: o.matrix_world = s.rig.matrix_world @ s.rig.pose.bones['head'].matrix @ R0.inverted()

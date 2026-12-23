@@ -1,0 +1,68 @@
+---
+name: make-3d-reel
+description: Make a REALISTIC 3D reel (Blender people, film camera, 9:16, Hindi narration, characters speak their own lines) with the 3D system in studio/engine/b3d. Separate from make-reel, which makes the normal 2D reels. Use when the owner asks for a 3D reel, a new 3D character, a 3D place, or a change to a 3D film.
+---
+# The 3D reel system (owner, Dec 2026)
+
+Two systems live side by side and never mix:
+- **2D** (`make-reel`): the normal reels. It stays exactly as it is and stays the default.
+- **3D** (this skill): realistic figures, a moving film camera, 3D places. Used only for reels the owner picks for 3D. First film: **M22R** (its 2D twin M22 is untouched).
+
+Research, verses, script, voices, music, cover, upload and every rule in CLAUDE.md are the same for both. Only the pictures are made differently.
+
+## 1. Start (a fresh machine)
+```
+bash scripts/bootstrap.sh
+bash studio/engine/b3d/restore.sh            # ~1.1 GB kit from the private masters repo (3d/kit.tar)
+export B3D_HOME=$HOME/.b3d
+python3 scripts/audiopack.py pull M22R       # voices, letter timings, first takes, final mix of a finished film
+cd studio; export PYTHONPATH=$PWD/engine/b3d:$PWD/series/<series>/art/b3d
+```
+No kit: `setup.sh` fetches everything again from free (CC0) sources; the sound effects exist only in the kit. After adding skins, textures or sounds to `$B3D_HOME`: `restore.sh save`.
+
+## 2. Where everything is
+| What | File |
+|---|---|
+| people: body, skin, eyes, hair, face solving | `engine/b3d/` `base wear real eye3 hair3 sculpt3 facefit look3 props3 outfit` |
+| feelings, speech, gestures | `moods.py`, `speak.py`, `acting.py` |
+| film: actors in one world, walking, cape, layers | `cine3.py` |
+| places (river ghat, palace, bedchamber, sky) | `sets3.py`, `cine_set.py` |
+| joining, true colours, petals, glow | `cine_reel.py` |
+| sound: voices, music, effects, silences | `cine_sound.py` |
+| sharing the work over machines, 60 fps | `cine_helper.sh`, `farm3.py`, `progress.sh`, `cine60.py` |
+| speed (skin patterns stored once) | `bake3.py` |
+| one file per character | `series/<series>/art/b3d/<who>_real.py` |
+| one file per film: lines, light, shots, camera, acting, sound | `series/<series>/art/b3d/m22f.py` (**copy this one to start a new film**) |
+
+Characters so far: Karna (approved), Surya Dev, Shri Krishna, Arjuna (drafts the owner called good), the old brahmin. A NEW major character: solve the face with `facefit.py` from real Indian measurements, its own person every time, show the owner stills BEFORE a film uses it. Voices: Claude picks.
+
+## 3. Making a film
+1. Script and voices as in `make-reel`. Characters speak their own lines. `speak.py` needs the letter timings (`<wav>.align.json`, made from the recording itself).
+2. Copy `m22f.py`. Fill `LINES`, `LIGHT`, `SHOTS` (time, place, camera path, who: route, mood per phrase, gaze, arms, head, blinks, wind) and `SOUND`. A new picture about every 2 s; wide, low, over the shoulder, profile, close-ups; the camera moves with the story.
+3. Test cheaply, in a FRESH folder: `AT=0.3,1.2 python3 engine/b3d/cine3.py <film> <who> <folder> <shots>` (small pictures, 2-4 moments per shot, starts after ~5 min of building). Places: `AT=... cine_set.py <film> <folder> <shots>`. Look at every shot this way before the full render.
+4. Full render, 720x1280: `LANES="karna;karna;brahmana surya set" PART=0/1 bash engine/b3d/cine_helper.sh - <film> <reel dir> <folder>`. Finished pictures are kept; run the same command again after a restart. `PART=k/N` splits it over machines (helper sessions only when the owner agrees).
+5. Sound: `cine_sound.py <film> $B3D_HOME/sfx film.wav` (-14 LUFS). Words: `engine/js/render.js overlay`.
+6. Film: `cine_reel.py <film> <folder> out.mp4 --audio film.wav --overlay words.mov`.
+7. **Audit EVERY frame** (section 4), fix, render only the faulty shots again, join again. Then send it.
+8. 60 fps only after the 30 fps film: `cine60.py <30 folder> <60 folder>`, then `FPS60=1` with the same commands renders only the pictures in between.
+9. Save: git push, `audiopack.py push <ID>`, `restore.sh save` if the kit changed. Rendered pictures live only on the machine; the code makes them again.
+
+Cost: about 60 s per picture of a person with three renders at once on 4 cores. M22R (68 s, 38 shots) is about 2,400 people pictures + 1,080 place pictures.
+
+## 4. Audit list (every fault here really happened)
+Look at sheets of ALL frames, people on grey, then the joined film. Zoom in wherever something is seen from behind, lying down, bowing or holding a thing.
+- hands and fingers (reversed, floating off the thing they hold), arms through the body, feet sliding or missing, legs through cloth
+- **seen from behind**: hair or shoulder plates pricking through the cape → `tuck=1` on that person in that shot
+- **crown off or head bowed**: bare scalp on top → `top=1`
+- **eyes closed**: a second row of lashes, wet eyes shining through → `sleep=1` / `open_` (the lashes follow the lids)
+- skirt pleats swinging into the legs in a quick turn → `fan=.15`
+- faces: both eyes on one point, irises human size, mouth shapes not shouting, every person a different face, Indian
+- specks around white hair (`dust` in `cine_reel.py`), dark holes in a pillow or floor where nobody covers them
+- colours: skin, black hair, white, gold and blue sky as in the approved stills; no orange or golden wash
+- faces clear of captions and the verse band; FOLLOW / SUBSCRIBE ending right; loudness; words understood when transcribed
+
+## 5. Lessons
+- Fix one thing, test it at 2-4 moments, commit, then render. A fault found after the full render costs an hour.
+- A changed look inside a shot must be rendered for the WHOLE shot by every machine, or it flickers.
+- Never reuse a short attribute name on the figure `s` (`s.top` was taken); test with a real picture, not only by reading.
+- Pictures of people are 16 bit with alpha, places are 8 bit and smaller.

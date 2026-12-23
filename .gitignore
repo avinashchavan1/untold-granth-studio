@@ -9,6 +9,7 @@ studio/engine/models
 studio/**/frames/
 studio/**/out/
 studio/**/audio/raw/
+studio/**/audio/cine_takes/
 studio/**/audio/proc/
 studio/**/audio/mix*.wav
 __pycache__/
