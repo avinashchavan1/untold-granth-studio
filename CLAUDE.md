@@ -59,7 +59,9 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   frames render coarse to fine with four workers (~5 s a frame overall). M22 is the first full 3D reel (trial; its reviewed 2D version is untouched).
   **REALISTIC FIGURES FIRST (owner, Dec 22 2026: "3d figures are not at all looking real - can you first upgrade them and then we make the reels out of it"):**
   no more 3D reels until the realistic looks are approved. This replaces the ink-outline/painted finish: `engine/b3d/real.py` (photo skin + pores, light under the
-  skin, wet eyes, true hair strands, real metal, stones and silk, studio light), one `<who>_real.py` per character (Karna first; his realistic look is NOT approved yet).
+  skin, wet eyes, true hair strands, real metal, stones and silk, studio light), one `<who>_real.py` per character (Karna first; his realistic look is NOT approved yet). Eyes `eye3.py` (human-size iris, clear cornea,
+  `gaze()` to one point; turn the head toward the camera so the eyes turn < 12°), hair/beard/moustache `hair3.py`, cloth/gold/pose/palace/film finish `look3.py`
+  (`run3`); still: `python3 karna_real.py face|half|full out.jpg 1350 40` (~5-7 min on 4 cores).
 - **HOOK RULES (owner, Dec 17 2026, from "The Instagram Hook Guide" + our own views): state the myth-bust as a FLAT CLAIM, not a yes/no question**
   ("Kansa was not Mata Devaki's own brother." 1,915 IG views vs "Did Mata Sita really have a swayamvara?" 340), and BROADEN it: line 1 names a figure
   almost everyone knows + a belief everyone holds; the narrow detail after 3 s (narrow hooks like Sugriva's cave year got 177). script.json `hook_broad`

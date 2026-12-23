@@ -48,13 +48,13 @@ def beard3(s, m, n=26000, lo=.0016, hi=.0046, k=1.0, seed=8):
         if rg.random() > w: continue
         h = tr.find_nearest(c); c, nn = h[0], h[1]; d = Vector((math.copysign(.12, c.x), .30, -1)) + Vector(rg.normal(0, .24, 3)); d = (d - nn * d.dot(nn)).normalized(); l = rg.uniform(lo, hi) * (.55 + .45 * w); P.append(np.array([tuple(c - nn * .0002 + d * l * j / 3 + nn * l * (.42 * j / 3 - .16 * (j / 3) ** 2)) for j in range(4)]))
     return curves('stub', P, .000042, m)
-def moustache3(s, n=640, lift=.0060, thick=1.0, seed=4):
+def moustache3(s, n=560, lift=.0042, thick=1.0, seed=4):
     """combed like a prince's: every hair follows one flowing line, down and out near the nose, along the lip, then past the corner of the mouth to a point that lifts"""
-    rg = np.random.default_rng(seed); b, up, lo, mc, mz = mouth(s); tr = fine_(s); P = []; LX = mc + .0115; W_ = lambda u: thick * float(np.interp(u, (0, .08, .28, .52, .70, .86, 1), (.0032, .0044, .0054, .0047, .0035, .0022, .0010)))
+    rg = np.random.default_rng(seed); b, up, lo, mc, mz = mouth(s); tr = fine_(s); P = []; LX = mc + .0115; W_ = lambda u: thick * float(np.interp(u, (0, .08, .28, .52, .70, .86, 1), (.0030, .0042, .0052, .0046, .0036, .0026, .0016)))
     def line(u): x = -.0010 + LX * u; z = float(np.interp(min(abs(x), mc), b, up)); return x, z + W_(u) + .0011 + lift * ss((u - .60) / .42) ** 1.25
     for q in (-1, 1):
         for i in range(n):
-            u0 = .76 * rg.beta(1.0, 1.25); v0 = rg.uniform(-1, 1) * rg.uniform(.75, 1.05) * (rg.uniform(1.1, 1.45) if rg.random() < .14 else 1); du = (.19 + .26 * u0) * rg.uniform(.5, 1.2); inn = 1 - ss(u0 / .36); lf = rg.random(); wob = rg.normal(0, .27); L_ = []
+            u0 = .76 * rg.beta(1.0, 1.25); v0 = float(np.clip(rg.normal(-.08, .62), -1.35, 1.6)); du = (.17 + .26 * u0) * rg.uniform(.45, 1.2); inn = 1 - ss(u0 / .36); lf = rg.random(); wob = rg.normal(0, .42); L_ = []
             if u0 < .05 and v0 > 0 and rg.random() < .7: continue   # the groove under the nose stays thin
             for k in range(10):
                 a = k / 9; u = min(1.0, u0 + du * a * (1 - .35 * inn * a)); x, z = line(u); o = v0 * (1 - .35 * a) - (1.25 * inn + .25) * a + wob * a * a * 1.6 + .25 * a * ss((u - .6) / .4); h = tr.ray_cast(Vector((q * x, -.6, z + o * W_(u) - .0022 * inn * a * a)), Vector((0, 1, 0)), 2)

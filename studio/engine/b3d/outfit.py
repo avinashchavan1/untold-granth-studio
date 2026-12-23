@@ -61,6 +61,9 @@ def sleeve(s, name, a, b, v0, v1, m, rim, bone, off=0.007, peak=0.0, inner=0.09,
     for q in (-1, 1): P += [[ln((q * (0.02 + 0.11 * math.sin(k / 12 * math.pi)) * (1 - c * 0.28)) % 1, (0.12 + 0.76 * k / 12)) for k in range(13)] for c in range(3)]
     s.strands('curl', P, 0.0017, rim, bone)
     if gem: s.balls('armg', [f(0, 0.5, 0.004)], 0.0085, gem, bone, sc=(1, 0.8, 1.3), seg=16)
+def soft(s, L, k=14):   # evens out small steps along a closed edge
+    for _ in range(k if getattr(s, 'drape', 0) else 0): L = [(L[i - 1] + L[i] * 2 + L[(i + 1) % len(L)]) / 4 for i in range(len(L))]
+    return L
 def kavacha(s, pad='#8c1220', mantle='#86101c'):
     """Karna's kavacha (owner's reference picture, Dec 22 2026): a one-piece muscled plate up to the neck with a great sun, the shoulders covered (gold yoke, guards that move with the arms), a crimson mantle over them"""
     g = kit(s); gold, gold2, ruby, amber, J, sh, arm, cz, wz = [g[k] for k in 'gold gold2 ruby amber J sh arm cz wz'.split()]; bronze = mat('bronze', '#7d4a1c', 0.4, 1.0); red = mat('pad', pad, 0.75); bn = 'spine02'
@@ -83,7 +86,7 @@ def kavacha(s, pad='#8c1220', mantle='#86101c'):
         a = (t / math.tau % 1) * NA; i = int(a) % NA; f = a - int(a); b = min(NZ - 1e-6, max(0, (z - zt) / (zh - zt) * NZ)); k = int(b); h = b - k; q = lambda K: R[K][i] * (1 - f) + R[K][(i + 1) % NA] * f
         r = q(k) * (1 - h) + q(k + 1) * h + 0.011 + off; return Vector((math.sin(t) * r, cy - math.cos(t) * (r + (muscle(math.sin(t) * r, z) if math.cos(t) > 0 else 0)), z))
     nu, nv = 256, 70; V = [at(i / nu * math.tau, zt + (ztop(i / nu * math.tau) - zt) * k / nv) for i in range(nu) for k in range(nv + 1)]; F = [[i * (nv + 1) + k, ((i + 1) % nu) * (nv + 1) + k, ((i + 1) % nu) * (nv + 1) + k + 1, i * (nv + 1) + k + 1] for i in range(nu) for k in range(nv)]
-    s.add('plate', V, F, gold, 'near', solid=0.005); tt_ = [i / 260 * math.tau for i in range(260)]; edge = lambda dz, o: [at(t, ztop(t) + dz, o) for t in tt_]
+    s.add('plate', V, F, gold, 'near', solid=0.005); tt_ = [i / 260 * math.tau for i in range(260)]; edge = lambda dz, o: soft(s, [at(t, ztop(t) + dz, o) for t in tt_])
     s.trim('pad', edge(0.002, -0.004), 0.007, red, getattr(s, 'padstep', 0.005), 'near'); s.trim('rim', edge(-0.004, 0.006), 0.0056, bronze, 0.0032, 'near')
     for z, rr in ((zt + 0.004, 0.007), (zt + 0.022, 0.0036)): s.trim('belt1', [at(t, z, 0.006) for t in tt_], rr, bronze, rr * 0.55, 'near')
     s.trim('rivet', [at(t, zt + 0.0135, 0.0065) for t in tt_], 0.0036, gold, 0.018, 'near')
