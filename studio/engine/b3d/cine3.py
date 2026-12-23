@@ -169,12 +169,15 @@ class Actor:
                 q = bare(o); cut(o, (q[:, 1] > cy_[ij(q)] - .055) & (q[:, 2] < zz[-1] + .045) & (q[:, 0] > np.interp(q[:, 2], zz, x0) + .010) & (q[:, 0] < np.interp(q[:, 2], zz, x1) - .010))
         mn = next((o for o in s.parts if o.name.split('.')[0] == 'mantle'), None)
         if mn is not None:
-            V, F = posed(mn); tr = BVHTree.FromPolygons([tuple(v) for v in V], F); c = V.mean(0); C = Vector((float(c[0]), float(c[1]), float(V[:, 2].min()) - .02)); zt, zb = V[:, 2].max() - .035, V[:, 2].min() + .02
+            V, F = posed(mn); tr = BVHTree.FromPolygons([tuple(v) for v in V], F); c = V.mean(0); C = Vector((float(c[0]), float(c[1]), float(V[:, 2].min()) - .02)); zt, zb = V[:, 2].max() + .005, V[:, 2].min() + .02
             def hide(Q):   # real.hairs asks for every lock: the first point that must not be seen (None = all of it is free)
                 for i, q in enumerate(Q):
                     if q[2] > zt: continue
-                    v = Vector(q); rear = q[1] > c[1] - .02; h = tr.find_nearest(v, .015)   # the lock ends where it meets the cloth
-                    if (h[0] is not None and (rear or i > 8)) or (rear and q[2] < zb): return i
+                    v = Vector(q); rear = q[1] > c[1] - .02
+                    if rear:   # level with the hair: does the cloth stand between it and the neck? then it would have come through
+                        d = Vector((q[0] - c[0], q[1] - c[1], 0)); l = max(d.length, 1e-4); h = tr.ray_cast(Vector((c[0], c[1], q[2])), d / l, l + .004)
+                        if h[0] is not None or q[2] < zb: return i
+                    elif i > 8 and tr.find_nearest(v, .012)[0] is not None: return i
                 return None
             import real; s.hidehair = hide; bpy.context.view_layer.update(); real.hairs(s, s.hm); s.hidehair = None
         bpy.context.view_layer.update()
