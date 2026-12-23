@@ -3,7 +3,7 @@ farm3.py <module, e.g. m22r> <frames root> <cut,cut,...> [--workers 3] [--push t
 farm3.py kit <tar> <b3d home> <reel dir>    packs everything a fresh machine needs (figures, textures, baked skins, the spoken lines)      farm3.py send|get <file> <path in repo>
 On a helper machine: bash engine/b3d/helper.sh tmp/M22R <cuts>"""
 import sys, os, time, glob, subprocess, tarfile
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); A = sys.argv[1:]
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE))); A = sys.argv[1:]
 def hub():
     sys.path.insert(0, ROOT + '/scripts'); os.environ.setdefault('HF_TOKEN', 'hf_proxyinjected000000000000000000000'); from channel import HF_MASTERS; from huggingface_hub import HfApi; return HfApi(), HF_MASTERS
 def send(f, to):
