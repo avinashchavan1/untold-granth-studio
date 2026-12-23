@@ -71,6 +71,10 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   **Feelings (owner, Dec 23 2026: laugh, cry and "any other expression ... based on scene"):** `moods.py`: calm, smile, laugh, weep, cry, sad, anger, rage, fear, surprise, doubt, pride, devotion;
   `prepare(s)` before `speak.ready`, then `tears(s)`, `creases(s)`, and `act(s, t, cam, [(0, 'calm'), (.7, 'laugh', .95), (3.1, 'weep')], life)`. The owner chose the QUIET cry (`weep`: wet eyes, one tear) for Karna; `cry` only for the most painful scenes.
   Drafts waiting for the owner's OK (Dec 23 2026): `surya_real`, `krishna_real`, `arjuna_real`, `brahmana_real`. The new faces of Arjuna, Surya Dev and Shri Krishna got the owner's "Good" as drafts. **Karna's voice (owner, Dec 23 2026): Ruhaan, heroic mythology** (`cast.json → karna`).
+  **First full realistic 3D reel = M22R (Dec 23 2026; Karna speaks two lines, 30 fps, 22 shots in 3D places).** The owner gave full freedom for set design. Steps: shots + cameras in one file
+  (`untold-mahabharata/art/b3d/m22r.py`), 3D places `engine/b3d/sets3.py` (one still per shot from the same camera: river steps, bedchamber, golden sky), figures alone on a clear background, words = `render.js overlay`,
+  film = `engine/b3d/reel3.py` (joins, 30 fps, sound). Rendering: `farm3.py` here, `helper.sh` on helper sessions (ask the owner first; four helpers + this one = 944 frames in ~1 h);
+  helpers exchange frames through the private HF repo folder `tmp/<ID>`, delete it when the film is approved.
 - **HOOK RULES (owner, Dec 17 2026, from "The Instagram Hook Guide" + our own views): state the myth-bust as a FLAT CLAIM, not a yes/no question**
   ("Kansa was not Mata Devaki's own brother." 1,915 IG views vs "Did Mata Sita really have a swayamvara?" 340), and BROADEN it: line 1 names a figure
   almost everyone knows + a belief everyone holds; the narrow detail after 3 s (narrow hooks like Sugriva's cave year got 177). script.json `hook_broad`
