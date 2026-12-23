@@ -3,8 +3,8 @@ wet eyes with a photo iris, hair as tens of thousands of true strands, stubble h
 Assets (all CC0): MakeHuman community skins02 (normal maps), Poly Haven studio HDRIs, in $B3D_HOME/real (setup.sh)."""
 from outfit import *
 import wear
-RD = os.path.join(HOME, 'real'); LENS = {}
-_strands = Body.strands
+RD = os.path.join(HOME, 'real'); LENS = Body.__dict__.get('_lens') or {}; Body._lens = LENS
+_strands = Body.__dict__.get('_st0') or Body.strands; Body._st0 = _strands
 def strands(s, name, paths, r, m, bone='head'): o = _strands(s, name, paths, r, m, bone); LENS[o.name] = ([len(p) for p in paths], r); return o
 Body.strands = strands
 def nodes(m): nt = m.node_tree; return nt, nt.nodes.new, nt.links.new
@@ -128,7 +128,7 @@ def moustache_real(s, n=1050, long=1.0, up=1.0):   # grows from the whole upper 
             for k in range(8): a = k / 7; h, nn = s.cast((q * (x + math.cos(ang) * l * a), -.6, z + math.sin(ang) * l * a + .0042 * up * a * a * max(0, u - .45) * 1.8), (0, 1, 0), .0001 + .0021 * (.2 + .8 * lift) * math.sin(math.pi * min(.92, .1 + a * .7))); L_.append(h if h else (L_[-1] if L_ else Vector((q * x, -.1, z))))
             P.append(L_)
     s.stache = s.strands('rstache', P, .00005, kit(s)['hairm']); s.facial.append(s.stache)
-def hairmat(col=0.86, red=0.4, ro=0.3):
+def hairmat(col=0.97, red=0.18, ro=0.3):
     m = bpy.data.materials.new('realhair'); m.use_nodes = True; nt, N, L = nodes(m); nt.nodes.clear(); h = N('ShaderNodeBsdfHairPrincipled'); h.parametrization = 'MELANIN'; h.inputs['Melanin'].default_value = col; h.inputs['Melanin Redness'].default_value = red; h.inputs['Roughness'].default_value = ro; h.inputs['Radial Roughness'].default_value = .35; h.inputs['Random Color'].default_value = .25; h.inputs['Random Roughness'].default_value = .2; h.inputs['Coat'].default_value = 0; L(h.outputs[0], N('ShaderNodeOutputMaterial').inputs[0]); return m
 def curves(name, P, rad, m):   # P: list of (k,3) arrays -> true hair curves
     old = bpy.data.objects.get(name); (bpy.data.objects.remove(old) if old else None); c = bpy.data.hair_curves.new(name); c.add_curves([len(p) for p in P]); A = np.concatenate(P).astype('f'); c.points.foreach_set('position', A.ravel()); R = np.concatenate([rad * np.clip(1.15 - np.linspace(0, 1, len(p)) ** 3, .15, 1) for p in P]).astype('f'); (c.attributes.get('radius') or c.attributes.new('radius', 'FLOAT', 'POINT')).data.foreach_set('value', R); c.materials.append(m); o = bpy.data.objects.new(name, c); bpy.context.collection.objects.link(o); return o
