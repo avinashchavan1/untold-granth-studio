@@ -99,6 +99,13 @@ def lashes(s, nu=270, nd=80, seed=21, long=1.0):   # grown from the lid edge its
                     P.append(L_)
         o = s.strands(nm, P, .00003, m); s.facial.append(o); out.append(o)
     return out
+def ride(s, o, names, k=4):   # lashes sit on the lid: each one turns round the eyeball with its own root, so a closed eye has lashes that point forward and down, not up
+    kb = s.b.data.shape_keys.key_blocks; n = len(s.b.data.vertices); base = np.zeros(n * 3, 'f'); kb[0].data.foreach_get('co', base); co = np.array([v.co[:] for v in o.data.vertices]); ln = LENS[o.name][0]; at = np.cumsum([0] + [5 * x for x in ln[:-1]]); root = np.array([co[a:a + 5].mean(0) for a in at])
+    near = [s.kd.find_n(Vector(r), k) for r in root]; idx = np.array([[q[1] for q in r] for r in near]); w = np.array([[1 / (q[2] + 1e-4) for q in r] for r in near]); w /= w.sum(1, keepdims=True); own = np.repeat(np.arange(len(ln)), [5 * x for x in ln]); C = np.array([s.eye3[1 if r[0] > 0 else -1][0][:] for r in root])
+    if not o.data.shape_keys: o.shape_key_add(name='Basis')
+    for nm in names:
+        a = np.zeros(n * 3, 'f'); kb[nm].data.foreach_get('co', a); d = ((a - base).reshape(-1, 3)[idx] * w[..., None]).sum(1); u, v = root - C, root + d - C; g = np.arctan2(v[:, 2], v[:, 1]) - np.arctan2(u[:, 2], u[:, 1]); g = (g + math.pi) % math.tau - math.pi   # how far the lid slid round the ball
+        turn = lambda P, g: np.stack([P[:, 0], P[:, 1] * np.cos(g) - P[:, 2] * np.sin(g), P[:, 1] * np.sin(g) + P[:, 2] * np.cos(g)], 1); rest = v - turn(u, g); q = o.shape_key_add(name=nm); q.data.foreach_set('co', (turn(co - C[own], g[own]) + C[own] + rest[own]).astype('f').ravel()); q.value = 0
 def gaze(s, P, kappa=3.5):   # both eyes turn until they look at the world point P; real eyes point a few degrees outward of where they look, or they seem crossed
     bpy.context.view_layer.update(); mw = s.rig.matrix_world
     for q, S_ in ((1, 'L'), (-1, 'R')):
