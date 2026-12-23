@@ -1,7 +1,7 @@
 """Speed for moving figures (Dec 23 2026): four fifths of every frame went into working out tiny patterns (pores, hammered gold, wear in the hollows) again and again.
 `quick(s, who)` stores them once: the skin's colour, gloss, height and shadows as pictures (kept in B3D_HOME/cache), the metal's hollows on its own points. Same look, 3-4 times faster."""
 from look3 import *
-import hashlib, time as _t
+import hashlib, inspect, json, time as _t
 CACHE = os.path.join(os.environ.get('B3D_HOME', '/tmp'), 'cache')
 def _sock(nt, a): n, i = a.rsplit('|', 1); return nt.nodes[n].outputs[int(i)]
 def _bake(o, m, make, px, spl=1):   # evaluate a socket over the UV map -> float picture (rows from the bottom)
@@ -11,7 +11,7 @@ def _bake(o, m, make, px, spl=1):   # evaluate a socket over the UV map -> float
     bpy.ops.object.bake(type='EMIT', margin=12, use_clear=True); A = np.empty(px * px * 4, 'f'); im.pixels.foreach_get(A); bpy.data.images.remove(im); L(old, out.inputs['Surface']); [nt.nodes.remove(n) for n in list(nt.nodes) if n.name not in mk]; o.hide_render = hid; return A.reshape(px, px, 4)[..., :3]
 H0, HS_ = -.0025, .005   # the height picture runs from H0 to H0 + HS_ metres
 def skinmaps(s, who, px=4096):
-    m = s.skinmat; bk = dict(m['bk']); d = os.path.dirname(os.path.abspath(__file__)); key = hashlib.md5((open(os.path.join(d, 'real.py')).read() + who + str(px) + ','.join('%.5f' % c for v in s.co[::97] for c in v)).encode()).hexdigest()[:10]; os.makedirs(CACHE, exist_ok=True); F = {k: os.path.join(CACHE, '%s_%s_%s.png' % (who, key, k)) for k in ('col', 'ro', 'h')}
+    m = s.skinmat; bk = dict(m['bk']); d = os.path.dirname(os.path.abspath(__file__)); key = hashlib.md5((inspect.getsource(skin) + inspect.getsource(deepen) + json.dumps(getattr(s, 'skincfg', {}), sort_keys=True) + who + str(px) + ','.join('%.5f' % c for v in s.co[::97] for c in v)).encode()).hexdigest()[:10]; os.makedirs(CACHE, exist_ok=True); F = {k: os.path.join(CACHE, '%s_%s_%s.png' % (who, key, k)) for k in ('col', 'ro', 'h')}
     if not all(os.path.exists(f) for f in F.values()):
         import cv2; reset(s); t0 = _t.time(); lv = s.sub.render_levels; s.sub.render_levels = 1
         srgb8 = lambda a: (np.clip(np.where(a <= .0031308, a * 12.92, 1.055 * np.maximum(a, 1e-9) ** (1 / 2.4) - .055), 0, 1) * 255 + .5).astype('uint8')

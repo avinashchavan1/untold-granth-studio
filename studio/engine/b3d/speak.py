@@ -58,7 +58,7 @@ def skinmove(s):   # call after expr(): lays the beard and down on the skin of t
 MAT = {'ा': 'aa', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'ri', 'े': 'e', 'ै': 'e', 'ो': 'o', 'ौ': 'o', 'ॉ': 'o', 'ॅ': 'e'}; IND = {'अ': 'a', 'आ': 'aa', 'इ': 'i', 'ई': 'i', 'उ': 'u', 'ऊ': 'u', 'ऋ': 'ri', 'ए': 'e', 'ऐ': 'e', 'ओ': 'o', 'औ': 'o', 'ऑ': 'o'}
 CON = {c: k for k, L_ in dict(k='कखगघङक़ख़ग़', c='चछजझशष', s='स', t='तथदधटठडढ', n='नणञ', p='पफबभम', v='व', y='य', r='र', l='लळ', h='ह').items() for c in L_ if c != '़'}
 # what the mouth does for each sound: shapes, how strongly it insists (a closed p/b/m always wins), how long it lasts (s)
-SND = dict(aa=(dict(aa=.56), 1, .085), a=(dict(aa=.25, E=.10), .8, .060), i=(dict(I=.55), 1, .070), u=(dict(U=.85, O=.18), 1.1, .080), e=(dict(E=.55, aa=.07), 1, .075), o=(dict(O=.68, U=.18), 1.1, .080), ri=(dict(RR=.45, I=.2), 1, .06), p=(dict(PP=.72), 7, .046), f=(dict(FF=.8), 3, .046), v=(dict(FF=.42, U=.28), 1.6, .050),
+SND = dict(aa=(dict(aa=.74), 1, .085), a=(dict(aa=.34, E=.12), .8, .060), i=(dict(I=.66), 1, .070), u=(dict(U=.85, O=.18), 1.1, .080), e=(dict(E=.62, aa=.12), 1, .075), o=(dict(O=.80, U=.18), 1.1, .080), ri=(dict(RR=.45, I=.2), 1, .06), p=(dict(PP=.72), 7, .046), f=(dict(FF=.8), 3, .046), v=(dict(FF=.42, U=.28), 1.6, .050),
            t=(dict(DD=.50), 1.2, .045), n=(dict(nn=.45), 1.0, .048), l=(dict(nn=.34, DD=.16), 1.0, .048), r=(dict(RR=.40), .9, .045), k=(dict(kk=.42), .8, .045), s=(dict(SS=.56), 1.5, .052), c=(dict(CH=.60), 1.5, .052), y=(dict(I=.35), .8, .045), h=(dict(aa=.14), .35, .045))
 VOW = ('aa', 'a', 'i', 'u', 'e', 'o', 'ri')
 def letters(wav, text, root=None):   # when each letter is spoken; one small request, then kept beside the recording
@@ -149,3 +149,14 @@ def light3(s):   # posing needs only the skeleton and the hair guides; everythin
     for o in [x for x in bpy.data.objects if x.type == 'MESH']:
         if o.name.split('.')[0] in SPLIT: continue
         for m in o.modifiers: m.show_viewport = False
+def queue3(s, act, n, fps, cam, d, w=720, h=1280, spl=5):
+    """renders act(s, t) as frames d/0000.png...; coarse to fine, so a rough film can be watched early; any number of workers share the list (a .lock file claims a frame)"""
+    import time as _t; os.makedirs(d, exist_ok=True); light3(s); sc = bpy.context.scene; c = sc.cycles; [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.type == 'CAMERA']; cm = camera(*cam); cm.data.dof.use_dof = False; os.environ.pop('CROP', None); order = sorted(range(n), key=lambda i: (next(k for k, q in enumerate((8, 4, 2, 1)) if i % q == 0), i))
+    for i in order:
+        f = os.path.join(d, '%04d' % i)
+        if os.path.exists(f + '.png') or os.path.exists(d + '/STOP'): continue
+        try: os.close(os.open(f + '.lock', os.O_CREAT | os.O_EXCL))
+        except FileExistsError: continue
+        t0 = _t.time(); act(s, i / fps); t1 = _t.time(); sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spl; c.use_adaptive_sampling = False; c.use_denoising = True; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'; c.max_bounces = 5; c.transparent_max_bounces = 16; sc.render.film_transparent = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .25; sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, h, 100; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_depth = '16'; sc.render.filepath = f + '.tmp.png'; bpy.ops.render.render(write_still=True); os.rename(f + '.tmp.png', f + '.png'); os.remove(f + '.lock'); open(os.path.join(d, 'log.txt'), 'a').write('%d pose %.1f picture %.1f\n' % (i, t1 - t0, _t.time() - t1))
+def ready(s, who):   # everything a moving figure needs, in the right order
+    import bake3; face3(s); cloth3(s); goldsmith(s); bake3.quick(s, who); reset(s); expr(s, eyeBlink=0, eyeSquint=0, mouthSmile=0, cheekSquint=0, browDown=0); mouth(s); s.fm = hairmat(*getattr(s, 'facecfg', {}).get('beardcol', (.88, .30, .32))); s.fm.name = 'facehair'
