@@ -16,5 +16,5 @@ def surya_real():
     if not os.environ.get('HEAD'): rings(s); dhoti(s, '#a81812', '#e0a82c', .2); waist(s, '#f0a51e', low=.009); drape3(s, '#a60c16', zw=.046)
     garland(s, 'pearls', .03, .0046, s.kit['pearl'], .07, gem=s.kit['ruby']); garland(s, 'chain', .13, .0044, s.kit['gold'], .09, gem=s.kit['amber'])
     if os.environ.get('HEAD') != '2': crown(s, 'sun3')
-    earrings(s, 'drop'); tilak_sun(s); moustache_real(s); brows(s); temple(s); s.eyebrows.hide_render = True; locks(s); return finish(s, 1.0)
+    earrings(s, 'drop'); tilak_sun(s); moustache_real(s); brows(s); temple(s); s.eyebrows.hide_render = True; locks(s); s.cams = {'half': ((-.90, -3.00, 1.56), (0, -.02, 1.510), 60, .8), 'face': ((-.62, -1.95, 1.76), (0, -.05, 1.745), 92, .8)}; return finish(s, 1.0)
 if __name__ == '__main__': run3(surya_real)

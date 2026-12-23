@@ -120,7 +120,7 @@ def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.
         q = math.exp(-((math.hypot(c.x / .050, max(0, c.z - chin.z) / .060)) / .75) ** 2); ln = long * (.05 + .95 * q) * rg.uniform(.78, 1.06); d0 = Vector((c.x * 1.2, .06 * (1 - q), -1)); d0 = (d0 - nn * d0.dot(nn)).normalized(); ph, dx, L = rg.random() * 6, rg.normal(0, .004), []
         for k in range(12):
             a = k / 11; p = c + (d0 * (1 - min(1, a * 2)) + Vector((0, 0, -1)) * min(1, a * 2)) * ln * a + nn * (.0022 + .0105 * q) * math.sin(min(1, a * 1.7) * math.pi / 2) + Vector((dx * a + .0030 * q * math.sin(a * 7 + ph) * a, -.010 * q * math.sin(a * 2.2), 0)); p.x *= 1 - .66 * q * a ** 1.3; p.y = p.y + (chin.y - .006 - p.y) * .75 * q * a
-            if a > .15: o, _ = s.cast((p.x, -.6, p.z), (0, 1, 0)); p.y = min(p.y, o.y - .004 - .010 * q * rg.random()) if o else p.y
+            if a > .15 and q > .25: o, _ = s.cast((p.x, -.6, p.z), (0, 1, 0)); p.y = min(p.y, o.y - .004 - .010 * q * rg.random()) if o else p.y
             L.append(p)
         P.append(L)
     s.beard = s.strands('beard', P, .00095, m); s.facial.append(s.beard)

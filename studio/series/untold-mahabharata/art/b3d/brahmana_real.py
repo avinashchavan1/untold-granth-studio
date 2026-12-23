@@ -16,5 +16,5 @@ def brahmana_real():
     skin(s, tone='#8a5f42', red=.12, oil=.16, lipc=(.80, .52, .50)); detail(s, age=1.45, shade=.85); deepen(s); eyes(s); kit(s, hair='#e8e2d6'); wet(s); jewels(s)
     dhoti(s, '#e06a10', '#a83e08', .09, False); waist(s, '#b8480c', belt=False, tails=False); s.zw = {'fan': 0, 'tail': 0}; drape3(s, '#ee7a12', zw=0, w=.24); seed = rudraksha()
     garland(s, 'mala', .09, .0078, seed, .085, 1.8); garland(s, 'mala2', .20, .0090, seed, .10, 1.8, gem=s.kit['ruby']); seedbands(s, seed)
-    elder3(s); tripundra3(s); moustache_real(s); brows(s); s.eyebrows.hide_render = True; return finish(s, 1.0)
+    elder3(s); tripundra3(s); moustache_real(s); brows(s); s.eyebrows.hide_render = True; s.cams = {'half': ((-.90, -3.00, 1.40), (0, -.02, 1.345), 66, .8), 'face': ((-.62, -1.95, 1.64), (0, -.05, 1.605), 98, .8)}; return finish(s, 1.0)
 if __name__ == '__main__': run3(brahmana_real)
