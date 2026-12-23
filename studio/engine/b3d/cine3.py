@@ -54,8 +54,9 @@ class Swing:   # a hanging hem as a pendulum in the world: it lags when he walks
         for i, t in enumerate(W.t): w = track(wind, t) if len(wind) else (0, 0); g = np.array(w) * (1 + .35 * math.sin(t * 2.3) + .25 * math.sin(t * 5.1 + 1)); a = -k * (x - A[i]) - c * (v - g); v = v + a / 120; x = x + v / 120; W.q.append(x - A[i])
         W.q = np.array(W.q); W.H = np.array([R.at(t)[1] for t in W.t])
     def at(W, t): q = np.array([np.interp(t, W.t, W.q[:, j]) for j in (0, 1)]); h = float(np.interp(t, W.t, W.H)); return (rz(-h) @ np.array([*q, 0]))[:2]
-LOOSE = ('cape', 'fan', 'tail', 'dhoti')
+LOOSE = ('cape', 'fan', 'tail', 'dhoti'); HEM = .165   # the front pleats end this high above the floor
 class Actor:
+    hem_ = HEM
     def __init__(A, s):
         A.s = s; pb = s.rig.pose.bones; reset(s); bpy.context.view_layer.update(); A.hip = {S_: np.array(pb['upperleg01.' + S_].head) for S_ in 'LR'}; A.kn = {S_: np.array(pb['lowerleg01.' + S_].head) for S_ in 'LR'}; A.an = {S_: np.array(pb['foot.' + S_].head) for S_ in 'LR'}; A.ball = {S_: np.array(pb['foot.' + S_].tail) for S_ in 'LR'}
         A.th = np.linalg.norm(A.kn['L'] - A.hip['L']); A.sh = np.linalg.norm(A.an['L'] - A.kn['L']); sole = min(float(s.co[i].z) for i in range(len(s.co)) if s.isb[i]); A.ank = A.an['L'][2] - sole; A.sole = sole; A.cl = []
@@ -127,6 +128,14 @@ class Actor:
         for c in A.cl:
             if c['n'] != 'dhoti': continue
             G = P[id(c)]; nv = c['nv']; soft_ = np.stack([cv2.GaussianBlur(np.hstack([G[:, :-1, j]] * 3).astype('f'), (0, 0), 9)[:, c['nu'] - 1:2 * (c['nu'] - 1)] for j in range(3)], -1); k = (np.linspace(0, 1, nv) ** 1.2 * .55 * min(1, .25 + v))[:, None, None]; G[:, :-1] = G[:, :-1] * (1 - k) + soft_ * k; G[:, -1] = G[:, 0]; w = np.linspace(0, 1, nv)[:, None] ** 2; G[..., 1] += w * (.10 * np.clip(q[1], -.3, .5)) + w * .010 * np.sin(np.linspace(0, 1, c['nu'])[None] * 50 + t * 7) * min(1, v); G[..., 0] += w * .10 * np.clip(q[0], -.4, .4)
+            up_, kn_, an_ = ([np.array(pb[b + S_].head) for S_ in 'LR'] for b in ('upperleg01.', 'lowerleg01.', 'foot.')); z = G[..., 2]; ax = []   # both legs stay INSIDE the skirt: a band stretched round the two of them at every height
+            for S_ in (0, 1): zz = [an_[S_][2], kn_[S_][2], up_[S_][2]]; zz = [zz[0], max(zz[1], zz[0] + .01), max(zz[2], zz[1] + .02)]; ax.append([np.interp(z, zz, [an_[S_][j], kn_[S_][j], up_[S_][j]]) for j in (0, 1)])
+            cx, cy = (ax[0][0] + ax[1][0]) / 2, (ax[0][1] + ax[1][1]) / 2; hx, hy = (ax[0][0] - ax[1][0]) / 2, (ax[0][1] - ax[1][1]) / 2; hl = np.hypot(hx, hy) + 1e-6
+            if 'th' not in c:   # every thread keeps its own direction round the legs, so the cloth can never fold through itself
+                V0 = c['V'].reshape(G.shape); m0 = (V0[:, :-1].max(1) + V0[:, :-1].min(1)) / 2; th = np.unwrap(np.arctan2(V0[..., 1] - m0[:, None, 1], V0[..., 0] - m0[:, None, 0]), axis=1); sg = np.sign(th[:, -1] - th[:, 0])[:, None]; th = np.maximum.accumulate(th * sg, 1) * sg; c['th'] = th
+            ux, uy = np.cos(c['th']), np.sin(c['th']); r_ = (G[..., 0] - cx) * ux + (G[..., 1] - cy) * uy; co_ = np.abs(ux * hx + uy * hy) / hl; si_ = np.sqrt(np.maximum(1 - co_ ** 2, 1e-6))
+            kz = (kn_[0][2] + kn_[1][2]) / 2; rho = np.interp(z, [.05, .18, kz - .12, kz, kz + .15, kz + .30], [.062, .066, .084, .088, .080, .02]); side = rho / si_; end = hl * co_ + np.sqrt(np.maximum(rho ** 2 - (hl * si_) ** 2, 0)); rq = np.where(side * co_ <= hl, side, end); rn = .5 * (r_ + rq + np.sqrt((r_ - rq) ** 2 + .016 ** 2)); f_ = np.clip((kz + .32 - z) / .24, 0, 1); f_ = f_ * f_ * (3 - 2 * f_)
+            G[..., 0] += (cx + ux * rn - G[..., 0]) * f_; G[..., 1] += (cy + uy * rn - G[..., 1]) * f_
             Q = G.reshape(-1, 3); ix = np.clip(((Q[:, 0] - X0) / st).astype(int), 0, nx - 1); iz = np.clip(((Q[:, 2] - Z0) / st).astype(int), 0, nz - 1); np.minimum.at(front, (iz, ix), Q[:, 1].astype('f')); np.maximum.at(back, (iz, ix), Q[:, 1].astype('f'))
         for S_ in 'LR':   # shins and heels push the cloth too, below the hem
             a, b = np.array(pb['lowerleg01.' + S_].head), np.array(pb['foot.' + S_].head)
@@ -140,7 +149,9 @@ class Actor:
                 a = v_ ** 1.35; m = np.hypot(*q); live = .35 + min(1.5, m * 3 + wind); G[..., 0] += a * q[0] + a * .018 * live * np.sin(v_ * 4 - t * 4.2 + u_ * 2); G[..., 1] += a * max(q[1], -.05) + a * live * (.030 * np.sin(u_ * 9 + v_ * 3.2 - t * 5.3) + .020 * np.sin(u_ * 4.3 - v_ * 5 + t * 3.7)); G[..., 1] += a * .030 * np.sin(u_ * 21 + 1.5 * np.sin(v_ * 2.4)); G[..., 0] += (u_ - .5) * a * .22 * min(1, m * 2); G[..., 2] += .5 * (m * a) ** 2 / 1.16
                 need = np.maximum(look_(back, G) + .020 - G[..., 1], 0).astype('f'); need = cv2.GaussianBlur(cv2.dilate(need, np.ones((3, 9))), (0, 0), 3); G[..., 1] += need
             elif c['n'] in ('fan', 'tail'):
-                a = v_ ** 1.5; G[..., 0] += a * .45 * q[0]; G[..., 1] += a * .38 * np.clip(q[1], -.4, .5) + a * .012 * np.sin(v_ * 5 - t * 5) * min(1, .2 + v); need = np.maximum(G[..., 1] - (look_(front, G) - (.012 if c['n'] == 'fan' else .030)), 0).astype('f'); need = cv2.GaussianBlur(cv2.dilate(need, np.ones((3, 15))), (0, 0), 4); G[..., 1] -= need
+                a = v_ ** 1.5; G[..., 0] += a * .45 * q[0]; G[..., 1] += a * .38 * np.clip(q[1], -.4, .5) + a * .012 * np.sin(v_ * 5 - t * 5) * min(1, .2 + v); 
+                if c['n'] == 'fan': z1 = float(np.median(G[-1, :, 2])); zk = z1 + .55; lo = max(A.hem_, z1); G[..., 2] = np.where(G[..., 2] < zk, zk - (zk - G[..., 2]) * (zk - lo) / (zk - z1), G[..., 2])   # the pleats end just above the feet
+                for _ in range(2): need = np.maximum(G[..., 1] - (look_(front, G) - (.014 if c['n'] == 'fan' else .032)), 0).astype('f'); rw = max(3, int(.10 / 1.0 * nv) | 1); need = cv2.GaussianBlur(cv2.dilate(need, np.ones((rw, 21))), (0, 0), sigmaX=6, sigmaY=max(1.0, rw / 4)); G[..., 1] -= need   # wide and soft: the pleats keep their shape
             me = c['o'].data; me.vertices.foreach_set('co', G.reshape(-1, 3).astype('f').ravel()); me.update()
 def rigged(turn_of):   # every lamp hangs on one ring that turns against his heading, and the sky with it, so the light stays still in the world
     e = bpy.data.objects.get('lampring')
