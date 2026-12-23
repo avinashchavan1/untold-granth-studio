@@ -57,8 +57,8 @@ def frame(c, i, t, T, suf=''):
 def big(im): im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); return (np.clip(im + .38 * (im - cv2.GaussianBlur(im, (0, 0), 1.3)), 0, 1) * 255 + .5).astype('u1')
 if a.at:
     TT = [float(x) for x in a.at.split(',')]; rows = [np.hstack([cv2.resize(frame(c, i, t, c['at'] + t, '_at'), (270, 480), interpolation=cv2.INTER_AREA) for i, t in enumerate(TT)] + [np.zeros((480, 12, 3), 'f')]) for c in M.SHOTS]; n = -(-len(rows) // 2); rows += [np.zeros_like(rows[0])] * (2 * n - len(rows)); cv2.imwrite(a.out, (np.vstack([np.hstack(rows[2 * k:2 * k + 2]) for k in range(n)]) * 255).astype('u1')); sys.exit()
-N = int(round(M.TOTAL * FPS)); J = []
-for k in range(N): t = k / FPS; c = [c for c in M.SHOTS if c['at'] <= t + 1e-4][-1]; J.append((c, min(c['n'] - 1, int(round((t - c['at']) * FPS))), t - c['at'], t))
+N = int(round(M.TOTAL * FPS)); J = []   # halves always go up: round() goes to the even number, so a shot that starts on half a frame showed pictures twice and left others out (stutter)
+for k in range(N): t = k / FPS; c = [c for c in M.SHOTS if c['at'] <= t + 1e-4][-1]; J.append((c, min(c['n'] - 1, int((t - c['at']) * FPS + .5 + 1e-6)), t - c['at'], t))
 def encode(ks, out, audio=None):   # film pictures ks (one stretch) -> a file; the words start at the same moment
     sk = ['-ss', '%.5f' % (ks[0] / FPS)] if ks[0] else []; cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', a.size, '-r', str(FPS), '-i', '-'] + (sk + ['-i', a.overlay] if a.overlay else []) + (['-i', audio] if audio else []) + (['-filter_complex', '[1:v]setpts=PTS-STARTPTS,scale=%d:%d[o];[0:v][o]overlay=0:0:format=auto:eof_action=pass[v]' % (W, H), '-map', '[v]'] if a.overlay else ['-map', '0:v']) + (['-map', '%d:a' % (2 if a.overlay else 1), '-c:a', 'aac', '-b:a', '320k', '-ar', '48000'] if audio else []) + ['-c:v', 'libx264', '-crf', '15', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-frames:v', str(len(ks)), out]
     P = subprocess.Popen(cmd, stdin=subprocess.PIPE); cv2.setNumThreads(1)
