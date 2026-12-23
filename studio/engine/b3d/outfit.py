@@ -64,7 +64,16 @@ def sleeve(s, name, a, b, v0, v1, m, rim, bone, off=0.007, peak=0.0, inner=0.09,
 def soft(s, L, k=14):   # evens out small steps along a closed edge
     for _ in range(k if getattr(s, 'drape', 0) else 0): L = [(L[i - 1] + L[i] * 2 + L[(i + 1) % len(L)]) / 4 for i in range(len(L))]
     return L
-def kavacha(s, pad='#8c1220', mantle='#86101c'):
+def scrolls(on, zt, cz):   # leaf-work beaten out of the plate: pairs of spirals that branch from a middle stem, mirrored
+    C_ = [[on(0, zt + .045 + (cz + .032 - zt - .045) * k / 30, .0075) for k in range(31)]]
+    def spiral(x, z, r, a0, tw, n=30): return [(x + r * (1 - k / n * .92) * math.cos(a0 + tw * k / n * 2.1 * math.pi), z + r * (1 - k / n * .92) * math.sin(a0 + tw * k / n * 2.1 * math.pi)) for k in range(n + 1)]
+    for q in (-1, 1):
+        for x, z, r, a0, tw in ((.036, cz - .030, .026, math.pi, -1), (.080, cz - .040, .021, 2.4, 1), (.034, cz - .092, .024, math.pi, 1), (.078, cz - .098, .022, 2.6, -1), (.030, zt + .055, .020, math.pi, -1), (.070, zt + .048, .021, 2.4, 1), (.108, zt + .070, .018, 2.4, -1), (.112, cz - .070, .018, 2.6, 1), (.040, cz + .036, .024, 3.6, 1), (.088, cz + .044, .020, 2.6, -1)):
+            P = spiral(x, z, r, a0, tw); C_.append([on(q * a, b, .0072) for a, b in P])
+            for j in (6, 12, 18):   # a leaf springs from the outside of each turn
+                (a, b), (c, d) = P[j], P[j + 1]; ux, uz = a - x, b - z; l = math.hypot(ux, uz) or 1; tx, tz = c - a, d - b; m_ = math.hypot(tx, tz) or 1; C_.append([on(q * (a + (ux / l * .010 + tx / m_ * .012) * w), b + (uz / l * .010 + tz / m_ * .012) * w, .0068) for w in [i / 6 for i in range(7)]])
+    return C_
+def kavacha(s, pad='#8c1220', mantle='#86101c', emblem='sun'):   # emblem: 'sun' is Karna's alone; 'scroll' = beaten leaf-work for the others; mantle None = no cloth over the shoulders
     """Karna's kavacha (owner's reference picture, Dec 22 2026): a one-piece muscled plate up to the neck with a great sun, the shoulders covered (gold yoke, guards that move with the arms), a crimson mantle over them"""
     g = kit(s); gold, gold2, ruby, amber, J, sh, arm, cz, wz = [g[k] for k in 'gold gold2 ruby amber J sh arm cz wz'.split()]; bronze = mat('bronze', '#7d4a1c', 0.4, 1.0); red = mat('pad', pad, 0.75); bn = 'spine02'
     torso = s.bvh(lambda i: s.isb[i] and arm(i) < 0.35 and s.co[i].z < sh.z + 0.09); zt = wz - 0.012; cy = -0.02; NA, NZ = 96, 40; zh = sh.z + 0.02
@@ -106,16 +115,21 @@ def kavacha(s, pad='#8c1220', mantle='#86101c'):
     s.trim('pad', ring_(0, 0.0), 0.0075, red, getattr(s, 'padstep', 0.005), 'spine01'); s.trim('rim', ring_(0.05, 0.004), 0.0052, bronze, 0.003, 'spine01'); s.trim('rim', ring_(1, 0.003), 0.0052, bronze, 0.003, 'spine01'); s.trim('rivet', ring_(0.9, 0.0055), 0.0036, bronze, 0.018, 'spine01')
     s.strands('curl', [[yk(u0 + 0.017 * math.cos(k / 14 * math.pi), 0.82 - 0.34 * math.sin(k / 14 * math.pi) ** 0.8, 0.0055) for k in range(15)] for u0 in [i / 26 for i in range(26)] if math.cos(u0 * math.tau) < 0.55], 0.0019, bronze, 'spine01')
     # the great sun: a boss, a ring and long waving rays
-    z0 = cz - 0.006; on = lambda x, z, o=0.0062: at(math.asin(max(-1, min(1, x / 0.165))), z, o); s.sun('sun', at(0, z0, 0.009), (0, -1, 0.04), 0.056, gold, amber, bn, 20); V = []; F = []; fl = []
-    for i in range(24):
+    z0 = cz - 0.006; on = lambda x, z, o=0.0062: at(math.asin(max(-1, min(1, x / 0.165))), z, o)
+    if emblem == 'sun': s.sun('sun', at(0, z0, 0.009), (0, -1, 0.04), 0.056, gold, amber, bn, 20); V = []; F = []; fl = []
+    for i in range(24 if emblem == 'sun' else 0):
         a = i / 24 * math.tau; Lr = 0.112 if i % 2 == 0 else 0.084; q = len(V); M = 10
         for k in range(M + 1): u = k / M; rr = 0.036 + (Lr - 0.036) * u; b = a + 0.13 * math.sin(u * 5.5) * (1 if i % 4 < 2 else -1); w = 0.0085 * (1 - u) ** 0.7; c = Vector((math.cos(b) * rr, math.sin(b) * rr)); n_ = Vector((-math.sin(b), math.cos(b))); V += [on(c.x - n_.x * w, z0 + c.y - n_.y * w, 0.006), on(c.x, z0 + c.y, 0.0125 - 0.004 * u), on(c.x + n_.x * w, z0 + c.y + n_.y * w, 0.006)]
         F += [[q + 3 * k + e, q + 3 * k + e + 1, q + 3 * k + e + 4, q + 3 * k + e + 3] for k in range(M) for e in (0, 1)]
-    s.add('rays', V, F, metal2('sunray', '#f0b848', 0.24), bn); C_ = []
-    for q in (-1, 1):   # vines along the ribs and the lower edge
+    if V: s.add('rays', V, F, metal2('sunray', '#f0b848', 0.24), bn)
+    C_ = []
+    if emblem == 'scroll': C_ += scrolls(on, zt, cz)
+    for q in ((-1, 1) if emblem == 'sun' else ()):   # vines along the ribs and the lower edge
         for (x0, zz, r0, up) in ((0.098, cz + 0.045, 0.016, 1), (0.112, cz - 0.03, 0.015, -1), (0.088, zt + 0.075, 0.016, 1), (0.1, zt + 0.038, 0.012, -1)): C_.append([on(q * (x0 + r0 * (1 - k / 34) * math.sin(k / 26 * 5.4)), zz + up * (r0 - r0 * (1 - k / 34) * math.cos(k / 26 * 5.4))) for k in range(27)])
         C_.append([on(q * (0.09 + 0.022 * math.sin(k / 24 * 6)), zt + 0.03 + (cz + 0.05 - zt - 0.03) * k / 24) for k in range(25)])
-    s.strands('curl', C_, 0.002, bronze, bn)
+    s.strands('curl', C_, 0.002 if emblem == 'sun' else 0.0026, bronze if emblem == 'sun' else gold, bn)
+    if emblem == 'scroll':
+        for x, z, r, m in ((0, cz + 0.052, .0125, ruby), (0, cz - 0.075, .0075, g['green']), (0.074, cz + 0.012, .0065, g['green']), (-0.074, cz + 0.012, .0065, g['green'])): c = on(x, z, 0.0105); nr = (c - Vector((0, cy, z))).normalized(); s.sun('boss', c, nr, r * 2.0, gold, m, bn, 14)
     for q in (-1, 1):   # shoulder guards: start under the yoke's edge, bound to the arm
         S_ = 'L' if q > 0 else 'R'; a, e = J(S_.lower() + '-shoulder'), J(S_.lower() + '-elbow'); ax = (e - a).normalized(); up = (Vector((0, 0, 1)) - ax * ax.z).normalized(); sd = ax.cross(up)
         for k in range(4):
@@ -123,6 +137,7 @@ def kavacha(s, pad='#8c1220', mantle='#86101c'):
             def lame(u, v, s0=s0, L_=L_, Rk=Rk, k=k): t = (u - 0.5) * 2 * (2.05 - 0.1 * k); dome = 0.024 * (1 - v) ** 2 if k == 0 else 0.004 * (1 - v); return a + ax * (s0 + L_ * v + 0.012 * math.cos(t) * v) + (up * math.cos(t) * 1.02 + sd * math.sin(t)) * (Rk - dome + 0.010 * v)
             b_ = 'upperarm01.' + S_; s.grid('lame', lame, 44, 8, gold if k % 2 == 0 else gold2, b_, 0.004, 1); s.trim('lrim', [lame(i / 90, 1) for i in range(91)], 0.0042, bronze, 0.0026, b_, False); s.trim('rivet', [lame(i / 60, 0.62) + (lame(i / 60, 0.62) - a - ax * (lame(i / 60, 0.62) - a).dot(ax)).normalized() * 0.0035 for i in range(4, 57)], 0.0036, bronze, 0.024, b_, False)
         h = J(S_.lower() + '-hand'); sleeve(s, 'vamb', e, h, 0.34, 0.93, gold, bronze, 'lowerarm02.' + S_, peak=0.03, gem=ruby); sleeve(s, 'band', a, e, 0.70, 0.86, gold, bronze, 'upperarm02.' + S_, peak=0.022, gem=ruby)
+    if not mantle: return
     # the crimson mantle: gathered cloth round the neck, over both shoulders, open on the chest, held by two brooches; the cape falls from it
     cl = cloth('mantle', 0.7, 0.05); MC = srgb(mantle); fo = lambda u, v: math.sin(v * 15 + 2.2 * math.sin(u * 9)) ; U0 = 0.135; mp = lambda u: U0 + (1 - 2 * U0) * u; wd = lambda u: 0.62 * min(1, min(u, 1 - u) * 5 + 0.45)
     if getattr(s, 'drape', 0):
@@ -168,10 +183,10 @@ def dhoti(s, col='#e0a21c', border='#8c1220', hem=0.2, gild=True):
     s.grid('fan', fan, 108, 30, silk, 'pelvis.L' if False else 'root', 0.0015, 0, lambda u, v: tuple(a * (0.62 + 0.38 * abs((u * 9) % 1 - 0.5) * 2) for a in band(v)))
     s.skirt = skirt
 
-def waist(s, col='#a01626', belt=True, tails=True):
+def waist(s, col='#a01626', belt=True, tails=True, low=0.0):
     g = kit(s); gold, gold2, ruby, amber, green, pearl, hairm, J, eye, sh, arm, cz, wz, T = [g[k] for k in 'gold gold2 ruby amber green pearl hairm J eye sh arm cz wz T'.split()]
     red = cloth('red', 0.55); top = s.top; skirt = s.skirt; G = srgb('#e8b84a')
-    for k in range(4): s.ring('sash', (0, -0.01, top + 0.03 - 0.02 * k), (0, 0.03 * (k - 1), 1), 0.026, mat('sash%d' % k, shade(col, [1, 1.12, 0.94, 0.85][k]), 0.6), off=0.012 + 0.003 * (k % 2), prof=[(-0.5, 0), (-0.3, 0.007), (0, 0.01), (0.3, 0.007), (0.5, 0)], bone='near', n=80)
+    for k in range(4): s.ring('sash', (0, -0.01, top + 0.03 - 0.02 * k), (0, 0.03 * (k - 1), 1), 0.026, mat('sash%d' % k, shade(col, [1, 1.12, 0.94, 0.85][k]), 0.6), off=0.012 + 0.003 * (k % 2) + (low if k == 3 else 0), prof=[(-0.5, 0), (-0.3, 0.007), (0, 0.01), (0.3, 0.007), (0.5, 0)], bone='near', n=80)
     if belt:
         s.ring('belt', (0, -0.01, top + 0.002), (0, 0, 1), 0.024, gold, off=0.021, prof=[(-0.5, 0), (-0.4, 0.004), (-0.2, 0.001), (0.2, 0.001), (0.4, 0.004), (0.5, 0)], bone='near', n=80); p, _ = s.cast((0, -0.6, top + 0.002), (0, 1, 0), 0.034); s.sun('buckle', p, (0, -1, 0), 0.036, gold, ruby, 'root', 20)
     for x0, L_, k in (((0.085, 0.46, 0), (0.12, 0.38, 1)) if tails else ()):
@@ -198,12 +213,25 @@ def crown(s, style='low'):
     def H(t):
         a = abs(math.atan2(math.sin(t), math.cos(t))); pet = abs(math.cos(t * 4.5)) ** 0.7; front = math.exp(-(a / 0.26) ** 2)
         if style == 'sun': return 0.034 + (0.062 + 0.03 * front) * abs(math.cos(t * 8)) ** 2.2   # rays
+        if style == 'sun3': c_ = math.cos(t * 9); return 0.036 + (0.030 if c_ < 0 else 0.066 + 0.044 * front) * abs(c_) ** 1.15   # long and short rays in turn, the tallest in front
+        if style == 'mukut': return 0.046 + 0.009 * pet + 0.034 * math.exp(-(a / 0.20) ** 2)
         return 0.036 + 0.026 * pet * (1 - 0.35 * a / math.pi) + 0.052 * front
     def cr(t, h, off=0): i = t / math.tau * n % n; k = int(i); r = R[k] * (1 - i + k) + R[(k + 1) % n] * (i - k) + 0.005 + off + 0.16 * h; return Vector((math.sin(t) * r, cy - math.cos(t) * r, zb + h - tilt(t)))
     m = 14; V = [cr(i / 320 * math.tau, H(i / 320 * math.tau) * k / m, 0.0016 * math.sin(k / m * math.pi * 3) * (k < m - 1)) for i in range(320) for k in range(m + 1)]; F = [[i * (m + 1) + k, ((i + 1) % 320) * (m + 1) + k, ((i + 1) % 320) * (m + 1) + k + 1, i * (m + 1) + k + 1] for i in range(320) for k in range(m)]
     s.add('crown', V, F, gold, 'head', solid=0.003); s.balls('crrim', [cr(i / 200 * math.tau, H(i / 200 * math.tau), 0.002) for i in range(200)], 0.0022, gold, 'head', seg=8)
     for h, r, mm, k in ((0.0, 0.0042, gold, 130), (-0.0075, 0.0034, pearl, 84), (0.012, 0.0028, gold2, 150)): s.balls('crb', [cr(i / k * math.tau, h, 0.003) for i in range(k)], r, mm, 'head', seg=8)
     for i in range(9): t = i / 9 * math.tau; s.balls('crg', [cr(t, 0.027 if i else 0.036, 0.003)], 0.0062 if i else 0.0125, amber if i == 0 else (ruby, green)[i % 2], 'head', sc=(1, 1, 1.25), seg=16)
+    if style == 'mukut':   # a warrior prince's tall crown: a ribbed dome in tiers with a finial, a toothed fan standing behind it like a halo
+        def dome(u, v): t = u * math.tau; a = v * math.pi / 2; i = u * n % n; k = int(i); r = R[k] * (1 - i + k) + R[(k + 1) % n] * (i - k); w = max(.02, math.cos(a) ** .72) * (1 + .020 * abs(math.sin(8 * t)) ** .6 * math.sin(a * 2)) + .010 * abs(math.sin(v * math.pi * 3)) * (1 - v); return Vector((math.sin(t) * r * w, cy - math.cos(t) * r * w, zb + .030 + .112 * math.sin(a) - tilt(t) * (1 - v)))
+        s.grid('crown', dome, 200, 44, gold, 'head', .003, 0); top_ = dome(0, 1); top_.x = 0; top_.y = cy
+        s.balls('crf', [(top_ + Vector((0, 0, .006)), .0135), (top_ + Vector((0, 0, .023)), .0090), (top_ + Vector((0, 0, .036)), .0058), (top_ + Vector((0, 0, .046)), .0034)], .008, gold, 'head', seg=20)
+        for v, rr, mm in ((.30, .0030, pearl), (.62, .0026, gold2)): s.balls('crb', [dome(i / (96 if rr > .0028 else 80), v) * 1.0 for i in range(96 if rr > .0028 else 80)], rr, mm, 'head', seg=8)
+        fc = Vector((0, cy + .052, zb + .062)); A0 = math.radians(128)
+        def fan(u, v, o=0.0): a = (u - .5) * 2 * A0; tooth = .0085 * abs(math.cos(u * 29 * math.pi)) ** .8 * max(0, (v - .82) / .18); r = .060 + .066 * v + tooth; return fc + Vector((math.sin(a) * r, .010 * math.cos(a) * v + o, math.cos(a) * r))
+        s.grid('crown', fan, 232, 16, gold, 'head', .003, 0); s.balls('crr', [fan(i / 28, .86, -.0035) for i in range(29)], .0036, ruby, 'head', seg=10); s.balls('crr2', [fan(i / 70, .70, -.0035) for i in range(71)], .0023, pearl, 'head', seg=8); s.balls('crr3', [fan(i / 110, .44, -.0035) for i in range(111)], .0018, gold2, 'head', seg=8)
+        s.strands('crl', [[fan((i + .5 + .32 * math.sin(k / 8 * math.pi)) / 28, .48 + .19 * k / 8, -.0036) for k in range(9)] for i in range(28)], .0013, gold2)
+    if style == 'sun3':   # a raised rib up the middle of every ray, a pearl at its foot
+        TT = [i / 18 * math.tau for i in range(18)]; s.strands('crl', [[cr(t, .030 + (H(t) - .034) * j / 8, .0032) for j in range(9)] for t in TT], .0013, gold2); s.balls('crp', [cr(t + math.tau / 36, .031, .0045) for t in TT], .0030, pearl, 'head', seg=10)
     s.strands('crl', [[cr(k * 0.012 * w, 0.02 + v * 0.07, 0.004) for v, w in [(j / 14, 13 * math.sin(j / 14 * math.pi) ** 0.7) for j in range(15)]] for k in (-1, 1)], 0.002, gold2)
 
 def earrings(s, style='sun'):
@@ -248,7 +276,7 @@ def tilak(s, style='sun'):
     eye = kit(s)['eye']; m = lambda c: mat('til', c, 0.5); at = lambda x, z, o=0.0006: s.cast((x, -0.6, z), (0, 1, 0), o)[0]
     if style == 'sun': p = at(0, eye.z + 0.043); s.balls('tilak', [p], 0.0058, m('#e03a10'), 'head', sc=(1, 0.16, 1), seg=20); s.balls('tilak2', [p + Vector((0, -0.0009, 0))], 0.003, m('#ffc840'), 'head', sc=(1, 0.16, 1), seg=16)
     if style == 'tripundra': s.strands('tilak', [[at(x / 100 * 2.6 / 10, eye.z + 0.034 + 0.0085 * k, 0.0002) for x in range(-10, 11)] for k in range(3)], 0.0013, m('#f4efe4')); s.balls('tilak2', [at(0, eye.z + 0.0425, 0.0008)], 0.0036, m('#c8241c'), 'head', sc=(1, 0.2, 1), seg=16)
-def garland(s, name, drop, r, m, side=0.085, step=1.9, top=0.05, gem=None):   # beads round the neck: over the shoulders, down to `drop` below the collarbone
+def neckpath(s, drop, r, side=0.085, top=0.05):   # the way a garland lies: over the shoulders, down to `drop` below the collarbone
     g = kit(s); sh = g['sh']; pts = []; torso = s.bvh(lambda i: s.isb[i] and g['arm'](i) < 0.95 and s.co[i].z < sh.z + 0.1 and s.co[i].z < s.j('jaw').z - 0.03); n = 240
     for i in range(n): t = i / n * math.tau; f = 0.5 + 0.5 * math.cos(t); pts.append(Vector((side * math.sin(t) * (1 - 0.25 * max(0, 2 * f - 1)), 0.09 - 0.27 * f, sh.z + top - (drop + top) * f ** 1.25 - 0.045 * (1 - f) ** 3)))
     def snap(q):
@@ -262,7 +290,10 @@ def garland(s, name, drop, r, m, side=0.085, step=1.9, top=0.05, gem=None):   # 
         pts = [snap(q) for q in pts]
         for _ in range(3): pts = [(pts[i - 1] + 2 * pts[i] + pts[(i + 1) % n]) / 4 for i in range(n)]
     pts = [snap(q) for q in pts]; C_ = Vector((0, -0.03, 0))
-    for _ in range(6): sm_ = [(pts[i - 1] + 2 * pts[i] + pts[(i + 1) % n]) / 4 for i in range(n)]; pts = [m_ if (m_ - C_).xy.length >= (p_ - C_).xy.length else p_.lerp(m_, 0.35) for p_, m_ in zip(pts, sm_)]   # hangs evenly: bridges the folds, never sinks
+    for _ in range(30 if getattr(s, 'over', None) else 6): sm_ = [(pts[i - 1] + 2 * pts[i] + pts[(i + 1) % n]) / 4 for i in range(n)]; pts = [m_ if (m_ - C_).xy.length >= (p_ - C_).xy.length else p_.lerp(m_, 0.35) for p_, m_ in zip(pts, sm_)]   # hangs evenly: bridges the folds, never sinks
+    return pts
+def garland(s, name, drop, r, m, side=0.085, step=1.9, top=0.05, gem=None):   # beads round the neck
+    pts = neckpath(s, drop, r, side, top)
     s.trim(name, pts, r, m, r * step, 'near', True, 0.0, 10)
     if gem: p = min(pts, key=lambda q: q.z + abs(q.x)); s.balls(name + 'g', [p + Vector((0, -0.004, -r * 1.6))], r * 2.1, gem, 'near', sc=(1, 0.7, 1.25), seg=16)
 def drape(s, col, border=None, w=0.17, side=1, folds=5, hip=0.0, off=0.012, tail=0.5):   # uttariya: over one shoulder, across the chest to the other hip, round the back

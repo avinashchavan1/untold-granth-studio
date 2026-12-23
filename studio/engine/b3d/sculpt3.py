@@ -67,6 +67,23 @@ def slim(s, jaw=.0035):   # a leaner jaw line, cheekbones and chin left as they 
         p = s.co[i]; dz = p.z - ez
         if -.15 < dz < -.015 and p.y < .01: w = math.exp(-((dz + .080) / .030) ** 2) * ss_((abs(p.x) - .018) / .025) * (1 - ss_((p.y + .035) / .04)); D[i] = Vector((-math.copysign(jaw * w, p.x), 0, 0))
     key(s, D)
+def muscles(s, k=.9, cap=.0065, fine=7, wide=60, arms=1.0):
+    """a trained body instead of a smooth doll: the forms the mesh already has (chest, shoulder, stomach, arms, back) are made stronger; what is finer than a hand and coarser than a finger is amplified along the skin.
+    The head, neck, hands and feet stay as they are"""
+    n = len(s.co); C = np.array([tuple(p) for p in s.co]); Q = [list(q.vertices) for q in s.b.data.polygons if all(s.isb[i] for i in q.vertices)]; E_ = np.array(sorted({(min(a, b), max(a, b)) for v in Q for a, b in zip(v, v[1:] + v[:1])})); I = np.concatenate([E_[:, 0], E_[:, 1]]); J_ = np.concatenate([E_[:, 1], E_[:, 0]]); dg = np.maximum(1, np.bincount(I, minlength=n))
+    av = lambda X: np.stack([np.bincount(I, X[J_, c], n) / dg for c in range(X.shape[1])], 1); nr = np.zeros_like(C)
+    for v in Q: x = np.cross(C[v[1]] - C[v[0]], C[v[2]] - C[v[0]]); nr[v] += x / (np.linalg.norm(x) + 1e-12)
+    nr /= np.linalg.norm(nr, axis=1, keepdims=True) + 1e-12; S_ = C.copy()
+    for _ in range(fine): S_ = .5 * S_ + .5 * av(S_)
+    d = ((C - S_) * nr).sum(1, keepdims=True); m = d.copy()
+    for _ in range(wide): m = .5 * m + .5 * av(m)
+    d = d - m; st = lambda x: (lambda y: y * y * (3 - 2 * y))(np.clip(x, 0, 1)); jw = s.j('jaw').z; w = st((jw - .055 - C[:, 2]) / .05)
+    for q in 'lr':
+        h = np.array(tuple(s.j(q + '-hand'))); e = np.array(tuple(s.j(q + '-elbow'))); ax = (h - e) / np.linalg.norm(h - e); f = np.array(tuple(s.j(q + '-ankle'))); side_ = np.sign(C[:, 0]) == np.sign(h[0]); w = np.where(side_ & (np.linalg.norm(C - h, axis=1) < .24), w * st((-((C - h) @ ax) - .01) / .05), w); w = np.where(side_, w * st((C[:, 2] - f[2] - .03) / .06), w)
+    cv_ = s.b.data.attributes.get('cav') or s.b.data.attributes.new('cav', 'FLOAT', 'POINT'); g_ = d.copy()
+    for _ in range(2): g_ = .5 * g_ + .5 * av(g_)
+    cv_.data.foreach_set('value', np.clip(g_[:, 0] * w / .0022, -1, 1).astype('f'))   # hollows and ridges, for the skin's own shading
+    D = np.clip(k * d[:, 0] * w, -cap, cap); hold = np.array([s.isb[i] for i in range(n)]) & (np.abs(D) > 2e-5); key(s, {i: Vector(nr[i] * D[i]) for i in np.nonzero(hold)[0]}); print('muscles: %.1f mm deepest, %.1f mm highest' % (D.min() * 1000, D.max() * 1000))
 def lids(s, skin=.0007, thick=.0021, a1=57):
     """a blink slides the lid OVER the eye. The blink shape moves every point in a straight line, so half-way it cut through the ball, and at the end a bit of the eye showed at the corners.
     Here each lid point keeps its height above the ball (and above the pink corner tissue, see eye3.corners): at the closed end in the blink shape itself, on the way there in a second shape, lidArc = 4b(1-b)"""

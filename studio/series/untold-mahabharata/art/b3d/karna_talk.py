@@ -7,7 +7,7 @@ import speak as SP, bake3
 WAV = ARG[0]; TXT = 'तब कर्ण हँसे, और बोले: देवराज, मैं तो आपको पहले से जानता हूँ!'
 CH_ = SP.letters(WAV, TXT); ENV = SP.loud(WAV); LP = SP.Lips(CH_, ENV, start=2.2); E2 = ENV.copy(); E2[:220] = 0   # he nods only with his own words
 LF = SP.Life(E2, blinks=(.62, 2.12, 3.98), glances=((0, (-.42, -.10)), (.70, (-.05, -.02)), (1.50, (.03, .02)), (2.35, (0, 0)), (3.45, (.05, .03)), (4.30, (-.02, 0))), seed=.6, nod=2.2)
-CAM1 = ((-.42, -2.55, 1.65), (.02, 0, 1.612), 82)   # chest up, 9:16, his face in the upper third, the whole crown in the picture
+CAM1 = ((-.42, -2.58, 1.69), (.02, 0, 1.660), 81)   # chest up, 9:16: eyes in the upper third, air above the crown
 def LQ(t):   # his laugh shows the teeth
     e = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, x))); o = LP(t); g = e((t - .74) / .21) * (1 - e((t - 1.35) / .4)); o['viseme_I'] = max(o['viseme_I'], .55 * g); return o
 def act1(s, t):

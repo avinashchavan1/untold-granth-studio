@@ -65,7 +65,7 @@ def brows3(s, n=1000, thick=1.0, seed=9):
                 L_.append(h[0] + h[1] * (-.0002 + .0014 * lf * math.sin(min(1, a * 1.15) * math.pi * .78))); d = an + (t - an) * .62 * a; x += math.cos(d) * l / 6; z += math.sin(d) * l / 6
             if len(L_) == 7: P.append(L_)
     o = s.strands('rbrow', P, .00004, kit(s)['hairm']); s.rbrow = o; s.facial.append(o); return o
-def moustache3(s, n=560, lift=.0042, thick=1.0, seed=4, reach=.0115, curl=0.0):
+def moustache3(s, n=560, lift=.0042, thick=1.0, seed=4, reach=.0115, curl=0.0, groove=.7):
     """combed like a prince's: every hair follows one flowing line, down and out near the nose, along the lip, then past the corner of the mouth to a point that lifts;
     `reach` = how far the ends pass the mouth, `curl` = how much the points turn up and back (0 = straight)"""
     rg = np.random.default_rng(seed); b, up, lo, mc, mz = mouth(s); tr = fine_(s); P = []; LX = mc + reach; W_ = lambda u: thick * float(np.interp(u, (0, .08, .28, .52, .70, .86, 1), (.0030, .0042, .0052, .0046, .0036, .0024, .0006) if curl else (.0030, .0042, .0052, .0046, .0036, .0026, .0016)))
@@ -73,7 +73,7 @@ def moustache3(s, n=560, lift=.0042, thick=1.0, seed=4, reach=.0115, curl=0.0):
     for q in (-1, 1):
         for i in range(n):
             u0 = .76 * rg.beta(1.0, 1.25); v0 = float(np.clip(rg.normal(-.08, .62), -1.35, 1.6)); du = (.17 + .26 * u0) * rg.uniform(.45, 1.2); inn = 1 - ss(u0 / .36); lf = rg.random(); wob = rg.normal(0, .42); lim = 1 - (.26 * rg.random() ** 1.3 if curl else 0); L_ = []
-            if u0 < .05 and v0 > 0 and rg.random() < .7: continue   # the groove under the nose stays thin
+            if u0 < .05 and v0 > 0 and rg.random() < groove: continue   # the groove under the nose stays thin
             for k in range(10):
                 a = k / 9; u = min(lim, u0 + du * a * (1 - .35 * inn * a)); x, z = line(u); o = v0 * (1 - .35 * a) - (1.25 * inn + .25) * a + wob * a * a * 1.6 * (1 - .6 * min(1, curl) * ss((u - .6) / .3)) + .25 * a * ss((u - .6) / .4); h = tr.ray_cast(Vector((q * x, -.6, z + o * W_(u) - .0022 * inn * a * a)), Vector((0, 1, 0)), 2)
                 if h[0] is None: break
@@ -81,7 +81,7 @@ def moustache3(s, n=560, lift=.0042, thick=1.0, seed=4, reach=.0115, curl=0.0):
             if len(L_) > 6: P.append(L_)
     o = s.strands('rstache', P, .00004, kit(s)['hairm']); s.facial.append(o); return o
 def fuzz(s, n=30000, seed=2):   # vellus hair: almost invisible from the front, a soft glow along the edges
-    rg = np.random.default_rng(seed); ez = s.j('l-eye').z; tr = fine_(s); fs = [q for q in s.b.data.polygons if all(s.isb[i] for i in q.vertices) and ez - .22 < mid_(s, q).z < ez + .07 and mid_(s, q).y < .03]; A = np.array([q.area for q in fs]); P = []; e = s.eye3
+    rg = np.random.default_rng(seed); ez = s.j('l-eye').z; tr = fine_(s); fs = [q for q in s.b.data.polygons if all(s.isb[i] for i in q.vertices) and ez - .155 < mid_(s, q).z < ez + .07 and mid_(s, q).y < .03 and abs(mid_(s, q).x) < .10]; A = np.array([q.area for q in fs]); P = []; e = s.eye3
     for i in rg.choice(len(fs), n, p=A / A.sum()):
         v = [s.co[j] for j in fs[i].vertices]; w = rg.dirichlet([1] * len(v)); c = sum((a * float(b) for a, b in zip(v, w)), Vector())
         if min((c - e[q][0]).length for q in e) < .0215: continue

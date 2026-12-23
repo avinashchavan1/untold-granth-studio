@@ -9,12 +9,12 @@ FACE = [
     ('eyebrows/eyebrows-trans-forward', .49), ('mouth/mouth-scale-horiz-decr', .58), ('mouth/mouth-trans-up', .18), ('mouth/mouth-trans-forward', .04), ('head/head-scale-horiz-decr', .26), ('head/head-diamond', .35), ('head/head-fat-decr', .30), ('chin/chin-height-incr', .25), ('chin/chin-prominent-incr', .28), ('chin/chin-prognathism-incr', .21), ('neck/neck-scale-horiz-incr', .25),
     ('mouth/mouth-lowerlip-volume-incr', .30), ('mouth/mouth-upperlip-volume-incr', .20), ('nose/nose-point-width-decr', .55), ('nose/nose-volume-decr', .10), ('LR:cheek/{}-cheek-bones-incr', .30)]
 def surya_real():
-    s = Body(dict(gender=1.0, age=.66, muscle=.8, weight=.54, proportions=.95, height=.64, cupsize=.5, firmness=.5, race=dict(asian=0.0, caucasian=.80, african=.20)), FACE + [('torso/torso-vshape-incr', .5), ('LR:arms/{}-upperarm-shoulder-muscle-incr', .5)], tone='#c98f52', keep=.75, hair='long01', brow='eyebrow006', stubble=0.0)
-    s.crownz = .053; s.fuller = 1.10; slim(s, .0030); e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); seat(s); fold(s); fit(s); aperture(s); facemm(s)
-    s.facecfg = dict(brow=dict(n=1050), stache=dict(n=1250, thick=1.16, reach=.0200, lift=.0085, curl=2.1), beard=dict(n=9000, lo=.0003, hi=.0008, k=.30), hair=dict(wave=2.2), haircol=(1.0, .06, .24), beardcol=(1.0, .08, .26), iris=dict(dark=(.016, .0060, .0020), mid=(.125, .046, .0100), warm=(.30, .125, .026)), look=dict(eyeBlink=.10, eyeSquint=.12))
-    tuck(s); skin(s, tone='#a9713a', red=.06, oil=.30, lipc=(.74, .48, .46)); detail(s, age=.62, shade=.55); deepen(s); eyes(s); kit(s); kajal(s); wet(s); jewels(s)
-    if not os.environ.get('HEAD'): rings(s); dhoti(s, '#a81812', '#e0a82c', .2); waist(s, '#d99a1c'); drape(s, '#e2ac2e', '#a8160f')
-    garland(s, 'pearls', .03, .0062, s.kit['pearl'], .07, gem=s.kit['ruby']); garland(s, 'chain', .13, .0052, s.kit['gold'], .09, gem=s.kit['amber'])
-    if os.environ.get('HEAD') != '2': crown(s, 'sun')
+    s = Body(dict(gender=1.0, age=.66, muscle=.95, weight=.52, proportions=.95, height=.64, cupsize=.5, firmness=.5, race=dict(asian=0.0, caucasian=.80, african=.20)), FACE + [('torso/torso-vshape-incr', .5), ('LR:arms/{}-upperarm-shoulder-muscle-incr', .6), ('LR:arms/{}-upperarm-muscle-incr', .45), ('LR:arms/{}-lowerarm-muscle-incr', .35), ('torso/torso-muscle-pectoral-incr', .6), ('torso/torso-muscle-dorsi-incr', .4), ('stomach/stomach-tone-incr', .8)], tone='#c98f52', keep=.75, hair='long01', brow='eyebrow006', stubble=0.0)
+    s.crownz = .053; s.fuller = 1.10; slim(s, .0030); e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); muscles(s, 2.1, cap=.0085); seat(s); fold(s); fit(s); aperture(s); facemm(s)
+    s.facecfg = dict(brow=dict(n=1050), stache=dict(n=1250, thick=1.10, reach=.0225, lift=.0165, curl=.55, groove=.3), beard=dict(n=9000, lo=.0003, hi=.0008, k=.30), hair=dict(wave=2.2), haircol=(1.0, .06, .24), beardcol=(1.0, .08, .26), iris=dict(dark=(.016, .0060, .0020), mid=(.088, .031, .0072), warm=(.215, .083, .018)), look=dict(eyeBlink=.10, eyeSquint=.12))
+    tuck(s); skin(s, tone='#a06a33', red=.06, body=.95, oil=.30, lipc=(.74, .48, .46)); detail(s, age=.62, shade=.55); deepen(s); eyes(s); kit(s); kajal(s); wet(s); jewels(s)
+    if not os.environ.get('HEAD'): rings(s); dhoti(s, '#a81812', '#e0a82c', .2); waist(s, '#f0a51e', low=.009); drape3(s, '#a01018', zw=.046)
+    garland(s, 'pearls', .03, .0046, s.kit['pearl'], .07, gem=s.kit['ruby']); garland(s, 'chain', .13, .0044, s.kit['gold'], .09, gem=s.kit['amber'])
+    if os.environ.get('HEAD') != '2': crown(s, 'sun3')
     earrings(s, 'drop'); tilak_sun(s); moustache_real(s); brows(s); temple(s); s.eyebrows.hide_render = True; locks(s); return finish(s, 1.0)
 if __name__ == '__main__': run3(surya_real)

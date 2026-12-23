@@ -1,6 +1,7 @@
 """The photograph (owner, Dec 23 2026: "make him more real"): photo-scanned cloth (Poly Haven, CC0), engraved gold, a real stone palace around him that also lights him, a portrait lens, film finish."""
 from hair3 import *
 from sculpt3 import *
+import wear
 def rest_attr(o):   # the cloth remembers where each thread lay at rest, so the weave does not swim when he moves
     me = o.data
     if 'rp' not in me.attributes: a = me.attributes.new('rp', 'FLOAT_VECTOR', 'POINT'); a.data.foreach_set('vector', [c for v in me.vertices for c in v.co])
@@ -35,7 +36,7 @@ def zari(N, L, p, h, w=.021, size=.115, gold='#efc068'):   # a woven gold border
     leaf = math_(N, L, 'MULTIPLY', band(.0062, w - .004), sm_(N, L, lum(N, L, im.outputs[0]), .22, .42)); g = math_(N, L, 'ADD', math_(N, L, 'ADD', band(.0026, .0050), band(w - .0030, w - .0006)), leaf, clamp=True); th = math_(N, L, 'MULTIPLY', math_(N, L, 'SINE', math_(N, L, 'MULTIPLY', math_(N, L, 'ADD', t, d), 6283 / 1.3)), .00005)
     L(math_(N, L, 'MULTIPLY', g, .92), p.inputs['Metallic']); q = p.inputs['Base Color']; L(cmix(N, L, g, q.links[0].from_socket, srgb(gold)), q); r = p.inputs['Roughness']; r0 = r.links[0].from_socket if r.links else r.default_value; L(math_(N, L, 'ADD', math_(N, L, 'MULTIPLY', math_(N, L, 'SUBTRACT', 1.0, g), r0), math_(N, L, 'MULTIPLY', g, .40)), r); L(math_(N, L, 'MULTIPLY', math_(N, L, 'SUBTRACT', 1.0, g), p.inputs['Sheen Weight'].default_value), p.inputs['Sheen Weight']); return math_(N, L, 'ADD', h, math_(N, L, 'MULTIPLY', g, math_(N, L, 'ADD', th, .0006)))
 METAL = ('gold', 'gold2', 'bronze', 'sunray', 'gold_eng', 'gold2_eng')
-def cloth3(s, velvet=('cape', 'mantle', 'pad'), hems=('mantle', 'cape', 'fan', 'tail'), skip=('ruby', 'amber', 'green', 'pearl', 'hairm', 'realskin', 'realeye', 'eyeshell', 'iris3', 'tear3', 'tear') + METAL):
+def cloth3(s, velvet=('cape', 'mantle', 'pad'), hems=('mantle', 'cape', 'fan', 'tail', 'drape'), skip=('ruby', 'amber', 'green', 'pearl', 'hairm', 'realskin', 'realeye', 'eyeshell', 'iris3', 'tear3', 'tear', 'petal', 'cane', 'holem', 'seed', 'quillm', 'featga', 'featgb', 'featgc', 'featgd', 'featge') + METAL):
     """silk woven with a small royal pattern for the garments, deep velvet with a gold-thread border for the mantle: colour stays the garment's own, thread, sheen and gloss come from the scans"""
     done = {}
     for o in s.parts:
@@ -54,9 +55,31 @@ def cloth3(s, velvet=('cape', 'mantle', 'pad'), hems=('mantle', 'cape', 'fan', '
                 if n0.startswith('sash'):   # wound cloth: long creases running round the waist
                     mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (.045, .045, 1); L(V, mp.inputs[0]); cr = noise_(N, L, mp.outputs[0], 95, 5); h = math_(N, L, 'ADD', h, math_(N, L, 'MULTIPLY', cr, .0115)); k = math_(N, L, 'MULTIPLY', k, math_(N, L, 'MULTIPLY_ADD', sm_(N, L, cr, .34, .62), .62, .30)); p.inputs['Sheen Roughness'].default_value = .4; p.inputs['Anisotropic'].default_value = .35
             L(cmix(N, L, 1.0, base, xyz(N, L, k, k, k), 'MULTIPLY'), q); h = math_(N, L, 'ADD', h, math_(N, L, 'MULTIPLY', noise_(N, L, V, 26, 5), .0036))
-            if n0 in hems or o.name.split('.')[0] in hems and 'bd' in o.data.attributes: h = zari(N, L, p, h)
+            if (n0 in hems or o.name.split('.')[0] in hems and 'bd' in o.data.attributes) and getattr(s, 'zw', {}).get(o.name.split('.')[0], .021) > 0: h = zari(N, L, p, h, w=getattr(s, 'zw', {}).get(o.name.split('.')[0], .021))
             b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = .9; b.inputs['Distance'].default_value = 1; L(h, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
     return done
+def shell(s, on=()):   # the torso with the pieces a cloth lies on
+    g = kit(s); sh = g['sh']; V = list(s.co); F = [list(q.vertices) for q in s.b.data.polygons if all(s.isb[i] and g['arm'](i) < .6 and s.co[i].z < sh.z + .12 for i in q.vertices)]
+    for o in s.parts:
+        if o.name.split('.')[0] in on: k = len(V); V += [o.matrix_world @ v.co for v in o.data.vertices]; F += [[i + k for i in q.vertices] for q in o.data.polygons]
+    return BVHTree.FromPolygons(V, F)
+def drape3(s, col, w=.225, side=1, folds=5.6, hip=0.0, off=.009, deep=.0150, shoulder=.60, zw=.034, on=()):
+    """the upper cloth of silk: gathered on the shoulder, opening over the chest, pulled round the other hip and the back. Real folds (no painted shading), stretched over the hollows of the body, a broad woven gold border"""
+    g = kit(s); sh = g['sh']; torso = shell(s, on); a_ = Vector((side * .128, 0, sh.z + .05 + (.022 if on else 0))); b_ = Vector((-side * .17, 0, g['wz'] - .03 + hip)); c = (a_ + b_) / 2 + Vector((0, -.02, 0)); d1 = (a_ - b_).normalized(); ax = Vector((0, 1, 0)).cross(d1).normalized(); ax = ax if ax.z > 0 else -ax; NU, NV = 200, 72
+    D_ = lambda t: d1 * math.cos(t) + Vector((0, -1, 0)) * math.sin(t); top = lambda t: max(0, math.cos(t)) ** 1.5; wide = lambda t: w * (1 - (1 - shoulder) * top(t)) * (.90 + .10 * abs(math.sin(t))); R = np.full((NU, NV + 1), np.nan)
+    for i in range(NU):
+        t = i / NU * math.tau; d = D_(t)
+        for k in range(NV + 1):
+            o = c + ax * ((k / NV - .5) * wide(t)); p, _ = s.cast(o + d * .7, -d, tree=torso)
+            if p: R[i, k] = (p - o).dot(d)
+    med = np.nanmedian(R, axis=1, keepdims=True); R = np.where(np.isnan(R), med, R); R0 = R.copy()
+    for _ in range(60): R = np.maximum(R0, (np.roll(R, 1, 0) + np.roll(R, -1, 0)) / 2 * .85 + .15 * R)   # pulled tight along its length: it bridges the hollows
+    for _ in range(10): e = np.pad(R, ((0, 0), (1, 1)), 'edge'); R = np.maximum(R0, (np.roll(R, 1, 0) + np.roll(R, -1, 0) + e[:, :-2] + e[:, 2:]) / 4)
+    U, V = np.meshgrid(np.arange(NU) / NU, np.arange(NV + 1) / NV, indexing='ij'); T = U * math.tau; tp = np.maximum(0, np.cos(T)) ** 1.5; hp = np.maximum(0, -np.cos(T)) ** 2; x = V * folds + .42 * np.sin(T + 1.0) + .17 * np.sin(2 * T + 2.2) + .08 * np.sin(5 * T); fr = x - np.floor(x); ridge = 1 - np.abs(2 * fr - 1) ** 1.9; x2 = V * folds * 2.3 + .3 * np.sin(2 * T + .4) + 1.7; fr2 = x2 - np.floor(x2); r2 = 1 - np.abs(2 * fr2 - 1) ** 1.7
+    H = deep * (.42 + .75 * tp + .40 * hp) * ridge + deep * (.10 + .34 * tp + .16 * hp) * r2; R = R + off + H; R[:, 0] -= .0035; R[:, -1] -= .0035
+    Zp = c.z + (V - .5) * np.array([[wide(i / NU * math.tau)] for i in range(NU)]) * ax.z + np.array([[D_(i / NU * math.tau).z] for i in range(NU)]) * R; kz = np.clip((Zp - getattr(s, 'top', -9) - .022) / .035, 0, 1); kz = kz * kz * (3 - 2 * kz); R = R * kz + (R0 - .006) * (1 - kz)   # tucked in under the sash
+    def f(u, v): i = int(round(u * NU)) % NU; t = i / NU * math.tau; return c + ax * ((v - .5) * wide(t)) + D_(t) * float(R[i, min(NV, int(round(v * NV)))])
+    s.grid('drape', f, NU, NV, wear.cloth('utt', .55), 'near', .0022, 1, lambda u, v: srgb(col)); s.zw = {**getattr(s, 'zw', {}), 'drape': zw}; q = s.parts[-1].data; s.over = BVHTree.FromPolygons([v.co for v in q.vertices], [y.vertices[:] for y in q.polygons]); return s.parts[-1]
 def goldsmith(s, names=('crown', 'guard', 'lame', 'vamb', 'band', 'belt', 'buckle'), size=.56, depth=.0010):
     """22-carat gold (its true reflectance), mirror-polished on the raised work and matt in the ground; leaves raised on the named pieces; stones deep and clear"""
     K = kit(s); made = {}
@@ -150,8 +173,8 @@ def face3(s, **k):   # the real eyes, lashes, brows, moustache, long hair, beard
     K = {**getattr(s, 'facecfg', {}), **k}; g = lambda n: K.get(n, {}); brow = K.get('brow')
     reset(s); expr(s, eyeBlink=0, eyeSquint=0, mouthSmile=0, cheekSquint=0); s.sub.levels = 1; s.eye3 = None; s.ap = None; fit(s); aperture(s); drop(s, 'eyeshell', 'eyeiris', 'eyecorner', 'rlashu', 'rlashd', 'caruncle', 'tear3', 'mane', 'wisp', 'locks', 'rstache', 'rtemple', 'stub', 'fuzz', *(('rbrow',) if brow is not None else ())); eyeballs(s, **g('iris')); corners(s); lids(s); FL = FN + ('lidArcLeft', 'lidArcRight')
     for o in lashes(s): ride(s, o, FL); s.faceobjs.append(o)
-    for o in [moustache3(s, **g('stache'))] + ([brows3(s, **brow)] if brow is not None else []): follow(s, o, FN); s.faceobjs.append(o)
-    s.tear.hide_render = True; locks(s, n=K.get('locks', 230)); mane(s, **g('hair')); s.hm = hairmat(*K.get('haircol', (.97, .18, .3))); scalp(s, s.hm); rest_to_head(s, [beard3(s, s.hm, **g('beard')), fuzz(s)])
+    for o in ([moustache3(s, **g('stache'))] if K.get('stache', 1) is not None else []) + ([brows3(s, **brow)] if brow is not None else []): follow(s, o, FN); s.faceobjs.append(o)
+    s.tear.hide_render = True; bald = K.get('hair', 1) is None; None if bald else (locks(s, n=K.get('locks', 230)), mane(s, **g('hair'))); s.hm = hairmat(*K.get('haircol', (.97, .18, .3))); scalp(s, s.hm); rest_to_head(s, ([beard3(s, s.hm, **g('beard'))] if K.get('beard', 1) is not None else []) + [fuzz(s)])
 def pose3(s, look, yaw=8, left='belt', head=(2.5, 1.5, -16), **k):
     king(s, yaw=yaw, left=left, head=(head[0], head[1], head[2] - yaw)); expr(s, **{**dict(mouthSmile=.26, cheekSquint=0, eyeSquint=.10, browDown=.14, eyeBlink=-.18), **getattr(s, 'facecfg', {}).get('look', {}), **k}); gaze(s, look); stick(s); hairs(s, s.hm); armhair(s, s.hm); s.hair.hide_render = True; fm = getattr(s, 'fm', None) or hairmat(*getattr(s, 'facecfg', {}).get('beardcol', (.88, .30, .32))); s.fm = fm; fm.name = 'facehair'; [x.data.materials.__setitem__(0, fm) for x in bpy.data.objects if x.name.split('.')[0] in ('h_rstache', 'h_rbrow', 'stub')]   # beard, moustache and brows are a touch browner than the long hair, so single hairs show
 CAMS['side'] = ((-1.72, -1.10, 1.71), (0, -.05, 1.70), 105, .8)   # his face from the side, looking past us
