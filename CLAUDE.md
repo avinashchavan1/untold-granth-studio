@@ -75,6 +75,9 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   (`untold-mahabharata/art/b3d/m22r.py`), 3D places `engine/b3d/sets3.py` (one still per shot from the same camera: river steps, bedchamber, golden sky), figures alone on a clear background, words = `render.js overlay`,
   film = `engine/b3d/reel3.py` (joins, 30 fps, sound). Rendering: `farm3.py` here, `helper.sh` on helper sessions (ask the owner first; four helpers + this one = 944 frames in ~1 h);
   helpers exchange frames through the private HF repo folder `tmp/<ID>`, delete it when the film is approved.
+  **Speaking shots (owner, Dec 23 2026: "open his mouth more", "more smooth and contextual to the lines spoken"):** `lips=dict(open=1.6, jaw=.36, soft=.022), fps=30` (true 30 fps; 2.0/.6 looks like shouting).
+  Act the MEANING of every phrase: a mood per phrase (`moods.py`: ask, resolve, give, respect, knowing), the eyes change first, a blink on each change of thought, ONE nod on the key word, a hand that stays in the picture (`give`, `heart`).
+  Before acting a scene, look at how the TV versions play it on YouTube (stills from i.ytimg.com work here, the videos do not play): manner only, never the actor's face. Test 5 moments with `AT=...` first; `PART=k/N` splits one shot over machines.
 - **HOOK RULES (owner, Dec 17 2026, from "The Instagram Hook Guide" + our own views): state the myth-bust as a FLAT CLAIM, not a yes/no question**
   ("Kansa was not Mata Devaki's own brother." 1,915 IG views vs "Did Mata Sita really have a swayamvara?" 340), and BROADEN it: line 1 names a figure
   almost everyone knows + a belief everyone holds; the narrow detail after 3 s (narrow hooks like Sugriva's cave year got 177). script.json `hook_broad`
