@@ -56,7 +56,7 @@ class Swing:   # a hanging hem as a pendulum in the world: it lags when he walks
     def at(W, t): q = np.array([np.interp(t, W.t, W.q[:, j]) for j in (0, 1)]); h = float(np.interp(t, W.t, W.H)); return (rz(-h) @ np.array([*q, 0]))[:2]
 LOOSE = ('cape', 'fan', 'tail', 'dhoti'); HEM = .165   # the front pleats end this high above the floor
 class Actor:
-    hem_ = HEM
+    hem_ = HEM; fan_ = 1.0
     def __init__(A, s):
         A.s = s; pb = s.rig.pose.bones; reset(s); bpy.context.view_layer.update(); A.hip = {S_: np.array(pb['upperleg01.' + S_].head) for S_ in 'LR'}; A.kn = {S_: np.array(pb['lowerleg01.' + S_].head) for S_ in 'LR'}; A.an = {S_: np.array(pb['foot.' + S_].head) for S_ in 'LR'}; A.ball = {S_: np.array(pb['foot.' + S_].tail) for S_ in 'LR'}
         A.th = np.linalg.norm(A.kn['L'] - A.hip['L']); A.sh = np.linalg.norm(A.an['L'] - A.kn['L']); sole = min(float(s.co[i].z) for i in range(len(s.co)) if s.isb[i]); A.ank = A.an['L'][2] - sole; A.sole = sole; A.cl = []
@@ -149,7 +149,7 @@ class Actor:
                 a = v_ ** 1.35; m = np.hypot(*q); live = .35 + min(1.5, m * 3 + wind); G[..., 0] += a * q[0] + a * .018 * live * np.sin(v_ * 4 - t * 4.2 + u_ * 2); G[..., 1] += a * max(q[1], -.05) + a * live * (.030 * np.sin(u_ * 9 + v_ * 3.2 - t * 5.3) + .020 * np.sin(u_ * 4.3 - v_ * 5 + t * 3.7)); G[..., 1] += a * .030 * np.sin(u_ * 21 + 1.5 * np.sin(v_ * 2.4)); G[..., 0] += (u_ - .5) * a * .22 * min(1, m * 2); G[..., 2] += .5 * (m * a) ** 2 / 1.16
                 need = np.maximum(look_(back, G) + .020 - G[..., 1], 0).astype('f'); need = cv2.GaussianBlur(cv2.dilate(need, np.ones((3, 9))), (0, 0), 3); G[..., 1] += need
             elif c['n'] in ('fan', 'tail'):
-                a = v_ ** 1.5; G[..., 0] += a * .45 * q[0]; G[..., 1] += a * .38 * np.clip(q[1], -.4, .5) + a * .012 * np.sin(v_ * 5 - t * 5) * min(1, .2 + v); 
+                a = v_ ** 1.5 * A.fan_; G[..., 0] += a * .45 * q[0]; G[..., 1] += a * .38 * np.clip(q[1], -.4, .5) + a * .012 * np.sin(v_ * 5 - t * 5) * min(1, .2 + v); 
                 if c['n'] == 'fan': z1 = float(np.median(G[-1, :, 2])); zk = z1 + .55; lo = max(A.hem_, z1); G[..., 2] = np.where(G[..., 2] < zk, zk - (zk - G[..., 2]) * (zk - lo) / (zk - z1), G[..., 2])   # the pleats end just above the feet
                 for _ in range(2): need = np.maximum(G[..., 1] - (look_(front, G) - (.014 if c['n'] == 'fan' else .032)), 0).astype('f'); rw = max(3, int(.10 / 1.0 * nv) | 1); need = cv2.GaussianBlur(cv2.dilate(need, np.ones((rw, 21))), (0, 0), sigmaX=6, sigmaY=max(1.0, rw / 4)); G[..., 1] -= need   # wide and soft: the pleats keep their shape
             me = c['o'].data; me.vertices.foreach_set('co', G.reshape(-1, 3).astype('f').ravel()); me.update()
@@ -190,6 +190,7 @@ def film_actor(M, who, root, ask='all', w=720, h=1280, spl=5):
             if q.get('floor', 1):
                 me = bpy.data.meshes.new('floorcatch'); me.from_pydata([(-3, -3, 0), (3, -3, 0), (3, 3, 0), (-3, 3, 0)], [], [[0, 1, 2, 3]]); fl = bpy.data.objects.new('floorcatch', me); bpy.context.collection.objects.link(fl); fl.is_shadow_catcher = True
             if q.get('lips'): L0, off = M.voice(SP, q['lips']); lips = lambda t: L0[0](t + off); env = L0[1]
+            A.fan_ = q.get('fan', 1.0)   # how freely the front pleats swing (less in a quick turn)
             life = SP.Life(env, blinks=q.get('blinks', (.9,)), glances=q.get('glances', ((0, (0, 0)),)), seed=q.get('seed', ord(c['id'][0]) * .7), nod=2.0)
             def act(s, i, c=c, q=q, R=R, sw=sw, lips=lips, life=life):
                 t = TT[int(round(i * (1 if at_ else M.FPS)))]; P, hd, v, loc_, A_ = frame_of(q, R, t); turn(q.get('lit', 0) - hd); look = loc_(curve(q['look'], t)); e = np.array([0, -.05, s.j('l-eye').z]); g = look - e; ya = math.degrees(math.atan2(g[0], -g[1])); pi_ = math.degrees(math.atan2(-g[2], math.hypot(g[0], g[1]))); ya = max(-q.get('neck', 62), min(q.get('neck', 62), ya)); pi_ = max(-28, min(28, pi_)); hn = curve(q.get('head', [(0, (0, 0, 0))]), t); hk = q.get('follow', .82)

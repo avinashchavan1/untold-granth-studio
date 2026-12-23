@@ -1,7 +1,7 @@
 """M22F: the whole film of M22 with the film camera (owner, Dec 23 2026: "this is something crazy ... match the true colours and then render full length"). 38 shots, 68.2 s, everybody speaks his own words.
 Worlds: ghat = as in m22t.py (river toward +y, temples toward -y, Karna at (0, 0), the brahmin at BE); dream = Surya Dev at (0, 0) a hand's breadth above the clouds, Karna before him; chamber = Karna's bed at BED.
-`at` = seconds in the film, everything inside a shot counts from its own start. Frames are numbered at 30 a second; FPS60=1 asks for the pictures in between (own folders), so a 60 fps film only adds what is missing."""
-import os, sys, json; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); REEL = os.path.join(HERE, '../../reels/M22R'); A_ = REEL + '/audio/proc/'; FPS = 30; TOTAL = 68.2
+`at` = seconds in the film, everything inside a shot counts from its own start. Frames are numbered at 30 a second; FPS60=1 numbers them at 60 (another root folder): first cine60.py links picture k of the 30 fps film as picture 2k, then only the ones in between are rendered."""
+import os, sys, json; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); REEL = os.path.join(HERE, '../../reels/M22R'); A_ = REEL + '/audio/proc/'; FPS = 60 if os.environ.get('FPS60') else 30; TOTAL = 68.2
 WARN, SHAKTI, BASK, KASK = 'कर्ण! इंद्र देव, ब्राह्मण के वेश में आएँगे। उन्हें कुंडल मत देना!', 'तो बदले में, उनकी अमोघ शक्ति माँग लेना। वो कभी नहीं चूकती।', 'मुझे बस, आपका कवच और कुंडल दे दीजिए।', 'बदले में, मुझे अपनी अमोघ शक्ति दीजिए।'
 LINES = [   # who, file, from, to, film time, Hindi, English
     ('narrator', 's01.wav', 0, 7.51, .10, 'दानवीर कर्ण को, इंद्र देव ने धोखा नहीं दिया था! कर्ण को, एक रात पहले ही, सब पता था।', 'Indra Dev never tricked the great giver Karna. Karna knew everything, a night before.'),
@@ -80,7 +80,7 @@ def shots():
     dict(id='22', at=39.95, set='ghat', stop=5.6, cam=cam([(0, (.06, -5.12, .34)), (1.8, (.02, -4.80, 1.40))], [(0, (0, -1.0, 1.10)), (1.8, (.03, -.6, 1.14))], [(0, 26), (1.8, 28)], (0, 0, 1.2)),
         who=[K(route=st(.38, .10, 180), mood=[(0, 'calm')], look=[(0, (0, 30, 1.6))], arms=low, wind=wind, gust=.5), B(route=Route([(-1.2, (-.34, -3.72)), (2.2, (-.31, -.98))], head=((0, 180),), step=.56, T=(-1.2, 4)), mood=[(0, 'calm')], look=[(0, (.38, .1, 1.76))], blur=1.2)]),
     dict(id='23', at=41.65, set='ghat', stop=2.8, cam=cam([(0, (-1.35, -1.75, .62)), (1.0, (-.72, -2.05, .78))], [(0, (0, 0, 1.18)), (1.0, (0, 0, 1.24))], [(0, 25), (1.0, 27)], (0, 0, 1.4)),
-        who=[K(route=Route([(0, (0, 0))], head=((-.35, 180), (.80, 0)), extra=[(-.30, .10, 'L', 105), (.05, .45, 'R', 40), (.42, .80, 'L', 0), (.70, .95, 'R', 0)]), mood=[(0, 'calm'), (.5, 'pride', .5)], look=[(0, BE)], follow=.9, arms={'R': [(0, 'low'), (.9, 'rest')], 'L': [(0, 'low'), (.9, 'rest')]}, chest=((-.35, 16), (.25, 14), (.9, 0)), wind=wind, gust=.4, blinks=(.18,))]),
+        who=[K(fan=.15, route=Route([(0, (0, 0))], head=((-.35, 180), (.80, 0)), extra=[(-.30, .10, 'L', 105), (.05, .45, 'R', 40), (.42, .80, 'L', 0), (.70, .95, 'R', 0)]), mood=[(0, 'calm'), (.5, 'pride', .5)], look=[(0, BE)], follow=.9, arms={'R': [(0, 'low'), (.9, 'rest')], 'L': [(0, 'low'), (.9, 'rest')]}, chest=((-.35, 16), (.25, 14), (.9, 0)), wind=wind, gust=.4, blinks=(.18,))]),
     dict(id='24', at=42.63, set='ghat', every=2, seth=800, light='close', stop=2.0, near=0, cam=cam([(0, (.62, .02, 1.36)), (1.3, (.40, -.10, 1.44))], [(0, (-.16, -1.45, 1.40)), (1.3, (-.16, -1.45, 1.44))], [(0, 44), (1.3, 50)], (-.16, -1.38, 1.55)),
         who=[B(route=st(BE[0], BE[1], 180), lit=180, floor=0, lips=(9, 42.63), mood=[(0, 'calm'), (.2, 'smile', .4)], look=[(0, KE)], arms={'R': [(0, 'low'), (.6, 'beg')], 'L': [(0, 'low'), (.7, 'beg')]}, head=[(0, (5, 1, 0)), (.8, (1, 2, 0))], lean=((0, 2), (1, 5)), blinks=(.95,))]),
     dict(id='25', at=43.85, set='ghat', every=2, seth=800, light='close', stop=2.0, near=0, cam=cam([(0, (-.52, -1.22, 1.30)), (.75, (-.60, -1.18, 1.40)), (1.80, (-.78, -1.02, 1.74))], [(0, (-.02, -.16, 1.33)), (.75, (-.02, -.14, 1.40)), (1.80, (-.045, -.04, 1.70))], [(0, 62), (1.8, 78)], (-.05, -.08, 1.6)),
@@ -193,4 +193,4 @@ import importlib.util
 if importlib.util.find_spec('bpy'):
     SHOTS = shots()
     for c in SHOTS: c['n'] = int(round(c['dur'] * FPS)) + 1
-    for c in SHOTS: c.setdefault('every', 1 if c['id'] == '18' else 2)   # places: every second picture is rendered, the ones between are made from both neighbours (people always every picture)
+    for c in SHOTS: c.setdefault('every', (1 if c['id'] == '18' else 2) * FPS // 30)   # places: every second picture is rendered, the ones between are made from both neighbours (people always every picture)
