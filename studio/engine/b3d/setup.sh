@@ -8,3 +8,6 @@ for u in asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip fun
 # realistic finish (real.py): CC0 studio light (Poly Haven) + body normal map (MakeHuman community skins02)
 mkdir -p $H/real; for n in studio_small_09 brown_photostudio_02; do [ -f $H/real/$n.hdr ] || curl -sL -o $H/real/$n.hdr "$(curl -s https://api.polyhaven.com/files/$n | python3 -Ic "import json,sys;print(json.load(sys.stdin)['hdri']['1k']['hdr']['url'])")"; done
 [ -f $H/real/skin_male_african_middleage_NRM.png ] || { curl -sL -o skins02.zip $F/asset_packs/skins02/skins02_cc0.zip; unzip -qjo skins02.zip '*mindfront_skin_male_african_middleage/*NRM.png' -d $H/real; }
+# the photograph (look3.py): stone-hall light and cloth scans from Poly Haven, all CC0
+P=https://dl.polyhaven.org/file/ph-assets; [ -f $H/real/bellapais_abbey_cloister_4k.hdr ] || curl -sfL -o $H/real/bellapais_abbey_cloister_4k.hdr $P/HDRIs/hdr/4k/bellapais_abbey_cloister_4k.hdr
+for t in velour_velvet_diff quatrefoil_jacquard_fabric_rough floral_jacquard_diff; do [ -f $H/real/$t.jpg ] || curl -sfL -o $H/real/$t.jpg $P/Textures/jpg/2k/${t%_*}/${t}_2k.jpg; done

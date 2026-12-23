@@ -89,13 +89,6 @@ def lashes(s, nu=270, nd=80, seed=21, long=1.0):   # grown from the lid edge its
                     P.append(L_)
         o = s.strands(nm, P, .00003, m); s.facial.append(o); out.append(o)
     return out
-def tears(s):   # the thin wet line where the lower lid meets the ball
-    m = mat('tear3', '#ffffff', .02); p = m.node_tree.nodes['Principled BSDF']; p.inputs['Transmission Weight'].default_value = 1; p.inputs['IOR'].default_value = 1.33; P = []
-    for q in (-1, 1):
-        L_ = []; c, R = s.eye3[q]
-        for x, zb, zt in s.ap[q][3:-2:3]: dx, dz = x - c.x, zb + .0002 - c.z; L_.append(Vector((x, c.y - math.sqrt(R * R - dx * dx - dz * dz) - .0001, zb + .0002)))
-        P.append(L_)
-    o = s.strands('tear3', P, .00030, m); s.facial.append(o); return o
 def gaze(s, P, kappa=3.5):   # both eyes turn until they look at the world point P; real eyes point a few degrees outward of where they look, or they seem crossed
     bpy.context.view_layer.update(); mw = s.rig.matrix_world
     for q, S_ in ((1, 'L'), (-1, 'R')):

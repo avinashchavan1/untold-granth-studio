@@ -84,7 +84,7 @@ def kavacha(s, pad='#8c1220', mantle='#86101c'):
         r = q(k) * (1 - h) + q(k + 1) * h + 0.011 + off; return Vector((math.sin(t) * r, cy - math.cos(t) * (r + (muscle(math.sin(t) * r, z) if math.cos(t) > 0 else 0)), z))
     nu, nv = 256, 70; V = [at(i / nu * math.tau, zt + (ztop(i / nu * math.tau) - zt) * k / nv) for i in range(nu) for k in range(nv + 1)]; F = [[i * (nv + 1) + k, ((i + 1) % nu) * (nv + 1) + k, ((i + 1) % nu) * (nv + 1) + k + 1, i * (nv + 1) + k + 1] for i in range(nu) for k in range(nv)]
     s.add('plate', V, F, gold, 'near', solid=0.005); tt_ = [i / 260 * math.tau for i in range(260)]; edge = lambda dz, o: [at(t, ztop(t) + dz, o) for t in tt_]
-    s.trim('pad', edge(0.002, -0.004), 0.007, red, 0.005, 'near'); s.trim('rim', edge(-0.004, 0.006), 0.0056, bronze, 0.0032, 'near')
+    s.trim('pad', edge(0.002, -0.004), 0.007, red, getattr(s, 'padstep', 0.005), 'near'); s.trim('rim', edge(-0.004, 0.006), 0.0056, bronze, 0.0032, 'near')
     for z, rr in ((zt + 0.004, 0.007), (zt + 0.022, 0.0036)): s.trim('belt1', [at(t, z, 0.006) for t in tt_], rr, bronze, rr * 0.55, 'near')
     s.trim('rivet', [at(t, zt + 0.0135, 0.0065) for t in tt_], 0.0036, gold, 0.018, 'near')
     # the yoke: gold over collarbones, neck base and shoulder tops, out to the arms: no skin between plate and guards
@@ -100,7 +100,7 @@ def kavacha(s, pad='#8c1220', mantle='#86101c'):
     for _ in range(4): Y = [[(Y[i - 1][k] + Y[(i + 1) % NP][k] + Y[i][max(0, k - 1)] + Y[i][min(NB, k + 1)]) / 4 for k in range(NB + 1)] for i in range(NP)]
     def yk(u, v, o=0.0): a = u % 1 * NP; i = int(a) % NP; f = a - int(a); b = min(NB - 1e-6, max(0, v) * NB); k = int(b); h = b - k; q = lambda K: Y[i][K] * (1 - f) + Y[(i + 1) % NP][K] * f; return C + dr(u * math.tau, beta(u * math.tau, v)) * (q(k) * (1 - h) + q(k + 1) * h + 0.017 + o)
     s.grid('yoke', yk, 128, 24, gold, 'spine01', 0.004, 0); ring_ = lambda v, o: [yk(i / 240, v, o) for i in range(240)]
-    s.trim('pad', ring_(0, 0.0), 0.0075, red, 0.005, 'spine01'); s.trim('rim', ring_(0.05, 0.004), 0.0052, bronze, 0.003, 'spine01'); s.trim('rim', ring_(1, 0.003), 0.0052, bronze, 0.003, 'spine01'); s.trim('rivet', ring_(0.9, 0.0055), 0.0036, bronze, 0.018, 'spine01')
+    s.trim('pad', ring_(0, 0.0), 0.0075, red, getattr(s, 'padstep', 0.005), 'spine01'); s.trim('rim', ring_(0.05, 0.004), 0.0052, bronze, 0.003, 'spine01'); s.trim('rim', ring_(1, 0.003), 0.0052, bronze, 0.003, 'spine01'); s.trim('rivet', ring_(0.9, 0.0055), 0.0036, bronze, 0.018, 'spine01')
     s.strands('curl', [[yk(u0 + 0.017 * math.cos(k / 14 * math.pi), 0.82 - 0.34 * math.sin(k / 14 * math.pi) ** 0.8, 0.0055) for k in range(15)] for u0 in [i / 26 for i in range(26)] if math.cos(u0 * math.tau) < 0.55], 0.0019, bronze, 'spine01')
     # the great sun: a boss, a ring and long waving rays
     z0 = cz - 0.006; on = lambda x, z, o=0.0062: at(math.asin(max(-1, min(1, x / 0.165))), z, o); s.sun('sun', at(0, z0, 0.009), (0, -1, 0.04), 0.056, gold, amber, bn, 20); V = []; F = []; fl = []
@@ -122,7 +122,9 @@ def kavacha(s, pad='#8c1220', mantle='#86101c'):
         h = J(S_.lower() + '-hand'); sleeve(s, 'vamb', e, h, 0.34, 0.93, gold, bronze, 'lowerarm02.' + S_, peak=0.03, gem=ruby); sleeve(s, 'band', a, e, 0.70, 0.86, gold, bronze, 'upperarm02.' + S_, peak=0.022, gem=ruby)
     # the crimson mantle: gathered cloth round the neck, over both shoulders, open on the chest, held by two brooches; the cape falls from it
     cl = cloth('mantle', 0.7, 0.05); MC = srgb(mantle); fo = lambda u, v: math.sin(v * 15 + 2.2 * math.sin(u * 9)) ; U0 = 0.135; mp = lambda u: U0 + (1 - 2 * U0) * u; wd = lambda u: 0.62 * min(1, min(u, 1 - u) * 5 + 0.45)
-    s.grid('mantle', lambda u, v: yk(mp(u), 0.02 + wd(u) * v, 0.013 + 0.007 * fo(u, v) + 0.012 * math.sin(v * math.pi)), 120, 26, cl, 'spine01', 0.003, 0, lambda u, v: tuple(x * (0.74 + 0.26 * fo(u, v)) for x in MC))
+    if getattr(s, 'drape', 0):
+        from mathutils import noise as nz; fo = lambda u, v: .72 * math.sin(v * 13 + 2.4 * math.sin(u * 8.3) + 1.5 * nz.noise(Vector((u * 5, v * 1.6, 3)))) + .55 * nz.noise(Vector((u * 17, v * 3.2, 7))) + .16 * nz.noise(Vector((u * 46, v * 9, 1)))
+    s.grid('mantle', lambda u, v: yk(mp(u), 0.02 + wd(u) * v, 0.013 + 0.007 * fo(u, v) + 0.012 * math.sin(v * math.pi)), *((230, 64) if getattr(s, 'drape', 0) else (120, 26)), cl, 'spine01', 0.003, 0, lambda u, v: tuple(x * (0.74 + 0.26 * fo(u, v)) for x in MC))
     for u in (0.012, 0.988): c = yk(mp(u), 0.02 + wd(u) * 0.5, 0.026); s.sun('brooch', c, (c - C), 0.024, gold, ruby, 'spine01', 14)
 def tassets(s):   # hanging hip plates over the dhoti (after dhoti())
     g = kit(s); bronze = mat('bronze2', '#7d4a1c', 0.4, 1.0); top = s.top
@@ -182,7 +184,7 @@ def cape(s, col='#9c1424'):
 def crown(s, style='low'):
     g = kit(s); gold, gold2, ruby, amber, green, pearl, hairm, J, eye, sh, arm, cz, wz, T = [g[k] for k in 'gold gold2 ruby amber green pearl hairm J eye sh arm cz wz T'.split()]
     # --- crown: a ring that follows the head and hair, petals with stones, a tall front leaf, pearls
-    ht = BVHTree.FromPolygons([v.co for v in s.hair.data.vertices], [p.vertices[:] for p in s.hair.data.polygons]); zb = s.zb = eye.z + 0.062; n = 160; R = []; cy = -0.045
+    ht = BVHTree.FromPolygons([v.co for v in s.hair.data.vertices], [p.vertices[:] for p in s.hair.data.polygons]); zb = s.zb = eye.z + getattr(s, 'crownz', 0.062); n = 160; R = []; cy = -0.045
     for i in range(n):
         t = i / n * math.tau; d = Vector((math.sin(t), -math.cos(t), 0)); r = 0
         for dz in (0, 0.02, 0.035):
