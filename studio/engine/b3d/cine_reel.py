@@ -1,7 +1,7 @@
 """Layers -> film (Dec 23 2026). cine_reel.py <module with SHOTS> <root> <out.mp4> [--audio mix.wav] [--overlay words.mov] [--at .1,.7,1.3 sheet.jpg]
 Every frame: the place, then the people from back to front (each softened by its own distance), the light of the place creeping round their edges, a veil of golden sun, petals on the wind, a little glow; 720 -> 1080, sharpened."""
 import sys, os, glob, math, subprocess, importlib, argparse
-A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('root'); A.add_argument('out'); A.add_argument('--audio'); A.add_argument('--overlay'); A.add_argument('--at'); A.add_argument('--size', default='1080x1920'); a = A.parse_args(); sys.argv = sys.argv[:1]
+A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('root'); A.add_argument('out'); A.add_argument('--audio'); A.add_argument('--overlay'); A.add_argument('--at'); A.add_argument('--seg'); A.add_argument('--only'); A.add_argument('--workers', type=int, default=4); A.add_argument('--size', default='1080x1920'); a = A.parse_args(); sys.argv = sys.argv[:1]
 import cv2, numpy as np; from concurrent.futures import ThreadPoolExecutor; import cine3; from cine3 import cam_at
 M = importlib.import_module(a.mod); W, H = map(int, a.size.split('x')); FPS = M.FPS
 def near(d, i):
@@ -58,8 +58,19 @@ if a.at:
     TT = [float(x) for x in a.at.split(',')]; rows = [np.hstack([cv2.resize(frame(c, i, t, c['at'] + t, '_at'), (270, 480), interpolation=cv2.INTER_AREA) for i, t in enumerate(TT)] + [np.zeros((480, 12, 3), 'f')]) for c in M.SHOTS]; n = -(-len(rows) // 2); rows += [np.zeros_like(rows[0])] * (2 * n - len(rows)); cv2.imwrite(a.out, (np.vstack([np.hstack(rows[2 * k:2 * k + 2]) for k in range(n)]) * 255).astype('u1')); sys.exit()
 N = int(round(M.TOTAL * FPS)); J = []
 for k in range(N): t = k / FPS; c = [c for c in M.SHOTS if c['at'] <= t + 1e-4][-1]; J.append((c, min(c['n'] - 1, int(round((t - c['at']) * FPS))), t - c['at'], t))
-cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', a.size, '-r', str(FPS), '-i', '-'] + (['-i', a.overlay] if a.overlay else []) + (['-i', a.audio] if a.audio else []) + (['-filter_complex', '[1:v]scale=%d:%d[o];[0:v][o]overlay=0:0:format=auto:eof_action=pass[v]' % (W, H), '-map', '[v]'] if a.overlay else ['-map', '0:v']) + (['-map', '%d:a' % (2 if a.overlay else 1), '-c:a', 'aac', '-b:a', '320k', '-ar', '48000'] if a.audio else []) + ['-c:v', 'libx264', '-crf', '15', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-t', '%.3f' % M.TOTAL, a.out]; P = subprocess.Popen(cmd, stdin=subprocess.PIPE); cv2.setNumThreads(1)
-with ThreadPoolExecutor(4) as E:
-    for b in range(0, N, 16):
-        for im in E.map(lambda j: big(frame(*j)), J[b:b + 16]): P.stdin.write(im.tobytes())
-P.stdin.close(); P.wait(); print('film', a.out, N, 'frames')
+def encode(ks, out, audio=None):   # film pictures ks (one stretch) -> a file; the words start at the same moment
+    sk = ['-ss', '%.5f' % (ks[0] / FPS)] if ks[0] else []; cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', a.size, '-r', str(FPS), '-i', '-'] + (sk + ['-i', a.overlay] if a.overlay else []) + (['-i', audio] if audio else []) + (['-filter_complex', '[1:v]setpts=PTS-STARTPTS,scale=%d:%d[o];[0:v][o]overlay=0:0:format=auto:eof_action=pass[v]' % (W, H), '-map', '[v]'] if a.overlay else ['-map', '0:v']) + (['-map', '%d:a' % (2 if a.overlay else 1), '-c:a', 'aac', '-b:a', '320k', '-ar', '48000'] if audio else []) + ['-c:v', 'libx264', '-crf', '15', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-frames:v', str(len(ks)), out]
+    P = subprocess.Popen(cmd, stdin=subprocess.PIPE); cv2.setNumThreads(1)
+    with ThreadPoolExecutor(a.workers) as E:
+        for b in range(0, len(ks), 16):
+            for im in E.map(lambda k: big(frame(*J[k])), ks[b:b + 16]): P.stdin.write(im.tobytes())
+    P.stdin.close(); assert P.wait() == 0, out
+if a.seg:   # one file per shot in the folder --seg: only shots without a file are made (--only 04,09 = just these), so a corrected shot does not cost the whole film again; without --only everything is joined
+    os.makedirs(a.seg, exist_ok=True); L = []
+    for c in M.SHOTS:
+        ks = [k for k in range(N) if J[k][0] is c]; f = '%s/%s.mp4' % (a.seg, c['id']); L.append(f)
+        if (a.only and c['id'] not in a.only.split(',')) or os.path.exists(f): continue
+        encode(ks, f + '.tmp.mp4'); os.replace(f + '.tmp.mp4', f); print('shot', c['id'], len(ks), flush=True)
+    if not a.only:
+        open(a.seg + '/list.txt', 'w').write(''.join("file '%s'\n" % os.path.abspath(f) for f in L)); subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', a.seg + '/list.txt'] + (['-i', a.audio, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000'] if a.audio else []) + ['-c:v', 'copy', '-movflags', '+faststart', '-t', '%.3f' % M.TOTAL, a.out]); print('film', a.out, N, 'frames')
+else: encode(list(range(N)), a.out, a.audio); print('film', a.out, N, 'frames')
