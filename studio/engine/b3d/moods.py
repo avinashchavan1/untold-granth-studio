@@ -11,7 +11,7 @@ def prepare(s):   # load the muscles that quiet scenes do not need
 # face = muscles; head = (nod down +, tilt, turn) added to the pose; eyes = (sideways, up/down) metres added to the point he looks at; tears = how far they have run (0-1); red = reddened lids and nose
 MOODS = dict(
     calm=dict(face=dict(mouthSmile=.18, browDown=.10)),
-    smile=dict(face=dict(mouthSmile=.72, cheekSquint=.30, eyeSquint=.24, browOuterUp=.08)),
+    smile=dict(face=dict(mouthSmile=.72, cheekSquint=.34, eyeSquint=.32, eyeBlink=.10, browOuterUp=.08)),
     laugh=dict(face=dict(mouthSmile=.92, jawOpen=.34, mouthUpperUp=.24, mouthLowerDown=.16, cheekSquint=1.0, eyeSquint=.85, eyeBlink=.28, browOuterUp=.06, browInnerUp=.12, noseSneer=.18, mouthDimple=.2), head=(-7, 3, 0)),
     sad=dict(face=dict(mouthSmile=0, mouthFrown=.55, browInnerUp=.85, browDown=.16, eyeBlink=.18, eyeSquint=.12, mouthShrugLower=.30, mouthPress=.15), head=(7, 3, 0), eyes=(0, -.30), red=.35),
     cry=dict(face=dict(mouthSmile=0, mouthFrown=.80, mouthStretch=.38, browInnerUp=1.0, browDown=.34, eyeSquint=.52, eyeBlink=.22, cheekSquint=.40, mouthShrugLower=.48, jawOpen=.09, noseSneer=.20, mouthLowerDown=.18), head=(5, 5, 0), eyes=(0, -.15), tears=2.1, red=1.0),
@@ -31,11 +31,11 @@ def _sides(f):   # every muscle by its full name, left and right
     return o
 def mood(name, k=1.0):   # -> face, head, eyes, tears, red; k = how strong (0 = calm)
     a, b = (_sides(MOODS[n]['face']) for n in ('calm', name)); m = MOODS[name]; return dict(face={q: a[q] + (b[q] - a[q]) * k for q in a}, head=tuple(x * k for x in m.get('head', (0, 0, 0))), eyes=tuple(x * k for x in m.get('eyes', (0, 0))), tears=m.get('tears', 0) * k, red=m.get('red', 0) * k)
-def feeling(K, t, d=.45):   # a track of feelings [(time, name[, strength]), ...]; each one takes d seconds to arrive, the eyes and brows a little before the mouth
+def feeling(K, t, d=.45):   # a track of feelings [(time, name[, strength]), ...]; each one takes d seconds to arrive, the eyes and brows a little before the mouth (when a laugh fades, the mouth goes first and the smile stays longest in the eyes)
     f = lambda q: mood(q[1], q[2] if len(q) > 2 else 1); m = f(K[0])
     for q in K[1:]:
         if t <= q[0]: break
-        n = f(q); w = lambda e: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, (t - q[0] - e) / d))); a, b = w(0), w(.09); up = lambda x: x.startswith(('brow', 'eye')); m = dict(face={x: m['face'][x] + (n['face'][x] - m['face'][x]) * (a if up(x) else b) for x in n['face']}, head=tuple(x + (y - x) * b for x, y in zip(m['head'], n['head'])), eyes=tuple(x + (y - x) * a for x, y in zip(m['eyes'], n['eyes'])), red=m['red'] + (n['red'] - m['red']) * a, tears=max(m['tears'], n['tears'] * min(1, max(0, (t - q[0] - .3) / (1.6 + .8 * n['tears'])))) if n['tears'] else m['tears'])   # tears need two seconds to run down, and stay
+        n = f(q); w = lambda e: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, (t - q[0] - e) / d))); glad = K[K.index(q) - 1][1] in ('laugh', 'smile'); a, b = (w(.22), w(0)) if glad else (w(0), w(.09)); up = lambda x: x.startswith(('brow', 'eye')); m = dict(face={x: m['face'][x] + (n['face'][x] - m['face'][x]) * (a if up(x) else b) for x in n['face']}, head=tuple(x + (y - x) * b for x, y in zip(m['head'], n['head'])), eyes=tuple(x + (y - x) * a for x, y in zip(m['eyes'], n['eyes'])), red=m['red'] + (n['red'] - m['red']) * a, tears=max(m['tears'], n['tears'] * min(1, max(0, (t - q[0] - .3) / (1.6 + .8 * n['tears'])))) if n['tears'] else m['tears'])   # tears need two seconds to run down, and stay
     return m
 PATH = lambda q, dx, u: dx + .0075 * np.sin(u * 2.3) + .0011 * np.sin(u * 13 + q * 2 + dx * 900) + .0006 * np.sin(u * 31 + q); TOP, BOT = -.0095, -.088   # where a tear runs
 def tears(s, wide=.0026, high=.0010):
