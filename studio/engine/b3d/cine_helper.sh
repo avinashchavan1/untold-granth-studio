@@ -1,0 +1,10 @@
+#!/bin/bash
+# one machine's share of a film-camera scene: PART=2/5 bash cine_helper.sh <folder in the masters repo> <module> <reel dir> <frames folder name> <actor,actor>     (kit first: helper.sh / farm3.py kit). No repo folder ("-") = keep the frames here.
+D=$(cd "$(dirname "$0")" && pwd); export B3D_HOME=${B3D_HOME:-$HOME/b3d_farm/b3}; T=$(dirname $B3D_HOME); O=${OUT:-$T}/$4; mkdir -p $O; ART=$(dirname $(ls $D/../../series/*/art/b3d/$2.py)); export PYTHONPATH=$D:$ART
+python3 -c 'import bpy, cv2, scipy' 2>/dev/null || pip install -q bpy==5.3.1 numpy opencv-python-headless scipy pillow huggingface_hub requests onnxruntime
+[ -d $B3D_HOME/blhome ] || { mkdir -p $T; (cd $T && python3 $D/farm3.py get $T/kit.tar $1/kit.tar && tar xf kit.tar && rm kit.tar); }
+[ -d $T/audio ] && { mkdir -p $3/audio/proc; cp -n $T/audio/* $3/audio/proc/; }
+K=${PART%/*}; go() { for k in 1 2 3; do nice -n 5 python3 $D/"$@" && return; echo "again: $*"; find $O -name '*.lock' -path "*$L*" -delete; done; }
+for w in ${5//,/ }; do L=_$w go cine3.py $2 $w $O > $O/$w.log 2>&1 & done; L=_set go cine_set.py $2 $O > $O/set.log 2>&1 &
+while [ -n "$(jobs -rp)" ]; do sleep 60; echo "$(TZ=Asia/Kolkata date +%H:%M) frames $(find $O -name '????.png' | wc -l)"; done; wait
+if [ "$1" != "-" ]; then cd $O; find . -name '????.png' | sort > list; tar cf part$K.tar -T list; python3 $D/farm3.py send $O/part$K.tar $1/$4_part$K.tar; fi; echo ALL DONE part $K

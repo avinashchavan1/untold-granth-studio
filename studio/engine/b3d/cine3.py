@@ -172,6 +172,6 @@ def film_actor(M, who, root, ask='all', w=720, h=1280, spl=5):
                 kw = dict(shake=q.get('shake', ((0, 0),)), lean=q.get('lean', ((0, 0),))); sp = track(q.get('chest', ((0, 0),)), t)
                 def body(s, t_): s.turn('spine02', 0, 0, sp); A.legs(R, t, P, hd, v)
                 MD.act(s, t, tuple(gz), q['mood'], life, lips, head=(3 + pi_ * hk + hn[0], hn[1], ya * hk + hn[2]), yaw=((0, 0),), arms=arms, body=body, **kw); A.cloth(R, t, sw, q.get('gust', .15)); l, a, f, fo, ro = cam_at(c, t); aimcam(bpy.context.scene.camera, inv(P, hd, l), inv(P, hd, a), f, ro)
-            nf = c['n'] if not at_ else len(TT); SP.queue3(s, act, nf, M.FPS if not at_ else 1, ((0, -5, 1), (0, 0, 1), 50), d, *((270, 480) if at_ else (w, h)), spl); print(c['id'], who, 'done %.0f s' % (time.time() - T0), flush=True)
+            nf = c['n'] if not at_ else len(TT); SP.queue3(s, act, nf, M.FPS if not at_ else 1, ((0, -5, 1), (0, 0, 1), 50), d, *((360, 640) if at_ else (w, h)), spl); print(c['id'], who, 'done %.0f s' % (time.time() - T0), flush=True)
 if __name__ == '__main__':   # cine3.py <module> <who> <root> [shots]
     a = ARGV0; sys.modules.setdefault('cine3', sys.modules['__main__']); import importlib; film_actor(importlib.import_module(a[0]), a[1], a[2], a[3] if len(a) > 3 else 'all')

@@ -27,7 +27,7 @@ def petals(im, c, t, T):   # a few marigold and rose petals, real points in the 
         m = g[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, None] * .92; im[Y0:Y1, X0:X1] = im[Y0:Y1, X0:X1] * (1 - m) + np.array(q['c'], 'f') / 255 * m
     return im
 def frame(c, i, t, T, suf=''):
-    b_ = near('%s/%s_set%s' % (a.root, c['id'], suf), i); bg = cv2.imread(b_).astype('f') / 255 if b_ else np.full((480, 270, 3), .5, 'f'); L = []
+    b_ = near('%s/%s_set%s' % (a.root, c['id'], suf), i); bg = cv2.imread(b_).astype('f') / 255 if b_ else np.full((640, 360, 3), .5, 'f'); L = []
     for q in c['who']:
         f = near('%s/%s_%s%s' % (a.root, c['id'], q['who'], suf), i)
         if f: L.append((q, tidy(cv2.imread(f, -1))))
@@ -35,9 +35,9 @@ def frame(c, i, t, T, suf=''):
     for q, p in L:
         r = q.get('blur', 0) * h / 1280
         if r > .6: p = disc(p, r)
-        al = p[..., 3:]; ed = cv2.GaussianBlur(1 - al[..., 0], (0, 0), h * .010)[..., None]; col = p[..., :3] / np.maximum(al, 1e-4); col = 1 - (1 - col) * (1 - .16 * ed * amb); im = col * al + im * (1 - al)
-    im = petals(im, c, t, T); yy, xx = np.mgrid[0:h, 0:w].astype('f'); sx, sy = c.get('sun', (.86, .02)); d = np.hypot((xx / w - sx) * w / h, yy / h - sy); veil = (np.exp(-(d / .42) ** 1.5) * .40 * c.get('veil', 1))[..., None] * np.array([.38, .70, 1.0], 'f'); im = 1 - (1 - np.clip(im, 0, 1)) * (1 - veil)
-    br = np.clip(im - .78, 0, 1) * 2.0; im = 1 - (1 - im) * (1 - .13 * (cv2.GaussianBlur(br, (0, 0), h * .005) + cv2.GaussianBlur(br, (0, 0), h * .022))); rr = np.hypot((xx - w / 2) / (w * .75), (yy - h * .46) / (h * .75)); im = im * (1 - .16 * np.clip(rr - .35, 0, 1) ** 1.6)[..., None] * np.array([.955, 1.0, 1.022], 'f'); L_ = im @ np.array([.11, .59, .30], 'f'); return np.clip(L_[..., None] + (im - L_[..., None]) * 1.05, 0, 1)
+        al = p[..., 3:]; ed = cv2.GaussianBlur(1 - al[..., 0], (0, 0), h * .010)[..., None]; col = p[..., :3] / np.maximum(al, 1e-4); col = 1 - (1 - col) * (1 - .30 * ed * amb); im = col * al + im * (1 - al)
+    im = petals(im, c, t, T); yy, xx = np.mgrid[0:h, 0:w].astype('f'); sx, sy = c.get('sun', (.86, .02)); d = np.hypot((xx / w - sx) * w / h, yy / h - sy); veil = (np.exp(-(d / .42) ** 1.5) * .40 * c.get('veil', 1))[..., None] * np.array([.26, .62, 1.0], 'f'); im = 1 - (1 - np.clip(im, 0, 1)) * (1 - veil)
+    br = np.clip(im - .78, 0, 1) * 2.0; im = 1 - (1 - im) * (1 - .13 * (cv2.GaussianBlur(br, (0, 0), h * .005) + cv2.GaussianBlur(br, (0, 0), h * .022))); rr = np.hypot((xx - w / 2) / (w * .75), (yy - h * .46) / (h * .75)); im = im * (1 - .16 * np.clip(rr - .35, 0, 1) ** 1.6)[..., None] * np.array([.955, 1.0, 1.022], 'f'); im = np.clip(im, 0, 1); im = im * .72 + (im * im * (3 - 2 * im)) * .28; L_ = im @ np.array([.11, .59, .30], 'f'); im = L_[..., None] + (im - L_[..., None]) * 1.14; return np.clip(im * np.array([.93, .99, 1.03], 'f'), 0, 1)
 def big(im): im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); return (np.clip(im + .38 * (im - cv2.GaussianBlur(im, (0, 0), 1.3)), 0, 1) * 255 + .5).astype('u1')
 if a.at:
     TT = [float(x) for x in a.at.split(',')]; rows = [np.hstack([cv2.resize(frame(c, i, t, c['at'] + t, '_at'), (270, 480), interpolation=cv2.INTER_AREA) for i, t in enumerate(TT)] + [np.zeros((480, 12, 3), 'f')]) for c in M.SHOTS]; n = -(-len(rows) // 2); rows += [np.zeros_like(rows[0])] * (2 * n - len(rows)); cv2.imwrite(a.out, (np.vstack([np.hstack(rows[2 * k:2 * k + 2]) for k in range(n)]) * 255).astype('u1')); sys.exit()
