@@ -101,7 +101,7 @@ def gandiva3(s, back=.080, bone='spine01'):
     s.strands('arrow', A, .0026, mat('shaft', '#c79a58', .45), bone); s.add('fletch', Fv, Ff, petalmat(), bone, solid=0, cols=Fc)
 def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.075), n=2300, seed=3):
     """an old sage: thin white hair combed back from a high, receding hairline into a small knot; a beard that is short beside the ears, long at the chin, and falls to a soft point on the chest"""
-    from hair3 import beardmask, mid_, fine_
+    from hair3 import beardmask, mid_, fine_, mouth
     g = kit(s); m = g['hairm']; s.hl = hl; s.hln = 9000; ez = g['eye'].z; C = Vector((0, -.045, ez + .03)); HL = lambda t: np.interp(t, (0, 25, 50, 66, 78, 95, 115, 180), hl); rg = np.random.default_rng(seed); S_ = s.group('scalp'); top = max(p.z for p in S_); K = Vector((0, .006, top + r * .72)); P = []; s.eyebrows.hide_render = True
     for p in S_ * 4:
         p = p + Vector(rg.uniform(-.006, .006, 3)); t = abs(math.degrees(math.atan2(p.x, -(p.y + .045))))
@@ -112,9 +112,12 @@ def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.
     s.strands('combed', P, .0016, m); s.balls('knot', [K], r, m, 'head', sc=(1, 1, .92), seg=24); W_ = []; random.seed(seed)
     for i in range(80): a0 = random.random() * 6.3; inc = random.uniform(-.5, .5); W_.append([K + (Euler((inc, inc * .7, a0)).to_matrix() @ Vector((math.cos(k / 14 * 3.4), math.sin(k / 14 * 3.4), .9 * math.sin(inc * 2 + k / 14 * 2 - 1)))).normalized() * r * 1.03 for k in range(15)])
     s.strands('wrap', W_, .0018, m); f = beardmask(s); tr = fine_(s); chin = min((p for p in (s.co[i] for i in s.bidx) if abs(p.x) < .004 and ez - .125 < p.z < ez - .085), key=lambda p: p.y)
-    fs = [q for q in s.b.data.polygons if all(s.isb[i] for i in q.vertices) and ez - .20 < mid_(s, q).z < ez and mid_(s, q).y < .03]; w = np.array([q.area * f(mid_(s, q)) for q in fs]); P = []
+    fs = [q for q in s.b.data.polygons if all(s.isb[i] for i in q.vertices) and ez - .20 < mid_(s, q).z < ez and mid_(s, q).y < .03]; _, _, lo, mc, _ = mouth(s); free = lambda p: abs(p.x) > mc + .010 or p.z < float(np.min(lo)) - .005   # long hair never starts at the lips: only the moustache grows there
+    w = np.array([q.area * f(mid_(s, q)) * free(mid_(s, q)) for q in fs]); P = []
     for i in rg.choice(len(fs), n, p=w / w.sum()):
-        v = [s.co[j] for j in fs[i].vertices]; z = rg.dirichlet([1] * len(v)); c = sum((a * float(b) for a, b in zip(v, z)), Vector()); h = tr.find_nearest(c); c, nn = h[0], h[1]; q = math.exp(-((math.hypot(c.x / .050, max(0, c.z - chin.z) / .060)) / .75) ** 2); ln = long * (.05 + .95 * q) * rg.uniform(.78, 1.06); d0 = Vector((c.x * 1.2, .06 * (1 - q), -1)); d0 = (d0 - nn * d0.dot(nn)).normalized(); ph, dx, L = rg.random() * 6, rg.normal(0, .004), []
+        v = [s.co[j] for j in fs[i].vertices]; z = rg.dirichlet([1] * len(v)); c = sum((a * float(b) for a, b in zip(v, z)), Vector()); h = tr.find_nearest(c); c, nn = h[0], h[1]
+        if not free(c): continue
+        q = math.exp(-((math.hypot(c.x / .050, max(0, c.z - chin.z) / .060)) / .75) ** 2); ln = long * (.05 + .95 * q) * rg.uniform(.78, 1.06); d0 = Vector((c.x * 1.2, .06 * (1 - q), -1)); d0 = (d0 - nn * d0.dot(nn)).normalized(); ph, dx, L = rg.random() * 6, rg.normal(0, .004), []
         for k in range(12):
             a = k / 11; p = c + (d0 * (1 - min(1, a * 2)) + Vector((0, 0, -1)) * min(1, a * 2)) * ln * a + nn * (.0022 + .0105 * q) * math.sin(min(1, a * 1.7) * math.pi / 2) + Vector((dx * a + .0030 * q * math.sin(a * 7 + ph) * a, -.010 * q * math.sin(a * 2.2), 0)); p.x *= 1 - .66 * q * a ** 1.3; p.y = p.y + (chin.y - .006 - p.y) * .75 * q * a
             if a > .15: o, _ = s.cast((p.x, -.6, p.z), (0, 1, 0)); p.y = min(p.y, o.y - .004 - .010 * q * rg.random()) if o else p.y
