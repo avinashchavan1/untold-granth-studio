@@ -13,7 +13,7 @@ def surya_real():
     s.crownz = .053; s.fuller = 1.10; slim(s, .0030); e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); muscles(s, 2.1, cap=.0085); seat(s); fold(s); fit(s); aperture(s); facemm(s)
     s.facecfg = dict(brow=dict(n=1050), stache=dict(n=1250, thick=1.10, reach=.0225, lift=.0165, curl=.55, groove=.3), beard=dict(n=9000, lo=.0003, hi=.0008, k=.30), hair=dict(wave=2.2), haircol=(1.0, .06, .24), beardcol=(1.0, .08, .26), iris=dict(dark=(.016, .0060, .0020), mid=(.088, .031, .0072), warm=(.215, .083, .018)), look=dict(eyeBlink=.10, eyeSquint=.12))
     tuck(s); skin(s, tone='#a06a33', red=.06, body=.95, oil=.30, lipc=(.74, .48, .46)); detail(s, age=.62, shade=.55); deepen(s); eyes(s); kit(s); kajal(s); wet(s); jewels(s)
-    if not os.environ.get('HEAD'): rings(s); dhoti(s, '#a81812', '#e0a82c', .2); waist(s, '#f0a51e', low=.009); drape3(s, '#a01018', zw=.046)
+    if not os.environ.get('HEAD'): rings(s); dhoti(s, '#a81812', '#e0a82c', .2); waist(s, '#f0a51e', low=.009); drape3(s, '#a60c16', zw=.046)
     garland(s, 'pearls', .03, .0046, s.kit['pearl'], .07, gem=s.kit['ruby']); garland(s, 'chain', .13, .0044, s.kit['gold'], .09, gem=s.kit['amber'])
     if os.environ.get('HEAD') != '2': crown(s, 'sun3')
     earrings(s, 'drop'); tilak_sun(s); moustache_real(s); brows(s); temple(s); s.eyebrows.hide_render = True; locks(s); return finish(s, 1.0)

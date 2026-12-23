@@ -65,13 +65,13 @@ def soft(s, L, k=14):   # evens out small steps along a closed edge
     for _ in range(k if getattr(s, 'drape', 0) else 0): L = [(L[i - 1] + L[i] * 2 + L[(i + 1) % len(L)]) / 4 for i in range(len(L))]
     return L
 def scrolls(on, zt, cz):   # leaf-work beaten out of the plate: pairs of spirals that branch from a middle stem, mirrored
-    C_ = [[on(0, zt + .045 + (cz + .032 - zt - .045) * k / 30, .0075) for k in range(31)]]
+    C_ = [[on(0, zt + .045 + (cz + .032 - zt - .045) * k / 30, .0100) for k in range(31)]]
     def spiral(x, z, r, a0, tw, n=30): return [(x + r * (1 - k / n * .92) * math.cos(a0 + tw * k / n * 2.1 * math.pi), z + r * (1 - k / n * .92) * math.sin(a0 + tw * k / n * 2.1 * math.pi)) for k in range(n + 1)]
     for q in (-1, 1):
         for x, z, r, a0, tw in ((.036, cz - .030, .026, math.pi, -1), (.080, cz - .040, .021, 2.4, 1), (.034, cz - .092, .024, math.pi, 1), (.078, cz - .098, .022, 2.6, -1), (.030, zt + .055, .020, math.pi, -1), (.070, zt + .048, .021, 2.4, 1), (.108, zt + .070, .018, 2.4, -1), (.112, cz - .070, .018, 2.6, 1), (.040, cz + .036, .024, 3.6, 1), (.088, cz + .044, .020, 2.6, -1)):
-            P = spiral(x, z, r, a0, tw); C_.append([on(q * a, b, .0072) for a, b in P])
+            P = spiral(x, z, r, a0, tw); C_.append([on(q * a, b, .0098) for a, b in P])
             for j in (6, 12, 18):   # a leaf springs from the outside of each turn
-                (a, b), (c, d) = P[j], P[j + 1]; ux, uz = a - x, b - z; l = math.hypot(ux, uz) or 1; tx, tz = c - a, d - b; m_ = math.hypot(tx, tz) or 1; C_.append([on(q * (a + (ux / l * .010 + tx / m_ * .012) * w), b + (uz / l * .010 + tz / m_ * .012) * w, .0068) for w in [i / 6 for i in range(7)]])
+                (a, b), (c, d) = P[j], P[j + 1]; ux, uz = a - x, b - z; l = math.hypot(ux, uz) or 1; tx, tz = c - a, d - b; m_ = math.hypot(tx, tz) or 1; C_.append([on(q * (a + (ux / l * .010 + tx / m_ * .012) * w), b + (uz / l * .010 + tz / m_ * .012) * w, .0090) for w in [i / 6 for i in range(7)]])
     return C_
 def kavacha(s, pad='#8c1220', mantle='#86101c', emblem='sun'):   # emblem: 'sun' is Karna's alone; 'scroll' = beaten leaf-work for the others; mantle None = no cloth over the shoulders
     """Karna's kavacha (owner's reference picture, Dec 22 2026): a one-piece muscled plate up to the neck with a great sun, the shoulders covered (gold yoke, guards that move with the arms), a crimson mantle over them"""
@@ -127,7 +127,7 @@ def kavacha(s, pad='#8c1220', mantle='#86101c', emblem='sun'):   # emblem: 'sun'
     for q in ((-1, 1) if emblem == 'sun' else ()):   # vines along the ribs and the lower edge
         for (x0, zz, r0, up) in ((0.098, cz + 0.045, 0.016, 1), (0.112, cz - 0.03, 0.015, -1), (0.088, zt + 0.075, 0.016, 1), (0.1, zt + 0.038, 0.012, -1)): C_.append([on(q * (x0 + r0 * (1 - k / 34) * math.sin(k / 26 * 5.4)), zz + up * (r0 - r0 * (1 - k / 34) * math.cos(k / 26 * 5.4))) for k in range(27)])
         C_.append([on(q * (0.09 + 0.022 * math.sin(k / 24 * 6)), zt + 0.03 + (cz + 0.05 - zt - 0.03) * k / 24) for k in range(25)])
-    s.strands('curl', C_, 0.002 if emblem == 'sun' else 0.0026, bronze if emblem == 'sun' else gold, bn)
+    s.strands('curl', C_, 0.002 if emblem == 'sun' else 0.0036, bronze if emblem == 'sun' else gold, bn)
     if emblem == 'scroll':
         for x, z, r, m in ((0, cz + 0.052, .0125, ruby), (0, cz - 0.075, .0075, g['green']), (0.074, cz + 0.012, .0065, g['green']), (-0.074, cz + 0.012, .0065, g['green'])): c = on(x, z, 0.0105); nr = (c - Vector((0, cy, z))).normalized(); s.sun('boss', c, nr, r * 2.0, gold, m, bn, 14)
     for q in (-1, 1):   # shoulder guards: start under the yoke's edge, bound to the arm
@@ -276,9 +276,12 @@ def tilak(s, style='sun'):
     eye = kit(s)['eye']; m = lambda c: mat('til', c, 0.5); at = lambda x, z, o=0.0006: s.cast((x, -0.6, z), (0, 1, 0), o)[0]
     if style == 'sun': p = at(0, eye.z + 0.043); s.balls('tilak', [p], 0.0058, m('#e03a10'), 'head', sc=(1, 0.16, 1), seg=20); s.balls('tilak2', [p + Vector((0, -0.0009, 0))], 0.003, m('#ffc840'), 'head', sc=(1, 0.16, 1), seg=16)
     if style == 'tripundra': s.strands('tilak', [[at(x / 100 * 2.6 / 10, eye.z + 0.034 + 0.0085 * k, 0.0002) for x in range(-10, 11)] for k in range(3)], 0.0013, m('#f4efe4')); s.balls('tilak2', [at(0, eye.z + 0.0425, 0.0008)], 0.0036, m('#c8241c'), 'head', sc=(1, 0.2, 1), seg=16)
-def neckpath(s, drop, r, side=0.085, top=0.05):   # the way a garland lies: over the shoulders, down to `drop` below the collarbone
+def neckpath(s, drop, r, side=0.085, top=0.05, long=False):   # the way a garland lies: over the shoulders, down to `drop` below the collarbone; long = hangs straight down from both sides of the neck to a round end
     g = kit(s); sh = g['sh']; pts = []; torso = s.bvh(lambda i: s.isb[i] and g['arm'](i) < 0.95 and s.co[i].z < sh.z + 0.1 and s.co[i].z < s.j('jaw').z - 0.03); n = 240
     for i in range(n): t = i / n * math.tau; f = 0.5 + 0.5 * math.cos(t); pts.append(Vector((side * math.sin(t) * (1 - 0.25 * max(0, 2 * f - 1)), 0.09 - 0.27 * f, sh.z + top - (drop + top) * f ** 1.25 - 0.045 * (1 - f) ** 3)))
+    if long:
+        K_ = [(0, .075, .075), (.060, .050, .080), (side * .98, -.010, .062), (side * 1.10, -.110, .004), (side * 1.08, -.150, -.30 * drop), (side * .92, -.150, -.62 * drop), (side * .56, -.150, -.90 * drop), (0, -.150, -drop)]; K_ = K_ + [(-x, y, z) for x, y, z in K_[-2:0:-1]]; m_ = len(K_); pts = []
+        for i in range(n): u = i / n * m_; k = int(u); f = u - k; a, b, c, d = (Vector(K_[(k + j) % m_]) for j in (-1, 0, 1, 2)); q = .5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f ** 3); pts.append(Vector((q.x, q.y, sh.z + q.z)))
     def snap(q):
         h = torso.find_nearest(q); m_ = h[1] if h[1].dot(q - Vector((0, -0.03, q.z - 0.02))) > 0 else -h[1]
         p = h[0] + m_ * r * 1.05

@@ -31,12 +31,14 @@ def hem(o):   # every point of a cloth learns how far the nearest edge is and wh
     kd = KDTree(len(S_)); [kd.insert(p, i) for i, (p, _) in enumerate(S_)]; kd.balance()
     bd = me.attributes.new('bd', 'FLOAT', 'POINT'); bt = me.attributes.new('bt', 'FLOAT', 'POINT')
     for i, v in enumerate(me.vertices): _, k, d = kd.find(v.co); bd.data[i].value = d; bt.data[i].value = S_[k][1]
-def zari(N, L, p, h, w=.021, size=.115, gold='#efc068'):   # a woven gold border: two plain lines, leaves between them
+def zari(N, L, p, h, w=.021, size=.115, gold='#efc068', solid=False):   # a woven gold border: two plain lines, leaves between them; solid = brocade, the ground is gold too
     A = lambda n: (lambda z: (setattr(z, 'attribute_name', n), z.outputs['Fac'])[1])(N('ShaderNodeAttribute')); d, t = A('bd'), A('bt'); im = N('ShaderNodeTexImage'); im.image = img(os.path.join(RD, scroll_()), True); L(xyz(N, L, math_(N, L, 'DIVIDE', t, size), math_(N, L, 'DIVIDE', d, size), 0.0), im.inputs[0]); band = lambda a, b, e=.0003: math_(N, L, 'MULTIPLY', sm_(N, L, d, a, a + e), math_(N, L, 'SUBTRACT', 1.0, sm_(N, L, d, b, b + e)))
     leaf = math_(N, L, 'MULTIPLY', band(.0062, w - .004), sm_(N, L, lum(N, L, im.outputs[0]), .22, .42)); g = math_(N, L, 'ADD', math_(N, L, 'ADD', band(.0026, .0050), band(w - .0030, w - .0006)), leaf, clamp=True); th = math_(N, L, 'MULTIPLY', math_(N, L, 'SINE', math_(N, L, 'MULTIPLY', math_(N, L, 'ADD', t, d), 6283 / 1.3)), .00005)
+    if solid:
+        al = band(.0026, w - .0006); q = p.inputs['Base Color']; L(cmix(N, L, al, q.links[0].from_socket, cmix(N, L, g, tuple(srgb('#a8701c')), tuple(srgb(gold)))), q); L(math_(N, L, 'MULTIPLY', al, .92), p.inputs['Metallic']); r = p.inputs['Roughness']; r0 = r.links[0].from_socket if r.links else r.default_value; L(math_(N, L, 'ADD', math_(N, L, 'MULTIPLY', math_(N, L, 'SUBTRACT', 1.0, al), r0), math_(N, L, 'MULTIPLY', al, math_(N, L, 'MULTIPLY_ADD', g, -.16, .50))), r); return math_(N, L, 'ADD', h, math_(N, L, 'ADD', math_(N, L, 'MULTIPLY', al, .0004), math_(N, L, 'MULTIPLY', g, math_(N, L, 'ADD', th, .0008))))
     L(math_(N, L, 'MULTIPLY', g, .92), p.inputs['Metallic']); q = p.inputs['Base Color']; L(cmix(N, L, g, q.links[0].from_socket, srgb(gold)), q); r = p.inputs['Roughness']; r0 = r.links[0].from_socket if r.links else r.default_value; L(math_(N, L, 'ADD', math_(N, L, 'MULTIPLY', math_(N, L, 'SUBTRACT', 1.0, g), r0), math_(N, L, 'MULTIPLY', g, .40)), r); L(math_(N, L, 'MULTIPLY', math_(N, L, 'SUBTRACT', 1.0, g), p.inputs['Sheen Weight'].default_value), p.inputs['Sheen Weight']); return math_(N, L, 'ADD', h, math_(N, L, 'MULTIPLY', g, math_(N, L, 'ADD', th, .0006)))
 METAL = ('gold', 'gold2', 'bronze', 'sunray', 'gold_eng', 'gold2_eng')
-def cloth3(s, velvet=('cape', 'mantle', 'pad'), hems=('mantle', 'cape', 'fan', 'tail', 'drape'), skip=('ruby', 'amber', 'green', 'pearl', 'hairm', 'realskin', 'realeye', 'eyeshell', 'iris3', 'tear3', 'tear', 'petal', 'cane', 'holem', 'seed', 'quillm', 'featga', 'featgb', 'featgc', 'featgd', 'featge') + METAL):
+def cloth3(s, velvet=('cape', 'mantle', 'pad'), hems=('mantle', 'cape', 'fan', 'tail', 'drape'), skip=('ruby', 'amber', 'green', 'pearl', 'hairm', 'realskin', 'realeye', 'eyeshell', 'iris3', 'tear3', 'tear', 'petal', 'cane', 'holem', 'bowwood', 'bowstring', 'shaft', 'nockm', 'seed', 'quillm', 'featga', 'featgb', 'featgc', 'featgd', 'featge') + METAL):
     """silk woven with a small royal pattern for the garments, deep velvet with a gold-thread border for the mantle: colour stays the garment's own, thread, sheen and gloss come from the scans"""
     done = {}
     for o in s.parts:
@@ -51,11 +53,12 @@ def cloth3(s, velvet=('cape', 'mantle', 'pad'), hems=('mantle', 'cape', 'fan', '
             if vel:
                 d = lum(N, L, boxtex(N, L, 'velour_velvet_diff.jpg', .30)); cr = sm_(N, L, noise_(N, L, V, 13, 4), .36, .66); k = math_(N, L, 'MULTIPLY', math_(N, L, 'MULTIPLY_ADD', d, 2.0, .20), math_(N, L, 'MULTIPLY_ADD', cr, .55, .62)); h = math_(N, L, 'MULTIPLY', d, .0010); p.inputs['Roughness'].default_value = .78; p.inputs['Sheen Weight'].default_value = .22; p.inputs['Sheen Roughness'].default_value = .28; p.inputs['Sheen Tint'].default_value = (.95, .12, .12, 1); p.inputs['Specular IOR Level'].default_value = .04
             else:
-                t = lum(N, L, boxtex(N, L, 'quatrefoil_jacquard_fabric_rough.jpg', .17)); pt = sm_(N, L, t, .52, .74); k = math_(N, L, 'MULTIPLY', math_(N, L, 'MULTIPLY_ADD', pt, .34, .44), math_(N, L, 'MULTIPLY_ADD', sm_(N, L, noise_(N, L, V, 9, 4), .34, .68), .5, .70)); h = math_(N, L, 'MULTIPLY', t, .0007); L(math_(N, L, 'MULTIPLY_ADD', pt, -.20, .50), p.inputs['Roughness']); p.inputs['Sheen Weight'].default_value = .04;
+                t = lum(N, L, boxtex(N, L, 'quatrefoil_jacquard_fabric_rough.jpg', .17)); pt = sm_(N, L, t, .52, .74); k = math_(N, L, 'MULTIPLY', math_(N, L, 'MULTIPLY_ADD', pt, .34, .44), math_(N, L, 'MULTIPLY_ADD', sm_(N, L, noise_(N, L, V, 9, 4), .34, .68), .5, .70)); h = math_(N, L, 'MULTIPLY', t, .0007); L(math_(N, L, 'MULTIPLY_ADD', pt, -.20, .50), p.inputs['Roughness']); p.inputs['Sheen Weight'].default_value = .04
+                if n0 == 'utt' and getattr(s, 'drapecol', None): c_ = srgb(s.drapecol); mx_ = max(c_); p.inputs['Specular Tint'].default_value = (*[.18 + .82 * (x / mx_) ** .5 for x in c_], 1); p.inputs['Sheen Weight'].default_value = 0   # dyed silk shines in its own colour, never grey
                 if n0.startswith('sash'):   # wound cloth: long creases running round the waist
                     mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (.045, .045, 1); L(V, mp.inputs[0]); cr = noise_(N, L, mp.outputs[0], 95, 5); h = math_(N, L, 'ADD', h, math_(N, L, 'MULTIPLY', cr, .0115)); k = math_(N, L, 'MULTIPLY', k, math_(N, L, 'MULTIPLY_ADD', sm_(N, L, cr, .34, .62), .62, .30)); p.inputs['Sheen Roughness'].default_value = .4; p.inputs['Anisotropic'].default_value = .35
             L(cmix(N, L, 1.0, base, xyz(N, L, k, k, k), 'MULTIPLY'), q); h = math_(N, L, 'ADD', h, math_(N, L, 'MULTIPLY', noise_(N, L, V, 26, 5), .0036))
-            if (n0 in hems or o.name.split('.')[0] in hems and 'bd' in o.data.attributes) and getattr(s, 'zw', {}).get(o.name.split('.')[0], .021) > 0: h = zari(N, L, p, h, w=getattr(s, 'zw', {}).get(o.name.split('.')[0], .021))
+            if (n0 in hems or o.name.split('.')[0] in hems and 'bd' in o.data.attributes) and getattr(s, 'zw', {}).get(o.name.split('.')[0], .021) > 0: h = zari(N, L, p, h, w=getattr(s, 'zw', {}).get(o.name.split('.')[0], .021), solid=getattr(s, 'zsolid', False))
             b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = .9; b.inputs['Distance'].default_value = 1; L(h, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
     return done
 def shell(s, on=()):   # the torso with the pieces a cloth lies on
@@ -65,7 +68,7 @@ def shell(s, on=()):   # the torso with the pieces a cloth lies on
     return BVHTree.FromPolygons(V, F)
 def drape3(s, col, w=.225, side=1, folds=5.6, hip=0.0, off=.009, deep=.0150, shoulder=.60, zw=.034, on=()):
     """the upper cloth of silk: gathered on the shoulder, opening over the chest, pulled round the other hip and the back. Real folds (no painted shading), stretched over the hollows of the body, a broad woven gold border"""
-    g = kit(s); sh = g['sh']; torso = shell(s, on); a_ = Vector((side * .128, 0, sh.z + .05 + (.022 if on else 0))); b_ = Vector((-side * .17, 0, g['wz'] - .03 + hip)); c = (a_ + b_) / 2 + Vector((0, -.02, 0)); d1 = (a_ - b_).normalized(); ax = Vector((0, 1, 0)).cross(d1).normalized(); ax = ax if ax.z > 0 else -ax; NU, NV = 200, 72
+    s.drapecol = col; g = kit(s); sh = g['sh']; torso = shell(s, on); a_ = Vector((side * .128, 0, sh.z + .05 + (.022 if on else 0))); b_ = Vector((-side * .17, 0, g['wz'] - .03 + hip)); c = (a_ + b_) / 2 + Vector((0, -.02, 0)); d1 = (a_ - b_).normalized(); ax = Vector((0, 1, 0)).cross(d1).normalized(); ax = ax if ax.z > 0 else -ax; NU, NV = 200, 72
     D_ = lambda t: d1 * math.cos(t) + Vector((0, -1, 0)) * math.sin(t); top = lambda t: max(0, math.cos(t)) ** 1.5; wide = lambda t: w * (1 - (1 - shoulder) * top(t)) * (.90 + .10 * abs(math.sin(t))); R = np.full((NU, NV + 1), np.nan)
     for i in range(NU):
         t = i / NU * math.tau; d = D_(t)
@@ -77,12 +80,12 @@ def drape3(s, col, w=.225, side=1, folds=5.6, hip=0.0, off=.009, deep=.0150, sho
     for _ in range(10): e = np.pad(R, ((0, 0), (1, 1)), 'edge'); R = np.maximum(R0, (np.roll(R, 1, 0) + np.roll(R, -1, 0) + e[:, :-2] + e[:, 2:]) / 4)
     U, V = np.meshgrid(np.arange(NU) / NU, np.arange(NV + 1) / NV, indexing='ij'); T = U * math.tau; tp = np.maximum(0, np.cos(T)) ** 1.5; hp = np.maximum(0, -np.cos(T)) ** 2; x = V * folds + .42 * np.sin(T + 1.0) + .17 * np.sin(2 * T + 2.2) + .08 * np.sin(5 * T); fr = x - np.floor(x); ridge = 1 - np.abs(2 * fr - 1) ** 1.9; x2 = V * folds * 2.3 + .3 * np.sin(2 * T + .4) + 1.7; fr2 = x2 - np.floor(x2); r2 = 1 - np.abs(2 * fr2 - 1) ** 1.7
     H = deep * (.42 + .75 * tp + .40 * hp) * ridge + deep * (.10 + .34 * tp + .16 * hp) * r2; R = R + off + H; R[:, 0] -= .0035; R[:, -1] -= .0035
-    Zp = c.z + (V - .5) * np.array([[wide(i / NU * math.tau)] for i in range(NU)]) * ax.z + np.array([[D_(i / NU * math.tau).z] for i in range(NU)]) * R; kz = np.clip((Zp - getattr(s, 'top', -9) - .022) / .035, 0, 1); kz = kz * kz * (3 - 2 * kz); R = R * kz + (R0 - .006) * (1 - kz)   # tucked in under the sash
+    Zp = c.z + (V - .5) * np.array([[wide(i / NU * math.tau)] for i in range(NU)]) * ax.z + np.array([[D_(i / NU * math.tau).z] for i in range(NU)]) * R; kz = np.clip((Zp - getattr(s, 'top', -9) - .008) / .032, 0, 1); kz = kz * kz * (3 - 2 * kz); R = R * kz + (R0 - .006) * (1 - kz)   # tucked in under the sash
     def f(u, v): i = int(round(u * NU)) % NU; t = i / NU * math.tau; return c + ax * ((v - .5) * wide(t)) + D_(t) * float(R[i, min(NV, int(round(v * NV)))])
     s.grid('drape', f, NU, NV, wear.cloth('utt', .55), 'near', .0022, 1, lambda u, v: srgb(col)); s.zw = {**getattr(s, 'zw', {}), 'drape': zw}; q = s.parts[-1].data; s.over = BVHTree.FromPolygons([v.co for v in q.vertices], [y.vertices[:] for y in q.polygons]); return s.parts[-1]
 def goldsmith(s, names=('crown', 'guard', 'lame', 'vamb', 'band', 'belt', 'buckle'), size=.56, depth=.0010):
     """22-carat gold (its true reflectance), mirror-polished on the raised work and matt in the ground; leaves raised on the named pieces; stones deep and clear"""
-    K = kit(s); made = {}
+    K = kit(s); made = {}; big = getattr(s, 'engrave', {}); names = (*names, *big)   # s.engrave = {'plate': (size, depth)}: larger carving on a whole breastplate
     for m in bpy.data.materials:
         n0 = m.name.split('.')[0]
         if n0 not in METAL or not m.node_tree: continue
@@ -97,12 +100,12 @@ def goldsmith(s, names=('crown', 'guard', 'lame', 'vamb', 'band', 'belt', 'buckl
         else: r.default_value = ro
     for o in s.parts:
         if o.name.split('.')[0] not in names: continue
-        rest_attr(o)
+        rest_attr(o); sz, dp = big.get(o.name.split('.')[0], (size, depth))
         for i, m in enumerate(o.data.materials):
             if not m or m.name.split('.')[0] not in ('gold', 'gold2'): continue
-            if m.name not in made:
-                c = m.copy(); c.name = m.name.split('.')[0] + '_eng'; nt, N, L = nodes(c); p = nt.nodes['Principled BSDF']; h = lum(N, L, boxtex(N, L, scroll_(), size)); t = sm_(N, L, h, .10, .55); q = p.inputs['Base Color']; L(cmix(N, L, 1.0, q.links[0].from_socket if q.links else tuple(q.default_value)[:3], cmix(N, L, t, (.40, .27, .15), (1.0, 1.0, 1.0)), 'MULTIPLY'), q); L(math_(N, L, 'MULTIPLY_ADD', t, -.24, .47), p.inputs['Roughness']); b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 1; b.inputs['Distance'].default_value = 1; L(math_(N, L, 'MULTIPLY', h, depth), b.inputs['Height']); r = p.inputs['Normal']; (L(r.links[0].from_socket, b.inputs['Normal']) if r.links else None); L(b.outputs[0], r); made[m.name] = c
-            o.data.materials[i] = made[m.name]
+            if (m.name, sz) not in made:
+                c = m.copy(); c.name = m.name.split('.')[0] + '_eng'; nt, N, L = nodes(c); p = nt.nodes['Principled BSDF']; h = lum(N, L, boxtex(N, L, scroll_(), sz)); t = sm_(N, L, h, .10, .55); q = p.inputs['Base Color']; L(cmix(N, L, 1.0, q.links[0].from_socket if q.links else tuple(q.default_value)[:3], cmix(N, L, t, (.40, .27, .15), (1.0, 1.0, 1.0)), 'MULTIPLY'), q); L(math_(N, L, 'MULTIPLY_ADD', t, -.24, .47), p.inputs['Roughness']); b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 1; b.inputs['Distance'].default_value = 1; L(math_(N, L, 'MULTIPLY', h, dp), b.inputs['Height']); r = p.inputs['Normal']; (L(r.links[0].from_socket, b.inputs['Normal']) if r.links else None); L(b.outputs[0], r); made[(m.name, sz)] = c
+            o.data.materials[i] = made[(m.name, sz)]
     for k, c in (('ruby', '#a0000f'), ('amber', '#9a0510'), ('green', '#035c2e')): p = K[k].node_tree.nodes['Principled BSDF']; p.inputs['Base Color'].default_value = (*srgb(c), 1); p.inputs['Transmission Weight'].default_value = .30; p.inputs['Coat Weight'].default_value = .5; p.inputs['Specular IOR Level'].default_value = .5
     return {k: v.name for k, v in made.items()}
 def under(s, top='yoke', plate='plate'):   # the collar goes under the breastplate instead of cutting through it
@@ -180,5 +183,5 @@ def pose3(s, look, yaw=8, left='belt', head=(2.5, 1.5, -16), **k):
 CAMS['side'] = ((-1.72, -1.10, 1.71), (0, -.05, 1.70), 105, .8)   # his face from the side, looking past us
 BACK = dict(face=dict(x=(60, 520), ev=.5, blur=.018), side=dict(x=(250, 710), ev=.5, blur=.020), half=dict(x=(40, 600), ev=.55, blur=.014, eye=.24), full=dict(x=(120, 1300), ev=.6, blur=.006, eye=.20))   # which part of the palace stands behind him in each view
 def run3(build):   # <who>_real.py face|side|half|full out.jpg height samples
-    import time; T = time.time(); w, out, h, spl = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); clear(); s = build(); face3(s); print('cloth', cloth3(s)); print('gold', goldsmith(s)); l, a, f, r = CAMS[w]; pose3(s, CAMS['face'][0] if w == 'side' else l); place(k=.62, key=1.5, rim=.75, cards=.25); print('built %.0f' % (time.time() - T), flush=True)
+    import time; T = time.time(); w, out, h, spl = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); clear(); s = build(); face3(s); print('cloth', cloth3(s)); print('gold', goldsmith(s)); l, a, f, r = getattr(s, 'cams', {}).get(w, CAMS[w]); pose3(s, CAMS['face'][0] if w == 'side' else l); place(k=.62, key=1.5, rim=.75, cards=.25); print('built %.0f' % (time.time() - T), flush=True)
     cm = camera(l, a, f); cm.data.dof.use_dof = w != 'full'; cm.data.dof.focus_distance = (Vector(l) - s.rig.matrix_world @ s.rig.pose.bones['head'].tail).length - .09; cm.data.dof.aperture_fstop = 8 if w in ('face', 'side') else 11; png = out.rsplit('.', 1)[0] + '.png'; W = int(h * r); shoot(png, W, h, spl); film(png, out, palace(W, h, **BACK[w]), grain=.005); print('still', out, '%.0f s' % (time.time() - T), flush=True)

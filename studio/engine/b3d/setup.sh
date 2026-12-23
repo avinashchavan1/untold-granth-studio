@@ -11,3 +11,6 @@ mkdir -p $H/real; for n in studio_small_09 brown_photostudio_02; do [ -f $H/real
 # the photograph (look3.py): stone-hall light and cloth scans from Poly Haven, all CC0
 P=https://dl.polyhaven.org/file/ph-assets; [ -f $H/real/bellapais_abbey_cloister_4k.hdr ] || curl -sfL -o $H/real/bellapais_abbey_cloister_4k.hdr $P/HDRIs/hdr/4k/bellapais_abbey_cloister_4k.hdr
 for t in velour_velvet_diff quatrefoil_jacquard_fabric_rough floral_jacquard_diff; do [ -f $H/real/$t.jpg ] || curl -sfL -o $H/real/$t.jpg $P/Textures/jpg/2k/${t%_*}/${t}_2k.jpg; done
+# speech (speak.py): mouth shapes for 13 sounds (MakeHuman community, CC0); smooth motion (cut3.py --smooth): the RIFE 4.9 in-between-frame network (MIT; the page of this conversion names no licence of its own)
+[ -d $D/targets/visemes ] || { curl -sfL -o visemes02.zip $F/functional/visemes02.zip; unzip -qo visemes02.zip -d $D; }
+[ -f $H/real/rife49.onnx ] || curl -sfL -o $H/real/rife49.onnx https://huggingface.co/yuvraj108c/rife-onnx/resolve/main/rife49_ensemble_True_scale_1_sim.onnx; pip install -q onnxruntime

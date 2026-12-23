@@ -3,6 +3,7 @@ a full straight moustache, the Gandiva. The great sun on the plate is Karna's al
 import os
 from real import *
 from look3 import *
+from props3 import *
 FACE = [
     ('LR:eyes/{}-eye-scale-incr', 1), ('LR:eyes/{}-eye-trans-in', .06), ('LR:eyes/{}-eye-trans-out', .19), ('LR:eyes/{}-eye-push1-out', 1), ('LR:eyes/{}-eye-push2-out', .75), ('LR:eyes/{}-eye-height1-incr', .19), ('LR:eyes/{}-eye-height2-incr', .30), ('LR:eyes/{}-eye-height3-incr', .18), ('LR:eyes/{}-eye-corner1-up', .06), ('LR:eyes/{}-eye-corner2-down', .41),
     ('nose/nose-hump-incr', .16), ('nose/nose-greek-incr', .33), ('nose/nose-width3-incr', .03), ('nose/nose-nostrils-width-incr', .03), ('nose/nose-point-down', .50), ('nose/nose-scale-depth-incr', .40), ('nose/nose-scale-vert-decr', .23), ('nose/nose-trans-forward', .34), ('nose/nose-trans-down', .16), ('nose/nose-septumangle-incr', .19), ('nose/nose-base-up', .21),
@@ -10,12 +11,12 @@ FACE = [
     ('mouth/mouth-lowerlip-volume-incr', .28), ('mouth/mouth-upperlip-volume-incr', .18), ('nose/nose-point-width-decr', .50), ('nose/nose-volume-decr', .10), ('LR:cheek/{}-cheek-bones-incr', .35), ('LR:cheek/{}-cheek-volume-decr', .15)]
 def arjuna_real():
     s = Body(dict(gender=1.0, age=.60, muscle=.95, weight=.50, proportions=.95, height=.64, cupsize=.5, firmness=.5, race=dict(asian=0.0, caucasian=.76, african=.24)), FACE + [('torso/torso-vshape-incr', .55), ('LR:arms/{}-upperarm-shoulder-muscle-incr', .5)], tone='#8a5a3c', keep=.75, hair='long01', brow='eyebrow006', stubble=.20)
-    s.crownz = .053; s.padstep = .0014; s.fuller = 1.10; slim(s, .0025); e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); seat(s); fold(s); fit(s); aperture(s); facemm(s)
+    s.crownz = .053; s.zsolid = True; s.engrave = {'plate': (.86, .0020), 'yoke': (.70, .0015)}; s.padstep = .0014; s.fuller = 1.10; slim(s, .0025); e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); seat(s); fold(s); fit(s); aperture(s); facemm(s)
     s.facecfg = dict(brow=dict(n=1150), stache=dict(n=1500, thick=1.30, reach=.0170, lift=.0010, curl=.25, groove=.4), beard=dict(n=20000, lo=.0004, hi=.0012, k=.45), hair=dict(wave=1.2), haircol=(1.0, .06, .24), beardcol=(1.0, .08, .26), iris=dict(dark=(.010, .0036, .0015), mid=(.060, .0190, .0050), warm=(.150, .052, .013)), look=dict(eyeBlink=.16, eyeSquint=.15))
     tuck(s); skin(s, tone='#6d4a34', red=.06, oil=.26, lipc=(.74, .48, .48)); detail(s, age=.45, shade=.60); deepen(s); eyes(s); kit(s); kajal(s); wet(s); jewels(s)
     if not os.environ.get('HEAD'):
         kavacha(s, '#14307e', None, 'scroll'); print('collar under the plate:', under(s)); rings(s, armlet=False, wrists=()); dhoti(s, '#1b45b4', '#e0a82c', .2); waist(s, '#d9a02a', low=.009)
-        drape3(s, '#1d4fd2', w=.235, zw=.050, off=.010, on=('plate', 'yoke', 'pad', 'rim', 'curl', 'boss', 'lame'))
+        drape3(s, '#1d4fd2', w=.235, zw=.050, off=.013, on=('plate', 'yoke', 'pad', 'rim', 'curl', 'boss', 'lame', 'belt1', 'rivet')); gandiva3(s)
     if os.environ.get('HEAD') != '2': crown(s, 'mukut')
-    earrings(s, 'drop'); tilak_real(s); moustache_real(s); brows(s); temple(s); s.eyebrows.hide_render = True; locks(s); return finish(s, 1.0)
+    earrings(s, 'drop'); tilak_real(s, r=.0058); moustache_real(s); brows(s); temple(s); s.eyebrows.hide_render = True; locks(s); s.cams = {'half': ((-.90, -3.00, 1.56), (0, -.02, 1.510), 60, .8)}; return finish(s, 1.0)
 if __name__ == '__main__': run3(arjuna_real)

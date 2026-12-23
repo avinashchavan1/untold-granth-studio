@@ -24,9 +24,9 @@ def bloom(kind, c, nr, R, rg):   # one flower: petals in rings, opening from a t
                 for m in (-1, 0, 1): V.append(p0 + t * (w * .5 * m) + nr * (abs(m) * R * .07 * b + ruf * m)); C.append(tuple(x + (y - x) * min(1, b * (.45 + .75 * rr)) for x, y in zip(c0, c1)))
             F += [[q + 3 * k + m, q + 3 * k + m + 1, q + 3 * k + m + 4, q + 3 * k + m + 3] for k in range(3) for m in (0, 1)]
     return V, F, C
-def vanamala(s, drop=.34, R=.0170, side=.112, seed=5):
+def vanamala(s, drop=.40, R=.0170, side=.098, seed=5):
     """Krishna's garland of forest flowers: marigold, jasmine and rose threaded one against the next, tulsi leaves between"""
-    rg = np.random.default_rng(seed); P = neckpath(s, drop, R * .8, side); n = len(P); D_ = [(P[(i + 1) % n] - P[i]).length for i in range(n)]; T = sum(D_); V, F, C = [], [], []; m = petalmat(); N_ = int(T / (R * 1.30)); order = ('marigold', 'marigold', 'jasmine', 'rose', 'marigold', 'jasmine'); ax = lambda p: Vector((0, -.02, p.z - .05)); acc = 0; k = 0; at = []
+    rg = np.random.default_rng(seed); P = neckpath(s, drop, R * .8, side, long=True); n = len(P); D_ = [(P[(i + 1) % n] - P[i]).length for i in range(n)]; T = sum(D_); V, F, C = [], [], []; m = petalmat(); N_ = int(T / (R * 1.30)); order = ('marigold', 'marigold', 'jasmine', 'rose', 'marigold', 'jasmine'); ax = lambda p: Vector((0, -.02, p.z - .05)); acc = 0; k = 0; at = []
     for i in range(n):
         while k * T / N_ <= acc + D_[i] and k < N_: at.append(P[i].lerp(P[(i + 1) % n], (k * T / N_ - acc) / max(1e-6, D_[i]))); k += 1
         acc += D_[i]
@@ -58,7 +58,7 @@ def feather3(s, x=.010, h=.215, lean=.055):
             for j in range(len(r_)):
                 if isinstance(r_[j][0], tuple): r_[j] = [P(u, v, of + .006 * math.sin(math.pi * min(1, abs(v) / (H_ * .16)))) for u, v in r_[j]]
     for k, n_, c in (('a', 'featga', '#3f8f34'), ('b', 'featgb', '#86a83a'), ('c', 'featgc', '#b06a1c'), ('d', 'featgd', '#0fa3a8'), ('e', 'featge', '#171d8c')): s.strands('barb', Z[k], .00052, iri(n_, c), 'head')
-def bansuri(s, c=(-.045, .045), d=(-.80, -.04, .46), L_=.44, r=.0098):
+def bansuri(s, c=(-.090, .060), d=(-.80, -.04, .50), L_=.40, r=.0092):
     """the bamboo flute pushed into the sash: honey cane with darker knots, six finger holes and a mouth hole, bound with red thread and gold"""
     top = s.top; h, _ = s.cast((c[0], -.6, top + c[1]), (0, 1, 0), .032); C_ = h or Vector((c[0], -.16, top + c[1])); ax = Vector(d).normalized(); u = ax.orthogonal().normalized(); v = ax.cross(u); cane = mat('cane', '#c98f3e', .38); K = 90; n = 24; V = []; f_ = Vector((0, -1, .15)); f_ = (f_ - ax * f_.dot(ax)).normalized()
     for k in range(K + 1): t = k / K; kn = sum(math.exp(-((t - q) / .010) ** 2) for q in (.22, .58, .93)); V += [C_ + ax * L_ * (t - .5) + (u * math.cos(a) + v * math.sin(a)) * r * (1 + .10 * kn) for a in [i / n * math.tau for i in range(n)]]
@@ -72,3 +72,30 @@ def seedbands(s, seed):   # bead bands on the arms and wrists
     for q in 'lr':
         a, e, h = s.j(q + '-shoulder'), s.j(q + '-elbow'), s.j(q + '-hand')
         for c, ax, r in ((a.lerp(e, .6), e - a, .0065), (e.lerp(h, .93), h - e, .006)): ax = ax.normalized(); u = ax.orthogonal().normalized(); v = ax.cross(u); L_ = [s.cast(c + (u * math.cos(t) + v * math.sin(t)) * .08, -(u * math.cos(t) + v * math.sin(t)), r * .6)[0] for t in [k / 40 * math.tau for k in range(40)]]; s.trim('band', [p for p in L_ if p], r, seed, r * 1.85, 'one', seg=14)
+def woodmat(name='bowwood', c0='#1f0d05', c1='#6b3312'):   # dark oiled wood with a long grain
+    m = mat(name, c1, .32); nt, N, L = nodes(m); p = nt.nodes['Principled BSDF']; a = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, .06); L(a.outputs['Object'], mp.inputs[0]); n = noise_(N, L, mp.outputs[0], 160, 5); L(cmix(N, L, sm_(N, L, n, .32, .68), tuple(srgb(c0)), tuple(srgb(c1))), p.inputs['Base Color']); b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = .6; b.inputs['Distance'].default_value = 1; L(math_(N, L, 'MULTIPLY', n, .0008), b.inputs['Height']); L(b.outputs[0], p.inputs['Normal']); p.inputs['Coat Weight'].default_value = .5; p.inputs['Coat Roughness'].default_value = .18; return m
+def tube(s, name, pts, rad, m, bone, n=20, flat=1.0, side=None):   # a rod through points; rad(t) = its thickness along the way
+    V = []; K = len(pts) - 1; F = [[k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i] for k in range(K) for i in range(n)]; u = None
+    for k, p in enumerate(pts):
+        d = (pts[min(K, k + 1)] - pts[max(0, k - 1)]).normalized(); u = (u - d * u.dot(d)).normalized() if u else ((side - d * side.dot(d)).normalized() if side else d.orthogonal().normalized()); v = d.cross(u); r = rad(k / K); V += [p + (u * math.cos(a) * flat + v * math.sin(a)) * r for a in [i / n * math.tau for i in range(n)]]
+    return s.add(name, V, F, m, bone)
+def gandiva3(s, back=.080, bone='spine01'):
+    """Arjuna's great bow across the back, dark wood bound and tipped with worked gold, and a golden quiver over the right shoulder with feathered arrows"""
+    g = kit(s); sh = g['sh']; y = s.cast((0, .6, sh.z - .12), (0, -1, 0))[0].y + back; C = Vector((.02, y, sh.z - .10)); a = Vector((.60, .04, .80)).normalized(); b = a.cross(Vector((0, 1, 0))).normalized(); L_ = .74; K = 120; gold, gold2 = g['gold'], g['gold2']
+    def q(u): x = abs(u); return C + a * (u * L_) + b * (.150 * math.cos(u * math.pi * .60) - .085 * max(0, x - .74) ** 1.3 / .26 ** 1.3) + Vector((0, .02, 0))
+    pts = [q(-1 + 2 * k / K) for k in range(K + 1)]; R = lambda t: .0175 * (1 - .52 * abs(t - .5) * 2) * (1.18 if abs(t - .5) < .055 else 1); tube(s, 'bow', pts, R, woodmat(), bone)
+    for i, j in ((0, 9), (26, 31), (38, 41), (54, 66), (79, 82), (89, 94), (111, 120)): seg = pts[i:j + 1]; m0 = (i + j) / 2; tube(s, 'guard', seg, lambda t, i=i, j=j: R((i + (j - i) * t) / K) + .0022 + .0016 * math.sin(t * math.pi) ** .5, gold, bone); [s.trim('rim', [pts[e] + (lambda d: (lambda u, v: u * math.cos(z) * (R(e / K) + .0030) + v * math.sin(z) * (R(e / K) + .0030))(d.orthogonal().normalized(), d.cross(d.orthogonal().normalized())))((pts[min(K, e + 1)] - pts[max(0, e - 1)]).normalized()) for z in [w / 30 * math.tau for w in range(30)]], .0022, gold2, .0014, bone) for e in (i, j)]
+    for e, f in ((0, 4), (K, K - 4)): d = (pts[e] - pts[f]).normalized(); s.balls('tip', [(pts[e] + d * .010, .0115), (pts[e] + d * .024, .0070), (pts[e] + d * .034, .0040)], .01, gold, bone, seg=18)
+    s.strands('string', [[pts[3].lerp(pts[-4], k / 10) for k in range(11)]], .0011, mat('bowstring', '#efe6cc', .6), bone)
+    c = Vector((-.115, y + .012, sh.z - .24)); d = Vector((-.24, .03, 1)).normalized(); u_ = Vector((1, 0, .24)).normalized(); v_ = d.cross(u_); n = 48; prof = [(0, 0), (0, .034), (.012, .040), (.10, .041), (.30, .047), (.375, .051), (.385, .056), (.400, .056), (.400, .046), (.30, .042)]; F_ = [[k * n + t, k * n + (t + 1) % n, (k + 1) * n + (t + 1) % n, (k + 1) * n + t] for k in range(len(prof) - 1) for t in range(n)]
+    s.add('guard', [c + d * z + (u_ * math.cos(t / n * math.tau) + v_ * math.sin(t / n * math.tau)) * r for z, r in prof for t in range(n)], F_, gold, bone)
+    for z, rr in ((.030, .043), (.14, .0445), (.27, .0480), (.365, .0525)): s.trim('rim', [c + d * z + (u_ * math.cos(t / 60 * math.tau) + v_ * math.sin(t / 60 * math.tau)) * rr for t in range(60)], .0032, gold2, .0022, bone)
+    for t in range(10): s.balls('armg', [c + d * .205 + (u_ * math.cos(t / 10 * math.tau) + v_ * math.sin(t / 10 * math.tau)) * .0470], .0062, g['ruby'] if t % 2 else g['green'], bone, seg=12)
+    A = []; Fv, Ff, Fc = [], [], []; rg = np.random.default_rng(2); w0, w1 = srgb('#f4efe2'), srgb('#5a3820')
+    for i in range(12):
+        t = i * 2.4; r = .036 * math.sqrt((i + .5) / 12); p = c + d * .28 + (u_ * math.cos(t) + v_ * math.sin(t)) * r; e = p + (d + (u_ * math.cos(t) + v_ * math.sin(t)) * .05) * (.265 + .045 * rg.random()); A.append([p.lerp(e, k / 5) for k in range(6)]); s.balls('nock', [e], .0036, mat('nockm', '#a5151e', .5), bone, seg=8); ph = rg.uniform(0, 2)
+        for w in range(3):   # three vanes, each cut to a leaf, brown near the shaft end
+            o = u_ * math.cos(ph + w * math.tau / 3) + v_ * math.sin(ph + w * math.tau / 3); k0 = len(Fv)
+            for k in range(9): b_ = k / 8; hgt = .0165 * math.sin(math.pi * min(.96, .10 + b_ * .82)) ** .7; z = -.010 - .088 * b_; Fv += [e + d * z + o * .002, e + d * (z + .010) + o * (hgt * .55), e + d * (z + .020) + o * hgt]; cc = tuple(x + (y_ - x) * (.15 if int(b_ * 5) % 2 else .80) for x, y_ in zip(w0, w1)); Fc += [cc, cc, cc]
+            Ff += [[k0 + 3 * k + e_, k0 + 3 * k + e_ + 1, k0 + 3 * k + e_ + 4, k0 + 3 * k + e_ + 3] for k in range(8) for e_ in (0, 1)]
+    s.strands('arrow', A, .0026, mat('shaft', '#c79a58', .45), bone); s.add('fletch', Fv, Ff, petalmat(), bone, solid=0, cols=Fc)
