@@ -160,7 +160,10 @@ def hairs(s, m, only=None):   # every ribbon of the drawn hair becomes a bundle 
             for _ in range(n):
                 a = rg.random() * math.tau; r = sp * math.sqrt(rg.random()) * (0.75 + 0.5 * np.sin(math.pi * np.clip(t * .8 + .2, 0, 1))) * (1 - 0.55 * t ** 2); f1, f2 = rg.random(2) * math.tau; fr = rg.uniform(4, 11); g = t * (3 if rg.random() < .06 else 1); e = max(4, int(np_ * rg.uniform(.72, 1)))
                 X = C + U * (r * math.cos(a) + wv * g * np.sin(fr * t + f1))[:, None] + W_ * (r * math.sin(a) + wv * g * np.sin(fr * .8 * t + f2))[:, None]; 
-                if cut is not None and cut < e: c_ = max(1, cut); X[c_:] = X[c_ - 1] + np.arange(1, np_ - c_ + 1)[:, None] * np.array([0, 0, -2e-6])
+                if cut is not None and cut[0] < e:
+                    c_ = max(1, cut[0])
+                    if cut[1] is None: X[c_:] = X[c_ - 1] + np.arange(1, np_ - c_ + 1)[:, None] * np.array([0, 0, -2e-6])
+                    else: b0 = max(1, c_ - 12); w_ = np.clip((np.arange(np_) - b0) / (c_ + 3 - b0), 0, 1); w_ = (w_ * w_ * (3 - 2 * w_))[:, None]; X = X * (1 - w_) + (cut[1] + (X[c_ - 1] - C[c_ - 1]) * .6 + np.arange(np_)[:, None] * np.array([0, 0, -2e-6])) * w_   # combed into the collar
                 P.append(X[:e])
         curves('h_' + o.name, P, rad, m); o.hide_render = True
 def scalp(s, m, n=None):   # hair combed back from the hairline into the crown, and stubble hair by hair; built on the resting head, parented to the head bone

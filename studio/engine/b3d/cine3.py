@@ -163,10 +163,10 @@ class Actor:
         def bare(o):   # the posed points themselves: only the skeleton at work
             L = [(m, m.show_viewport) for m in o.modifiers if m.type != 'ARMATURE']; [setattr(m, 'show_viewport', False) for m, _ in L]; bpy.context.view_layer.update(); q = posed(o)[0]; [setattr(m, 'show_viewport', x) for m, x in L]; return q
         if cape is not None:
-            G = np.zeros(len(cape['o'].data.vertices) * 3, 'f'); cape['o'].data.vertices.foreach_get('co', G); G = G.reshape(cape['nv'], cape['nu'], 3); zz = G[..., 2].mean(1); od = np.argsort(zz); x0, x1 = G[..., 0].min(1)[od], G[..., 0].max(1)[od]; zz = zz[od]; cy_ = np.full((160, 160), -9.0, 'f'); ij = lambda q: (np.clip((q[..., 2] / .0125).astype(int), 0, 159), np.clip(((q[..., 0] + 1) / .0125).astype(int), 0, 159)); np.maximum.at(cy_, ij(G), G[..., 1]); cy_ = A.cv.dilate(cy_, np.ones((5, 5)))
+            G = np.zeros(len(cape['o'].data.vertices) * 3, 'f'); cape['o'].data.vertices.foreach_get('co', G); G = G.reshape(cape['nv'], cape['nu'], 3); zz = G[..., 2].mean(1); od = np.argsort(zz); x0, x1 = G[..., 0].min(1)[od], G[..., 0].max(1)[od]; zz = zz[od]; cy_ = np.full((160, 160), -9.0, 'f'); ij = lambda q: (np.clip((q[..., 2] / .0125).astype(int), 0, 159), np.clip(((q[..., 0] + 1) / .0125).astype(int), 0, 159)); np.maximum.at(cy_, ij(G), G[..., 1]); on_ = A.cv.erode(A.cv.dilate((cy_ > -8).astype('u1'), np.ones((7, 5))), np.ones((7, 7))) > 0; cy_ = A.cv.dilate(cy_, np.ones((7, 5)))
             for o in s.parts:
                 if o.name.split('.')[0] not in ('lame', 'lrim', 'rivet', 'rim', 'plate', 'curl', 'pad'): continue
-                q = bare(o); cut(o, (q[:, 1] > cy_[ij(q)] - .055) & (q[:, 2] < zz[-1] + .045) & (q[:, 0] > np.interp(q[:, 2], zz, x0) + .010) & (q[:, 0] < np.interp(q[:, 2], zz, x1) - .010))
+                q = bare(o); cut(o, (q[:, 1] > cy_[ij(q)] - .055) & on_[ij(q)])
         mn = next((o for o in s.parts if o.name.split('.')[0] == 'mantle'), None)
         if mn is not None:
             V, F = posed(mn); tr = BVHTree.FromPolygons([tuple(v) for v in V], F); c = V.mean(0); C = Vector((float(c[0]), float(c[1]), float(V[:, 2].min()) - .02)); zt, zb = V[:, 2].max() + .005, V[:, 2].min() + .02
@@ -176,8 +176,8 @@ class Actor:
                     v = Vector(q); rear = q[1] > c[1] - .02
                     if rear:   # level with the hair: does the cloth stand between it and the neck? then it would have come through
                         d = Vector((q[0] - c[0], q[1] - c[1], 0)); l = max(d.length, 1e-4); h = tr.ray_cast(Vector((c[0], c[1], q[2])), d / l, l + .004)
-                        if h[0] is not None or q[2] < zb: return i
-                    elif i > 8 and tr.find_nearest(v, .012)[0] is not None: return i
+                        if h[0] is not None or q[2] < zb: g_ = max(.05, (h[0] - Vector((c[0], c[1], q[2]))).length - .016) if h[0] is not None else min(l, .07); w_ = c + 0.0; w_[:2] = np.array(c[:2]) + np.array(d[:2]) / l * g_; w_[2] = q[2] - .035; return i, w_   # it bends into the collar
+                    elif i > 8 and tr.find_nearest(v, .022)[0] is not None: return i, None
                 return None
             import real; s.hidehair = hide; bpy.context.view_layer.update(); real.hairs(s, s.hm); s.hidehair = None
         bpy.context.view_layer.update()
