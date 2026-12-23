@@ -2,10 +2,11 @@
 iris with fibres lying behind it, a deep pupil, a soft limbus, veins and a wet film; lashes grown one by one from the true lid edge; both eyes focus on ONE point (gaze)."""
 from real import *
 LIMB = .385   # iris edge, in eyeball radii (12 mm iris; the MakeHuman ball is larger than a real one, its lids are shaped round it)
-def fit(s, drop=.0019):   # the true ball behind the lids: a sphere fitted to the white of the MakeHuman eye, lowered so the iris sits in the middle of the opening
+def fit(s, drop=.0019, full=None, iris=.0126):   # the true ball behind the lids: a sphere fitted to the white of the MakeHuman eye, lowered so the iris sits in the middle of the opening
     s.eye3 = {}
     for q in (-1, 1):
-        P = np.array([v.co[:] for v in s.eyes.data.vertices if v.co.x * q > 0]); c0 = s.eyec[q]; P = P[np.hypot(P[:, 0] - c0.x, P[:, 2] - c0.z) > .0088]; A = np.c_[2 * P, np.ones(len(P))]; x = np.linalg.lstsq(A, (P ** 2).sum(1), rcond=None)[0]; s.eye3[q] = (Vector(x[:3]) - Vector((0, 0, drop)), math.sqrt(x[3] + (x[:3] ** 2).sum()))
+        global LIMB; full = full or getattr(s, 'fuller', 1.0); P = np.array([v.co[:] for v in s.eyes.data.vertices if v.co.x * q > 0]); c0 = s.eyec[q]; P = P[np.hypot(P[:, 0] - c0.x, P[:, 2] - c0.z) > .0088]; A = np.c_[2 * P, np.ones(len(P))]; x = np.linalg.lstsq(A, (P ** 2).sum(1), rcond=None)[0]; R = math.sqrt(x[3] + (x[:3] ** 2).sum()); s.eye3[q] = (Vector(x[:3]) + Vector((0, R * (full - 1), -drop)), R * full)   # a fuller ball keeps its front where it was
+    if getattr(s, 'fuller', None): LIMB = iris / 2 / s.eye3[1][1]
     return s.eye3
 def aperture(s, n=61):   # where the lids really open, measured on the smooth resting face: per eye rows of (x, z of the lower lid edge, z of the upper), nose side first
     dg = bpy.context.evaluated_depsgraph_get(); lv = s.sub.levels; s.sub.levels = 2; dg.update(); s.fine = BVHTree.FromObject(s.b, dg); s.sub.levels = lv; A = {}
@@ -72,6 +73,15 @@ def eyeballs(s, pupil=.38, rc=.52, **k):
             else: r = np.repeat((ri / LIMB).astype('f'), 96); me.attributes.new('ir', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', np.stack([A[:, 0] / LIMB, A[:, 2] / LIMB, r], 1).ravel())
             me.update(); s.eyeb.append(o)
     return s.eyeb
+def corners(s, a0=50, a1=57, a2=84):   # the wet pink tissue in both corners: it carries the white of the eye on past the edge of the ball, so no dark gap shows from the side; it does not turn with the gaze
+    m = bpy.data.materials.new('eyecorner'); m.use_nodes = True; nt, N, L = nodes(m); p = nt.nodes['Principled BSDF']; at = N('ShaderNodeAttribute'); at.attribute_name = 'ns'; n = noise_(N, L, (lambda z: (setattr(z, 'attribute_name', 'el'), z.outputs['Vector'])[1])(N('ShaderNodeAttribute')), 14, 3); L(cmix(N, L, sm_(N, L, at.outputs['Fac'], .2, .7), cmix(N, L, n, (.40, .22, .17), (.47, .31, .25)), cmix(N, L, n, (.36, .115, .085), (.46, .19, .14))), p.inputs['Base Color'])
+    p.inputs['Subsurface Weight'].default_value = .4; p.inputs['Subsurface Radius'].default_value = (1, .4, .3); p.inputs['Subsurface Scale'].default_value = .0012; p.inputs['Roughness'].default_value = .3; p.inputs['Coat Weight'].default_value = 1; p.inputs['Coat Roughness'].default_value = .06; p.inputs['Coat IOR'].default_value = 1.34
+    A = math.radians(a1); th = np.radians(np.linspace(a0, a2, 22)); P = []
+    for t in th:
+        if t <= A: k = .993 + .007 * (math.degrees(t) - a0) / (a1 - a0); P.append((k * math.cos(t), k * math.sin(t)))
+        else: q = t - A; P.append((math.cos(A) - q * math.sin(A), math.sin(A) + q * math.cos(A)))   # straight on along the tangent
+    for q, S_ in ((1, 'L'), (-1, 'R')):
+        c, R = s.eye3[q]; V, F = lathe(R, P, 96, True); o = s.add('eyecorner' + S_, [Vector(v) + c for v in V], F, m, 'head'); A_ = np.array(V, 'f') / R; o.data.attributes.new('el', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', A_.ravel()); o.data.attributes.new('ns', 'FLOAT', 'POINT').data.foreach_set('value', (A_[:, 0] * -q).astype('f').ravel()); s.eyeb.append(o)
 SPLIT.update(rlashu=(1, .00001, .000060, 12, .00004), rlashd=(1, .00001, .00003, 10, .00003))
 def lashes(s, nu=270, nd=80, seed=21, long=1.0):   # grown from the lid edge itself: gathered in small uneven groups, longest toward the outside
     s.eyelashes.hide_render = True; rg = np.random.default_rng(seed); out = []; A = getattr(s, 'ap', None) or aperture(s); m = kit(s)['hairm']

@@ -71,11 +71,17 @@ class Body:
         if bone in ('near', 'one'):
             mid = sum((Vector(v) for v in verts), Vector()) / len(verts); g = {}; one = s.kd.find(mid)[1]
             for i, v in enumerate(verts):
-                for k, w in s.W[one if bone == 'one' else s.kd.find(Vector(v))[1]].items():
+                for k, w in (s.W[one] if bone == 'one' else s.blend(v)).items():
                     if k in s.bones and w > 0.01: g.setdefault(s.bones[k], []).append((i, w))
             for n, l in g.items(): vg = o.vertex_groups.new(name=n); [vg.add([i], w, 'REPLACE') for i, w in l]
         elif bone: o.vertex_groups.new(name=bone).add(list(range(len(verts))), 1, 'REPLACE')
         return s.fin(o, solid, sub)
+    def blend(s, v, n=10):   # weights of the skin round a point, mixed by distance: beads and edges bend in one smooth line instead of jumping from one skin point to the next
+        q = s.kd.find_n(Vector(v), n); far = q[-1][2] + 1e-6; out = {}; t = 0
+        for _, i, d in q:
+            f = (1 - d / far) ** 2 + 1e-4; t += f
+            for k, w in s.W[i].items(): out[k] = out.get(k, 0) + w * f
+        return {k: w / t for k, w in out.items()}
     def fin(s, o, solid=0, sub=0):
         if bpy.app.version: a = o.modifiers.new('arm', 'ARMATURE'); a.object = s.rig
         if solid: q = o.modifiers.new('sol', 'SOLIDIFY'); q.thickness = solid; q.offset = 1
