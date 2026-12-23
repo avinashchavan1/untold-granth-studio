@@ -30,6 +30,25 @@
     "speed": 1.18
    },
    "delivery_chosen": "Owner, Nov 28 2026: option D (stability 0.32, style 0.6, speed 1.18, storytelling/intense tags); audition in scratchpad narrator_energy_options.mp3"
+  },
+  "karna": {
+   "engine": "elevenlabs",
+   "voice_id": "TPD092i1fgGB31iYa93J",
+   "name": "Ruhaan - Heroic Mythology Narrator (ElevenLabs library)",
+   "model": "eleven_v4",
+   "language": "hi",
+   "character": "Karna: noble, proud, generous; calm even when he knows what it will cost him",
+   "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.4,
+    "speed": 1.0
+   },
+   "fx": "highpass=f=70,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=1.5",
+   "mix_gain": 1.0,
+   "f0_hz": 134,
+   "chosen": "USER choice (major character), audition Dec 23 2026, option 2 of 5",
+   "audition": "cast/audition/karna_options.json"
   }
  }
 }
