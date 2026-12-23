@@ -1,5 +1,5 @@
 """Hand sculpting on top of the MakeHuman shapes (owner, Dec 23 2026: "make it indian looking, his eyes and face"): lids seated on the eyeball,
-a true upper-lid fold, and `facemm` = the face measured in millimetres against real Indian men (Packiriswamy 2012, Jeremic/AUA 2016, Kerala 2023).
+a true upper-lid fold, and `facemm` = the face measured in millimetres against real Indian men (papers PMC3482776, PMC4927427, PMC10332907).
 Every change becomes one shape key ('sculpt'), so speech, blinks and clothes keep working."""
 from eye3 import *
 COL = dict(margin=13352, edge=6785, crease=6874, over=6930, brow1=6947, brow2=6953)   # one vertex of each ring above the middle of the left eye (MakeHuman base mesh)
