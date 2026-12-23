@@ -170,6 +170,13 @@
         "date": "Dec 6 2026"
       },
       "b3d": {
+        "file": "art/b3d/karna_real.py",
+        "look": "REALISTIC 3D: a clearly Indian prince (face solved from measurements of Indian men), large dark-brown kajal-lined eyes, thick black brows, curled moustache, short beard, long black wavy hair, round sun tilak; full gold plate armour with covered shoulders and a great sun, crimson mantle + cape, crimson dhoti, gold crown",
+        "still": "reels/_rich_looks/3d_karna_real_v4.jpg",
+        "approved_by": "user",
+        "date": "Dec 23 2026"
+      },
+      "b3d_ink": {
         "file": "art/b3d/karna.py (KARNA=red)",
         "look": "full gold plate armour with covered shoulders and a great sun, crimson mantle + cape, crimson dhoti, crown (owner's reference picture; picked over the yellow dhoti)",
         "still": "reels/_rich_looks/3d_karna_armour.jpg",
