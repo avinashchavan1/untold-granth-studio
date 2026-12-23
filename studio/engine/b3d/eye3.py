@@ -106,8 +106,8 @@ def ride(s, o, names, k=4):   # lashes sit on the lid: each one turns round the 
     for nm in names:
         a = np.zeros(n * 3, 'f'); kb[nm].data.foreach_get('co', a); d = ((a - base).reshape(-1, 3)[idx] * w[..., None]).sum(1); u, v = root - C, root + d - C; g = np.arctan2(v[:, 2], v[:, 1]) - np.arctan2(u[:, 2], u[:, 1]); g = (g + math.pi) % math.tau - math.pi   # how far the lid slid round the ball
         turn = lambda P, g: np.stack([P[:, 0], P[:, 1] * np.cos(g) - P[:, 2] * np.sin(g), P[:, 1] * np.sin(g) + P[:, 2] * np.cos(g)], 1); rest = v - turn(u, g); q = o.shape_key_add(name=nm); q.data.foreach_set('co', (turn(co - C[own], g[own]) + C[own] + rest[own]).astype('f').ravel()); q.value = 0
-def gaze(s, P, kappa=3.5):   # both eyes turn until they look at the world point P; real eyes point a few degrees outward of where they look, or they seem crossed
+def gaze(s, P, kappa=3.5, tell=True):   # both eyes turn until they look at the world point P; real eyes point a few degrees outward of where they look, or they seem crossed
     bpy.context.view_layer.update(); mw = s.rig.matrix_world
     for q, S_ in ((1, 'L'), (-1, 'R')):
-        pb = s.rig.pose.bones['eye.' + S_]; M = pb.matrix @ s.rig.data.bones['eye.' + S_].matrix_local.inverted(); c = M @ s.eye3[q][0]; d = (mw.inverted() @ Vector(P) - c).normalized(); f = (M.to_3x3() @ Vector((0, -1, 0))).normalized(); d = Matrix.Rotation(math.radians(kappa * q), 3, 'Z') @ d; R_ = f.rotation_difference(d).to_matrix().to_4x4(); print('eye', S_, 'turned %.1f deg' % math.degrees(f.angle(d))); pb.matrix = Matrix.Translation(c) @ R_ @ Matrix.Translation(-c) @ pb.matrix
+        pb = s.rig.pose.bones['eye.' + S_]; M = pb.matrix @ s.rig.data.bones['eye.' + S_].matrix_local.inverted(); c = M @ s.eye3[q][0]; d = (mw.inverted() @ Vector(P) - c).normalized(); f = (M.to_3x3() @ Vector((0, -1, 0))).normalized(); d = Matrix.Rotation(math.radians(kappa * q), 3, 'Z') @ d; R_ = f.rotation_difference(d).to_matrix().to_4x4(); tell and print('eye', S_, 'turned %.1f deg' % math.degrees(f.angle(d))); pb.matrix = Matrix.Translation(c) @ R_ @ Matrix.Translation(-c) @ pb.matrix
     bpy.context.view_layer.update()

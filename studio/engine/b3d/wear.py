@@ -188,5 +188,8 @@ def expr(s, frame=None, **k):   # expr(s, jawOpen=.3, eyeBlink=1): names without
         kb = o.data.shape_keys.key_blocks
         for n, v in k.items():
             for m in ([n] if n in kb else [n + 'Left', n + 'Right']):
+                if m not in kb: continue   # a piece that this movement does not touch (brows while he speaks)
                 kb[m].value = v
                 if frame is not None: kb[m].keyframe_insert('value', frame=frame)
+        for S_ in ('Left', 'Right'):   # half-way down the lid bows out over the eyeball (sculpt3.lids)
+            if 'lidArc' + S_ in kb: v = min(1, max(0, kb['eyeBlink' + S_].value)); kb['lidArc' + S_].value = 4 * v * (1 - v)

@@ -8,6 +8,7 @@ _strands = Body.__dict__.get('_st0') or Body.strands; Body._st0 = _strands
 def strands(s, name, paths, r, m, bone='head'): o = _strands(s, name, paths, r, m, bone); LENS[o.name] = ([len(p) for p in paths], r); return o
 Body.strands = strands
 def nodes(m): nt = m.node_tree; return nt, nt.nodes.new, nt.links.new
+def sock(o): return '%s|%d' % (o.node.name, list(o.node.outputs).index(o))   # a socket's address, kept on the material
 def img(path, data=False, size=None): i = bpy.data.images.load(path, check_existing=True); i.colorspace_settings.name = 'Non-Color' if data else 'sRGB'; return i
 def math_(N, L, op, a, b=None, c=None, clamp=False):
     n = N('ShaderNodeMath'); n.operation = op; n.use_clamp = clamp
@@ -44,7 +45,7 @@ def skin(s, tex='young_asian_male/*diffuse*.png', tone='#86624c', keep=0.9, oil=
     w = N('ShaderNodeTexWave'); w.bands_direction = 'X'; w.inputs['Scale'].default_value = 150; w.inputs['Distortion'].default_value = 3; w.inputs['Detail Scale'].default_value = 2; L(V, w.inputs['Vector']); h = math_(N, L, 'ADD', h, math_(N, L, 'MULTIPLY', math_(N, L, 'MULTIPLY', w.outputs[1], A('lip')), 0.00035))   # lip creases
     b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 1; b.inputs['Distance'].default_value = 1.0; L(h, b.inputs['Height'])
     if nrm and os.path.exists(os.path.join(RD, nrm)): ni = N('ShaderNodeTexImage'); ni.image = img(os.path.join(RD, nrm), True); nm = N('ShaderNodeNormalMap'); L(math_(N, L, 'MULTIPLY', math_(N, L, 'SUBTRACT', 1.0, A('hd')), body), nm.inputs['Strength']); L(ni.outputs[0], nm.inputs['Color']); L(nm.outputs[0], b.inputs['Normal'])
-    L(b.outputs[0], p.inputs['Normal']); me.materials.clear(); me.materials.append(m); s.skinmat = m; s.sub.render_levels = 2
+    L(b.outputs[0], p.inputs['Normal']); me.materials.clear(); me.materials.append(m); s.skinmat = m; s.sub.render_levels = 2; m['bk'] = {'col': sock(col), 'h': sock(h), 'ro': sock(ro), 'coat': sock(p.inputs['Coat Weight'].links[0].from_socket)}
 def _nrm(s, at):   # 1 where the resting skin looks forward, 0 where it turns away
     acc = np.zeros((len(s.co), 3)); C_ = np.array([tuple(p) for p in s.co])
     for q in s.b.data.polygons:

@@ -1,0 +1,151 @@
+"""A face that talks (Dec 23 2026): real teeth and tongue, Hindi mouth shapes, lip-sync read from the recording itself, blinks and the small movements of a living head.
+mouth(s) after face3: teeth, gums, tongue, 13 mouth shapes; beard and down then move with the skin (skinhair).
+letters(wav, text): when each letter is spoken (ElevenLabs forced alignment, kept beside the wav as <name>.align.json). Lips(letters, env)(t) -> weights for expr().
+Life(...)(t): blinks, glances, nods on the stressed words, breathing."""
+from look3 import *
+import json, wave
+VIS = ('PP', 'FF', 'DD', 'kk', 'CH', 'SS', 'nn', 'RR', 'aa', 'E', 'I', 'O', 'U'); VN = tuple('viseme_' + v for v in VIS)
+def _refs(f):   # which three body points carry each point of a MakeHuman piece, and how much
+    L_ = open(f).read().splitlines(); i = next(k for k, l in enumerate(L_) if l.startswith('verts')); I, W = [], []
+    for l in L_[i + 1:]:
+        p = l.split()
+        if len(p) == 1 and p[0].isdigit(): I.append([int(p[0])] * 3); W.append([1, 0, 0])
+        elif len(p) >= 6: I.append([int(x) for x in p[:3]]); W.append([float(x) for x in p[3:6]])
+        else: break
+    return np.array(I), np.array(W)
+def _deltas(s, names):
+    kb = s.b.data.shape_keys.key_blocks; n = len(s.b.data.vertices); b = np.zeros(n * 3, 'f'); kb[0].data.foreach_get('co', b); out = {}
+    for k in names: a = np.zeros(n * 3, 'f'); kb[k].data.foreach_get('co', a); out[k] = (a - b).reshape(-1, 3)
+    return out
+def mouth(s, tone=(.80, .74, .62)):
+    """the mouth from inside. Teeth are a little ivory, never white; gums and tongue dark and wet"""
+    drop(s, 'mteeth', 'mtongue'); kb = s.b.data.shape_keys.key_blocks
+    for v in VIS:
+        if 'viseme_' + v not in kb: TS.load_target(s.b, os.path.join(DATA, 'targets/visemes', 'viseme_%s.target' % v), weight=0.0, name='viseme_' + v)
+    D = _deltas(s, FN + VN); s.mouthobjs = []
+    for kind, name in (('teeth', 'teeth_base'), ('tongue', 'tongue01')):
+        f = asset(kind, name); had = set(bpy.data.objects.keys()); o = HS.add_mhclo_asset(f, s.b, asset_type=kind.capitalize(), subdiv_levels=0) or [x for x in bpy.data.objects if x.name not in had][-1]; o.name = 'm' + kind; I, W = _refs(f); co = np.array([v.co[:] for v in o.data.vertices])
+        if not o.data.shape_keys: o.shape_key_add(name='Basis')
+        for k in FN + VN: d = (D[k][I] * W[..., None]).sum(1); q = o.shape_key_add(name=k); q.data.foreach_set('co', (co + d).astype('f').ravel()); q.value = 0
+        o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons)); m = bpy.data.materials.new('m' + kind); m.use_nodes = True; nt, N, L = nodes(m); p = nt.nodes['Principled BSDF']; g = [x for x in glob.glob(os.path.join(os.path.dirname(f), '*.png')) if 'thumb' not in x]
+        if g:
+            t = N('ShaderNodeTexImage'); t.image = img(g[0]); c = N('ShaderNodeMix'); c.data_type = 'RGBA'; c.blend_type = 'MULTIPLY'; c.inputs[0].default_value = 1; L(t.outputs[0], c.inputs[6]); c.inputs[7].default_value = (*(tone if kind == 'teeth' else (.62, .40, .38)), 1); L(c.outputs[2], p.inputs['Base Color'])
+        p.inputs['Roughness'].default_value = .16 if kind == 'teeth' else .30; p.inputs['Subsurface Weight'].default_value = .25; p.inputs['Subsurface Scale'].default_value = .002; p.inputs['Subsurface Radius'].default_value = (1, .5, .35); o.data.materials.clear(); o.data.materials.append(m); s.mouthobjs.append(o); s.faceobjs.append(o); s.parts.append(o) if o not in s.parts else None
+        z = o.modifiers.new('sub', 'SUBSURF') if kind == 'tongue' else None
+        if z: z.levels = 0; z.render_levels = 1
+    for o in s.faceobjs:   # the moustache rides on the talking lip
+        if o is not s.b and o.name.split('.')[0] in ('rstache',) and VN[0] not in o.data.shape_keys.key_blocks: follow(s, o, VN)
+    return skinhair(s)
+def skinhair(s, names=('stub', 'fuzz')):   # each beard hair is tied to the exact spot of skin it grows from, so it moves with the jaw and the smile
+    from mathutils.interpolate import poly_3d_calc
+    F = [p.vertices[:] for p in s.b.data.polygons if all(s.isb[i] for i in p.vertices)]; tr = BVHTree.FromPolygons(s.co, F); s.ridehair = []
+    for nm in names:
+        o = bpy.data.objects.get(nm)
+        if not o: continue
+        c = o.data; n = len(c.points); P = np.empty(n * 3, 'f'); c.points.foreach_get('position', P); P = P.reshape(-1, 3); sz = np.array([x.points_length for x in c.curves]); st = np.concatenate([[0], np.cumsum(sz)[:-1]]); I = np.zeros((len(sz), 4), int); W = np.zeros((len(sz), 4), 'f')
+        for k, a in enumerate(st):
+            h = tr.find_nearest(Vector(P[a])); v = F[h[2]]; w = poly_3d_calc([s.co[i] for i in v], h[0]); I[k, :len(v)] = v; W[k, :len(v)] = w
+        s.ridehair.append((o, P.copy(), np.repeat(np.arange(len(sz)), sz), I, W))
+    s.kd3 = None; return len(s.ridehair)
+def skinmove(s):   # call after expr(): lays the beard and down on the skin of this moment (in the head's own space)
+    kb = s.b.data.shape_keys.key_blocks; nm = [k for k in FN + VN + ('lidArcLeft', 'lidArcRight') if k in kb]
+    if getattr(s, 'kd3', None) is None: s.kd3 = _deltas(s, nm)
+    d = np.zeros((len(s.b.data.vertices), 3), 'f')
+    for k in nm:
+        if abs(kb[k].value) > 1e-4: d += s.kd3[k] * kb[k].value
+    for o, P, own, I, W in s.ridehair: o.data.points.foreach_set('position', (P + (d[I] * W[..., None]).sum(1)[own]).astype('f').ravel()); o.data.update_tag()
+# ---- from letters to lips ----
+MAT = {'ा': 'aa', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'ri', 'े': 'e', 'ै': 'e', 'ो': 'o', 'ौ': 'o', 'ॉ': 'o', 'ॅ': 'e'}; IND = {'अ': 'a', 'आ': 'aa', 'इ': 'i', 'ई': 'i', 'उ': 'u', 'ऊ': 'u', 'ऋ': 'ri', 'ए': 'e', 'ऐ': 'e', 'ओ': 'o', 'औ': 'o', 'ऑ': 'o'}
+CON = {c: k for k, L_ in dict(k='कखगघङक़ख़ग़', c='चछजझशष', s='स', t='तथदधटठडढ', n='नणञ', p='पफबभम', v='व', y='य', r='र', l='लळ', h='ह').items() for c in L_ if c != '़'}
+# what the mouth does for each sound: shapes, how strongly it insists (a closed p/b/m always wins), how long it lasts (s)
+SND = dict(aa=(dict(aa=.56), 1, .085), a=(dict(aa=.25, E=.10), .8, .060), i=(dict(I=.55), 1, .070), u=(dict(U=.85, O=.18), 1.1, .080), e=(dict(E=.55, aa=.07), 1, .075), o=(dict(O=.68, U=.18), 1.1, .080), ri=(dict(RR=.45, I=.2), 1, .06), p=(dict(PP=.72), 7, .046), f=(dict(FF=.8), 3, .046), v=(dict(FF=.42, U=.28), 1.6, .050),
+           t=(dict(DD=.50), 1.2, .045), n=(dict(nn=.45), 1.0, .048), l=(dict(nn=.34, DD=.16), 1.0, .048), r=(dict(RR=.40), .9, .045), k=(dict(kk=.42), .8, .045), s=(dict(SS=.56), 1.5, .052), c=(dict(CH=.60), 1.5, .052), y=(dict(I=.35), .8, .045), h=(dict(aa=.14), .35, .045))
+VOW = ('aa', 'a', 'i', 'u', 'e', 'o', 'ri')
+def letters(wav, text, root=None):   # when each letter is spoken; one small request, then kept beside the recording
+    f = os.path.splitext(wav)[0] + '.align.json'
+    if not os.path.exists(f):
+        import urllib.request, uuid; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'py')); import localenv
+        b = uuid.uuid4().hex; e = lambda s_: s_.encode(); body = e('--%s\r\nContent-Disposition: form-data; name="text"\r\n\r\n%s\r\n--%s\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\nContent-Type: audio/wav\r\n\r\n' % (b, text, b)) + open(wav, 'rb').read() + e('\r\n--%s--\r\n' % b); u, h = localenv.eleven('/v1/forced-alignment')
+        r = json.load(urllib.request.urlopen(urllib.request.Request(u, data=body, headers={**h, 'Content-Type': 'multipart/form-data; boundary=' + b}, method='POST'), timeout=90)); json.dump(dict(text=text, characters=r['characters']), open(f, 'w'), ensure_ascii=False)
+    return json.load(open(f))['characters']
+def sounds(chars):
+    """Devanagari letters -> [(sound, middle, start, end)], with the unspoken 'a' left out the way Hindi leaves it out (तब = tab, देवराज = devraaj)"""
+    W, w = [], []
+    for c in chars:
+        if '\u0900' <= c['text'] <= '\u0963' or '\u0970' < c['text'] <= '\u097f': w.append(c)
+        elif w: W.append(w); w = []
+    if w: W.append(w)
+    out = []
+    for w in W:
+        S_ = []; i = 0   # syllables: [consonant, its times, vowel or None, its times, written?]
+        while i < len(w):
+            c = w[i]['text']; t0, t1 = w[i]['start'], w[i]['end']
+            if c in IND: S_.append([None, None, IND[c], (t0, t1), True]); i += 1; continue
+            if c in CON:
+                k = CON[c]; j = i + 1
+                if j < len(w) and w[j]['text'] == '़': k = {'p': 'f', 't': 'r', 'c': 's'}.get(k, k); t1 = w[j]['end']; j += 1
+                if j < len(w) and w[j]['text'] in MAT: S_.append([k, (t0, t1), MAT[w[j]['text']], (w[j]['start'], w[j]['end']), True]); i = j + 1; continue
+                if j < len(w) and w[j]['text'] == '्': S_.append([k, (t0, w[j]['end']), None, None, True]); i = j + 1; continue
+                m = t0 + (t1 - t0) * .5; S_.append([k, (t0, m), 'a', (m, t1), False]); i = j; continue
+            i += 1   # nasal dots: the vowel already carries them
+        n = len(S_)
+        for q in range(n - 1, -1, -1):
+            c, tc, v, tv, wr = S_[q]
+            if v == 'a' and not wr and n > 1 and (q == n - 1 or (q > 0 and S_[q - 1][2] and S_[q + 1][2] and not (q + 1 == n - 1 and not S_[q + 1][4] and S_[q + 1][2] is None) and S_[q + 1][0])): S_[q] = [c, (tc[0], tv[1]), None, None, wr]
+        for c, tc, v, tv, _ in S_:
+            if c: out.append((c, sum(tc) / 2, *tc))
+            if v: out.append((v, sum(tv) / 2, *tv))
+    return out
+def loud(wav, step=.01):   # loudness of the voice, 0..~1.2, every 10 ms
+    w = wave.open(wav); sr, ch = w.getframerate(), w.getnchannels(); a = np.frombuffer(w.readframes(w.getnframes()), 'i2').astype('f').reshape(-1, ch).mean(1) / 32768; h = int(sr * step); e = np.sqrt((a[:len(a) // h * h].reshape(-1, h) ** 2).mean(1)); k = np.hanning(7); e = np.convolve(e, k / k.sum(), 'same'); return e / (np.percentile(e, 92) + 1e-9)
+class Lips:
+    def __init__(L_, chars, env=None, start=0.0, end=1e9, lead=.045, force=1.0): L_.S = [x for x in sounds(chars) if start <= x[1] <= end]; L_.env = env; L_.lead = lead; L_.force = force
+    def raw(L_, t):
+        N_ = {}; D_ = .20
+        for k, m, a, b in L_.S:
+            sh, al, th = SND[k]; th = max(th, (b - a) * .62 if k in VOW else 0); d = al * math.exp(-(abs(t - m) / th) ** 1.7)
+            if d < 1e-4: continue
+            g = 1.0
+            if k in VOW and L_.env is not None: g = .62 + .46 * min(1.15, float(np.interp(m, np.arange(len(L_.env)) * .01, L_.env)))   # a louder vowel opens wider
+            D_ += d
+            for v, w in sh.items(): N_[v] = N_.get(v, 0) + d * w * g
+        return {v: w / D_ for v, w in N_.items()}
+    def __call__(L_, t):   # the lips move a moment before the sound
+        o = dict.fromkeys(VIS, 0.0)
+        for q, w in ((-.018, .25), (0, .5), (.018, .25)):
+            for v, x in L_.raw(t + L_.lead + q).items(): o[v] += w * x * L_.force
+        return {'viseme_' + v: x for v, x in o.items()}
+# ---- the living head ----
+def blinkat(t, T, close=.085, hold=.035, open_=.19):   # lids fall fast and open slowly
+    b = 0
+    for c in T:
+        u = t - c
+        if -close < u <= 0: x = 1 + u / close; b = max(b, x * x * (3 - 2 * x))
+        elif 0 < u <= hold: b = 1
+        elif hold < u < hold + open_: x = 1 - (u - hold) / open_; b = max(b, x * x * (3 - 2 * x))
+    return b
+class Life:
+    """small movements that never stop: breathing, a drifting head, nods on the loud words, glances, blinks"""
+    def __init__(L_, env=None, blinks=(1.2, 4.1), glances=((0, (0, 0)),), seed=0.0, nod=2.0): L_.env, L_.blinks, L_.glances, L_.seed, L_.nod = env, blinks, glances, seed, nod; L_.slow = None if env is None else np.convolve(env, np.hanning(31) / np.hanning(31).sum(), 'same')
+    def head(L_, t):
+        s_ = L_.seed; w = lambda f, p: math.sin(math.tau * f * t + p + s_); e = float(np.interp(t + .02, np.arange(len(L_.slow)) * .01, L_.slow)) if L_.slow is not None else 0
+        return (.55 * w(.21, 0) + .30 * w(.47, 1.3) + L_.nod * e, .50 * w(.17, 2.1) + .25 * w(.39, .4) + .5 * e * w(.31, .9), .75 * w(.13, .7) + .35 * w(.33, 2.6))
+    def breath(L_, t): return math.sin(math.tau * t / 3.6 + L_.seed)
+    def eyes(L_, t):   # the eyes jump, then rest
+        a = L_.glances[0][1]
+        for (t0, p), nx in zip(L_.glances, list(L_.glances[1:]) + [(1e9, None)]):
+            if t >= t0: x = min(1, (t - t0) / .045); a = tuple(q + (r - q) * x for q, r in zip(a, p)); a = p if x >= 1 else a
+        return a
+def perform3(s, t, look, lips=None, life=None, yaw=((0, 8),), head=((0, (2.5, 1.5, -16)),), lean=((0, 0),), face={}, left='belt', arms=None):
+    """one moment of a realistic figure. Tracks as in acting.perform; `head` and `yaw` in degrees; `look` = the world point he looks at"""
+    from acting import track; L_ = life or Life(); y = track(yaw, t); h = track(head, t); n = L_.head(t); br = L_.breath(t); king(s, yaw=y, left=left, head=(h[0] + n[0], h[1] + n[1], h[2] + n[2] - y)); s.turn('spine03', track(lean, t), 0, 0); s.turn('spine01', .35 * br, 0, 0)
+    for q, S_ in ((1, 'L'), (-1, 'R')):
+        if 'shoulder01.' + S_ in s.rig.pose.bones: s.turn('shoulder01.' + S_, 0, -q * .45 * br, 0)
+    cfg = getattr(s, 'facecfg', {}).get('look', {}); F = {**dict(mouthSmile=.26, cheekSquint=0, eyeSquint=.10, browDown=.14, eyeBlink=-.18, jawOpen=0, browInnerUp=0, browOuterUp=0), **cfg}; F.update({k: track(v, t) for k, v in face.items()}); b = blinkat(t, L_.blinks); F['eyeBlink'] = F['eyeBlink'] * (1 - b) + b
+    if lips: F.update(lips(t))
+    expr(s, **F); dx, dz = L_.eyes(t); P = Vector(look); side_ = Vector((P.y, -P.x, 0)).normalized(); gaze(s, P + side_ * dx + Vector((0, 0, dz)), tell=False); stick(s); skinmove(s) if getattr(s, 'ridehair', None) else None; hairs(s, s.hm); armhair(s, s.hm); s.hair.hide_render = True; dress(s)
+def dress(s): [x.data.materials.__setitem__(0, s.fm) for x in bpy.data.objects if x.name.split('.')[0] in ('h_rstache', 'h_rbrow', 'stub')]
+def light3(s):   # posing needs only the skeleton and the hair guides; everything else is worked out once, at render time
+    for o in [x for x in bpy.data.objects if x.type == 'MESH']:
+        if o.name.split('.')[0] in SPLIT: continue
+        for m in o.modifiers: m.show_viewport = False

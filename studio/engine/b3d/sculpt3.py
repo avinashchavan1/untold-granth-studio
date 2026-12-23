@@ -67,6 +67,34 @@ def slim(s, jaw=.0035):   # a leaner jaw line, cheekbones and chin left as they 
         p = s.co[i]; dz = p.z - ez
         if -.15 < dz < -.015 and p.y < .01: w = math.exp(-((dz + .080) / .030) ** 2) * ss_((abs(p.x) - .018) / .025) * (1 - ss_((p.y + .035) / .04)); D[i] = Vector((-math.copysign(jaw * w, p.x), 0, 0))
     key(s, D)
+def lids(s, skin=.0007, thick=.0021, a1=57):
+    """a blink slides the lid OVER the eye. The blink shape moves every point in a straight line, so half-way it cut through the ball, and at the end a bit of the eye showed at the corners.
+    Here each lid point keeps its height above the ball (and above the pink corner tissue, see eye3.corners): at the closed end in the blink shape itself, on the way there in a second shape, lidArc = 4b(1-b)"""
+    me = s.b.data; n = len(me.vertices); kb = me.shape_keys.key_blocks; b0 = np.zeros(n * 3, 'f'); kb[0].data.foreach_get('co', b0); b0 = b0.reshape(-1, 3); P0 = np.array([tuple(p) for p in s.co]); isb = np.array(s.isb); out = {}
+    for q, side_ in ((1, 'Left'), (-1, 'Right')):
+        c, R = s.eye3[q]; c = np.array(c); A1 = math.radians(a1); k = kb['eyeBlink' + side_]; a = np.zeros(n * 3, 'f'); k.data.foreach_get('co', a); d = a.reshape(-1, 3) - b0
+        rad = lambda P: np.linalg.norm(P - c, axis=1); th = lambda P: np.arccos(np.clip(-(P - c)[:, 1] / (rad(P) + 1e-9), -1, 1)); surf = lambda P: R / np.cos(np.clip(th(P) - A1, 0, .5))   # the eye's own surface under a point: the ball, then the corner tissue
+        push = lambda P, r: c + (P - c) * (r / (rad(P) + 1e-9))[:, None]; sm = lambda x: x * x * (3 - 2 * x); h0 = rad(P0) - surf(P0); near = isb & (h0 < .010) & (h0 > -.006) & (th(P0) < 1.5) & (np.abs(P0[:, 0] - c[0]) < R * 1.25); w = np.where(near, 1 - sm(np.clip((h0 - .0045) / .0055, 0, 1)), 0) * np.clip(np.linalg.norm(d, axis=1) / .0008, 0, 1)
+        P1 = P0 + d; m = ring(s, COL['margin']); m = m if q > 0 else [mirror(s, i) for i in m]; X = lambda P, i: (P[i, 0] - c[0]) * q; co_, ci_ = max(m, key=lambda i: X(P0, i)), min(m, key=lambda i: X(P0, i)); line_ = lambda x: np.interp(x, (X(P0, ci_), X(P0, co_)), (P0[ci_, 2], P0[co_, 2])); up = [i for i in m if P0[i, 2] > line_(X(P0, i)) and i not in (ci_, co_)]; lo_ = sorted([i for i in m if i not in up], key=lambda i: X(P1, i))   # the closed upper lid comes to rest exactly on the lower one: no slit, no overlap
+        T = {i: (np.interp(X(P1, i), [X(P1, k) for k in lo_], [P1[k, 2] for k in lo_]) - .0004 - P1[i, 2]) * float(np.clip(min(X(P0, co_) - X(P0, i), X(P0, i) - X(P0, ci_)) / .0012, 0, 1)) for i in up}; U_ = np.array(up); tz = np.array([T[i] for i in up])
+        for i in np.where(isb & (np.linalg.norm(P0 - c, axis=1) < R + .015) & (np.linalg.norm(d, axis=1) > .0003))[0]:
+            e = np.linalg.norm(P0[U_] - P0[i], axis=1); j = e.argmin(); f = max(0, 1 - e[j] / .0085); P1[i, 2] += tz[j] * f * f * (3 - 2 * f)
+        want = surf(P1) + np.clip(h0, skin, thick); r1 = np.maximum(rad(P1), want); P1 = P1 + (push(P1, r1) - P1) * w[:, None]; k.data.foreach_set('co', (b0 + P1 - P0).astype('f').ravel())
+        Pm = (P0 + P1) / 2; hm = (np.clip(h0, skin, None) + rad(P1) - surf(P1)) / 2; rm = np.maximum(rad(Pm), surf(Pm) + np.minimum(hm, .006)); D = (push(Pm, rm) - Pm) * w[:, None]; nm = 'lidArc' + side_; z = kb.get(nm) or s.b.shape_key_add(name=nm, from_mix=False); z.data.foreach_set('co', (b0 + D).astype('f').ravel()); z.value = 0; out[side_] = (np.linalg.norm(P1 - P0 - d, axis=1).max() * 1000, np.linalg.norm(D, axis=1).max() * 1000)
+    me.update(); return out
+def pokes(s, b, step=.0004):   # how many points of the eye show through where the lid should cover them (seen from the front), at blink b
+    expr(s, eyeBlink=b); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); lv = s.sub.levels; s.sub.levels = 2; dg.update(); sk = BVHTree.FromObject(s.b, dg); s.sub.levels = lv; hit = 0; opened = 0; T = []
+    for o in s.eyeb:
+        if o.name.startswith(('eyeshell', 'eyecorner')): T.append((o, BVHTree.FromObject(o, dg)))
+    Z = {}
+    for q in (-1, 1):
+        c, R = s.eye3[q]; en = s.co[COL['margin']]
+        for x in np.arange(-R * 1.15, R * 1.15, step):
+            col = []
+            for z in np.arange(-.016, .016, step):
+                o_ = Vector((c.x + x, c.y - .15, c.z + z)); d_ = Vector((0, 1, 0)); a = sk.ray_cast(o_, d_, .4)[3]; e = min([h for h in (t_.ray_cast(o_, d_, .4)[3] for _, t_ in T) if h is not None], default=None); col.append(e is not None and (a is None or e < a))
+            i = [k for k, v in enumerate(col) if v]; runs = sum(1 for k in i if k - 1 not in i); hit += max(0, runs - 1) if b < .95 else len(i); opened += len(i)
+    return hit, opened
 def kajal(s, k=.82, col=(.0100, .0062, .0052)):   # the dark line along the lash roots, drawn on the rim of the lids themselves
     me = s.b.data; at = me.attributes.get('kaj') or me.attributes.new('kaj', 'FLOAT', 'POINT'); W = {}
     for q in (-1, 1):

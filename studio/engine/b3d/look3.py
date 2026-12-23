@@ -89,7 +89,7 @@ def under(s, top='yoke', plate='plate'):   # the collar goes under the breastpla
         if h[0] is not None and (v.co - h[0]).dot(d) > -.006: v.co = h[0] - d * .0065; k += 1
     return k
 def deepen(s, dist=.011, red=(.42, .16, .12)):   # light dies inside nostrils, between the lips, in the corner of the eye: dark and red, never grey
-    nt, N, L = nodes(s.skinmat); p = nt.nodes['Principled BSDF']; q = p.inputs['Base Color']; a = N('ShaderNodeAmbientOcclusion'); a.inputs['Distance'].default_value = dist; a.samples = 6; a.only_local = True; f = sm_(N, L, a.outputs['AO'], .22, .74); hd = N('ShaderNodeAttribute'); hd.attribute_name = 'hd'; L(cmix(N, L, hd.outputs['Fac'], q.links[0].from_socket, cmix(N, L, 1.0, q.links[0].from_socket, cmix(N, L, f, red, (1.0, 1.0, 1.0)), 'MULTIPLY')), q)
+    nt, N, L = nodes(s.skinmat); p = nt.nodes['Principled BSDF']; q = p.inputs['Base Color']; a = N('ShaderNodeAmbientOcclusion'); a.inputs['Distance'].default_value = dist; a.samples = 6; a.only_local = True; f = sm_(N, L, a.outputs['AO'], .22, .74); s.skinmat['bk'] = {**dict(s.skinmat['bk']), 'ao': sock(f)}; hd = N('ShaderNodeAttribute'); hd.attribute_name = 'hd'; L(cmix(N, L, hd.outputs['Fac'], q.links[0].from_socket, cmix(N, L, 1.0, q.links[0].from_socket, cmix(N, L, f, red, (1.0, 1.0, 1.0)), 'MULTIPLY')), q)
 def king(s, head=(3, 1.5, -9), yaw=8, left='belt'):
     """standing like a man, not like a mannequin: weight on one leg, chest open, one hand at the belt, the other arm loose"""
     from acting import palm; reset(s); s.rig.rotation_euler = (0, 0, math.radians(yaw)); s.turn('spine04', -1.5, 1.6, 2); s.turn('spine02', -1.5, -2.6, 2.5); s.turn('spine01', 0, -1.2, 1.5); f = lambda q, v: Matrix.Rotation(math.radians(yaw), 3, 'Z') @ Vector((q * v[0], v[1], v[2]))
@@ -148,8 +148,8 @@ def drop(s, *n):   # take pieces off the figure, everywhere they are remembered
         if b in n or b.rstrip('LR') in n or any(o.name.startswith('h_' + k) for k in n): [q.remove(o) for q in (s.parts, s.faceobjs) if o in q]; LENS.pop(o.name, None); bpy.data.objects.remove(o)
 def face3(s, **k):   # the real eyes, lashes, brows, moustache, long hair, beard and fuzz, built on the resting face; each part takes its own settings (s.facecfg = {brow, stache, beard, hair, iris})
     K = {**getattr(s, 'facecfg', {}), **k}; g = lambda n: K.get(n, {}); brow = K.get('brow')
-    reset(s); expr(s, eyeBlink=0, eyeSquint=0, mouthSmile=0, cheekSquint=0); s.sub.levels = 1; s.eye3 = None; s.ap = None; fit(s); aperture(s); drop(s, 'eyeshell', 'eyeiris', 'eyecorner', 'rlashu', 'rlashd', 'caruncle', 'tear3', 'mane', 'wisp', 'locks', 'rstache', 'rtemple', 'stub', 'fuzz', *(('rbrow',) if brow is not None else ())); eyeballs(s, **g('iris')); corners(s)
-    for o in lashes(s): ride(s, o, FN); s.faceobjs.append(o)
+    reset(s); expr(s, eyeBlink=0, eyeSquint=0, mouthSmile=0, cheekSquint=0); s.sub.levels = 1; s.eye3 = None; s.ap = None; fit(s); aperture(s); drop(s, 'eyeshell', 'eyeiris', 'eyecorner', 'rlashu', 'rlashd', 'caruncle', 'tear3', 'mane', 'wisp', 'locks', 'rstache', 'rtemple', 'stub', 'fuzz', *(('rbrow',) if brow is not None else ())); eyeballs(s, **g('iris')); corners(s); lids(s); FL = FN + ('lidArcLeft', 'lidArcRight')
+    for o in lashes(s): ride(s, o, FL); s.faceobjs.append(o)
     for o in [moustache3(s, **g('stache'))] + ([brows3(s, **brow)] if brow is not None else []): follow(s, o, FN); s.faceobjs.append(o)
     s.tear.hide_render = True; locks(s, n=K.get('locks', 230)); mane(s, **g('hair')); s.hm = hairmat(*K.get('haircol', (.97, .18, .3))); scalp(s, s.hm); rest_to_head(s, [beard3(s, s.hm, **g('beard')), fuzz(s)])
 def pose3(s, look, yaw=8, left='belt', head=(2.5, 1.5, -16), **k):
