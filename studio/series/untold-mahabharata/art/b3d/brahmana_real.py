@@ -6,7 +6,7 @@ from look3 import *
 from props3 import *
 FACE = [
     ('LR:eyes/{}-eye-scale-incr', 1), ('LR:eyes/{}-eye-trans-in', .40), ('LR:eyes/{}-eye-trans-out', .50), ('LR:eyes/{}-eye-push1-out', 1), ('LR:eyes/{}-eye-push2-out', .75), ('LR:eyes/{}-eye-height1-incr', .09), ('LR:eyes/{}-eye-height2-incr', .21), ('LR:eyes/{}-eye-height3-incr', .20), ('LR:eyes/{}-eye-corner1-down', .07), ('LR:eyes/{}-eye-corner2-up', .26),
-    ('nose/nose-greek-incr', .45), ('nose/nose-hump-incr', .25), ('nose/nose-width3-incr', .22), ('nose/nose-nostrils-width-incr', .23), ('nose/nose-point-down', .66), ('nose/nose-scale-depth-incr', .29), ('nose/nose-scale-vert-incr', .10), ('nose/nose-trans-forward', .35), ('nose/nose-trans-up', .37), ('nose/nose-septumangle-incr', .17), ('nose/nose-base-down', .17),
+    ('nose/nose-greek-incr', .45), ('nose/nose-hump-incr', .25), ('nose/nose-width3-incr', .22), ('nose/nose-nostrils-width-incr', .23), ('nose/nose-point-down', .66), ('nose/nose-scale-depth-incr', .16), ('nose/nose-scale-vert-incr', .10), ('nose/nose-trans-forward', .35), ('nose/nose-trans-up', .37), ('nose/nose-septumangle-incr', .17), ('nose/nose-base-down', .17),
     ('eyebrows/eyebrows-trans-forward', .66), ('mouth/mouth-scale-horiz-decr', .61), ('mouth/mouth-trans-down', .42), ('mouth/mouth-trans-forward', .15), ('head/head-scale-horiz-decr', .05), ('head/head-fat-decr', .10), ('chin/chin-height-incr', .57), ('chin/chin-prominent-incr', .30), ('chin/chin-prognathism-incr', .23),
     ('LR:cheek/{}-cheek-bones-incr', .45), ('LR:cheek/{}-cheek-volume-decr', .35), ('head/head-age-incr', .45)]
 def brahmana_real():
