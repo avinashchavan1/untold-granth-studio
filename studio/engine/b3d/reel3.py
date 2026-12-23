@@ -1,5 +1,5 @@
 """Frames of the realistic figures -> the finished reel. reel3.py <module with CUTS, e.g. m22r> <frames root> <reel dir> <out.mp4> [--smooth rife.onnx] [--only 03b,03c] [--platform youtube] [--rough]
-Each cut: hair edges cleaned, our palace behind (day / night; a sun halo behind a sun god), in-between frames to 30 fps, one slow push toward the eyes. Then: straight cuts inside a place, soft
+Each cut: hair edges cleaned, its place behind (a plate from sets3.py in <root>/plates, else our palace; a sun halo behind a sun god), in-between frames to 30 fps, one slow push toward the eyes. Then: straight cuts inside a place, soft
 dissolves between day and night, the last half second melts into the first picture (loop), the words (render.js overlay) and the sound mix on top. Finished cuts are kept, so only what changed is made again."""
 import sys, os, glob, json, math, subprocess, argparse, importlib
 A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('root'); A.add_argument('reel'); A.add_argument('out'); A.add_argument('--smooth'); A.add_argument('--only'); A.add_argument('--platform', default='instagram'); A.add_argument('--rough', action='store_true'); A.add_argument('--size', default='1080x1920'); a = A.parse_args(); sys.argv = sys.argv[:1]
@@ -24,11 +24,11 @@ B = Between(a.smooth) if a.smooth and not a.rough else None
 def cut(c):   # -> list of files, one per film frame of this cut
     d = '%s/%s' % (a.root, c['id']); F = {int(os.path.basename(f)[:4]): f for f in glob.glob(d + '/[0-9][0-9][0-9][0-9].png')}
     if not F: return None
-    n = c['n']; near = lambda i: min(F, key=lambda k: abs(k - i)); key = json.dumps([sorted((k, os.path.getmtime(f)) for k, f in F.items()), str(c.get('bg')), c.get('push', 1.05), bool(B), a.size]); o = '%s/%s%s' % (OUTD, c['id'], '' if B else '_rough'); os.makedirs(o, exist_ok=True); m = int(round((c['t1'] - c['t0']) * FPS)) + 16   # half a second more than needed: for dissolves
+    n = c['n']; near = lambda i: min(F, key=lambda k: abs(k - i)); key = json.dumps([sorted((k, os.path.getmtime(f)) for k, f in F.items()), str(c.get('bg')), c.get('push', 1.05), bool(B), a.size, os.path.getmtime('%s/plates/%s.png' % (a.root, c['id'])) if os.path.exists('%s/plates/%s.png' % (a.root, c['id'])) else 0]); o = '%s/%s%s' % (OUTD, c['id'], '' if B else '_rough'); os.makedirs(o, exist_ok=True); m = int(round((c['t1'] - c['t0']) * FPS)) + 16   # half a second more than needed: for dissolves
     L = ['%s/%04d.jpg' % (o, i) for i in range(m)]
     if os.path.exists(o + '/KEY') and open(o + '/KEY').read() == key and all(map(os.path.exists, L)): return L
-    f0 = cv2.imread(F[near(n // 2)], -1); h, w = f0.shape[:2]; bg = palace(w, h, x=c['bg'], **BG[c['light']]); hx, top = headof(f0)
-    if c['light'] == 'glow': k_ = {'half': .150, 'chest': .185, 'face': .25}[c['cam']]; bg = halo(bg, hx, top + h * k_ * .72, h * k_)
+    f0 = cv2.imread(F[near(n // 2)], -1); h, w = f0.shape[:2]; PL = '%s/plates/%s.png' % (a.root, c['id']); bg = cv2.resize(cv2.imread(PL), (w, h), interpolation=cv2.INTER_AREA).astype('f') / 255 if os.path.exists(PL) else palace(w, h, x=c['bg'], **BG[c['light']]); hx, top = headof(f0)
+    if c['light'] == 'glow': k_ = {'half': .150, 'chest': .185, 'face': .25, 'hook': .172, 'hookface': .212}[c['cam']]; bg = halo(bg, hx, top + h * k_ * .72, h * k_)
     def one(k): t = '%s/t%04d.png' % (o, k); q = '%s/c%04d.png' % (o, k); cv2.imwrite(t, (np.clip(tidy(cv2.imread(F[k], -1)), 0, 1) * 65535 + .5).astype('u2')); film(t, q, bg, grain=0, vig=.10 if c['light'] in ('day', 'gift') else .25); z = cv2.imread(q).astype('f') / 255; os.remove(t); os.remove(q); return z
     P = dict(zip(sorted(F), ThreadPoolExecutor(3).map(one, sorted(F)))); q = sorted(P); eye = (hx / w, (top + h * .20) / h)
     for i in range(m):
