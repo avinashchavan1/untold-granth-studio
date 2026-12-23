@@ -68,5 +68,5 @@ Look at sheets of ALL frames, people on grey, then the joined film. Zoom in wher
 - Pictures of people are 16 bit with alpha, places are 8 bit and smaller.
 - **Dark skin under hair = `real.shade()`** (nape for shots from behind, `tophair` for bowed or bare heads). The skin's own colour is baked into pictures (`bake3.py`), so a change inside `real.skin()` never shows and forces a slow new bake: add colour changes last, after the bake.
 - `cine_merge.py <module> <out> <folders...>` joins the parts of all machines (redone shots only when complete) and lists every missing picture.
-- 60 fps from helpers without the 30 fps pictures: `FPS60=1 PART=1/8` (3/8, 5/8, 7/8) = only the pictures in between.
+- 60 fps from helpers without the 30 fps pictures: `FPS60=1 PART=1/10` (3, 5, 7, 9 of 10 for five machines) = only the pictures in between.
 - Audit helpers: `sheet2.py <folder> <prefix> <shots> [who]` = every picture on sheets; `heads.py <shot> out.jpg <folders>` = only the heads, in order (shows flicker between hair and collar).
