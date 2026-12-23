@@ -166,10 +166,10 @@ class Actor:
             G = np.zeros(len(cape['o'].data.vertices) * 3, 'f'); cape['o'].data.vertices.foreach_get('co', G); G = G.reshape(cape['nv'], cape['nu'], 3); zz = G[..., 2].mean(1); od = np.argsort(zz); x0, x1 = G[..., 0].min(1)[od], G[..., 0].max(1)[od]; zz = zz[od]; cy_ = np.full((160, 160), -9.0, 'f'); ij = lambda q: (np.clip((q[..., 2] / .0125).astype(int), 0, 159), np.clip(((q[..., 0] + 1) / .0125).astype(int), 0, 159)); np.maximum.at(cy_, ij(G), G[..., 1]); cy_ = A.cv.dilate(cy_, np.ones((5, 5)))
             for o in s.parts:
                 if o.name.split('.')[0] not in ('lame', 'lrim', 'rivet', 'rim', 'plate', 'curl', 'pad'): continue
-                q = bare(o); cut(o, (q[:, 1] > cy_[ij(q)] - .055) & (q[:, 2] < zz[-1] + .004) & (q[:, 0] > np.interp(q[:, 2], zz, x0) + .010) & (q[:, 0] < np.interp(q[:, 2], zz, x1) - .010))
+                q = bare(o); cut(o, (q[:, 1] > cy_[ij(q)] - .055) & (q[:, 2] < zz[-1] + .045) & (q[:, 0] > np.interp(q[:, 2], zz, x0) + .010) & (q[:, 0] < np.interp(q[:, 2], zz, x1) - .010))
         mn = next((o for o in s.parts if o.name.split('.')[0] == 'mantle'), None)
         if mn is not None:
-            V, F = posed(mn); tr = BVHTree.FromPolygons([tuple(v) for v in V], F); c = V.mean(0); C = Vector((float(c[0]), float(c[1]), float(V[:, 2].min()) - .02)); zt, zb = V[:, 2].max() + .02, V[:, 2].min() + .02
+            V, F = posed(mn); tr = BVHTree.FromPolygons([tuple(v) for v in V], F); c = V.mean(0); C = Vector((float(c[0]), float(c[1]), float(V[:, 2].min()) - .02)); zt, zb = V[:, 2].max() - .035, V[:, 2].min() + .02
             def hide(Q):   # real.hairs asks for every lock: the first point that must not be seen (None = all of it is free)
                 for i, q in enumerate(Q):
                     if q[2] > zt: continue
