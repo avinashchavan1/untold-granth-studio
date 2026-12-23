@@ -69,5 +69,7 @@ Look at sheets of ALL frames, people on grey, then the joined film. Zoom in wher
 - **Dark skin under hair = `real.shade()`** (nape for shots from behind, `tophair` for bowed or bare heads). The skin's own colour is baked into pictures (`bake3.py`), so a change inside `real.skin()` never shows and forces a slow new bake: add colour changes last, after the bake.
 - `cine_reel.py ... --seg <folder> [--only 04,09]` = one file per shot: a corrected shot is joined again alone (delete its file), without --only all are joined into the film.
 - `cine_merge.py <module> <out> <folders...>` joins the parts of all machines (redone shots only when complete) and lists every missing picture.
+- **Before joining: `flick3.py <merged folder>`** (pictures that jump against both neighbours). **After joining: `segsheet.py out.jpg 12 190 01,02 <seg folder>`** and look at every frame.
+- A picture must never depend on which shot a worker rendered first (M22R: hair lost its light setting in a fresh worker and flickered in two shots). Anything set up per shot is set again at every picture, like `cine3.hairlight`.
 - 60 fps from helpers without the 30 fps pictures: `FPS60=1 PART=1/10` (3, 5, 7, 9 of 10 for five machines) = only the pictures in between.
 - Audit helpers: `sheet2.py <folder> <prefix> <shots> [who]` = every picture on sheets; `heads.py <shot> out.jpg <folders>` = only the heads, in order (shows flicker between hair and collar).
