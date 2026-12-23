@@ -1,0 +1,177 @@
+"""The film camera for the realistic figures (Dec 23 2026; owner: "there are no camera angles ... characters are feeling boring and static").
+One WORLD for everybody: each actor has a path and a heading, the camera has its own path, and every picture is made of layers (the place, the people behind, the people in front) rendered with exactly the same camera.
+An actor is always computed at the origin facing -y (skin, hair and gaze stay exact there); what moves is the camera and the light round him. Feet are planted in the world, so nobody slides.
+  Actor(s)            legs that walk, step and turn; cape, front pleats, sash ends that swing and never cut through the legs or the armour
+  Track / curve       smooth movement through keys
+  Route               a walk: [(t, x, y), ...] + turns -> body, heading, feet
+Angles in degrees; heading 0 = facing -y, 90 = facing +x, 180 = facing +y."""
+import sys; ARGV0 = sys.argv[1:]; sys.argv = sys.argv[:1]
+from look3 import *
+from acting import track, sm
+import numpy as np
+def rz(h): a = math.radians(h); c, s = math.cos(a), math.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
+def curve(K, t):   # through every key without stopping (Catmull-Rom); rests at the ends
+    K = [(a, np.array(v, 'd')) for a, v in K]
+    if t <= K[0][0]: return K[0][1]
+    if t >= K[-1][0]: return K[-1][1]
+    i = max(k for k in range(len(K) - 1) if K[k][0] <= t); a, p = K[i]; b, q = K[i + 1]; g = lambda k: np.zeros_like(p) if k in (0, len(K) - 1) else (K[k + 1][1] - K[k - 1][1]) / (K[k + 1][0] - K[k - 1][0]); d = b - a; u = (t - a) / d; m0, m1 = g(i) * d, g(i + 1) * d
+    if len(K) == 2: u = u * u * (3 - 2 * u); return p + (q - p) * u
+    return (2 * u ** 3 - 3 * u ** 2 + 1) * p + (u ** 3 - 2 * u ** 2 + u) * m0 + (-2 * u ** 3 + 3 * u ** 2) * q + (u ** 3 - u ** 2) * m1
+def line(K, t):   # straight between keys, no easing (a steady walk, a steady camera)
+    return np.array([np.interp(t, [k[0] for k in K], [np.atleast_1d(k[1])[j] for k in K]) for j in range(len(np.atleast_1d(K[0][1])))])
+class Route:
+    """walk = [(t, (x, y)), ...] body on the ground (one point = standing); head = [(t, heading), ...]; step = metres; ground(x, y) = floor height; extra = [(t0, t1, 'L'|'R', heading)] steps on the spot while turning"""
+    def __init__(R, walk, head=((0, 0),), step=.66, ground=lambda x, y: 0.0, extra=(), wide=.085, toe=9, T=(-2.0, 12.0)):
+        R.walk, R.hd, R.ground, R.wide, R.toe = list(walk), list(head), ground, wide, toe; R.tt = np.arange(T[0], T[1], .01); smo = np.hanning(41); smo /= smo.sum(); raw = np.array([line(R.walk, t) for t in R.tt]); pad = np.pad(raw, ((20, 20), (0, 0)), 'edge'); R.P = np.stack([np.convolve(pad[:, j], smo, 'valid') for j in (0, 1)], 1)
+        R.H = np.array([track(R.hd, t) for t in R.tt], 'd'); v = np.gradient(R.P, .01, axis=0); R.V = v; R.S = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(R.P, axis=0), axis=1))]); E = R.S[-1]; R.feet = {}; at = lambda d: np.array([np.interp(d, R.S + np.arange(len(R.S)) * 1e-9, R.P[:, j]) for j in (0, 1)]); hd = lambda d: float(np.interp(d, R.S + np.arange(len(R.S)) * 1e-9, R.H)); when = lambda d: float(np.interp(d, R.S + np.arange(len(R.S)) * 1e-9, R.tt))
+        D = [0.0]; n = max(0, int(round(E / step))); L = E / n if n else step; plants = {'L': [(-9, -8, 0.0)], 'R': [(-9, -8, 0.0)]}
+        for j in range(1, n + 2):
+            if not n: break
+            S_ = 'RL'[j % 2]; d = min(j * L, E); a = max(d - 1.38 * L, .02 * L if j == 1 else 0) if j <= n else E - .38 * L; b = d - .62 * L if j <= n else None; t0 = when(a); t1 = when(b) if b is not None else t0 + .46
+            if t1 - t0 < .26: t1 = t0 + .26
+            plants[S_].append((t0, t1, d))
+        for S_, q in (('L', 1), ('R', -1)):
+            F = []
+            for t0, t1, d in plants[S_]: h = hd(d); p = at(d) + (rz(h) @ np.array([q * wide, .012, 0]))[:2]; F.append((t0, t1, np.array([*p, ground(*p)]), h))
+            for t0, t1, w, h in extra:
+                if w == S_: c = np.array([np.interp(t1, R.tt, R.P[:, j]) for j in (0, 1)]); p = c + (rz(h) @ np.array([q * wide, .012, 0]))[:2]; F.append((t0, t1, np.array([*p, ground(*p)]), h))
+            R.feet[S_] = sorted(F, key=lambda k: k[0])
+        R.moving = np.linalg.norm(v, axis=1)
+    def at(R, t): return np.array([np.interp(t, R.tt, R.P[:, 0]), np.interp(t, R.tt, R.P[:, 1])]), float(np.interp(t, R.tt, R.H)), float(np.interp(t, R.tt, R.moving))
+    def foot(R, S_, t):   # -> where the ankle's floor point is, its heading, how far through a swing (0 = planted), roll of the foot
+        F = R.feet[S_]; k = max(i for i, f in enumerate(F) if f[0] <= t); t0, t1, p, h = F[k]
+        if k == 0 or t >= t1:   # planted; the heel lifts before the next swing
+            nx = F[k + 1][0] if k + 1 < len(F) else 1e9; heel = max(0, 1 - (nx - t) / .30) if nx < 1e8 else 0; land = max(0, 1 - (t - t1) / .09) if k else 0; return p, h, 0.0, heel ** 1.5, land
+        u = (t - t0) / (t1 - t0); a, ha = F[k - 1][2], F[k - 1][3]; w = u * u * (3 - 2 * u); q = a + (p - a) * w; up = max(0, p[2] - a[2]); q = q + np.array([0, 0, (.075 + .7 * up + .35 * max(0, a[2] - p[2])) * math.sin(math.pi * min(1, u * 1.05)) ** 1.0 if u < .952 else 0]); return q, ha + (h - ha) * w, u, max(0, 1 - u * 2.2), max(0, (u - .72) / .28)
+    def place(R, t, soft=.16):   # the body's own frame: position (with floor height under it) and heading
+        p, h, v = R.at(t); z = 0; W = 0
+        for d in np.linspace(-soft, soft, 9): a = [R.foot(S_, t + d) for S_ in 'LR']; z += sum(min(f[0][2], 9) if f[2] == 0 else R.ground(*f[0][:2]) for f in a) / 2; W += 1
+        return np.array([p[0], p[1], z / W]), h, v
+def inv(P, h, x): return rz(-h) @ (np.asarray(x, 'd') - P)
+class Swing:   # a hanging hem as a pendulum in the world: it lags when he walks, flies out when he turns, swings through when he stops
+    def __init__(W, R, arm=(0, .17), k=11.0, c=3.1, wind=((0, (0, 0)),), T=(-1.9, 12.0)):
+        W.t = np.arange(T[0], T[1], 1 / 120); A = np.array([np.array(R.at(t)[0]) + (rz(R.at(t)[1]) @ np.array([*arm, 0]))[:2] for t in W.t]); x = A[0].copy(); v = np.zeros(2); W.q = []
+        for i, t in enumerate(W.t): w = track(wind, t) if len(wind) else (0, 0); g = np.array(w) * (1 + .35 * math.sin(t * 2.3) + .25 * math.sin(t * 5.1 + 1)); a = -k * (x - A[i]) - c * (v - g); v = v + a / 120; x = x + v / 120; W.q.append(x - A[i])
+        W.q = np.array(W.q); W.H = np.array([R.at(t)[1] for t in W.t])
+    def at(W, t): q = np.array([np.interp(t, W.t, W.q[:, j]) for j in (0, 1)]); h = float(np.interp(t, W.t, W.H)); return (rz(-h) @ np.array([*q, 0]))[:2]
+LOOSE = ('cape', 'fan', 'tail', 'dhoti')
+class Actor:
+    def __init__(A, s):
+        A.s = s; pb = s.rig.pose.bones; reset(s); bpy.context.view_layer.update(); A.hip = {S_: np.array(pb['upperleg01.' + S_].head) for S_ in 'LR'}; A.kn = {S_: np.array(pb['lowerleg01.' + S_].head) for S_ in 'LR'}; A.an = {S_: np.array(pb['foot.' + S_].head) for S_ in 'LR'}; A.ball = {S_: np.array(pb['foot.' + S_].tail) for S_ in 'LR'}
+        A.th = np.linalg.norm(A.kn['L'] - A.hip['L']); A.sh = np.linalg.norm(A.an['L'] - A.kn['L']); sole = min(float(s.co[i].z) for i in range(len(s.co)) if s.isb[i]); A.ank = A.an['L'][2] - sole; A.sole = sole; A.cl = []
+        for o in s.parts:
+            n = o.name.split('.')[0]
+            if n not in LOOSE: continue
+            V = np.array([v.co[:] for v in o.data.vertices], 'd'); names = [g.name for g in o.vertex_groups]; W = np.zeros((len(V), len(names)))
+            for i, v in enumerate(o.data.vertices):
+                for g in v.groups: W[i, g.group] = g.weight
+            W /= np.maximum(W.sum(1, keepdims=True), 1e-6)
+            for m in o.modifiers:
+                if m.type == 'ARMATURE': m.show_render = m.show_viewport = False
+            nu = {'cape': 121, 'fan': 109, 'tail': 25, 'dhoti': 265}[n]; A.cl.append(dict(o=o, n=n, V=V, W=W, b=names, nu=nu, nv=len(V) // nu))
+        import cv2; A.cv = cv2
+        for c in A.cl:   # the cape lies OVER the back plate and the shoulder pieces
+            if c['n'] != 'cape': continue
+            dg = bpy.context.evaluated_depsgraph_get(); G = c['V'].reshape(c['nv'], c['nu'], 3); Y = G[..., 1].copy(); hit = [x for x in s.parts if any(k in x.name for k in ('plate', 'lame', 'guard', 'yoke', 'back', 'point', 'mantle', 'strap', 'sash', 'belt', 'pad')) and x.type == 'MESH'] + [s.b]; c['hit'] = [x.name for x in hit]
+            from mathutils.bvhtree import BVHTree; T = [BVHTree.FromPolygons([tuple(v.co) for v in x.data.vertices], [p.vertices[:] for p in x.data.polygons]) for x in hit]
+            for k in range(0, c['nv'], 1):
+                for i in range(0, c['nu'], 2):
+                    x, y, z = G[k, i]
+                    for tr in T:
+                        h = tr.ray_cast(Vector((x, .9, z)), Vector((0, -1, 0)), 1.2)
+                        if h[0] is not None and k > 1: Y[k, i] = max(Y[k, i], h[0].y + .016)
+                if c['nu'] > 2: Y[k, 1:-1:2] = np.maximum(Y[k, 1:-1:2], (Y[k, 0:-2:2] + Y[k, 2::2]) / 2)
+            E_ = np.maximum(Y - G[..., 1], 0).astype('f'); E_ = cv2.dilate(E_, np.ones((3, 7))); E_ = cv2.GaussianBlur(E_, (0, 0), 3.0); 
+            for k in range(1, c['nv']): E_[k] = np.maximum(E_[k], E_[k - 1] * .955)
+            G[..., 1] += E_; c['V'] = G.reshape(-1, 3)
+    def legs(A, R, t, P, h, v, bob=1.0):   # called inside perform3, after the standing pose
+        s = A.s; pb = s.rig.pose.bones; go = min(1, v / .9); F = {S_: R.foot(S_, t) for S_ in 'LR'}; tgt = {}; roll = {}; 
+        for q, S_ in ((1, 'L'), (-1, 'R')):
+            p, hh, u, heel, land = F[S_]; a = inv(P, h, p); d = hh - h; f = rz(d + q * R.toe) @ np.array([0, -1.0, 0]); up = .085 * heel; a = a + np.array([0, 0, A.ank + A.sole + up]) + f * (.060 * heel); tgt[S_] = a; roll[S_] = (f, heel, land)
+        fw = [F[S_][0] for S_ in 'LR']; sp = abs(inv(P, h, fw[0])[1] - inv(P, h, fw[1])[1]); drop = .006 + .012 * go; sway = .016 * go * sum((1 if F[S_][2] == 0 else 0) * q for q, S_ in ((1, 'L'), (-1, 'R')))
+        for _ in range(4):
+            for S_ in 'LR':
+                H = A.hip[S_] + np.array([0, 0, -drop]); d = tgt[S_] - H; l = .992 * (A.th + A.sh); n = np.linalg.norm(d)
+                if n > l: r2 = l * l - d[0] ** 2 - d[1] ** 2; drop += max(0, (H[2] - tgt[S_][2]) - math.sqrt(max(r2, .01)))
+        A.drop = drop; s.rig.location = (0, 0, -drop); bpy.context.view_layer.update(); lift = np.array([0, 0, drop])
+        def swingto(bone, a, b, d):   # turn a bone so that the line a->b points along d
+            q = Vector(b - a).rotation_difference(Vector(d)); x = pb[bone]; hd = x.head.copy(); x.matrix = Matrix.Translation(hd) @ q.to_matrix().to_4x4() @ Matrix.Translation(-hd) @ x.matrix; bpy.context.view_layer.update()
+        for q, S_ in ((1, 'L'), (-1, 'R')):
+            H = np.array(pb['upperleg01.' + S_].head); T_ = tgt[S_] + lift; d = T_ - H; n = min(np.linalg.norm(d), .9985 * (A.th + A.sh)); d = d / np.linalg.norm(d); f, heel, land = roll[S_]; ca = (A.th ** 2 + n * n - A.sh ** 2) / (2 * A.th * n); ca = min(1, max(-1, ca)); pole = f * .9 + np.array([q * .10, 0, 0]); pole = pole - d * pole.dot(d); pole /= np.linalg.norm(pole); K = H + d * A.th * ca + pole * A.th * math.sqrt(1 - ca * ca)
+            swingto('upperleg01.' + S_, H, np.array(pb['lowerleg01.' + S_].head), K - H); K = np.array(pb['lowerleg01.' + S_].head); swingto('lowerleg01.' + S_, K, np.array(pb['foot.' + S_].head), T_ - K)
+            pitch = math.radians(-34 * heel + 17 * land * (0 if heel else 1)); w = A.ball[S_] - A.an[S_]; w = w / np.linalg.norm(w); base = math.atan2(w[2], math.hypot(w[0], w[1])); e = base + pitch; s.aim('foot.' + S_, tuple(f * math.cos(e) + np.array([0, 0, math.sin(e)])))
+        A.F = F; return drop
+    def arms(A, R, t, v):   # swinging opposite to the legs: {'L': gesture tuple, 'R': ...} for perform3(arms=)
+        go = min(1, v / .9); o = {}
+        for q, S_ in ((1, 'L'), (-1, 'R')):
+            other = 'R' if S_ == 'L' else 'L'; P, h, _ = R.place(t); y = [inv(P, h, R.foot(k, t)[0])[1] for k in (other, S_)]; k = float(np.clip((y[0] - y[1]) / .66, -1, 1)) * go; o[S_] = ((.30, .05 + .30 * k, -1), (.06, -.34 + .34 * k, -1), (.02, -.28 + .3 * k, -1), (-1, .1, 0), 20)
+        return o
+    def cloth(A, R, t, sw, wind=0.0):   # after the pose: skin the loose cloth by hand, let it swing, keep it off the legs
+        s = A.s; cv2 = A.cv; pb = s.rig.pose.bones; db = s.rig.data.bones; bpy.context.view_layer.update(); M = {}
+        def skin_(c):
+            H = np.c_[c['V'], np.ones(len(c['V']))]; o = np.zeros((len(H), 3))
+            for j, b in enumerate(c['b']):
+                w = c['W'][:, j]
+                if b not in pb or w.max() < 1e-4: continue
+                if b not in M: M[b] = np.array(pb[b].matrix @ db[b].matrix_local.inverted())
+                o += (H @ M[b].T)[:, :3] * w[:, None]
+            return o
+        P = {id(c): skin_(c).reshape(c['nv'], c['nu'], 3) for c in A.cl}; q = sw.at(t); v = R.at(t)[2]; X0, X1, Z0, Z1, st = -.75, .75, -.1, 1.45, .0125; nx, nz = int((X1 - X0) / st), int((Z1 - Z0) / st); front = np.full((nz, nx), 9.0, 'f'); back = np.full((nz, nx), -9.0, 'f')
+        for c in A.cl:
+            if c['n'] != 'dhoti': continue
+            G = P[id(c)]; nv = c['nv']; soft_ = np.stack([cv2.GaussianBlur(np.hstack([G[:, :-1, j]] * 3).astype('f'), (0, 0), 9)[:, c['nu'] - 1:2 * (c['nu'] - 1)] for j in range(3)], -1); k = (np.linspace(0, 1, nv) ** 1.2 * .55 * min(1, .25 + v))[:, None, None]; G[:, :-1] = G[:, :-1] * (1 - k) + soft_ * k; G[:, -1] = G[:, 0]; w = np.linspace(0, 1, nv)[:, None] ** 2; G[..., 1] += w * (.10 * np.clip(q[1], -.3, .5)) + w * .010 * np.sin(np.linspace(0, 1, c['nu'])[None] * 50 + t * 7) * min(1, v); G[..., 0] += w * .10 * np.clip(q[0], -.4, .4)
+            Q = G.reshape(-1, 3); ix = np.clip(((Q[:, 0] - X0) / st).astype(int), 0, nx - 1); iz = np.clip(((Q[:, 2] - Z0) / st).astype(int), 0, nz - 1); np.minimum.at(front, (iz, ix), Q[:, 1].astype('f')); np.maximum.at(back, (iz, ix), Q[:, 1].astype('f'))
+        for S_ in 'LR':   # shins and heels push the cloth too, below the hem
+            a, b = np.array(pb['lowerleg01.' + S_].head), np.array(pb['foot.' + S_].head)
+            for u in np.linspace(0, 1, 40):
+                c0 = a + (b - a) * u; rr = .062 - .018 * u
+                for dx in np.linspace(-.9, .9, 7) * rr: d_ = math.sqrt(rr * rr - dx * dx); i, j = np.clip(int((c0[2] - Z0) / st), 0, nz - 1), np.clip(int((c0[0] + dx - X0) / st), 0, nx - 1); front[i, j] = min(front[i, j], c0[1] - d_); back[i, j] = max(back[i, j], c0[1] + d_)
+        ke = np.ones((7, 7)); front = -cv2.dilate(-front, ke); back = cv2.dilate(back, ke); front = np.where(front > 8, .3, front); back = np.where(back < -8, -.3, back); front = np.minimum(front, cv2.GaussianBlur(front, (0, 0), 2.5)); back = np.maximum(back, cv2.GaussianBlur(back, (0, 0), 2.5)); look_ = lambda M_, Q: M_[np.clip(((Q[..., 2] - Z0) / st).astype(int), 0, nz - 1), np.clip(((Q[..., 0] - X0) / st).astype(int), 0, nx - 1)]
+        for c in A.cl:
+            G = P[id(c)]; nv, nu = c['nv'], c['nu']; v_ = np.linspace(0, 1, nv)[:, None]; u_ = np.linspace(0, 1, nu)[None]
+            if c['n'] == 'cape':
+                a = v_ ** 1.35; m = np.hypot(*q); live = .35 + min(1.5, m * 3 + wind); G[..., 0] += a * q[0] + a * .018 * live * np.sin(v_ * 4 - t * 4.2 + u_ * 2); G[..., 1] += a * max(q[1], -.05) + a * live * (.030 * np.sin(u_ * 9 + v_ * 3.2 - t * 5.3) + .020 * np.sin(u_ * 4.3 - v_ * 5 + t * 3.7)); G[..., 1] += a * .030 * np.sin(u_ * 21 + 1.5 * np.sin(v_ * 2.4)); G[..., 0] += (u_ - .5) * a * .22 * min(1, m * 2); G[..., 2] += .5 * (m * a) ** 2 / 1.16
+                need = np.maximum(look_(back, G) + .020 - G[..., 1], 0).astype('f'); need = cv2.GaussianBlur(cv2.dilate(need, np.ones((3, 9))), (0, 0), 3); G[..., 1] += need
+            elif c['n'] in ('fan', 'tail'):
+                a = v_ ** 1.5; G[..., 0] += a * .45 * q[0]; G[..., 1] += a * .38 * np.clip(q[1], -.4, .5) + a * .012 * np.sin(v_ * 5 - t * 5) * min(1, .2 + v); need = np.maximum(G[..., 1] - (look_(front, G) - (.012 if c['n'] == 'fan' else .030)), 0).astype('f'); need = cv2.GaussianBlur(cv2.dilate(need, np.ones((3, 15))), (0, 0), 4); G[..., 1] -= need
+            me = c['o'].data; me.vertices.foreach_set('co', G.reshape(-1, 3).astype('f').ravel()); me.update()
+def rigged(turn_of):   # every lamp hangs on one ring that turns against his heading, and the sky with it, so the light stays still in the world
+    e = bpy.data.objects.get('lampring')
+    if e is None: e = bpy.data.objects.new('lampring', None); bpy.context.collection.objects.link(e)
+    for o in [o for o in bpy.data.objects if o.type == 'LIGHT' and o.parent is None]: o.parent = e
+    mp = next(n for n in bpy.context.scene.world.node_tree.nodes if n.type == 'MAPPING'); z0 = mp.inputs['Rotation'].default_value[2]
+    def turn(deg): e.rotation_euler = (0, 0, math.radians(deg)); mp.inputs['Rotation'].default_value[2] = z0 - math.radians(deg)
+    return turn
+def aimcam(cm, loc, at, lens, roll=0.0): cm.location = loc; q = (Vector(at) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); cm.rotation_euler = q; cm.data.lens = lens; cm.rotation_euler.rotate_axis('Z', math.radians(roll))
+def cam_at(c, t):   # a shot's camera at time t: place, target, lens, focus distance, roll
+    k = c['cam']; f = curve if k.get('flow', 1) else line; l, a = f(k['loc'], t), f(k['at'], t); n = float(f([(q, (v,)) for q, v in k['lens']], t)[0]); s = k.get('shake', 0)
+    if s: l = l + s * np.array([math.sin(t * 2.1) + .5 * math.sin(t * 4.7 + 1), 0, .8 * math.sin(t * 1.7 + 2) + .4 * math.sin(t * 5.3)]) * .01
+    fo = np.linalg.norm(l - np.array(k['focus'] if 'focus' in k else a)); return l, a, n, float(fo), float(k.get('roll', 0))
+def film_actor(M, who, root, ask='all', w=720, h=1280, spl=5):
+    """renders every appearance of one actor in M.SHOTS as <root>/<shot>_<who>/0000.png (transparent). AT=.5,1.2 = chosen moments, small; PART=k/N = this machine's share"""
+    import importlib, time, speak as SP, moods as MD; T0 = time.time(); clear(); cast_ = importlib.import_module(who + '_real'); s = getattr(cast_, who + '_real')(); MD.prepare(s); SP.ready(s, who); MD.creases(s); MD.MOODS['calm']['face'].update(eyeBlink=.10, eyeSquint=.12); MD.MOODS['smile']['face'].update(eyeBlink=.17); A = Actor(s); print(who, 'ready %.0f s' % (time.time() - T0), flush=True); at_ = os.environ.get('AT')
+    for c in M.SHOTS:
+        for q in c['who']:
+            if q['who'] != who or (ask != 'all' and c['id'] not in ask.split(',')): continue
+            d = os.path.join(root, '%s_%s' % (c['id'], who)) + ('_at' if at_ else ''); n = c['n']; TT = [float(x) for x in at_.split(',')] if at_ else [i / M.FPS for i in range(n)]
+            if not at_ and all(os.path.exists('%s/%04d.png' % (d, i)) or not SP.mine(i) for i in range(n)): continue
+            [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.type == 'LIGHT' or o.name.startswith('floorcatch')]; place(**{**M.LIGHT[c.get('light', 'gold')], **q.get('light', {})})
+            for o in bpy.data.objects:   # sunlight from behind is gold
+                if o.type == 'LIGHT' and o.location.y > .5: o.data.color = srgb('#ffc874')
+            turn = rigged(0); R = q['route']; sw = Swing(R, wind=q.get('wind', ((0, (0, 0)),))); lips = env = None
+            if q.get('floor', 1):
+                me = bpy.data.meshes.new('floorcatch'); me.from_pydata([(-3, -3, 0), (3, -3, 0), (3, 3, 0), (-3, 3, 0)], [], [[0, 1, 2, 3]]); fl = bpy.data.objects.new('floorcatch', me); bpy.context.collection.objects.link(fl); fl.is_shadow_catcher = True
+            if q.get('lips'): L0, off = M.voice(SP, q['lips']); lips = lambda t: L0[0](t + off); env = L0[1]
+            life = SP.Life(env, blinks=q.get('blinks', (.9,)), glances=q.get('glances', ((0, (0, 0)),)), seed=q.get('seed', ord(c['id'][0]) * .7), nod=2.0)
+            def act(s, i, c=c, q=q, R=R, sw=sw, lips=lips, life=life):
+                t = TT[int(round(i * (1 if at_ else M.FPS)))]; P, hd, v = R.place(t); turn(q.get('lit', 0) - hd); look = inv(P, hd, curve(q['look'], t)); e = np.array([0, -.05, s.j('l-eye').z]); g = look - e; ya = math.degrees(math.atan2(g[0], -g[1])); pi_ = math.degrees(math.atan2(-g[2], math.hypot(g[0], g[1]))); ya = max(-62, min(62, ya)); pi_ = max(-28, min(28, pi_)); hn = curve(q.get('head', [(0, (0, 0, 0))]), t); hk = q.get('follow', .82)
+                far = max(1.2, np.linalg.norm(g)); gz = e + np.array([math.sin(math.radians(ya)) * math.cos(math.radians(pi_)), -math.cos(math.radians(ya)) * math.cos(math.radians(pi_)), -math.sin(math.radians(pi_))]) * far
+                arms = {k: [(0, g_)] for k, g_ in A.arms(R, t, v).items()}; K = q.get('arms') or {}; w_ = sm(v, .05, .5)
+                from acting import G, mix
+                for S_, tr in K.items(): a = track(tr, t, lambda n: G[n] if isinstance(n, str) else n); arms[S_] = [(0, mix(a, arms[S_][0][1], w_))]
+                kw = dict(shake=q.get('shake', ((0, 0),)), lean=q.get('lean', ((0, 0),))); sp = track(q.get('chest', ((0, 0),)), t)
+                def body(s, t_): s.turn('spine02', 0, 0, sp); A.legs(R, t, P, hd, v)
+                MD.act(s, t, tuple(gz), q['mood'], life, lips, head=(3 + pi_ * hk + hn[0], hn[1], ya * hk + hn[2]), yaw=((0, 0),), arms=arms, body=body, **kw); A.cloth(R, t, sw, q.get('gust', .15)); l, a, f, fo, ro = cam_at(c, t); aimcam(bpy.context.scene.camera, inv(P, hd, l), inv(P, hd, a), f, ro)
+            nf = c['n'] if not at_ else len(TT); SP.queue3(s, act, nf, M.FPS if not at_ else 1, ((0, -5, 1), (0, 0, 1), 50), d, *((270, 480) if at_ else (w, h)), spl); print(c['id'], who, 'done %.0f s' % (time.time() - T0), flush=True)
+if __name__ == '__main__':   # cine3.py <module> <who> <root> [shots]
+    a = ARGV0; sys.modules.setdefault('cine3', sys.modules['__main__']); import importlib; film_actor(importlib.import_module(a[0]), a[1], a[2], a[3] if len(a) > 3 else 'all')

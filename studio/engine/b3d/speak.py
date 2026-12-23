@@ -141,17 +141,18 @@ class Life:
         for (t0, p), nx in zip(L_.glances, list(L_.glances[1:]) + [(1e9, None)]):
             if t >= t0: x = min(1, (t - t0) / .045); a = tuple(q + (r - q) * x for q, r in zip(a, p)); a = p if x >= 1 else a
         return a
-def perform3(s, t, look, lips=None, life=None, yaw=((0, 8),), head=((0, (2.5, 1.5, -16)),), lean=((0, 0),), face={}, left='belt', arms=None, shake=((0, 0),)):
+def perform3(s, t, look, lips=None, life=None, yaw=((0, 8),), head=((0, (2.5, 1.5, -16)),), lean=((0, 0),), face={}, left='belt', arms=None, shake=((0, 0),), body=None):
     """one moment of a realistic figure. Tracks as in acting.perform; `head` and `yaw` in degrees; `look` = the world point he looks at"""
     from acting import track; L_ = life or Life(); y = track(yaw, t); h = track(head, t); sk = track(shake, t); wv = sk * (.5 + .5 * math.sin(math.tau * 3.7 * t)) ** 1.4   # `shake` 0-1: the shoulders and chest of a laugh
     n = L_.head(t); br = L_.breath(t); king(s, yaw=y, left=left, head=(h[0] + n[0], h[1] + n[1], h[2] + n[2] - y)); s.turn('spine03', track(lean, t), 0, 0); s.turn('spine01', .35 * br - 1.1 * wv, 0, 0)
+    if body: body(s, t)   # walking legs (cine3.Actor)
     for q, S_ in ((1, 'L'), (-1, 'R')):
         if 'shoulder01.' + S_ in s.rig.pose.bones: s.turn('shoulder01.' + S_, 0, -q * (.45 * br + 3.2 * wv), 0)
     if arms:   # gestures by name (acting.G): {'R': [(0, 'low'), (1.2, 'explain')], 'L': ...}; an arm without a track keeps its standing pose
         from acting import G, palm; Rz = Matrix.Rotation(math.radians(y), 3, 'Z')
         for q, S_ in ((1, 'L'), (-1, 'R')):
             if S_ not in arms: continue
-            u, l, w, p_, c = track(arms[S_], t, lambda n: G[n]); f = lambda v, e=0.0: Rz @ Vector((q * v[0], v[1], v[2] + e)); s.aim('upperarm01.' + S_, f(u, .012 * br)); s.aim('lowerarm01.' + S_, f(l, .02 * br)); s.aim('wrist.' + S_, f(w)); palm(s, S_, f(p_)); curl(s, S_, c)
+            u, l, w, p_, c = track(arms[S_], t, lambda n: G[n] if isinstance(n, str) else n); f = lambda v, e=0.0: Rz @ Vector((q * v[0], v[1], v[2] + e)); s.aim('upperarm01.' + S_, f(u, .012 * br)); s.aim('lowerarm01.' + S_, f(l, .02 * br)); s.aim('wrist.' + S_, f(w)); palm(s, S_, f(p_)); curl(s, S_, c)
     cfg = getattr(s, 'facecfg', {}).get('look', {}); F = {**dict(mouthSmile=.26, cheekSquint=0, eyeSquint=.10, browDown=.14, eyeBlink=-.18, jawOpen=0, browInnerUp=0, browOuterUp=0), **cfg}; F.update({k: track(v, t) for k, v in face.items()}); b = blinkat(t, L_.blinks); F.update({k: F[k] * (1 - b) + b for k in ('eyeBlink', 'eyeBlinkLeft', 'eyeBlinkRight') if k in F})   # a feeling sets each eye by itself: both must still blink
     F['jawOpen'] = F.get('jawOpen', 0) * (1 - .28 * sk + .56 * wv)
     if lips: F.update(lips(t))

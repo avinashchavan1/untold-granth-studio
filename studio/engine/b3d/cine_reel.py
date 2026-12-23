@@ -1,0 +1,50 @@
+"""Layers -> film (Dec 23 2026). cine_reel.py <module with SHOTS> <root> <out.mp4> [--audio mix.wav] [--overlay words.mov] [--at .1,.7,1.3 sheet.jpg]
+Every frame: the place, then the people from back to front (each softened by its own distance), the light of the place creeping round their edges, a veil of golden sun, petals on the wind, a little glow; 720 -> 1080, sharpened."""
+import sys, os, glob, math, subprocess, importlib, argparse
+A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('root'); A.add_argument('out'); A.add_argument('--audio'); A.add_argument('--overlay'); A.add_argument('--at'); A.add_argument('--size', default='1080x1920'); a = A.parse_args(); sys.argv = sys.argv[:1]
+import cv2, numpy as np; from concurrent.futures import ThreadPoolExecutor; import cine3; from cine3 import cam_at
+M = importlib.import_module(a.mod); W, H = map(int, a.size.split('x')); FPS = M.FPS
+def near(d, i):
+    for k in range(0, 40):
+        for j in (i - k, i + k):
+            f = '%s/%04d.png' % (d, j)
+            if j >= 0 and os.path.exists(f): return f
+def tidy(im):   # few light samples leave thin hair speckled along the outline (as in reel3.py); -> premultiplied
+    b = im.astype('f') / 65535; al = b[..., 3:]; p = np.dstack([b[..., :3] * al, al]); n = np.abs(al[..., 0] - cv2.medianBlur(al[..., 0], 3)); n = np.clip(cv2.GaussianBlur(n, (0, 0), 3) * 14, 0, 1)[..., None]; q = cv2.GaussianBlur(p, (0, 0), 1.15); return p * (1 - n) + q * n
+def disc(p, r):   # out of focus the way a lens does it: every point becomes a small disc
+    k = int(math.ceil(r)); y, x = np.mgrid[-k:k + 1, -k:k + 1]; m = np.clip(r + .5 - np.hypot(x, y), 0, 1).astype('f'); return cv2.filter2D(p, -1, m / m.sum(), borderType=cv2.BORDER_REPLICATE)
+R_ = np.random.default_rng(7); PET = [dict(p=R_.uniform((-3.5, -5.5, .3), (3.5, 2.5, 3.2)), v=R_.uniform((-.5, -.9, -.32), (.1, -.3, -.10)), s=R_.uniform(.016, .028), f=R_.uniform(0, 6.28, 3), w=R_.uniform(1.5, 4, 3), c=((60, 150, 245), (70, 190, 255), (110, 60, 220))[i % 3]) for i in range(46)]
+def petals(im, c, t, T):   # a few marigold and rose petals, real points in the same world
+    l, at, lens, fo, ro = cam_at(c, t); f = np.array(at) - l; f /= np.linalg.norm(f); r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); u = np.cross(r, f); h, w = im.shape[:2]; k = lens / 24 * h
+    for q in PET:
+        p = q['p'] + q['v'] * T + .10 * np.sin(q['w'] * T + q['f']); p = (p - (-3.5, -5.5, .3)) % (7, 8, 2.9) + (-3.5, -5.5, .3); d = p - l; z = d @ f
+        if z < (.55 if c.get('near', 1) else fo + .25): continue
+        x, y = w / 2 + d @ r / z * k, h / 2 - d @ u / z * k; s = q['s'] / z * k; b = abs(1 / z - 1 / fo) * k * .010
+        if not (-60 < x < w + 60 and -60 < y < h + 60) or s < 1.2 or s > 30: continue
+        n = int(s * 1.4 + 3 * b + 4); x0, y0 = int(x) - n, int(y) - n; g = np.zeros((2 * n, 2 * n), 'f'); an = math.degrees(T * q['w'][0] + q['f'][0]); cv2.ellipse(g, (int((x - x0) * 8), int((y - y0) * 8)), (int(s * 8), max(4, int(s * 8 * (.25 + .5 * abs(math.sin(T * q['w'][1] + q['f'][1])))))), an, 0, 360, 1.0, -1, cv2.LINE_AA, 3); g = cv2.GaussianBlur(g, (0, 0), .5 + b) if b > .1 else g
+        X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(w, x0 + 2 * n), min(h, y0 + 2 * n)
+        if X1 <= X0 or Y1 <= Y0: continue
+        m = g[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, None] * .92; im[Y0:Y1, X0:X1] = im[Y0:Y1, X0:X1] * (1 - m) + np.array(q['c'], 'f') / 255 * m
+    return im
+def frame(c, i, t, T, suf=''):
+    b_ = near('%s/%s_set%s' % (a.root, c['id'], suf), i); bg = cv2.imread(b_).astype('f') / 255 if b_ else np.full((480, 270, 3), .5, 'f'); L = []
+    for q in c['who']:
+        f = near('%s/%s_%s%s' % (a.root, c['id'], q['who'], suf), i)
+        if f: L.append((q, tidy(cv2.imread(f, -1))))
+    h, w = (L[0][1] if L else bg).shape[:2]; im = cv2.resize(bg, (w, h), interpolation=cv2.INTER_LANCZOS4 if bg.shape[0] < h else cv2.INTER_AREA); amb = cv2.GaussianBlur(im, (0, 0), h * .02)
+    for q, p in L:
+        r = q.get('blur', 0) * h / 1280
+        if r > .6: p = disc(p, r)
+        al = p[..., 3:]; ed = cv2.GaussianBlur(1 - al[..., 0], (0, 0), h * .010)[..., None]; col = p[..., :3] / np.maximum(al, 1e-4); col = 1 - (1 - col) * (1 - .16 * ed * amb); im = col * al + im * (1 - al)
+    im = petals(im, c, t, T); yy, xx = np.mgrid[0:h, 0:w].astype('f'); sx, sy = c.get('sun', (.86, .02)); d = np.hypot((xx / w - sx) * w / h, yy / h - sy); veil = (np.exp(-(d / .42) ** 1.5) * .40 * c.get('veil', 1))[..., None] * np.array([.38, .70, 1.0], 'f'); im = 1 - (1 - np.clip(im, 0, 1)) * (1 - veil)
+    br = np.clip(im - .78, 0, 1) * 2.0; im = 1 - (1 - im) * (1 - .13 * (cv2.GaussianBlur(br, (0, 0), h * .005) + cv2.GaussianBlur(br, (0, 0), h * .022))); rr = np.hypot((xx - w / 2) / (w * .75), (yy - h * .46) / (h * .75)); im = im * (1 - .16 * np.clip(rr - .35, 0, 1) ** 1.6)[..., None] * np.array([.955, 1.0, 1.022], 'f'); L_ = im @ np.array([.11, .59, .30], 'f'); return np.clip(L_[..., None] + (im - L_[..., None]) * 1.05, 0, 1)
+def big(im): im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); return (np.clip(im + .38 * (im - cv2.GaussianBlur(im, (0, 0), 1.3)), 0, 1) * 255 + .5).astype('u1')
+if a.at:
+    TT = [float(x) for x in a.at.split(',')]; rows = [np.hstack([cv2.resize(frame(c, i, t, c['at'] + t, '_at'), (270, 480), interpolation=cv2.INTER_AREA) for i, t in enumerate(TT)] + [np.zeros((480, 12, 3), 'f')]) for c in M.SHOTS]; n = -(-len(rows) // 2); rows += [np.zeros_like(rows[0])] * (2 * n - len(rows)); cv2.imwrite(a.out, (np.vstack([np.hstack(rows[2 * k:2 * k + 2]) for k in range(n)]) * 255).astype('u1')); sys.exit()
+N = int(round(M.TOTAL * FPS)); J = []
+for k in range(N): t = k / FPS; c = [c for c in M.SHOTS if c['at'] <= t + 1e-4][-1]; J.append((c, min(c['n'] - 1, int(round((t - c['at']) * FPS))), t - c['at'], t))
+cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', a.size, '-r', str(FPS), '-i', '-'] + (['-i', a.overlay] if a.overlay else []) + (['-i', a.audio] if a.audio else []) + (['-filter_complex', '[1:v]scale=%d:%d[o];[0:v][o]overlay=0:0:format=auto:eof_action=pass[v]' % (W, H), '-map', '[v]'] if a.overlay else ['-map', '0:v']) + (['-map', '%d:a' % (2 if a.overlay else 1), '-c:a', 'aac', '-b:a', '320k', '-ar', '48000'] if a.audio else []) + ['-c:v', 'libx264', '-crf', '15', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-t', '%.3f' % M.TOTAL, a.out]; P = subprocess.Popen(cmd, stdin=subprocess.PIPE); cv2.setNumThreads(1)
+with ThreadPoolExecutor(4) as E:
+    for b in range(0, N, 16):
+        for im in E.map(lambda j: big(frame(*j)), J[b:b + 16]): P.stdin.write(im.tobytes())
+P.stdin.close(); P.wait(); print('film', a.out, N, 'frames')
