@@ -1,6 +1,6 @@
 """Frames of the realistic figures -> the finished reel. reel3.py <module with CUTS, e.g. m22r> <frames root> <reel dir> <out.mp4> [--smooth rife.onnx] [--only 03b,03c] [--platform youtube] [--rough]
 Each cut: hair edges cleaned, its place behind (a plate from sets3.py in <root>/plates, else our palace; a sun halo behind a sun god), in-between frames to 30 fps, one slow push toward the eyes. Then: straight cuts inside a place, soft
-dissolves between day and night, the last half second melts into the first picture (loop), the words (render.js overlay) and the sound mix on top. Finished cuts are kept, so only what changed is made again."""
+dissolves between day, night and a dream, the last half second melts into the first picture (loop), the words (render.js overlay) and the sound mix on top. Finished cuts are kept, so only what changed is made again."""
 import sys, os, glob, json, math, subprocess, argparse, importlib
 A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('root'); A.add_argument('reel'); A.add_argument('out'); A.add_argument('--smooth'); A.add_argument('--only'); A.add_argument('--platform', default='instagram'); A.add_argument('--rough', action='store_true'); A.add_argument('--size', default='1080x1920'); a = A.parse_args(); sys.argv = sys.argv[:1]
 import cv2, numpy as np; from concurrent.futures import ThreadPoolExecutor
@@ -32,7 +32,7 @@ def cut(c):   # -> list of files, one per film frame of this cut
     def one(k): t = '%s/t%04d.png' % (o, k); q = '%s/c%04d.png' % (o, k); cv2.imwrite(t, (np.clip(tidy(cv2.imread(F[k], -1)), 0, 1) * 65535 + .5).astype('u2')); film(t, q, bg, grain=0, vig=.10 if c['light'] in ('day', 'gift') else .25); z = cv2.imread(q).astype('f') / 255; os.remove(t); os.remove(q); return z
     P = dict(zip(sorted(F), ThreadPoolExecutor(3).map(one, sorted(F)))); q = sorted(P); eye = (hx / w, (top + h * .20) / h)
     for i in range(m):
-        x = min(i / FPS * SRC, n - 1); lo = max([k for k in q if k <= x + 1e-6] or [q[0]]); hi = min([k for k in q if k >= x - 1e-6] or [q[-1]]); u = i / max(1, m - 1)
+        x = min(i / FPS * c.get('fps', SRC), n - 1); lo = max([k for k in q if k <= x + 1e-6] or [q[0]]); hi = min([k for k in q if k >= x - 1e-6] or [q[-1]]); u = i / max(1, m - 1)
         if lo == hi or not B: im = P[near(x)]
         else: im = B(P[lo], P[hi], .5) if hi - lo <= 1 else B(P[lo], P[hi], (x - lo) / (hi - lo))
         z = 1 + (c.get('push', 1.05) - 1) * (u * u * (3 - 2 * u)); k = W / w * z; X = np.array([[k, 0, W * eye[0] - w * eye[0] * k], [0, k, H * eye[1] - h * eye[1] * k]], 'f'); im = cv2.warpAffine(im, X, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT); im = im + .35 * (im - cv2.GaussianBlur(im, (0, 0), 1.3)); cv2.imwrite(L[i], (np.clip(im, 0, 1) * 255 + .5).astype('u1'), [cv2.IMWRITE_JPEG_QUALITY, 96])
@@ -42,7 +42,7 @@ for e in E_: e['f'] = cut(e)
 if a.only: sys.exit()
 last = None
 for e in E_: e['f'] = e['f'] or last; last = e['f'] or last
-N = int(round(TL['total'] * FPS)); night = lambda e: e['light'] in ('night', 'glow'); rd = lambda e, t: cv2.imread(e['f'][min(len(e['f']) - 1, max(0, int(round((t - e['at']) * FPS))))]).astype('f')
+N = int(round(TL['total'] * FPS)); night = lambda e: {'night': 1, 'glow': 2}.get(e['light'], 0); rd = lambda e, t: cv2.imread(e['f'][min(len(e['f']) - 1, max(0, int(round((t - e['at']) * FPS))))]).astype('f')
 ov = '%s/overlay_%s.mov' % (OUTD, a.platform); mix = R + ('/audio/mix_short_youtube.wav' if a.platform == 'youtube' else '/audio/mix_short.wav'); have = os.path.exists(ov)
 cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', a.size, '-r', str(FPS), '-i', '-'] + (['-i', ov] if have else []) + (['-i', mix] if os.path.exists(mix) else []) + (['-filter_complex', '[1:v]scale=%d:%d[o];[0:v][o]overlay=0:0:format=auto[v]' % (W, H), '-map', '[v]'] if have else ['-map', '0:v']) + (['-map', '%d:a' % (2 if have else 1), '-c:a', 'aac', '-b:a', '320k', '-ar', '48000'] if os.path.exists(mix) else []) + ['-c:v', 'libx264', '-crf', '20' if a.rough else '13', '-preset', 'veryfast' if a.rough else 'slow', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-movflags', '+faststart', '-t', '%.3f' % TL['total'], a.out]; P_ = subprocess.Popen(cmd, stdin=subprocess.PIPE); D, LOOP = .40, .5
 for i in range(N):

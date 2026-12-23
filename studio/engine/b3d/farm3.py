@@ -1,6 +1,7 @@
 """Renders film frames of the realistic figures on every machine that helps (Dec 23 2026).
 farm3.py <module, e.g. m22r> <frames root> <cut,cut,...> [--workers 3] [--push tmp/M22R]     keeps the workers going (a worker that dies is started again, frames it left half done are freed), packs every finished cut and, with --push, uploads it to the private masters repo
 farm3.py kit <tar> <b3d home> <reel dir>    packs everything a fresh machine needs (figures, textures, baked skins, the spoken lines)      farm3.py send|get <file> <path in repo>
+PART=2/5 in the environment: only every fifth frame of each cut, from frame 2 (one shot spread over five machines; packed as <cut>_part2.tar).
 On a helper machine: bash engine/b3d/helper.sh tmp/M22R <cuts>"""
 import sys, os, time, glob, subprocess, tarfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE))); A = sys.argv[1:]
@@ -22,7 +23,7 @@ if __name__ == '__main__':
         print(os.path.getsize(A[1]) // 10 ** 6, 'MB'); sys.exit()
     mod, root, cuts = A[0], os.path.abspath(A[1]), A[2].split(','); W = int(A[A.index('--workers') + 1]) if '--workers' in A else 3; to = A[A.index('--push') + 1] if '--push' in A else None
     art = glob.glob(ROOT + '/studio/series/*/art/b3d/%s.py' % mod)[0]; sys.path.insert(0, os.path.dirname(art)); M = __import__(mod); CUT = [c for c in M.CUTS if c['id'] in cuts]; env = dict(os.environ, PYTHONPATH=HERE); os.makedirs(root, exist_ok=True); P = []; packed = set()
-    left = lambda c: [i for i in range(c['n']) if not os.path.exists('%s/%s/%04d.png' % (root, c['id'], i))]
+    PT = os.environ.get('PART'); mine = lambda i: not PT or i % int(PT.split('/')[1]) == int(PT.split('/')[0]); left = lambda c: [i for i in range(c['n']) if mine(i) and not os.path.exists('%s/%s/%04d.png' % (root, c['id'], i))]
     while True:
         for x in [x for x in P if x[1].poll() is not None]:
             P.remove(x); print('worker for', x[0], 'ended', x[1].returncode, flush=True)
@@ -33,9 +34,9 @@ if __name__ == '__main__':
             if c['id'] not in packed and not left(c):
                 packed.add(c['id'])
                 if to:
-                    t = '%s/%s.tar' % (root, c['id'])
-                    with tarfile.open(t, 'w') as z: [z.add('%s/%s/%04d.png' % (root, c['id'], i), '%s/%04d.png' % (c['id'], i)) for i in range(c['n'])]
-                    send(t, '%s/%s.tar' % (to, c['id'])); os.remove(t)
+                    nm = c['id'] + ('_part' + PT.split('/')[0] if PT else ''); t = '%s/%s.tar' % (root, nm)
+                    with tarfile.open(t, 'w') as z: [z.add('%s/%s/%04d.png' % (root, c['id'], i), '%s/%04d.png' % (c['id'], i)) for i in range(c['n']) if mine(i)]
+                    send(t, '%s/%s.tar' % (to, nm)); os.remove(t)
         L = {}
         for c in CUT: L[c['who']] = L.get(c['who'], 0) + len(left(c))
         if not sum(L.values()): break

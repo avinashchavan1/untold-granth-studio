@@ -99,7 +99,7 @@ def sounds(chars):
 def loud(wav, step=.01):   # loudness of the voice, 0..~1.2, every 10 ms
     w = wave.open(wav); sr, ch = w.getframerate(), w.getnchannels(); a = np.frombuffer(w.readframes(w.getnframes()), 'i2').astype('f').reshape(-1, ch).mean(1) / 32768; h = int(sr * step); e = np.sqrt((a[:len(a) // h * h].reshape(-1, h) ** 2).mean(1)); k = np.hanning(7); e = np.convolve(e, k / k.sum(), 'same'); return e / (np.percentile(e, 92) + 1e-9)
 class Lips:
-    def __init__(L_, chars, env=None, start=0.0, end=1e9, lead=.045, force=1.0): L_.S = [x for x in sounds(chars) if start <= x[1] <= end]; L_.env = env; L_.lead = lead; L_.force = force
+    def __init__(L_, chars, env=None, start=0.0, end=1e9, lead=.045, force=1.0, open=1.0, jaw=0.0, soft=.018): L_.open, L_.jaw, L_.soft = open, jaw, soft; L_.S = [x for x in sounds(chars) if start <= x[1] <= end]; L_.env = env; L_.lead = lead; L_.force = force
     def raw(L_, t):
         N_ = {}; D_ = .20
         for k, m, a, b in L_.S:
@@ -110,11 +110,16 @@ class Lips:
             D_ += d
             for v, w in sh.items(): N_[v] = N_.get(v, 0) + d * w * g
         return {v: w / D_ for v, w in N_.items()}
-    def __call__(L_, t):   # the lips move a moment before the sound
-        o = dict.fromkeys(VIS, 0.0)
-        for q, w in ((-.018, .25), (0, .5), (.018, .25)):
+    def __call__(L_, t):   # the lips move a moment before the sound. open: how far vowels open (1 = murmur, ~1.6 = clear speech); jaw: how far the jaw drops with them (0-.5), slower than the lips, never through a closed p/b/m
+        o = dict.fromkeys(VIS, 0.0); V = dict(aa=1.0, O=.62, E=.55, RR=.35, I=.28, U=.22, kk=.25, nn=.15, DD=.12); q_ = L_.soft
+        for q, w in ((-2 * q_, .08), (-q_, .24), (0, .36), (q_, .24), (2 * q_, .08)) if L_.jaw else ((-q_, .25), (0, .5), (q_, .25)):
             for v, x in L_.raw(t + L_.lead + q).items(): o[v] += w * x * L_.force
-        return {'viseme_' + v: x for v, x in o.items()}
+        r = {'viseme_' + v: min(1.0, x * (L_.open if v in ('aa', 'E', 'I', 'O', 'U') else 1)) for v, x in o.items()}
+        if L_.jaw:
+            J = 0
+            for q, w in ((-.075, .10), (-.05, .15), (-.025, .16), (0, .18), (.025, .16), (.05, .15), (.075, .10)): J += w * sum(V.get(v, 0) * x for v, x in L_.raw(t + L_.lead + q).items())
+            r['jawOpen'] = L_.jaw * J * 1.6 * (1 - min(1, o['PP'] / .42) ** 1.5) * (1 - .8 * min(1, o['FF'] / .5))
+        return r
 # ---- the living head ----
 def blinkat(t, T, close=.085, hold=.035, open_=.19):   # lids fall fast and open slowly
     b = 0
@@ -156,12 +161,13 @@ def light3(s):   # posing needs only the skeleton and the hair guides; everythin
     for o in [x for x in bpy.data.objects if x.type == 'MESH']:
         if o.name.split('.')[0] in SPLIT: continue
         for m in o.modifiers: m.show_viewport = False
+def mine(i): p = os.environ.get('PART'); return not p or i % int(p.split('/')[1]) == int(p.split('/')[0])   # PART=2/5: this machine renders every fifth frame, from frame 2
 def queue3(s, act, n, fps, cam, d, w=720, h=1280, spl=5):
     """renders act(s, t) as frames d/0000.png...; coarse to fine, so a rough film can be watched early; any number of workers share the list (a .lock file claims a frame)"""
     import time as _t; os.makedirs(d, exist_ok=True); light3(s); sc = bpy.context.scene; c = sc.cycles; [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.type == 'CAMERA']; cm = camera(*cam); cm.data.dof.use_dof = False; os.environ.pop('CROP', None); order = sorted(range(n), key=lambda i: (next(k for k, q in enumerate((8, 4, 2, 1)) if i % q == 0), i))
     for i in order:
         f = os.path.join(d, '%04d' % i)
-        if os.path.exists(f + '.png') or os.path.exists(d + '/STOP'): continue
+        if not mine(i) or os.path.exists(f + '.png') or os.path.exists(d + '/STOP'): continue
         try: os.close(os.open(f + '.lock', os.O_CREAT | os.O_EXCL))
         except FileExistsError: continue
         t0 = _t.time(); act(s, i / fps); t1 = _t.time(); sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spl; c.use_adaptive_sampling = False; c.use_denoising = True; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'; c.max_bounces = 5; c.transparent_max_bounces = 16; sc.render.film_transparent = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .25; sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, h, 100; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_depth = '16'; sc.render.filepath = f + '.tmp.png'; bpy.ops.render.render(write_still=True); os.rename(f + '.tmp.png', f + '.png'); os.remove(f + '.lock'); open(os.path.join(d, 'log.txt'), 'a').write('%d pose %.1f picture %.1f\n' % (i, t1 - t0, _t.time() - t1))
