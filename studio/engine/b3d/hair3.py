@@ -36,7 +36,7 @@ def beardmask(s):
             elif x > .007 and p.z > zl - .010: d *= .35
         return d
     return f
-def beard3(s, m, n=26000, lo=.0016, hi=.0046, k=1.0, seed=8):
+def beard3(s, m, n=26000, lo=.0016, hi=.0046, k=1.0, seed=8, lift=1.0):
     """3-day beard: density from the mask, each hair lies down along the skin; the shadow under it uses the same mask"""
     rg = np.random.default_rng(seed); f = beardmask(s); st = s.b.data.attributes['stub'].data
     for i, p in enumerate(s.co): st[i].value = .62 * k * f(p) if s.isb[i] and p.z > s.j('l-eye').z - .20 else 0
@@ -46,7 +46,7 @@ def beard3(s, m, n=26000, lo=.0016, hi=.0046, k=1.0, seed=8):
     for i in rg.choice(len(T), int(n * k), p=A / A.sum()):
         a, b = rg.random(2); a, b = (a, b) if a + b < 1 else (1 - a, 1 - b); t = T[i]; c = t[0] + (t[1] - t[0]) * a + (t[2] - t[0]) * b; w = f(c)
         if rg.random() > w: continue
-        h = tr.find_nearest(c); c, nn = h[0], h[1]; d = Vector((math.copysign(.12, c.x), .30, -1)) + Vector(rg.normal(0, .24, 3)); d = (d - nn * d.dot(nn)).normalized(); l = rg.uniform(lo, hi) * (.55 + .45 * w); P.append(np.array([tuple(c - nn * .0002 + d * l * j / 3 + nn * l * (.42 * j / 3 - .16 * (j / 3) ** 2)) for j in range(4)]))
+        h = tr.find_nearest(c); c, nn = h[0], h[1]; d = Vector((math.copysign(.12, c.x), .30, -1)) + Vector(rg.normal(0, .24, 3)); d = (d - nn * d.dot(nn)).normalized(); l = rg.uniform(lo, hi) * (.55 + .45 * w); P.append(np.array([tuple(c - nn * .0002 + d * l * j / 3 + nn * l * lift * (.42 * j / 3 - .16 * (j / 3) ** 2)) for j in range(4)]))
     return curves('stub', P, .000042, m)
 def browline(s, q=1):   # middle line and half width of a thick, low brow, measured from the eye's real opening (metres; q = side)
     a = (getattr(s, 'ap', None) or aperture(s))[1]; x0, x1 = a[0, 0] - .0040, a[-1, 0] + .0080; zt = a[len(a) // 2, 2] + getattr(s, 'browup', 0)

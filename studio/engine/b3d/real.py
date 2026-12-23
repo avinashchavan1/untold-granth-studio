@@ -161,10 +161,10 @@ def hairs(s, m, only=None):   # every ribbon of the drawn hair becomes a bundle 
                 a = rg.random() * math.tau; r = sp * math.sqrt(rg.random()) * (0.75 + 0.5 * np.sin(math.pi * np.clip(t * .8 + .2, 0, 1))) * (1 - 0.55 * t ** 2); f1, f2 = rg.random(2) * math.tau; fr = rg.uniform(4, 11); g = t * (3 if rg.random() < .06 else 1); e = max(4, int(np_ * rg.uniform(.72, 1)))
                 X = C + U * (r * math.cos(a) + wv * g * np.sin(fr * t + f1))[:, None] + W_ * (r * math.sin(a) + wv * g * np.sin(fr * .8 * t + f2))[:, None]; P.append(X[:e])
         curves('h_' + o.name, P, rad, m); o.hide_render = True
-def scalp(s, m, n=16000):   # hair combed back from the hairline into the crown, and stubble hair by hair; built on the resting head, parented to the head bone
-    rg = np.random.default_rng(5); e = s.j('l-eye'); C = Vector((0, -0.045, e.z)); P = []; HL = lambda t: np.interp(t, (0, 25, 50, 66, 78, 95, 115, 180), (.066, .064, .052, .030, .004, .012, -.04, -.075))
+def scalp(s, m, n=None):   # hair combed back from the hairline into the crown, and stubble hair by hair; built on the resting head, parented to the head bone
+    rg = np.random.default_rng(5); e = s.j('l-eye'); C = Vector((0, -0.045, e.z)); P = []; n = n or getattr(s, 'hln', 16000); HL = lambda t: np.interp(t, (0, 25, 50, 66, 78, 95, 115, 180), getattr(s, 'hl', (.066, .064, .052, .030, .004, .012, -.04, -.075)))   # s.hl = height of the hairline above the eye, from the brow round to the nape
     for _ in range(n):
-        q = rg.choice((-1, 1)); t = rg.uniform(0, 180); z = HL(t) + rg.exponential(.012) if rg.random() < .5 else rg.uniform(HL(t), .085); L_ = []; ln = rg.uniform(.03, .06); lay = rg.random(); w = rg.random() * math.tau
+        q = rg.choice((-1, 1)); t = rg.uniform(0, 180); z = HL(t) + rg.exponential(.012) if rg.random() < .5 else rg.uniform(HL(t), max(.085, HL(t) + .008)); L_ = []; ln = rg.uniform(.03, .06); lay = rg.random(); w = rg.random() * math.tau
         for k in range(9):
             a = k / 8; tt = math.radians(min(182, t + a * ln * 560)); zz = e.z + z + ln * a * (0.55 if t < 70 else -0.15) ; d = Vector((q * math.sin(tt), -math.cos(tt), 0)); h, nn = s.cast(Vector((0, C.y, zz)) + d * .3, -d, dist=.3)
             if h is None: break

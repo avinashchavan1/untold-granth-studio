@@ -1,6 +1,6 @@
 """Pieces the realistic figures wear or carry: painted forehead marks, a garland of real flowers, the peacock feather, the bamboo flute, rudraksha beads, a sage's combed hair."""
 from look3 import *
-SPLIT.update(combed=(16, .0024, .000060, 26, .0007), wrap=(34, .0021, .000060, 34, .0006), beard=(16, .0030, .000060, 22, .0016))
+SPLIT.update(combed=(16, .0024, .000060, 26, .0007), wrap=(34, .0021, .000060, 34, .0006), beard=(14, .0026, .000052, 24, .0016))
 def mark(s, strokes, col, k=.93, x0=.035, z0=.010, z1=.085, seed=3, name='mark'):
     """a forehead mark drawn by hand with paste: strokes = [(points (x, z above the eye) in metres, width)], laid into the skin itself, a little uneven, worn thin in places"""
     import cv2; n = 1024; im = np.zeros((n, n), 'f'); rg = np.random.default_rng(seed); q = lambda P: np.array([[int((x + x0) / (2 * x0) * n * 16), int((z - z0) / (z1 - z0) * n * 16)] for x, z in P], np.int32)
@@ -26,7 +26,7 @@ def bloom(kind, c, nr, R, rg):   # one flower: petals in rings, opening from a t
     return V, F, C
 def vanamala(s, drop=.40, R=.0170, side=.098, seed=5):
     """Krishna's garland of forest flowers: marigold, jasmine and rose threaded one against the next, tulsi leaves between"""
-    rg = np.random.default_rng(seed); P = neckpath(s, drop, R * .8, side, long=True); n = len(P); D_ = [(P[(i + 1) % n] - P[i]).length for i in range(n)]; T = sum(D_); V, F, C = [], [], []; m = petalmat(); N_ = int(T / (R * 1.30)); order = ('marigold', 'marigold', 'jasmine', 'rose', 'marigold', 'jasmine'); ax = lambda p: Vector((0, -.02, p.z - .05)); acc = 0; k = 0; at = []
+    rg = np.random.default_rng(seed); P = neckpath(s, drop, R * .8, side, long=True); n = len(P); D_ = [(P[(i + 1) % n] - P[i]).length for i in range(n)]; T = sum(D_); V, F, C = [], [], []; m = petalmat(); N_ = int(T / (R * 1.30)); order = ('rose', 'marigold', 'rose', 'jasmine', 'rose', 'marigold'); ax = lambda p: Vector((0, -.02, p.z - .05)); acc = 0; k = 0; at = []
     for i in range(n):
         while k * T / N_ <= acc + D_[i] and k < N_: at.append(P[i].lerp(P[(i + 1) % n], (k * T / N_ - acc) / max(1e-6, D_[i]))); k += 1
         acc += D_[i]
@@ -57,7 +57,7 @@ def feather3(s, x=.010, h=.215, lean=.055):
         for r_ in Z.values():
             for j in range(len(r_)):
                 if isinstance(r_[j][0], tuple): r_[j] = [P(u, v, of + .006 * math.sin(math.pi * min(1, abs(v) / (H_ * .16)))) for u, v in r_[j]]
-    for k, n_, c in (('a', 'featga', '#3f8f34'), ('b', 'featgb', '#86a83a'), ('c', 'featgc', '#b06a1c'), ('d', 'featgd', '#0fa3a8'), ('e', 'featge', '#171d8c')): s.strands('barb', Z[k], .00052, iri(n_, c), 'head')
+    for k, n_, c in (('a', 'featga', '#1f6b3c'), ('b', 'featgb', '#5f8f34'), ('c', 'featgc', '#b06a1c'), ('d', 'featgd', '#0fa3a8'), ('e', 'featge', '#171d8c')): s.strands('barb', Z[k], .00052, iri(n_, c), 'head')
 def bansuri(s, c=(-.090, .060), d=(-.80, -.04, .50), L_=.40, r=.0092):
     """the bamboo flute pushed into the sash: honey cane with darker knots, six finger holes and a mouth hole, bound with red thread and gold"""
     top = s.top; h, _ = s.cast((c[0], -.6, top + c[1]), (0, 1, 0), .032); C_ = h or Vector((c[0], -.16, top + c[1])); ax = Vector(d).normalized(); u = ax.orthogonal().normalized(); v = ax.cross(u); cane = mat('cane', '#c98f3e', .38); K = 90; n = 24; V = []; f_ = Vector((0, -1, .15)); f_ = (f_ - ax * f_.dot(ax)).normalized()
@@ -99,3 +99,25 @@ def gandiva3(s, back=.080, bone='spine01'):
             for k in range(9): b_ = k / 8; hgt = .0165 * math.sin(math.pi * min(.96, .10 + b_ * .82)) ** .7; z = -.010 - .088 * b_; Fv += [e + d * z + o * .002, e + d * (z + .010) + o * (hgt * .55), e + d * (z + .020) + o * hgt]; cc = tuple(x + (y_ - x) * (.15 if int(b_ * 5) % 2 else .80) for x, y_ in zip(w0, w1)); Fc += [cc, cc, cc]
             Ff += [[k0 + 3 * k + e_, k0 + 3 * k + e_ + 1, k0 + 3 * k + e_ + 4, k0 + 3 * k + e_ + 3] for k in range(8) for e_ in (0, 1)]
     s.strands('arrow', A, .0026, mat('shaft', '#c79a58', .45), bone); s.add('fletch', Fv, Ff, petalmat(), bone, solid=0, cols=Fc)
+def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.075), n=2300, seed=3):
+    """an old sage: thin white hair combed back from a high, receding hairline into a small knot; a beard that is short beside the ears, long at the chin, and falls to a soft point on the chest"""
+    from hair3 import beardmask, mid_, fine_
+    g = kit(s); m = g['hairm']; s.hl = hl; s.hln = 9000; ez = g['eye'].z; C = Vector((0, -.045, ez + .03)); HL = lambda t: np.interp(t, (0, 25, 50, 66, 78, 95, 115, 180), hl); rg = np.random.default_rng(seed); S_ = s.group('scalp'); top = max(p.z for p in S_); K = Vector((0, .006, top + r * .72)); P = []; s.eyebrows.hide_render = True
+    for p in S_ * 4:
+        p = p + Vector(rg.uniform(-.006, .006, 3)); t = abs(math.degrees(math.atan2(p.x, -(p.y + .045))))
+        if p.z < ez + HL(t) + rg.exponential(.004): continue
+        a = (p - C).normalized(); b = (K - C).normalized(); hh = rg.uniform(.0006, .0046); L = []
+        for k in range(12): d = a.lerp(b, (k / 11) ** 1.1).normalized(); h, _ = s.cast(C + d * .5, -d, .0005 + hh * min(1, k / 3)); L.append(h if h else C + d * .12)
+        P.append(L)
+    s.strands('combed', P, .0016, m); s.balls('knot', [K], r, m, 'head', sc=(1, 1, .92), seg=24); W_ = []; random.seed(seed)
+    for i in range(80): a0 = random.random() * 6.3; inc = random.uniform(-.5, .5); W_.append([K + (Euler((inc, inc * .7, a0)).to_matrix() @ Vector((math.cos(k / 14 * 3.4), math.sin(k / 14 * 3.4), .9 * math.sin(inc * 2 + k / 14 * 2 - 1)))).normalized() * r * 1.03 for k in range(15)])
+    s.strands('wrap', W_, .0018, m); f = beardmask(s); tr = fine_(s); chin = min((p for p in (s.co[i] for i in s.bidx) if abs(p.x) < .004 and ez - .125 < p.z < ez - .085), key=lambda p: p.y)
+    fs = [q for q in s.b.data.polygons if all(s.isb[i] for i in q.vertices) and ez - .20 < mid_(s, q).z < ez and mid_(s, q).y < .03]; w = np.array([q.area * f(mid_(s, q)) for q in fs]); P = []
+    for i in rg.choice(len(fs), n, p=w / w.sum()):
+        v = [s.co[j] for j in fs[i].vertices]; z = rg.dirichlet([1] * len(v)); c = sum((a * float(b) for a, b in zip(v, z)), Vector()); h = tr.find_nearest(c); c, nn = h[0], h[1]; q = math.exp(-((math.hypot(c.x / .050, max(0, c.z - chin.z) / .060)) / .75) ** 2); ln = long * (.05 + .95 * q) * rg.uniform(.78, 1.06); d0 = Vector((c.x * 1.2, .06 * (1 - q), -1)); d0 = (d0 - nn * d0.dot(nn)).normalized(); ph, dx, L = rg.random() * 6, rg.normal(0, .004), []
+        for k in range(12):
+            a = k / 11; p = c + (d0 * (1 - min(1, a * 2)) + Vector((0, 0, -1)) * min(1, a * 2)) * ln * a + nn * (.0022 + .0105 * q) * math.sin(min(1, a * 1.7) * math.pi / 2) + Vector((dx * a + .0030 * q * math.sin(a * 7 + ph) * a, -.010 * q * math.sin(a * 2.2), 0)); p.x *= 1 - .66 * q * a ** 1.3; p.y = p.y + (chin.y - .006 - p.y) * .75 * q * a
+            if a > .15: o, _ = s.cast((p.x, -.6, p.z), (0, 1, 0)); p.y = min(p.y, o.y - .004 - .010 * q * rg.random()) if o else p.y
+            L.append(p)
+        P.append(L)
+    s.beard = s.strands('beard', P, .00095, m); s.facial.append(s.beard)

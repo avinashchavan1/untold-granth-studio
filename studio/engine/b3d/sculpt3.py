@@ -112,11 +112,11 @@ def pokes(s, b, step=.0004):   # how many points of the eye show through where t
                 o_ = Vector((c.x + x, c.y - .15, c.z + z)); d_ = Vector((0, 1, 0)); a = sk.ray_cast(o_, d_, .4)[3]; e = min([h for h in (t_.ray_cast(o_, d_, .4)[3] for _, t_ in T) if h is not None], default=None); col.append(e is not None and (a is None or e < a))
             i = [k for k, v in enumerate(col) if v]; runs = sum(1 for k in i if k - 1 not in i); hit += max(0, runs - 1) if b < .95 else len(i); opened += len(i)
     return hit, opened
-def kajal(s, k=.82, col=(.0100, .0062, .0052)):   # the dark line along the lash roots, drawn on the rim of the lids themselves
+def kajal(s, k=.82, col=(.0100, .0062, .0052), wide=.30):   # the dark line along the lash roots, drawn on the rim of the lids themselves
     me = s.b.data; at = me.attributes.get('kaj') or me.attributes.new('kaj', 'FLOAT', 'POINT'); W = {}
     for q in (-1, 1):
         c = (getattr(s, 'eye3', None) or fit(s))[q][0]
-        for i0, u, l in ((COL['margin'], 1.0, .85), (COL['edge'], .95, .55), (11465, .30, .0)):
+        for i0, u, l in ((COL['margin'], 1.0, .85), (COL['edge'], .95, .55), (11465, wide, wide * .5 if wide > .5 else .0)):
             for i in ring(s, i0): j = i if q > 0 else mirror(s, i); W[j] = max(W.get(j, 0), u if s.co[j].z > c.z - .001 else l)
     for q in (-1, 1):   # lighter toward the nose, where the pink corner shows
         a = (getattr(s, 'ap', None) or aperture(s))[q]
