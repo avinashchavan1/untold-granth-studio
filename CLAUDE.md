@@ -125,9 +125,9 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
 - **Shot 1 carries the hook card** (the question). Every reel gets a cover (`make_reel.py thumb`); faces must be clear of text.
 - **Hugging Face storage (owner, Dec 11 2026): start clearing as soon as the account reaches 90 GB.** Uploads run `scripts/hf_storage.py check`
   (deletes old versions of replaced/deleted files at 90 GB; PLAYBOOK rule 46); `python3 scripts/hf_storage.py` shows the space.
-- **Weekly cleanup (owner, Dec 11 2026):** every Monday 03:07 IST the server deletes the HF masters of published reels whose every platform is
-  posted (3+ days after the last post) and frees the space; previews, covers and audio packs stay (PLAYBOOK rule 47). A late Facebook catch-up
-  needs the master, so schedule those within 3 days of the last post.
+- **Storage cleanup, every 3 days (owner, Dec 23 2026; was weekly):** at 03:07 IST the server deletes the HF masters of published reels whose every platform is
+  posted or skipped (1+ day after the last post) and frees the space; previews, covers and audio packs stay (PLAYBOOK rule 47). A late Facebook catch-up
+  needs the master, so post those within a day of the last post. Videos of dropped reels are kept.
 - **Never post or publish** to Instagram/YouTube yourself. The owner posts from the app.
 - **ElevenLabs key = the one saved in the app (owner, Dec 18 2026):** cloud sessions call ElevenLabs through the app's relay
   (`supabase/functions/eleven`, `localenv.eleven(path)` in every script), which adds the key from Connections → Voices; a new key needs no session change.
