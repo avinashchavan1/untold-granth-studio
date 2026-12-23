@@ -193,3 +193,4 @@ import importlib.util
 if importlib.util.find_spec('bpy'):
     SHOTS = shots()
     for c in SHOTS: c['n'] = int(round(c['dur'] * FPS)) + 1
+    for c in SHOTS: c.setdefault('every', 1 if c['id'] == '18' else 2)   # places: every second picture is rendered, the ones between are made from both neighbours (people always every picture)
