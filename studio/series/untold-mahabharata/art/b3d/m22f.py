@@ -153,7 +153,7 @@ def moment(s, who, c, q, t):
         from look3 import expr; k = 1 if q.get('sleep') else track(q['open_'], t)
         if k > .02: import real; expr(s, eyeBlink=k, eyeSquint=.1, mouthSmile=.10, browInnerUp=.05, browDown=0); bpy.context.view_layer.update(); real.hairs(s, s.hm)   # the lashes go down with the lids
     if who != 'karna': return
-    import real; real.tophair(s, bool(q.get('top'))); real.stick(s)
+    import real; real.tophair(s, bool(q.get('top'))); real.stick(s); real.nape(s, bool(q.get('tuck')))
     shut = bool(q.get('sleep')) or (q.get('open_') and track(q['open_'], t) > .9); [setattr(o, 'hide_render', bool(shut)) for o in s.eyeparts]   # closed lids: nothing wet may shine through
     w = q.get('wear', 'full'); off = w in ('gift', 'bare'); vis = lambda L, on: [setattr(o, 'hide_render', not on) for o in L]; vis(s.armour, not off); vis(s.under, off); vis(s.crownparts, w != 'sleep'); vis(s.fillet, w == 'sleep'); vis(s.backs, not off and not q.get('back')); vis([o for o in s.parts if o.name.split('.')[0] == 'cape'], not off and w != 'sleep'); vis([o for o in s.parts if o.name.split('.')[0] in JEWEL], not off); vis(s.gift, w == 'gift'); vis(s.blade, w == 'blade')
     pb = s.rig.pose.bones; W = s.rig.matrix_world
