@@ -82,7 +82,7 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   cinema mix filmed the way Star Plus's Mahabharat does it (angles and pace only): wide, low angle for power, over the shoulder, profile, close-ups of eyes and hands; the camera glides, circles or rises when the story needs it.
   Pace mixed: quick hook, slower in feeling, quick at the reveal, a new picture about every 2 s. Bodies ACT: walking and turning with a moving cape, two people in one picture looking at each other, waking from the dream, giving the armour.
   Light golden and glowing (the river scene stays noon, as in the text). Armour: the blade, his calm face, golden light, then it lies in his hands; no blood. The brahmin at "I already know": only a shocked close-up (no Indra Dev form).
-  Up to 75 s. EVERYONE speaks his own lines (Surya Dev, the brahmin: send voice samples first). Sounds: river + temple bell, steps + armour, deep hits at the laugh and the gift, silence before the reveal. Effects: a little (slow motion at one or two moments, soft sun glow, a few petals).
+  Up to 75 s. EVERYONE speaks his own lines (Surya Dev = Indrajeet, the brahmin = Yatin: picked by Claude). Sounds: river + temple bell, steps + armour, deep hits at the laugh and the gift, silence before the reveal. Effects: a little (slow motion at one or two moments, soft sun glow, a few petals).
   Order: a ~10 s test of the river scene (M22R shots 8-10) first, the owner checks it, then the whole film.
 - **HOOK RULES (owner, Dec 17 2026, from "The Instagram Hook Guide" + our own views): state the myth-bust as a FLAT CLAIM, not a yes/no question**
   ("Kansa was not Mata Devaki's own brother." 1,915 IG views vs "Did Mata Sita really have a swayamvara?" 340), and BROADEN it: line 1 names a figure
@@ -117,7 +117,9 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   Dashboard ("Śloka format test": avg % viewed, watching at 0:05 / 0:20). Every other reel keeps the opening śloka until the owner decides.
 - **Length follows the information:** 60–90 s is typical, up to ~120 s is fine when the evidence needs it. Never cut a quote,
   a citation or a step of the story just to be shorter.
-- **Ask before choosing anything about a MAJOR character** (look OR voice). Major = `series.json → major_characters`
+- **Voices: Claude picks, no auditions (owner, Dec 23 2026: "You just pick what's seems best to you so you keep moving forward").** Choose the best-fitting ElevenLabs voice for every character, major or minor,
+  record it in `cast.json` and say which one was picked; never wait for a voice choice.
+- **Ask before choosing the LOOK of a MAJOR character.** Major = `series.json → major_characters`
   (`locked` + `ask_user_when_first_needed`, e.g. Ravana, Mandodari, Vibhishana, Sugriva, Jambavan...). Show stills/audio
   options with AskUserQuestion BEFORE rendering. Locked looks: `series.json → character_looks` (baby Hanuman = style 'g':
   a little human boy, small monkey ears + tail). Minor characters: Claude chooses, then says which was picked.

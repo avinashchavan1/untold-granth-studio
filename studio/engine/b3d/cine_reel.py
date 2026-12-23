@@ -10,7 +10,7 @@ def near(d, i):
             f = '%s/%04d.png' % (d, j)
             if j >= 0 and os.path.exists(f): return f
 def tidy(im):   # few light samples leave thin hair speckled along the outline (as in reel3.py); -> premultiplied
-    b = im.astype('f') / 65535; al = b[..., 3:]; p = np.dstack([b[..., :3] * al, al]); n = np.abs(al[..., 0] - cv2.medianBlur(al[..., 0], 3)); n = np.clip(cv2.GaussianBlur(n, (0, 0), 3) * 14, 0, 1)[..., None]; q = cv2.GaussianBlur(p, (0, 0), 1.15); return p * (1 - n) + q * n
+    b = im.astype('f') / 65535; al = b[..., 3:]; p = np.dstack([b[..., :3] * al, al]); n = np.abs(al[..., 0] - cv2.medianBlur(al[..., 0], 3)); n = np.clip(cv2.GaussianBlur(n, (0, 0), 3) * 14, 0, 1)[..., None]; q = cv2.GaussianBlur(p, (0, 0), 1.15); p = p * (1 - n) + q * n; s = cv2.GaussianBlur(p[..., 3], (0, 0), 1.6); e = np.clip((.5 - np.abs(s - .5)) * 5, 0, 1)[..., None] * .85; p = p * (1 - e) + cv2.GaussianBlur(p, (0, 0), .95) * e; k = np.clip((p[..., 3:] - .06) / .94, 0, 1) / np.maximum(p[..., 3:], 1e-4); return p * k   # smooth, clean outlines
 def disc(p, r):   # out of focus the way a lens does it: every point becomes a small disc
     k = int(math.ceil(r)); y, x = np.mgrid[-k:k + 1, -k:k + 1]; m = np.clip(r + .5 - np.hypot(x, y), 0, 1).astype('f'); return cv2.filter2D(p, -1, m / m.sum(), borderType=cv2.BORDER_REPLICATE)
 R_ = np.random.default_rng(7); PET = [dict(p=R_.uniform((-3.5, -5.5, .3), (3.5, 2.5, 3.2)), v=R_.uniform((-.5, -.9, -.32), (.1, -.3, -.10)), s=R_.uniform(.016, .028), f=R_.uniform(0, 6.28, 3), w=R_.uniform(1.5, 4, 3), c=((60, 150, 245), (70, 190, 255), (110, 60, 220))[i % 3]) for i in range(46)]

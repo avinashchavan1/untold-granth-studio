@@ -1,7 +1,7 @@
 {
  "character": "brahmana",
  "date": "2026-12-23",
- "status": "waiting for the owner",
+ "status": "picked: 1 (Claude, Dec 23 2026)",
  "model": "eleven_v4",
  "voice_settings": {
   "stability": 0.4,
