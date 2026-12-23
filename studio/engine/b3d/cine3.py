@@ -84,6 +84,13 @@ class Actor:
             E_ = np.maximum(Y - G[..., 1], 0).astype('f'); E_ = cv2.dilate(E_, np.ones((3, 7))); E_ = cv2.GaussianBlur(E_, (0, 0), 3.0); 
             for k in range(1, c['nv']): E_[k] = np.maximum(E_[k], E_[k - 1] * .955)
             G[..., 1] += E_; c['V'] = G.reshape(-1, 3)
+        for c in A.cl:   # the hidden part of the leg is slimmer, so it never comes through the cloth
+            if c['n'] != 'dhoti': continue
+            hem = float(np.median(c['V'].reshape(c['nv'], c['nu'], 3)[-1, :, 2])); me = s.b.data; n = len(me.vertices); kb = me.shape_keys.key_blocks; b = np.zeros(n * 3, 'f'); kb[0].data.foreach_get('co', b); b = b.reshape(-1, 3); D = np.zeros_like(b); ss = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1)); z = b[:, 2]
+            for S_ in 'LR':
+                H_, K_, N_ = A.hip[S_], A.kn[S_], A.an[S_]; ax = np.stack([np.interp(z, [N_[2], K_[2], H_[2]], [N_[k], K_[k], H_[k]]) for k in (0, 1)], -1); d = b[:, :2] - ax; w = .36 * ss((z - hem - .02) / .12) * (1 - ss((z - H_[2] + .22) / .16)) * (np.hypot(*d.T) < .15) * (np.sign(b[:, 0]) == np.sign(H_[0])); D[:, :2] -= d * w[:, None]
+            for k in kb: q_ = np.zeros(n * 3, 'f'); k.data.foreach_get('co', q_); k.data.foreach_set('co', q_ + D.ravel())
+            me.update(); print('legs slimmer under the cloth: hem %.2f, %d points, up to %.3f m' % (hem, int((np.abs(D).max(1) > .001).sum()), float(np.hypot(D[:, 0], D[:, 1]).max())), flush=True)
     def legs(A, R, t, P, h, v, bob=1.0):   # called inside perform3, after the standing pose
         s = A.s; pb = s.rig.pose.bones; go = min(1, v / .9); F = {S_: R.foot(S_, t) for S_ in 'LR'}; tgt = {}; roll = {}; 
         for q, S_ in ((1, 'L'), (-1, 'R')):
@@ -120,10 +127,6 @@ class Actor:
         for c in A.cl:
             if c['n'] != 'dhoti': continue
             G = P[id(c)]; nv = c['nv']; soft_ = np.stack([cv2.GaussianBlur(np.hstack([G[:, :-1, j]] * 3).astype('f'), (0, 0), 9)[:, c['nu'] - 1:2 * (c['nu'] - 1)] for j in range(3)], -1); k = (np.linspace(0, 1, nv) ** 1.2 * .55 * min(1, .25 + v))[:, None, None]; G[:, :-1] = G[:, :-1] * (1 - k) + soft_ * k; G[:, -1] = G[:, 0]; w = np.linspace(0, 1, nv)[:, None] ** 2; G[..., 1] += w * (.10 * np.clip(q[1], -.3, .5)) + w * .010 * np.sin(np.linspace(0, 1, c['nu'])[None] * 50 + t * 7) * min(1, v); G[..., 0] += w * .10 * np.clip(q[0], -.4, .4)
-            for S_ in 'LR':   # the cloth lies on the leg, the leg never comes through
-                for b0, b1, rr in (('upperleg01.', 'lowerleg01.', ((0, .118), (.6, .100), (1, .080))), ('lowerleg01.', 'foot.', ((0, .080), (.28, .086), (.65, .068), (1, .055)))):
-                    a, b = np.array(pb[b0 + S_].head), np.array(pb[b1 + S_].head); ax = b - a; F = G.reshape(-1, 3); u = ((F - a) @ ax) / (ax @ ax); c0 = a + np.clip(u, 0, 1)[:, None] * ax; d_ = F - c0; d_[:, 2] = 0; r_ = np.interp(u, [x for x, _ in rr], [y for _, y in rr]); n_ = np.hypot(d_[:, 0], d_[:, 1]); m_ = (F[:, :2] - np.array([(pb['upperleg01.L'].head[0] + pb['upperleg01.R'].head[0]) / 2, c0[:, 1].mean()])); m_ /= np.hypot(*m_.T)[:, None] + 1e-6
-                    e_ = d_[:, :2] / (n_[:, None] + 1e-6); e_ = np.where(((e_ * m_).sum(1) < 0)[:, None], m_, e_); need = np.where((u > -.05) & (u < 1.05), np.clip(r_ - np.where((d_[:, :2] * m_).sum(1) < 0, -n_, n_), 0, .09), 0); need = need.reshape(nv, -1).astype('f'); need = np.maximum(need, cv2.GaussianBlur(np.hstack([need] * 3), (0, 0), 1.6)[:, need.shape[1]:2 * need.shape[1]]); F[:, :2] += e_ * need.reshape(-1, 1)
             Q = G.reshape(-1, 3); ix = np.clip(((Q[:, 0] - X0) / st).astype(int), 0, nx - 1); iz = np.clip(((Q[:, 2] - Z0) / st).astype(int), 0, nz - 1); np.minimum.at(front, (iz, ix), Q[:, 1].astype('f')); np.maximum.at(back, (iz, ix), Q[:, 1].astype('f'))
         for S_ in 'LR':   # shins and heels push the cloth too, below the hem
             a, b = np.array(pb['lowerleg01.' + S_].head), np.array(pb['foot.' + S_].head)
