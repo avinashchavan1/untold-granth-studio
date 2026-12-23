@@ -9,6 +9,16 @@ def near(d, i):
         for j in (i - k, i + k):
             f = '%s/%04d.png' % (d, j)
             if j >= 0 and os.path.exists(f): return f
+DIS = None
+def between(a_, b_, k):   # the picture between two pictures of the place, moved along the camera's own flow
+    d = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); d.setFinestScale(0); g = lambda p: cv2.cvtColor(p, 6); ga, gb = g(a_), g(b_); f, r = d.calc(ga, gb, None), d.calc(gb, ga, None); h, w = ga.shape; y, x = np.mgrid[0:h, 0:w].astype('f'); W_ = lambda p, q, s: cv2.remap(p, x + q[..., 0] * s, y + q[..., 1] * s, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); f2, r2 = W_(f, f, -k), W_(r, r, k - 1)
+    return W_(a_.astype('f'), f2, -k) * (1 - k) + W_(b_.astype('f'), r2, k - 1) * k
+def place_at(d, i):
+    f = '%s/%04d.png' % (d, i)
+    if os.path.exists(f): return cv2.imread(f).astype('f') / 255
+    lo = next((j for j in range(i - 1, max(-1, i - 9), -1) if os.path.exists('%s/%04d.png' % (d, j))), None); hi = next((j for j in range(i + 1, i + 9) if os.path.exists('%s/%04d.png' % (d, j))), None)
+    if lo is None or hi is None: f = near(d, i); return cv2.imread(f).astype('f') / 255 if f else None
+    return np.clip(between(cv2.imread('%s/%04d.png' % (d, lo)), cv2.imread('%s/%04d.png' % (d, hi)), (i - lo) / (hi - lo)) / 255, 0, 1)
 def tidy(im):   # few light samples leave thin hair speckled along the outline (as in reel3.py); -> premultiplied
     b = im.astype('f') / 65535; al = b[..., 3:]; p = np.dstack([b[..., :3] * al, al]); n = np.abs(al[..., 0] - cv2.medianBlur(al[..., 0], 3)); n = np.clip(cv2.GaussianBlur(n, (0, 0), 3) * 14, 0, 1)[..., None]; q = cv2.GaussianBlur(p, (0, 0), 1.15); p = p * (1 - n) + q * n; s = cv2.GaussianBlur(p[..., 3], (0, 0), 1.6); e = np.clip((.5 - np.abs(s - .5)) * 5, 0, 1)[..., None] * .85; p = p * (1 - e) + cv2.GaussianBlur(p, (0, 0), .95) * e; k = np.clip((p[..., 3:] - .06) / .94, 0, 1) / np.maximum(p[..., 3:], 1e-4); return p * k   # smooth, clean outlines
 def disc(p, r):   # out of focus the way a lens does it: every point becomes a small disc
@@ -27,17 +37,20 @@ def petals(im, c, t, T):   # a few marigold and rose petals, real points in the 
         m = g[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, None] * .92; im[Y0:Y1, X0:X1] = im[Y0:Y1, X0:X1] * (1 - m) + np.array(q['c'], 'f') / 255 * m
     return im
 def frame(c, i, t, T, suf=''):
-    b_ = near('%s/%s_set%s' % (a.root, c['id'], suf), i); bg = cv2.imread(b_).astype('f') / 255 if b_ else np.full((640, 360, 3), .5, 'f'); L = []
+    bg = place_at('%s/%s_set%s' % (a.root, c['id'], suf), i); bg = np.full((640, 360, 3), .5, 'f') if bg is None else bg; L = []
     for q in c['who']:
         f = near('%s/%s_%s%s' % (a.root, c['id'], q['who'], suf), i)
         if f: L.append((q, tidy(cv2.imread(f, -1))))
     h, w = (L[0][1] if L else bg).shape[:2]; im = cv2.resize(bg, (w, h), interpolation=cv2.INTER_LANCZOS4 if bg.shape[0] < h else cv2.INTER_AREA); amb = cv2.GaussianBlur(im, (0, 0), h * .02)
+    if c.get('halo'):   # the sun behind Surya Dev's head: a soft disc and slow rays, a real point in the same world
+        l, at, lens, fo, ro = cam_at(c, t); f = np.array(at) - l; f /= np.linalg.norm(f); r_ = np.cross(f, (0, 0, 1)); r_ /= np.linalg.norm(r_); u = np.cross(r_, f); d = (np.array(c['halo']) if c['halo'] != 1 else np.array(M.SE) + (0, .25, .04)) - l; soft_ = min(1, z / 3.0) if (z := d @ f) else 1; k = lens / 24 * h; cx, cy, R0 = w / 2 + d @ r_ / z * k, h / 2 - d @ u / z * k, .30 / z * k; y_, x_ = np.mgrid[0:h, 0:w].astype('f'); rr = np.hypot(x_ - cx, y_ - cy) / R0; an = np.arctan2(y_ - cy, x_ - cx)
+        g = .85 / (1 + np.exp((rr - 1) * 14)) + .55 * np.exp(-rr / 1.5) + .26 * np.exp(-rr / 2.6) * (.5 + .5 * np.sin(an * 22 + T * .5) * np.sin(an * 9 - T * .3)); im = 1 - (1 - im) * (1 - np.clip(g * (.42 + .50 * soft_), 0, 1)[..., None] * np.array([.62, .86, 1.0], 'f'))
     for q, p in L:
         r = q.get('blur', 0) * h / 1280
         if r > .6: p = disc(p, r)
-        al = p[..., 3:]; ed = cv2.GaussianBlur(1 - al[..., 0], (0, 0), h * .010)[..., None]; col = p[..., :3] / np.maximum(al, 1e-4); col = 1 - (1 - col) * (1 - .30 * ed * amb); im = col * al + im * (1 - al)
-    im = petals(im, c, t, T); yy, xx = np.mgrid[0:h, 0:w].astype('f'); sx, sy = c.get('sun', (.86, .02)); d = np.hypot((xx / w - sx) * w / h, yy / h - sy); veil = (np.exp(-(d / .42) ** 1.5) * .40 * c.get('veil', 1))[..., None] * np.array([.26, .62, 1.0], 'f'); im = 1 - (1 - np.clip(im, 0, 1)) * (1 - veil)
-    br = np.clip(im - .78, 0, 1) * 2.0; im = 1 - (1 - im) * (1 - .13 * (cv2.GaussianBlur(br, (0, 0), h * .005) + cv2.GaussianBlur(br, (0, 0), h * .022))); rr = np.hypot((xx - w / 2) / (w * .75), (yy - h * .46) / (h * .75)); im = im * (1 - .16 * np.clip(rr - .35, 0, 1) ** 1.6)[..., None] * np.array([.955, 1.0, 1.022], 'f'); im = np.clip(im, 0, 1); im = im * .72 + (im * im * (3 - 2 * im)) * .28; L_ = im @ np.array([.11, .59, .30], 'f'); im = L_[..., None] + (im - L_[..., None]) * 1.14; return np.clip(im * np.array([.93, .99, 1.03], 'f'), 0, 1)
+        al = p[..., 3:]; ed = cv2.GaussianBlur(1 - al[..., 0], (0, 0), h * .010)[..., None]; col = p[..., :3] / np.maximum(al, 1e-4); col = 1 - (1 - col) * (1 - .14 * ed * amb); im = col * al + im * (1 - al)
+    im = petals(im, c, t, T) if c.get('petals', c['set'] == 'ghat') else im; yy, xx = np.mgrid[0:h, 0:w].astype('f'); sx, sy = c.get('sun', (.86, .02)); d = np.hypot((xx / w - sx) * w / h, yy / h - sy); veil = (np.exp(-(d / .42) ** 1.5) * .20 * c.get('veil', 1 if c['set'] == 'ghat' else 0))[..., None] * np.array([.62, .84, 1.0], 'f'); im = 1 - (1 - np.clip(im, 0, 1)) * (1 - veil)
+    br = np.clip(im - .78, 0, 1) * 2.0; im = 1 - (1 - im) * (1 - .13 * (cv2.GaussianBlur(br, (0, 0), h * .005) + cv2.GaussianBlur(br, (0, 0), h * .022))); rr = np.hypot((xx - w / 2) / (w * .75), (yy - h * .46) / (h * .75)); im = im * (1 - .16 * np.clip(rr - .35, 0, 1) ** 1.6)[..., None]; im = np.clip(im, 0, 1); im = im * .80 + (im * im * (3 - 2 * im)) * .20; L_ = im @ np.array([.11, .59, .30], 'f'); im = L_[..., None] + (im - L_[..., None]) * 1.06; return np.clip(im, 0, 1)   # true colours (owner, Dec 23 2026): no colour is pushed; skin, hair, gold and cloth stay as in the approved pictures
 def big(im): im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); return (np.clip(im + .38 * (im - cv2.GaussianBlur(im, (0, 0), 1.3)), 0, 1) * 255 + .5).astype('u1')
 if a.at:
     TT = [float(x) for x in a.at.split(',')]; rows = [np.hstack([cv2.resize(frame(c, i, t, c['at'] + t, '_at'), (270, 480), interpolation=cv2.INTER_AREA) for i, t in enumerate(TT)] + [np.zeros((480, 12, 3), 'f')]) for c in M.SHOTS]; n = -(-len(rows) // 2); rows += [np.zeros_like(rows[0])] * (2 * n - len(rows)); cv2.imwrite(a.out, (np.vstack([np.hstack(rows[2 * k:2 * k + 2]) for k in range(n)]) * 255).astype('u1')); sys.exit()

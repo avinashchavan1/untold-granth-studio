@@ -149,36 +149,47 @@ def rigged(turn_of):   # every lamp hangs on one ring that turns against his hea
     mp = next(n for n in bpy.context.scene.world.node_tree.nodes if n.type == 'MAPPING'); z0 = mp.inputs['Rotation'].default_value[2]
     def turn(deg): e.rotation_euler = (0, 0, math.radians(deg)); mp.inputs['Rotation'].default_value[2] = z0 - math.radians(deg)
     return turn
-def aimcam(cm, loc, at, lens, roll=0.0): cm.location = loc; q = (Vector(at) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); cm.rotation_euler = q; cm.data.lens = lens; cm.rotation_euler.rotate_axis('Z', math.radians(roll))
+def rx(d): a = math.radians(d); c, s = math.cos(a), math.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+def frame_of(q, R, t):   # world -> the actor's own space. `tilt` lays him on his back (-90) or sits him up; `bed` = where his hips are then (world x, y, z)
+    P, hd, v = R.place(t); K = q.get('tilt')
+    if not K: return P, hd, v, (lambda X: inv(P, hd, X)), rz(-hd)
+    hip = np.array([0, 0, .95]); b = np.array(track(q['bed'], t), 'd'); A_ = rx(-track(K, t)) @ rz(-hd); return P, hd, v, (lambda X: hip + A_ @ (np.asarray(X, 'd') - b)), A_
+def aimcam(cm, loc, at, lens, roll=0.0, up=None):   # `up` = the turn into the actor's space, when the horizon is not his own
+    if up is not None:
+        f = Vector(np.asarray(at) - np.asarray(loc)).normalized(); r = f.cross(Vector(up @ np.array([0, 0, 1.0]))).normalized(); u = r.cross(f); cm.location = loc; cm.rotation_euler = Matrix((r, u, -f)).transposed().to_euler(); cm.data.lens = lens; cm.rotation_euler.rotate_axis('Z', math.radians(roll)); return
+    _aim(cm, loc, at, lens, roll)
+def _aim(cm, loc, at, lens, roll=0.0): cm.location = loc; q = (Vector(at) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); cm.rotation_euler = q; cm.data.lens = lens; cm.rotation_euler.rotate_axis('Z', math.radians(roll))
 def cam_at(c, t):   # a shot's camera at time t: place, target, lens, focus distance, roll
     k = c['cam']; f = curve if k.get('flow', 1) else line; l, a = f(k['loc'], t), f(k['at'], t); n = float(f([(q, (v,)) for q, v in k['lens']], t)[0]); s = k.get('shake', 0)
     if s: l = l + s * np.array([math.sin(t * 2.1) + .5 * math.sin(t * 4.7 + 1), 0, .8 * math.sin(t * 1.7 + 2) + .4 * math.sin(t * 5.3)]) * .01
     fo = np.linalg.norm(l - np.array(k['focus'] if 'focus' in k else a)); return l, a, n, float(fo), float(k.get('roll', 0))
 def film_actor(M, who, root, ask='all', w=720, h=1280, spl=5):
     """renders every appearance of one actor in M.SHOTS as <root>/<shot>_<who>/0000.png (transparent). AT=.5,1.2 = chosen moments, small; PART=k/N = this machine's share"""
-    import importlib, time, speak as SP, moods as MD; T0 = time.time(); clear(); cast_ = importlib.import_module(who + '_real'); s = getattr(cast_, who + '_real')(); MD.prepare(s); SP.ready(s, who); MD.creases(s); MD.MOODS['calm']['face'].update(eyeBlink=.10, eyeSquint=.12); MD.MOODS['smile']['face'].update(eyeBlink=.17); A = Actor(s); print(who, 'ready %.0f s' % (time.time() - T0), flush=True); at_ = os.environ.get('AT')
+    import importlib, time, speak as SP, moods as MD; T0 = time.time(); clear(); cast_ = importlib.import_module(who + '_real'); hook = getattr(M, 'before', None); hook and hook(cast_, who); s = getattr(cast_, who + '_real')(); hook = getattr(M, 'dress', None); hook and hook(s, who); MD.prepare(s); SP.ready(s, who); MD.creases(s); MD.MOODS['calm']['face'].update(eyeBlink=.10, eyeSquint=.12); MD.MOODS['smile']['face'].update(eyeBlink=.17); A = Actor(s); hook = getattr(M, 'after', None); hook and hook(s, who, A); print(who, 'ready %.0f s' % (time.time() - T0), flush=True); at_ = os.environ.get('AT')
     for c in M.SHOTS:
         for q in c['who']:
             if q['who'] != who or (ask != 'all' and c['id'] not in ask.split(',')): continue
             d = os.path.join(root, '%s_%s' % (c['id'], who)) + ('_at' if at_ else ''); n = c['n']; TT = [float(x) for x in at_.split(',')] if at_ else [i / M.FPS for i in range(n)]
             if not at_ and all(os.path.exists('%s/%04d.png' % (d, i)) or not SP.mine(i) for i in range(n)): continue
-            [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.type == 'LIGHT' or o.name.startswith('floorcatch')]; place(**{**M.LIGHT[c.get('light', 'gold')], **q.get('light', {})})
-            for o in bpy.data.objects:   # sunlight from behind is gold
-                if o.type == 'LIGHT' and o.location.y > .5: o.data.color = srgb('#ffc874')
+            [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.type == 'LIGHT' or o.name.startswith('floorcatch')]; LK = {**M.LIGHT[c.get('light', 'gold')], **q.get('light', {})}; back_, front_ = LK.pop('back', '#ffeacc'), LK.pop('front', None); place(**LK); fl_ = light('AREA', (-.55, -2.3, 2.1), 0.0, 1.4, '#ffc86a', (0, 0, 1.55)) if q.get('flood') else None
+            for o in bpy.data.objects:   # sunlight from behind: warm white, so black hair stays black
+                if o.type == 'LIGHT' and o.location.y > .5: o.data.color = srgb(back_)
+                elif o.type == 'LIGHT' and front_ and o is not fl_: o.data.color = [a * b for a, b in zip(o.data.color, srgb(front_))]
             turn = rigged(0); R = q['route']; sw = Swing(R, wind=q.get('wind', ((0, (0, 0)),))); lips = env = None
             if q.get('floor', 1):
                 me = bpy.data.meshes.new('floorcatch'); me.from_pydata([(-3, -3, 0), (3, -3, 0), (3, 3, 0), (-3, 3, 0)], [], [[0, 1, 2, 3]]); fl = bpy.data.objects.new('floorcatch', me); bpy.context.collection.objects.link(fl); fl.is_shadow_catcher = True
             if q.get('lips'): L0, off = M.voice(SP, q['lips']); lips = lambda t: L0[0](t + off); env = L0[1]
             life = SP.Life(env, blinks=q.get('blinks', (.9,)), glances=q.get('glances', ((0, (0, 0)),)), seed=q.get('seed', ord(c['id'][0]) * .7), nod=2.0)
             def act(s, i, c=c, q=q, R=R, sw=sw, lips=lips, life=life):
-                t = TT[int(round(i * (1 if at_ else M.FPS)))]; P, hd, v = R.place(t); turn(q.get('lit', 0) - hd); look = inv(P, hd, curve(q['look'], t)); e = np.array([0, -.05, s.j('l-eye').z]); g = look - e; ya = math.degrees(math.atan2(g[0], -g[1])); pi_ = math.degrees(math.atan2(-g[2], math.hypot(g[0], g[1]))); ya = max(-62, min(62, ya)); pi_ = max(-28, min(28, pi_)); hn = curve(q.get('head', [(0, (0, 0, 0))]), t); hk = q.get('follow', .82)
+                t = TT[int(round(i * (1 if at_ else M.FPS)))]; P, hd, v, loc_, A_ = frame_of(q, R, t); turn(q.get('lit', 0) - hd); look = loc_(curve(q['look'], t)); e = np.array([0, -.05, s.j('l-eye').z]); g = look - e; ya = math.degrees(math.atan2(g[0], -g[1])); pi_ = math.degrees(math.atan2(-g[2], math.hypot(g[0], g[1]))); ya = max(-q.get('neck', 62), min(q.get('neck', 62), ya)); pi_ = max(-28, min(28, pi_)); hn = curve(q.get('head', [(0, (0, 0, 0))]), t); hk = q.get('follow', .82)
                 far = max(1.2, np.linalg.norm(g)); gz = e + np.array([math.sin(math.radians(ya)) * math.cos(math.radians(pi_)), -math.cos(math.radians(ya)) * math.cos(math.radians(pi_)), -math.sin(math.radians(pi_))]) * far
                 arms = {k: [(0, g_)] for k, g_ in A.arms(R, t, v).items()}; K = q.get('arms') or {}; w_ = sm(v, .05, .5)
                 from acting import G, mix
                 for S_, tr in K.items(): a = track(tr, t, lambda n: G[n] if isinstance(n, str) else n); arms[S_] = [(0, mix(a, arms[S_][0][1], w_))]
                 kw = dict(shake=q.get('shake', ((0, 0),)), lean=q.get('lean', ((0, 0),))); sp = track(q.get('chest', ((0, 0),)), t)
                 def body(s, t_): s.turn('spine02', 0, 0, sp); A.legs(R, t, P, hd, v)
-                MD.act(s, t, tuple(gz), q['mood'], life, lips, head=(3 + pi_ * hk + hn[0], hn[1], ya * hk + hn[2]), yaw=((0, 0),), arms=arms, body=body, **kw); A.cloth(R, t, sw, q.get('gust', .15)); l, a, f, fo, ro = cam_at(c, t); aimcam(bpy.context.scene.camera, inv(P, hd, l), inv(P, hd, a), f, ro)
+                MD.act(s, t, tuple(gz), q['mood'], life, lips, head=(3 + pi_ * hk + hn[0], hn[1], ya * hk + hn[2]), yaw=((0, 0),), arms=arms, body=body, **kw); A.cloth(R, t, sw, q.get('gust', .15)); l, a, f, fo, ro = cam_at(c, t); aimcam(bpy.context.scene.camera, loc_(l), loc_(a), f, ro, A_ if q.get('tilt') else None); hk_ = getattr(M, 'moment', None); hk_ and hk_(s, who, c, q, t)
+                if fl_: fl_.data.energy = 60 * track(q['flood'], t)
             nf = c['n'] if not at_ else len(TT); SP.queue3(s, act, nf, M.FPS if not at_ else 1, ((0, -5, 1), (0, 0, 1), 50), d, *((360, 640) if at_ else (w, h)), spl); print(c['id'], who, 'done %.0f s' % (time.time() - T0), flush=True)
 if __name__ == '__main__':   # cine3.py <module> <who> <root> [shots]
     a = ARGV0; sys.modules.setdefault('cine3', sys.modules['__main__']); import importlib; film_actor(importlib.import_module(a[0]), a[1], a[2], a[3] if len(a) > 3 else 'all')
