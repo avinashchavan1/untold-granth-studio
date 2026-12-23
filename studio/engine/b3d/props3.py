@@ -104,7 +104,7 @@ def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.
     from hair3 import beardmask, mid_, fine_, mouth
     g = kit(s); m = g['hairm']; s.hl = hl; s.hln = 9000; ez = g['eye'].z; C = Vector((0, -.045, ez + .03)); HL = lambda t: np.interp(t, (0, 25, 50, 66, 78, 95, 115, 180), hl); rg = np.random.default_rng(seed); S_ = s.group('scalp'); top = max(p.z for p in S_); K = Vector((0, .006, top + r * .72)); P = []; s.eyebrows.hide_render = True
     for p in S_ * 4:
-        p = p + Vector(rg.uniform(-.006, .006, 3)); t = abs(math.degrees(math.atan2(p.x, -(p.y + .045))))
+        p = p + Vector(rg.uniform(-.011, .011, 3)); t = abs(math.degrees(math.atan2(p.x, -(p.y + .045))))
         if p.z < ez + HL(t) + rg.exponential(.004): continue
         a = (p - C).normalized(); b = (K - C).normalized(); hh = rg.uniform(.0006, .0046); L = []
         for k in range(12): d = a.lerp(b, (k / 11) ** 1.1).normalized(); h, _ = s.cast(C + d * .5, -d, .0005 + hh * min(1, k / 3)); L.append(h if h else C + d * .12)

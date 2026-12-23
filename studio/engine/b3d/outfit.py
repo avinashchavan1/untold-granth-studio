@@ -294,7 +294,10 @@ def neckpath(s, drop, r, side=0.085, top=0.05, long=False):   # the way a garlan
         for _ in range(3): pts = [(pts[i - 1] + 2 * pts[i] + pts[(i + 1) % n]) / 4 for i in range(n)]
     pts = [snap(q) for q in pts]; C_ = Vector((0, -0.03, 0))
     for _ in range(30 if getattr(s, 'over', None) else 6): sm_ = [(pts[i - 1] + 2 * pts[i] + pts[(i + 1) % n]) / 4 for i in range(n)]; pts = [m_ if (m_ - C_).xy.length >= (p_ - C_).xy.length else p_.lerp(m_, 0.35) for p_, m_ in zip(pts, sm_)]   # hangs evenly: bridges the folds, never sinks
-    return pts
+    def clear_(q):   # over the shoulder muscle: lifted out along the skin wherever it still lies inside
+        h = torso.find_nearest(q); m_ = h[1] if h[1].dot(h[0] - Vector((0, -0.03, h[0].z - 0.02))) > 0 else -h[1]; d = (q - h[0]).dot(m_); return h[0] + m_ * r * 1.05 if d < r * .95 and (q - h[0]).length < .05 else q
+    for _ in range(4): pts = [clear_(q) for q in pts]; pts = [(pts[i - 1] + 4 * pts[i] + pts[(i + 1) % n]) / 6 for i in range(n)]
+    return [clear_(q) for q in pts]
 def garland(s, name, drop, r, m, side=0.085, step=1.9, top=0.05, gem=None):   # beads round the neck
     pts = neckpath(s, drop, r, side, top)
     s.trim(name, pts, r, m, r * step, 'near', True, 0.0, 10)

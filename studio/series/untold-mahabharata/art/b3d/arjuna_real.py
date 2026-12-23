@@ -16,7 +16,7 @@ def arjuna_real():
     tuck(s); skin(s, tone='#6d4a34', red=.06, oil=.26, lipc=(.74, .48, .48)); detail(s, age=.45, shade=.60); deepen(s); eyes(s); kit(s); kajal(s); wet(s); jewels(s)
     if not os.environ.get('HEAD'):
         kavacha(s, '#14307e', None, 'scroll'); print('collar under the plate:', under(s)); rings(s, armlet=False, wrists=()); dhoti(s, '#1b45b4', '#e0a82c', .2); waist(s, '#d9a02a', low=.009)
-        drape3(s, '#1d4fd2', w=.235, zw=.050, off=.013, on=('plate', 'yoke', 'pad', 'rim', 'curl', 'boss', 'lame', 'belt1', 'rivet')); gandiva3(s)
+        drape3(s, '#1d4fd2', w=.235, zw=.050, off=.017, on=('plate', 'yoke', 'pad', 'rim', 'curl', 'boss', 'lame', 'belt1', 'rivet')); gandiva3(s)
     if os.environ.get('HEAD') != '2': crown(s, 'mukut')
     earrings(s, 'drop'); tilak_real(s, r=.0058); moustache_real(s); brows(s); temple(s); s.eyebrows.hide_render = True; locks(s); s.cams = {'half': ((-.90, -3.00, 1.56), (0, -.02, 1.510), 60, .8)}; return finish(s, 1.0)
 if __name__ == '__main__': run3(arjuna_real)
