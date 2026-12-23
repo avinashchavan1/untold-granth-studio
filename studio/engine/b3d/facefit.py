@@ -23,15 +23,16 @@ def measure(p):
     L = lambda a, b: np.linalg.norm(p[a] - p[b]); u = p['prn'] - p['sn']; v = p['ls'] - p['sn']
     return dict(eyeW=L('en', 'ex'), gap=2 * p['en'][0], eyeH=p['up'][2] - p['lo'][2], pupils=2 * p['eye'][0], tilt=np.degrees(np.arctan2(p['ex'][2] - p['en'][2], p['ex'][0] - p['en'][0])), bridge=p['en'][1] - p['n'][1], brow=p['n'][1] - p['g'][1], tip=p['sn'][1] - p['prn'][1], noseH=p['n'][2] - p['sn'][2], noseW=2 * p['al'][0], nasolab=np.degrees(np.arccos(np.clip(u @ v / np.linalg.norm(u) / np.linalg.norm(v), -1, 1))),
         mouthW=2 * p['ch'][0], faceW=2 * p['zy'][0], jawW=2 * p['go'][0], faceH=p['n'][2] - p['gn'][2], lipH=p['sn'][2] - p['st'][2], chin=p['st'][2] - p['gn'][2], chinF=p['pg'][1] - p['ls'][1])
-def solve(goal={}, macro={}, lam=.5, show=True):
-    """returns the list for Body(targets=...)"""
+def solve(goal={}, macro={}, base={}, lam=.5, show=True):
+    """returns the list for Body(targets=...). base = shapes that give this person a character of their own (head-square, cheek-volume...): they stay as given and the measurements are solved around them.
+    Two people must never share one set of goals: Arjuna and Surya Dev once did, and the owner saw one face in two colours"""
     s = Body({**dict(gender=1.0, age=.585, muscle=.8, weight=.52, proportions=.9, height=.62, cupsize=.5, firmness=.5, race=dict(asian=0.0, caucasian=.80, african=.20)), **macro}, [], hair=None); C = np.array([tuple(v) for v in s.co]); n = len(C); G = {**MAN, **{k: tuple(v) for k, v in goal.items()}}; ez = C[PT['up'], 2]; ear = {i for i, w in enumerate(s.W) if s.gi['ears'] in w}
     pick = lambda f: max((i for i in s.bidx if i not in ear and C[i, 0] > 0 and f(C[i])), key=lambda i: C[i, 0]); P = {**PT, 'zy': pick(lambda p: abs(p[2] - ez + .030) < .012 and -.085 < p[1] < -.055), 'go': pick(lambda p: abs(p[2] - ez + .085) < .007 and p[1] < -.045)}
-    T = ['LR:eyes/{}-' + e for e in EYE] + ['nose/nose-' + e for e in NOSE] + REST; hel = [i for i, w in enumerate(s.W) if s.gi['helper-l-eye'] in w]; K = list(P); at = lambda M: np.vstack([M[[P[k] for k in K]], M[hel].mean(0)[None]]) * 1000; X = at(C); D = np.array([at(delta(t, n)) for t in T]); ks = list(G); M_ = lambda w: measure(dict(zip(K + ['eye'], X + np.tensordot(w, D, 1))))
+    T = ['LR:eyes/{}-' + e for e in EYE] + ['nose/nose-' + e for e in NOSE] + REST; hel = [i for i, w in enumerate(s.W) if s.gi['helper-l-eye'] in w]; K = list(P); at = lambda M: np.vstack([M[[P[k] for k in K]], M[hel].mean(0)[None]]) * 1000; X = at(C + sum((delta(t, n) * w for t, w in base.items()), np.zeros((n, 3)))); D = np.array([at(delta(t, n)) for t in T]); ks = list(G); M_ = lambda w: measure(dict(zip(K + ['eye'], X + np.tensordot(w, D, 1))))
     res = lambda w: (lambda m: np.array([(m[k] - G[k][0]) / G[k][1] for k in ks]))(M_(w)); ub = np.array([CAP.get(t, 1.0) for t in T]); w = np.full(len(T), .05); E_ = np.eye(len(T)) * 1e-4
     for _ in range(400):   # least squares with every shape between 0 and its cap, as little of each as possible
         r = res(w); J = np.array([(res(w + e) - r) / 1e-4 for e in E_]).T; H = J.T @ J + np.eye(len(T)) * (lam + 1e-3); g = J.T @ r + lam * w; free = ~(((w <= 0) & (g > 0)) | ((w >= ub) & (g < 0))); st = np.zeros_like(w); st[free] = -np.linalg.solve(H[np.ix_(free, free)], g[free]); nw = np.clip(w + .5 * st, 0, ub); done = abs(nw - w).max() < 1e-5; w = nw
         if done: break
     if show: a, b = M_(w * 0), M_(w); print('%-9s %8s %8s %8s' % ('', 'plain', 'goal', 'solved')); [print('%-9s %8.1f %8.1f %8.1f' % (k, a[k], G[k][0], b[k])) for k in ks]
-    return [(t, round(float(v), 2)) for t, v in zip(T, w) if v > .03]
-if __name__ == '__main__': clear(); print('FACE =', solve(*[json.loads(a) for a in A_[:2]]))
+    out = {t: round(float(v), 2) for t, v in zip(T, w) if v > .03}; [out.__setitem__(t, round(min(1.0, out.get(t, 0) + v), 2)) for t, v in base.items()]; return list(out.items())
+if __name__ == '__main__': clear(); print('FACE =', solve(*[json.loads(a) for a in A_[:3]]))

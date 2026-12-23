@@ -5,12 +5,12 @@ ss = lambda t: (lambda x: x * x * (3 - 2 * x))(min(1.0, max(0.0, t)))
 SPLIT.update(locks=(72, .0066, .000074, 44, .0013), mane=(76, .0054, .000074, 44, .0012), wisp=(12, .0016, .000056, 40, .0014), rstache=(1, .0001, .000056, 14, .0007), rbrow=(1, .0001, .000050, 10, .0003))
 def fine_(s): return getattr(s, 'fine', None) or (aperture(s), s.fine)[1]
 def side(s, q, y, z): h = fine_(s).ray_cast(Vector((q * .3, y, z)), Vector((-q, 0, 0)), .3); return abs(h[0].x) if h[0] is not None and h[0].x * q > 0 else None
-def mane(s, n=130, wisps=9, seed=31, wave=1.0):
+def mane(s, n=130, wisps=9, seed=31, wave=1.0, long=1.0):   # long = 1 to the shoulders, 0 = to the end of the jaw
     """guides start under the crown at the temples, pass over the top of the ear, then hang behind the earring"""
     wv = 1 + .62 * (wave - 1); rg = np.random.default_rng(seed); m = kit(s)['hairm']; zb, ez, sh = s.zb, s.j('l-eye').z, s.j('l-shoulder').z; ear = [p for p in s.group('ears') if p.x > 0]; et, eb = max(p.z for p in ear), min(p.z for p in ear); ey = min(p.y for p in ear); P = []; W_ = []
     for q in (-1, 1):
         for i in range(n // 2):
-            y0 = ey + .012 - .050 * rg.beta(1.25, 1.7); yE = rg.uniform(ey + .040, ey + .075); lay = rg.random(); z0 = zb + .010; z1 = sh - rg.uniform(.00, .11); ph = 2.4 * math.sin(y0 * 160) + rg.uniform(0, 1.1); last = None; L_ = []; dn = rg.uniform(.35, .62)
+            y0 = ey + .012 - .050 * rg.beta(1.25, 1.7); yE = rg.uniform(ey + .040, ey + .075); lay = rg.random(); z0 = zb + .010; z1 = long * (sh - rg.uniform(.00, .11)) + (1 - long) * (eb - rg.uniform(.004, .040)); ph = 2.4 * math.sin(y0 * 160) + rg.uniform(0, 1.1); last = None; L_ = []; dn = rg.uniform(.35, .62)
             for k in range(30):
                 a = k / 29; z = z0 + (z1 - z0) * a; g = ss((z0 - z) / (z0 - (et * (1 - dn) + eb * dn))); y = y0 + (yE - y0) * g ** 1.25; x = side(s, q, y, z) or 0
                 if last is not None: x = min(max(x, last - .0022), last + (.004 if z > eb else .0004))
@@ -50,7 +50,8 @@ def beard3(s, m, n=26000, lo=.0016, hi=.0046, k=1.0, seed=8, lift=1.0):
     return curves('stub', P, .000042, m)
 def browline(s, q=1):   # middle line and half width of a thick, low brow, measured from the eye's real opening (metres; q = side)
     a = (getattr(s, 'ap', None) or aperture(s))[1]; x0, x1 = a[0, 0] - .0040, a[-1, 0] + .0080; zt = a[len(a) // 2, 2] + getattr(s, 'browup', 0)
-    return lambda u: (x0 + (x1 - x0) * u, zt + float(np.interp(u, (0, .12, .35, .62, .82, 1), (.0092, .0106, .0134, .0156, .0134, .0088))), float(np.interp(u, (0, .07, .22, .45, .70, .88, 1), (.0020, .0036, .0044, .0042, .0032, .0017, .0005))))
+    B = {**dict(arch=1.0, tilt=0, wide=1.0), **getattr(s, 'browfit', {})}   # a person's own brows: arch 0 = straight, 1.5 = a high bow; tilt (metres) lifts the outer end and lowers the inner one; wide
+    return lambda u: (x0 + (x1 - x0) * u, zt + B['tilt'] * (u - .4) + .0092 + B['arch'] * float(np.interp(u, (0, .12, .35, .62, .82, 1), (0, .0014, .0042, .0064, .0042, -.0004))), B['wide'] * float(np.interp(u, (0, .07, .22, .45, .70, .88, 1), (.0020, .0036, .0044, .0042, .0032, .0017, .0005))))
 def brows3(s, n=1000, thick=1.0, seed=9):
     """thick black brows of single hairs: they stand up at the nose, turn outward along the bone, and from above and below lie toward the middle line"""
     rg = np.random.default_rng(seed); f = browline(s); tr = fine_(s); P = []
