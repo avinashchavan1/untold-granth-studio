@@ -188,6 +188,14 @@ def rigged(turn_of):   # every lamp hangs on one ring that turns against his hea
     mp = next(n for n in bpy.context.scene.world.node_tree.nodes if n.type == 'MAPPING'); z0 = mp.inputs['Rotation'].default_value[2]
     def turn(deg): e.rotation_euler = (0, 0, math.radians(deg)); mp.inputs['Rotation'].default_value[2] = z0 - math.radians(deg)
     return turn
+def hairlight(rim=False):   # the strong light from behind bleaches black hair, so hair is kept out of it (look3.place) - but place() runs before a fresh worker has any hair, so its first shot came out lighter than everybody else's (flicker): said again at every picture. rim=True = hair does get that light
+    no = bpy.data.collections.get('norim')
+    if no is None: return
+    H = [x for x in bpy.data.objects if x.name.split('.')[0] in ('mantle', 'h_mane', 'h_locks', 'h_wisp')]
+    for x in H:
+        if rim and x.name in no.objects: no.objects.unlink(x)
+        elif not rim and x.name not in no.objects: no.objects.link(x)
+    for x in no.collection_objects: x.light_linking.link_state = 'EXCLUDE'
 def rx(d): a = math.radians(d); c, s = math.cos(a), math.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
 def frame_of(q, R, t):   # world -> the actor's own space. `tilt` lays him on his back (-90) or sits him up; `bed` = where his hips are then (world x, y, z)
     P, hd, v = R.place(t); K = q.get('tilt')
@@ -229,6 +237,7 @@ def film_actor(M, who, root, ask='all', w=720, h=1280, spl=5):
                 kw = dict(shake=q.get('shake', ((0, 0),)), lean=q.get('lean', ((0, 0),))); sp = track(q.get('chest', ((0, 0),)), t)
                 def body(s, t_): s.turn('spine02', 0, 0, sp); A.legs(R, t, P, hd, v)
                 MD.act(s, t, tuple(gz), q['mood'], life, lips, head=(3 + pi_ * hk + hn[0], hn[1], ya * hk + hn[2]), yaw=((0, 0),), arms=arms, body=body, **kw); A.cloth(R, t, sw, q.get('gust', .15)); A.s.hidehair = None; [setattr(m_, 'show_render', bool(q.get('tuck'))) or setattr(m_, 'show_viewport', bool(q.get('tuck'))) for o_ in s.parts for m_ in o_.modifiers if m_.name == 'tuck']; q.get('tuck') and A.tuck(); l, a, f, fo, ro = cam_at(c, t); aimcam(bpy.context.scene.camera, loc_(l), loc_(a), f, ro, A_ if q.get('tilt') else None); hk_ = getattr(M, 'moment', None); hk_ and hk_(s, who, c, q, t)
+                hairlight((c['id'], who) in getattr(M, 'RIMHAIR', ()))
                 if fl_: fl_.data.energy = 60 * track(q['flood'], t)
             nf = c['n'] if not at_ else len(TT); SP.queue3(s, act, nf, M.FPS if not at_ else 1, ((0, -5, 1), (0, 0, 1), 50), d, *((360, 640) if at_ else (w, h)), spl); print(c['id'], who, 'done %.0f s' % (time.time() - T0), flush=True)
 if __name__ == '__main__':   # cine3.py <module> <who> <root> [shots]
