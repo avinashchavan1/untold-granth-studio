@@ -102,13 +102,15 @@ def gandiva3(s, back=.080, bone='spine01'):
 def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.075), n=2300, seed=3):
     """an old sage: thin white hair combed back from a high, receding hairline into a small knot; a beard that is short beside the ears, long at the chin, and falls to a soft point on the chest"""
     from hair3 import beardmask, mid_, fine_, mouth
-    g = kit(s); m = g['hairm']; s.hl = hl; s.hln = 9000; ez = g['eye'].z; C = Vector((0, -.045, ez + .03)); HL = lambda t: np.interp(t, (0, 25, 50, 66, 78, 95, 115, 180), hl); rg = np.random.default_rng(seed); S_ = s.group('scalp'); top = max(p.z for p in S_); K = Vector((0, .006, top + r * .72)); P = []; s.eyebrows.hide_render = True
+    g = kit(s); m = g['hairm']; s.hl = hl; s.hln = 9000; ez = g['eye'].z; C = Vector((0, -.045, ez + .03)); HL = lambda t: np.interp(t, (0, 25, 50, 66, 78, 95, 115, 180), hl); rg = np.random.default_rng(seed); S_ = s.group('scalp'); top = max(p.z for p in S_); K = Vector((0, .006, top + r * .72)); P = []; stray = 0; s.eyebrows.hide_render = True
     for p in S_ * 4:
         p = p + Vector(rg.uniform(-.011, .011, 3)); t = abs(math.degrees(math.atan2(p.x, -(p.y + .045))))
         if p.z < ez + HL(t) + rg.exponential(.004): continue
         a = (p - C).normalized(); b = (K - C).normalized(); hh = rg.uniform(.0006, .0046); L = []
         for k in range(12): d = a.lerp(b, (k / 11) ** 1.1).normalized(); h, _ = s.cast(C + d * .5, -d, .0005 + hh * min(1, k / 3)); L.append(h if h else C + d * .12)
-        P.append(L)
+        if max((q - C).length for q in L) < .150: P.append(L)   # from low on the neck the ray can meet the shoulder first: such a hair would stretch across the air
+        else: stray += 1
+    print('combed hairs', len(P), 'left out', stray)
     s.strands('combed', P, .0016, m); s.balls('knot', [K], r, m, 'head', sc=(1, 1, .92), seg=24); W_ = []; random.seed(seed)
     for i in range(80): a0 = random.random() * 6.3; inc = random.uniform(-.5, .5); W_.append([K + (Euler((inc, inc * .7, a0)).to_matrix() @ Vector((math.cos(k / 14 * 3.4), math.sin(k / 14 * 3.4), .9 * math.sin(inc * 2 + k / 14 * 2 - 1)))).normalized() * r * 1.03 for k in range(15)])
     s.strands('wrap', W_, .0018, m); f = beardmask(s); tr = fine_(s); chin = min((p for p in (s.co[i] for i in s.bidx) if abs(p.x) < .004 and ez - .125 < p.z < ez - .085), key=lambda p: p.y)
