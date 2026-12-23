@@ -14,3 +14,4 @@ for t in velour_velvet_diff quatrefoil_jacquard_fabric_rough floral_jacquard_dif
 # speech (speak.py): mouth shapes for 13 sounds (MakeHuman community, CC0); smooth motion (cut3.py --smooth): the RIFE 4.9 in-between-frame network (MIT; the page of this conversion names no licence of its own)
 [ -d $D/targets/visemes ] || { curl -sfL -o visemes02.zip $F/functional/visemes02.zip; unzip -qo visemes02.zip -d $D; }
 [ -f $H/real/rife49.onnx ] || curl -sfL -o $H/real/rife49.onnx https://huggingface.co/yuvraj108c/rife-onnx/resolve/main/rife49_ensemble_True_scale_1_sim.onnx; pip install -q onnxruntime
+[ -f $H/set/belfast_sunset_puresky.hdr ] || { mkdir -p $H/set; python3 -I "$(dirname "$0")/set_textures.py" $H/set; }   # surfaces and skies for sets3.py
