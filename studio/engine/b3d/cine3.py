@@ -173,9 +173,8 @@ class Actor:
             def hide(Q):   # real.hairs asks for every lock: the first point that must not be seen (None = all of it is free)
                 for i, q in enumerate(Q):
                     if q[2] > zt: continue
-                    v = Vector(q); rear = q[1] > c[1] - .02; d = v - C; l = d.length; h = tr.ray_cast(C + d / l * .6, -d / l, .6)
-                    out = l - (h[0] - C).length if h[0] is not None else None
-                    if (out is not None and (out > -.014 if rear else abs(out) < .012)) or (rear and q[2] < zb): return i   # it goes down inside the collar and never comes out again
+                    v = Vector(q); rear = q[1] > c[1] - .02; h = tr.find_nearest(v, .015)   # the lock ends where it meets the cloth
+                    if (h[0] is not None and (rear or i > 8)) or (rear and q[2] < zb): return i
                 return None
             import real; s.hidehair = hide; bpy.context.view_layer.update(); real.hairs(s, s.hm); s.hidehair = None
         bpy.context.view_layer.update()
