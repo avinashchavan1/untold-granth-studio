@@ -7,7 +7,7 @@ def fade(x, i=.008, o=.05): x = x.copy(); n, m = max(1, int(i * SR)), max(1, int
 def put(buf, x, at): i = int(at * SR); j = max(0, -i); i = max(0, i); n = min(len(x) - j, N - i); buf[i:i + n] += x[j:j + n] if n > 0 else 0
 def env(x, ms): k = int(ms / 1000 * SR); p = np.convolve((x ** 2).mean(1), np.ones(k) / k, 'same'); return np.sqrt(p)
 db = lambda g: 10 ** (g / 20); Z = lambda: np.zeros((N, 2), 'f8'); t = np.arange(N) / SR; V, MU, FX, BED = Z(), Z(), Z(), Z()
-for f, at, g in Q['voice']: put(V, rd(f), at); 
+for f, at, g in Q['voice']: x = rd(f); x = x * (.16 / np.percentile(env(x, 100)[::480], 85)) * db(g); put(V, x, at)   # every speaker equally loud, whatever level he was recorded at
 f, a, g = Q['music']; put(MU, fade(rd(f, a, a + M.TOTAL), .02, .9), 0); MU *= db(g); n, g = Q['bed']; put(BED, fade(rd('%s/%s.mp3' % (SFX, n), 0, M.TOTAL), .15, .8), 0); BED *= db(g)
 for n, at, g, a, b in Q['fx']: x = rd('%s/%s.mp3' % (SFX, n), a, b); put(FX, fade(x) * db(g) / max(.05, np.abs(x).max()), at)
 sp = np.clip(env(V, 120) / .05, 0, 1); k = int(.12 * SR); sp = np.convolve(sp, np.ones(k) / k, 'same'); h = np.ones(N)
