@@ -155,6 +155,10 @@ def perform3(s, t, look, lips=None, life=None, yaw=((0, 8),), head=((0, (2.5, 1.
     cfg = getattr(s, 'facecfg', {}).get('look', {}); F = {**dict(mouthSmile=.26, cheekSquint=0, eyeSquint=.10, browDown=.14, eyeBlink=-.18, jawOpen=0, browInnerUp=0, browOuterUp=0), **cfg}; F.update({k: track(v, t) for k, v in face.items()}); b = blinkat(t, L_.blinks); F.update({k: F[k] * (1 - b) + b for k in ('eyeBlink', 'eyeBlinkLeft', 'eyeBlinkRight') if k in F})   # a feeling sets each eye by itself: both must still blink
     F['jawOpen'] = F.get('jawOpen', 0) * (1 - .28 * sk + .56 * wv)
     if lips: F.update(lips(t))
+    if lips and L_.slow is not None:   # the brows lift a little with the stressed words, a moment before the sound
+        e = .20 * float(np.interp(t + .08, np.arange(len(L_.slow)) * .01, L_.slow)) - .07
+        for k in ('browInnerUp', 'browOuterUp', 'browOuterUpLeft', 'browOuterUpRight'):
+            if k in F: F[k] = max(0, F[k] + e)
     expr(s, **F); dx, dz = L_.eyes(t); P = Vector(look); side_ = Vector((P.y, -P.x, 0)).normalized(); gaze(s, P + side_ * dx + Vector((0, 0, dz)), tell=False); stick(s); skinmove(s) if getattr(s, 'ridehair', None) else None; hairs(s, s.hm); armhair(s, s.hm); setattr(s.hair, 'hide_render', True) if getattr(s, 'hair', None) else None; dress(s)
 def dress(s): [x.data.materials.__setitem__(0, s.fm) for x in bpy.data.objects if x.name.split('.')[0] in ('h_rstache', 'h_rbrow', 'stub')]
 def light3(s):   # posing needs only the skeleton and the hair guides; everything else is worked out once, at render time

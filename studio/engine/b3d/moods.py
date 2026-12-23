@@ -22,6 +22,12 @@ MOODS = dict(
     surprise=dict(face=dict(mouthSmile=0, browInnerUp=.85, browOuterUp=.95, browDown=0, eyeWide=.80, jawOpen=.34, mouthFunnel=.16), head=(-4, 0, 0)),
     doubt=dict(face=dict(mouthSmile=0, browDownLeft=.70, browOuterUpRight=.85, browInnerUp=.10, eyeSquint=.30, mouthPress=.40, mouthDimpleRight=.40), head=(2, 6, 4)),
     pride=dict(face=dict(mouthSmile=.34, browOuterUp=.22, eyeBlink=.20, eyeSquint=.18, mouthPress=.22, mouthShrugLower=.10), head=(-7, 0, 0)),
+    # for speaking lines (Dec 23 2026; from TV Karna's steady look and the Natyashastra's hero gaze: bright, open, centred): the mouth stays free for the words, the eyes and brows carry the meaning
+    ask=dict(face=dict(mouthSmile=.10, browInnerUp=.34, browOuterUp=.30, browDown=.04, eyeBlink=0, eyeSquint=.06), head=(-1, 2, 0)),
+    resolve=dict(face=dict(mouthSmile=.05, browDown=.50, browInnerUp=.05, eyeBlink=.01, eyeSquint=.32), head=(3, 0, 0)),
+    give=dict(face=dict(mouthSmile=.30, browInnerUp=.26, browDown=.14, eyeBlink=.02, eyeSquint=.24, cheekSquint=.14)),
+    respect=dict(face=dict(mouthSmile=.45, browInnerUp=.24, browDown=.06, eyeBlink=.12, eyeSquint=.14, cheekSquint=.15), head=(3, 0, 0)),
+    knowing=dict(face=dict(mouthSmileLeft=.46, mouthSmileRight=.76, browOuterUpRight=.55, browDownLeft=.28, browInnerUp=.05, eyeBlink=.04, eyeSquint=.34, cheekSquintLeft=.18, cheekSquintRight=.36, mouthDimpleRight=.30), head=(0, 3, 0)),
     devotion=dict(face=dict(mouthSmile=.42, eyeBlink=.86, browInnerUp=.42, cheekSquint=.16), head=(9, 2, 0)))
 REST = dict(mouthSmile=0, cheekSquint=0, eyeSquint=0, browDown=0, eyeBlink=-.10, jawOpen=0, browInnerUp=0, browOuterUp=0, mouthFrown=0, mouthPucker=0, mouthFunnel=0)
 def _sides(f):   # every muscle by its full name, left and right
