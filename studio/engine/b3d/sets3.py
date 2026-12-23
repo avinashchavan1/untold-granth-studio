@@ -131,7 +131,7 @@ def lathe_(x, Y, g): P.lathe('boss', (x, Y - .19, 3.3), [(-.06, 0), (-.03, .06),
 def dream():
     """above the clouds: a real cloud sky turned to gold, a sea of cloud below"""
     sky('kloofendal_48d_partly_cloudy_puresky', 60, 1.0, 1.0); nt = bpy.context.scene.world.node_tree; N, L = nt.nodes.new, nt.links.new; b = nt.nodes['Background']; e = b.inputs[0].links[0].from_node.inputs[0].links[0].from_node; w = N('ShaderNodeSeparateColor'); L(e.outputs[0], w.inputs[0]); q = N('ShaderNodeMath'); q.operation = 'DIVIDE'; q.inputs[1].default_value = 1.0; L(w.outputs[0], q.inputs[0]); r = N('ShaderNodeValToRGB'); L(q.outputs[0], r.inputs[0]); c = r.color_ramp; c.interpolation = 'EASE'   # the red channel: sky dark, cloud bright
-    for i, (x, h) in enumerate(((.02, '#6480c0'), (.16, '#d8924e'), (.42, '#f7c272'), (.95, '#fff3d8'))): p = c.elements[i] if i < 2 else c.elements.new(x); p.position = x; p.color = (*srgb(h), 1)
+    for i, (x, h) in enumerate(((.02, '#6c88c4'), (.16, '#dba870'), (.42, '#f8d090'), (.95, '#fff6e2'))): p = c.elements[i] if i < 2 else c.elements.new(x); p.position = x; p.color = (*srgb(h), 1)
     L(r.outputs[0], b.inputs[0]); return .25
 def shot(c, cam, out, w, h, spl):
     clear(); P.O.clear(); P.FL.clear(); [bpy.data.materials.remove(m) for m in list(bpy.data.materials)]; ev = globals()[c['set']](); a = -math.radians(c.get('spin', 0)); Q = Matrix.Rotation(a, 3, 'Z'); off = V3((*c.get('at', (0, 0)), 0)); (loc, at, f) = cam; k = camera(Q @ V3(loc) + off, Q @ V3(at) + off, f); k.data.sensor_height = 36; k.data.dof.use_dof = True; k.data.dof.focus_distance = (V3(loc) - V3((0, 0, loc[2]))).length; k.data.dof.aperture_fstop = c.get('stop', 4.0) / 1.0; k.data.clip_end = 2000
