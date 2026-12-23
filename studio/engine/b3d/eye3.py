@@ -56,9 +56,9 @@ def irismat(dark=(.010, .0042, .0022), mid=(.050, .0195, .0078), warm=(.125, .05
 def lathe(R, prof, nphi, front):   # rings round the gaze axis (-y)
     V = []; F = []; m = len(prof); ph = np.linspace(0, math.tau, nphi, endpoint=False)
     for d, r in prof: V += [(r * math.cos(a) * R, -d * R, r * math.sin(a) * R) for a in ph]
-    for i in range(m - 1): F += [[i * nphi + j, i * nphi + (j + 1) % nphi, (i + 1) * nphi + (j + 1) % nphi, (i + 1) * nphi + j] for j in range(nphi)]
+    for i in range(m - 1): F += [[i * nphi + j, (i + 1) * nphi + j, (i + 1) * nphi + (j + 1) % nphi, i * nphi + (j + 1) % nphi] for j in range(nphi)]   # faces look OUT: inside out, the cornea bends light the wrong way and shows a black crescent from the side
     return V, F
-def eyeballs(s, pupil=.38, rc=.52, **k):
+def eyeballs(s, pupil=.345, rc=.52, **k):   # the cornea makes the pupil look about 1.15 times larger
     """replaces the drawn eyes; attributes ride on the mesh, so the iris turns with the eye"""
     s.eyes.hide_render = True; E = getattr(s, 'eye3', None) or fit(s); sh, im = shellmat(), irismat(pupil=pupil, **k); LT = math.asin(LIMB); h = math.cos(LT) - math.sqrt(rc * rc - LIMB * LIMB); s.eyeb = []; ld = math.degrees(LT)
     th = np.radians(np.concatenate([np.linspace(0.3, ld + 8, 50), np.linspace(ld + 10, 178, 40)])); P = []
@@ -74,14 +74,14 @@ def eyeballs(s, pupil=.38, rc=.52, **k):
             me.update(); s.eyeb.append(o)
     return s.eyeb
 def corners(s, a0=50, a1=57, a2=84):   # the wet pink tissue in both corners: it carries the white of the eye on past the edge of the ball, so no dark gap shows from the side; it does not turn with the gaze
-    m = bpy.data.materials.new('eyecorner'); m.use_nodes = True; nt, N, L = nodes(m); p = nt.nodes['Principled BSDF']; at = N('ShaderNodeAttribute'); at.attribute_name = 'ns'; n = noise_(N, L, (lambda z: (setattr(z, 'attribute_name', 'el'), z.outputs['Vector'])[1])(N('ShaderNodeAttribute')), 14, 3); L(cmix(N, L, sm_(N, L, at.outputs['Fac'], .2, .7), cmix(N, L, n, (.40, .22, .17), (.47, .31, .25)), cmix(N, L, n, (.36, .115, .085), (.46, .19, .14))), p.inputs['Base Color'])
+    m = bpy.data.materials.new('eyecorner'); m.use_nodes = True; nt, N, L = nodes(m); p = nt.nodes['Principled BSDF']; at = N('ShaderNodeAttribute'); at.attribute_name = 'ns'; n = noise_(N, L, (lambda z: (setattr(z, 'attribute_name', 'el'), z.outputs['Vector'])[1])(N('ShaderNodeAttribute')), 14, 3); tt = N('ShaderNodeAttribute'); tt.attribute_name = 'th'; L(cmix(N, L, sm_(N, L, tt.outputs['Fac'], math.radians(a1 - 1), math.radians(a1 + 14)), (.445, .345, .295), cmix(N, L, sm_(N, L, at.outputs['Fac'], .2, .7), cmix(N, L, n, (.40, .22, .17), (.47, .31, .25)), cmix(N, L, n, (.36, .115, .085), (.46, .19, .14)))), p.inputs['Base Color'])   # leaves the ball in the colour of the white, then turns pink
     p.inputs['Subsurface Weight'].default_value = .4; p.inputs['Subsurface Radius'].default_value = (1, .4, .3); p.inputs['Subsurface Scale'].default_value = .0012; p.inputs['Roughness'].default_value = .3; p.inputs['Coat Weight'].default_value = 1; p.inputs['Coat Roughness'].default_value = .06; p.inputs['Coat IOR'].default_value = 1.34
     A = math.radians(a1); th = np.radians(np.linspace(a0, a2, 22)); P = []
     for t in th:
         if t <= A: k = .993 + .007 * (math.degrees(t) - a0) / (a1 - a0); P.append((k * math.cos(t), k * math.sin(t)))
         else: q = t - A; P.append((math.cos(A) - q * math.sin(A), math.sin(A) + q * math.cos(A)))   # straight on along the tangent
     for q, S_ in ((1, 'L'), (-1, 'R')):
-        c, R = s.eye3[q]; V, F = lathe(R, P, 96, True); o = s.add('eyecorner' + S_, [Vector(v) + c for v in V], F, m, 'head'); A_ = np.array(V, 'f') / R; o.data.attributes.new('el', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', A_.ravel()); o.data.attributes.new('ns', 'FLOAT', 'POINT').data.foreach_set('value', (A_[:, 0] * -q).astype('f').ravel()); s.eyeb.append(o)
+        c, R = s.eye3[q]; V, F = lathe(R, P, 96, True); o = s.add('eyecorner' + S_, [Vector(v) + c for v in V], F, m, 'head'); A_ = np.array(V, 'f') / R; o.data.attributes.new('el', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', A_.ravel()); o.data.attributes.new('ns', 'FLOAT', 'POINT').data.foreach_set('value', (A_[:, 0] * -q).astype('f').ravel()); o.data.attributes.new('th', 'FLOAT', 'POINT').data.foreach_set('value', np.repeat(th.astype('f'), 96)); s.eyeb.append(o)
 SPLIT.update(rlashu=(1, .00001, .000060, 12, .00004), rlashd=(1, .00001, .00003, 10, .00003))
 def lashes(s, nu=270, nd=80, seed=21, long=1.0):   # grown from the lid edge itself: gathered in small uneven groups, longest toward the outside
     s.eyelashes.hide_render = True; rg = np.random.default_rng(seed); out = []; A = getattr(s, 'ap', None) or aperture(s); m = kit(s)['hairm']
