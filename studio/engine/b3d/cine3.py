@@ -154,8 +154,21 @@ class Actor:
     def captured(A, R, t):   # the recorded arms as gestures (acting.G): a wider upper arm, because of armour and shawl
         o = {}
         for S_ in 'LR':
-            u, l, w = R._i(R.arm[S_], t); u = u + np.array([.10, 0, 0]); l = l + np.array([.03, 0, 0]); w = w * .5 + l * .5; up = max(0, min(1, (l[2] + .75) / .6)); o[S_] = (tuple(u), tuple(l), tuple(w), (-1 + .7 * up, .1, .9 * up), 30)
+            u, l, w = R._i(R.arm[S_], t); u = u + np.array([getattr(A, 'wide_', .10), 0, 0]); l = l + np.array([.03, 0, 0]); w = w * .5 + l * .5; up = max(0, min(1, (l[2] + .75) / .6)); o[S_] = (tuple(u), tuple(l), tuple(w), (-1 + .7 * up, .1, .9 * up), getattr(A, 'curl_', 30))
         return o
+    def namaste(A, w, at=(.25, -.165), gap=.0185, tip=.30):   # after the pose: palm on palm in the middle of the chest, worked out from where the shoulders are now (gestures alone left the palms 5 cm apart, one higher, fingers bent back: owner, Dec 24 2026 "hands"). w 0..1; at = in front of / below the shoulders; gap = half the space between the two hand bones; tip = how far the fingers lean forward
+        if w <= 0: return
+        from acting import palm, palm_n
+        s = A.s; pb = s.rig.pose.bones; up_ = bpy.context.view_layer.update; up_(); p = lambda n: np.array(pb[n].head); L, R_ = p('upperarm01.L'), p('upperarm01.R'); x = L - R_; x[2] = 0; x /= np.linalg.norm(x); fw = np.array([x[1], -x[0], 0]); m = (L + R_) / 2; d = fw * tip + np.array([0, 0, 1.0]); d /= np.linalg.norm(d); side = np.cross(x, d); un = lambda v: v / np.linalg.norm(v); C0 = m + fw * at[0] + np.array([0, 0, at[1]])
+        if not hasattr(s, '_pn'): s._pn = {k: palm_n(s, k) for k in 'LR'}
+        def swing(b, a, c, to): A.turnm(b, np.array(Vector(c - a).rotation_difference(Vector(to - a)).to_matrix())); up_()
+        for q, S_ in ((1, 'L'), (-1, 'R')):
+            H, E, W = p('upperarm01.' + S_), p('lowerarm01.' + S_), p('wrist.' + S_); hd = un(np.array(pb['wrist.' + S_].tail) - W); n0 = np.array(pb['wrist.' + S_].matrix.to_3x3() @ s._pn[S_]); T_ = W + (C0 + x * q * gap - W) * w; a_, b_ = np.linalg.norm(E - H), np.linalg.norm(W - E); v = T_ - H; l = min(np.linalg.norm(v), .995 * (a_ + b_)); v = un(v); po = E - H; po = un(po - v * po.dot(v)); ca = (a_ * a_ + l * l - b_ * b_) / (2 * a_ * l); ca = max(-1, min(1, ca)); K = H + v * a_ * ca + po * a_ * math.sqrt(1 - ca * ca)
+            swing('upperarm01.' + S_, H, E, K); swing('lowerarm01.' + S_, p('lowerarm01.' + S_), p('wrist.' + S_), H + v * l); s.aim('wrist.' + S_, tuple(un(hd * (1 - w) + (d - x * q * .105) * w))); palm(s, S_, tuple(un(n0 * (1 - w) - x * q * w)))
+            sg = 1 if side.dot(p('finger5-1.' + S_) - p('finger2-1.' + S_)) > 0 else -1
+            for f in range(1, 6):   # fingers straight and side by side, the thumb along the first finger
+                for j in (1, 2, 3):
+                    b = 'finger%d-%d.%s' % (f, j, S_); c = un(np.array(pb[b].tail) - np.array(pb[b].head)); fan = {1: -.42 if j == 1 else -.16, 2: -.05, 3: 0, 4: .05, 5: .10}[f]; to = un(d + side * fan * sg - x * q * (.085 if f > 1 else .02)); s.aim(b, tuple(un(c * (1 - w) + to * w)))
     def arms(A, R, t, v):   # swinging opposite to the legs: {'L': gesture tuple, 'R': ...} for perform3(arms=)
         go = min(1, v / .9); o = {}
         for q, S_ in ((1, 'L'), (-1, 'R')):
@@ -178,7 +191,7 @@ class Actor:
         P = {id(c): skin_(c).reshape(c['nv'], c['nu'], 3) for c in A.cl}; q = sw.at(t); v = R.at(t)[2]; X0, X1, Z0, Z1, st = -.75, .75, -.1, 1.45, .0125; nx, nz = int((X1 - X0) / st), int((Z1 - Z0) / st); front = np.full((nz, nx), 9.0, 'f'); back = np.full((nz, nx), -9.0, 'f')
         for c in A.cl:
             if c['n'] != 'dhoti': continue
-            G = P[id(c)]; nv = c['nv']; soft_ = np.stack([cv2.GaussianBlur(np.hstack([G[:, :-1, j]] * 3).astype('f'), (0, 0), 9)[:, c['nu'] - 1:2 * (c['nu'] - 1)] for j in range(3)], -1); k = (np.linspace(0, 1, nv) ** 1.2 * .55 * min(1, .25 + v))[:, None, None]; G[:, :-1] = G[:, :-1] * (1 - k) + soft_ * k; G[:, -1] = G[:, 0]; w = np.linspace(0, 1, nv)[:, None] ** 2; G[..., 1] += w * (.10 * np.clip(q[1], -.3, .5)) + w * .010 * np.sin(np.linspace(0, 1, c['nu'])[None] * 50 + t * 7) * min(1, v); G[..., 0] += w * .10 * np.clip(q[0], -.4, .4)
+            G = P[id(c)]; nv = c['nv']; soft_ = np.stack([cv2.GaussianBlur(np.hstack([G[:, :-1, j]] * 3).astype('f'), (0, 0), 9)[:, c['nu'] - 1:2 * (c['nu'] - 1)] for j in range(3)], -1); k = (np.linspace(0, 1, nv) ** 1.2 * min(.92, .55 * min(1, .25 + v) * getattr(A, 'drape_', 1.0)))[:, None, None]; G[:, :-1] = G[:, :-1] * (1 - k) + soft_ * k; G[:, -1] = G[:, 0]; w = np.linspace(0, 1, nv)[:, None] ** 2; G[..., 1] += w * (.10 * np.clip(q[1], -.3, .5)) + w * .010 * np.sin(np.linspace(0, 1, c['nu'])[None] * 50 + t * 7) * min(1, v); G[..., 0] += w * .10 * np.clip(q[0], -.4, .4)
             up_, kn_, an_ = ([np.array(pb[b + S_].head) for S_ in 'LR'] for b in ('upperleg01.', 'lowerleg01.', 'foot.')); z = G[..., 2]; ax = []   # both legs stay INSIDE the skirt: a band stretched round the two of them at every height
             for S_ in (0, 1): zz = [an_[S_][2], kn_[S_][2], up_[S_][2]]; zz = [zz[0], max(zz[1], zz[0] + .01), max(zz[2], zz[1] + .02)]; ax.append([np.interp(z, zz, [an_[S_][j], kn_[S_][j], up_[S_][j]]) for j in (0, 1)])
             cx, cy = (ax[0][0] + ax[1][0]) / 2, (ax[0][1] + ax[1][1]) / 2; hx, hy = (ax[0][0] - ax[1][0]) / 2, (ax[0][1] - ax[1][1]) / 2; hl = np.hypot(hx, hy) + 1e-6
@@ -200,6 +213,7 @@ class Actor:
                 a = v_ ** 1.35; m = np.hypot(*q); live = .35 + min(1.5, m * 3 + wind); G[..., 0] += a * q[0] + a * .018 * live * np.sin(v_ * 4 - t * 4.2 + u_ * 2); G[..., 1] += a * max(q[1], -.05) + a * live * (.030 * np.sin(u_ * 9 + v_ * 3.2 - t * 5.3) + .020 * np.sin(u_ * 4.3 - v_ * 5 + t * 3.7)); G[..., 1] += a * .030 * np.sin(u_ * 21 + 1.5 * np.sin(v_ * 2.4)); G[..., 0] += (u_ - .5) * a * .22 * min(1, m * 2); G[..., 2] += .5 * (m * a) ** 2 / 1.16
                 need = np.maximum(look_(back, G) + .020 - G[..., 1], 0).astype('f'); need = cv2.GaussianBlur(cv2.dilate(need, np.ones((3, 9))), (0, 0), 3); G[..., 1] += need
             elif c['n'] in ('fan', 'tail'):
+                if getattr(A, 'mid_', 0) and 'root' in pb: B_ = np.array(pb['root'].matrix @ db['root'].matrix_local.inverted()); G[..., 0] += ((np.c_[c['V'], np.ones(len(c['V']))] @ B_[0]).reshape(nv, nu) - G[..., 0]) * A.mid_ * np.clip(v_ / .25, 0, 1)   # heavy pleats hang from the belt in the middle, they do not run after each leg
                 a = v_ ** 1.5 * A.fan_; G[..., 0] += a * .45 * q[0]; G[..., 1] += a * .38 * np.clip(q[1], -.4, .5) + a * .012 * np.sin(v_ * 5 - t * 5) * min(1, .2 + v); 
                 if c['n'] == 'fan': z1 = float(np.median(G[-1, :, 2])); zk = z1 + .55; lo = max(A.hem_, z1); G[..., 2] = np.where(G[..., 2] < zk, zk - (zk - G[..., 2]) * (zk - lo) / (zk - z1), G[..., 2])   # the pleats end just above the feet
                 for _ in range(2): need = np.maximum(G[..., 1] - (look_(front, G) - (.014 if c['n'] == 'fan' else .032)), 0).astype('f'); rw = max(3, int(.10 / 1.0 * nv) | 1); need = cv2.GaussianBlur(cv2.dilate(need, np.ones((rw, 21))), (0, 0), sigmaX=6, sigmaY=max(1.0, rw / 4)); G[..., 1] -= need   # wide and soft: the pleats keep their shape
@@ -270,8 +284,10 @@ def flow(K, t, f):   # like acting.track, but every change starts and ends witho
     from acting import mix
     k = lambda n: tuple(f(n)) + (0.0 if n == 'cap' else 1.0,)
     if t <= K[0][0]: return k(K[0][1])
-    for (a, u), (b, v) in zip(K, K[1:]):
-        if t < b: x = (t - a) / (b - a); x = x ** 3 * (10 - 15 * x + 6 * x * x); return mix(k(u), k(v), x)
+    for (a, u, *_), (b, v, *via) in zip(K, K[1:]):   # (time, gesture, by way of): the arm swings past the third pose without stopping there
+        if t < b:
+            x = (t - a) / (b - a); x = x ** 3 * (10 - 15 * x + 6 * x * x)
+            return mix(mix(k(u), k(via[0]), x), mix(k(via[0]), k(v), x), x) if via else mix(k(u), k(v), x)
     return k(K[-1][1])
 def film_actor(M, who, root, ask='all', w=720, h=1280, spl=5): s, A = build(M, who); shoot(M, who, s, A, root, ask, w, h, spl)
 def build(M, who):   # the figure, dressed and ready (~5 min); then shoot() as often as wanted
@@ -292,6 +308,7 @@ def shoot(M, who, s, A, root, ask='all', w=720, h=1280, spl=5):
             if q.get('floor', 1):
                 me = bpy.data.meshes.new('floorcatch'); me.from_pydata([(-3, -3, 0), (3, -3, 0), (3, 3, 0), (-3, 3, 0)], [], [[0, 1, 2, 3]]); fl = bpy.data.objects.new('floorcatch', me); bpy.context.collection.objects.link(fl); fl.is_shadow_catcher = True
             if q.get('lips'): L0, off = M.voice(SP, q['lips']); lips = lambda t: L0[0](t + off); env = L0[1]
+            A.wide_, A.curl_, A.drape_ = q.get('wide', .10), q.get('curl', 30), q.get('drape', 1.0); A.mid_ = q.get('middle', 0.0)   # bare arms hang closer (.03), looser fingers; a skirt that hangs softer and follows the legs less (1 to 3)
             A.fan_ = q.get('fan', 1.0)   # how freely the front pleats swing (less in a quick turn)
             life = SP.Life(env, blinks=q.get('blinks', (.9,)), glances=q.get('glances', ((0, (0, 0)),)), seed=q.get('seed', ord(c['id'][0]) * .7), nod=2.0); life.free = q.get('free')
             def act(s, i, c=c, q=q, R=R, sw=sw, lips=lips, life=life):
@@ -310,7 +327,7 @@ def shoot(M, who, s, A, root, ask='all', w=720, h=1280, spl=5):
                 kw = dict(shake=q.get('shake', ((0, 0),)), lean=q.get('lean', ((0, 0),))); sp = track(q.get('chest', ((0, 0),)), t)
                 if eyes_ is not None: g2 = eyes_ - e; y2 = max(ya - 24, min(ya + 24, math.degrees(math.atan2(g2[0], -g2[1])))); p2 = max(pi_ - 16, min(pi_ + 16, math.degrees(math.atan2(-g2[2], math.hypot(g2[0], g2[1]))))); gz = e + np.array([math.sin(math.radians(y2)) * math.cos(math.radians(p2)), -math.cos(math.radians(y2)) * math.cos(math.radians(p2)), -math.sin(math.radians(p2))]) * max(1.2, np.linalg.norm(g2))
                 def body(s, t_): s.turn('spine02', 0, 0, sp); A.legs(R, t, P, hd, v)
-                MD.act(s, t, tuple(gz), q['mood'], life, lips, head=(3 + pi_ * hk + hn[0], hn[1], ya * hk + hn[2]), yaw=((0, 0),), arms=arms, body=body, **kw); A.cloth(R, t, sw, q.get('gust', .15)); A.s.hidehair = None; [setattr(m_, 'show_render', bool(q.get('tuck'))) or setattr(m_, 'show_viewport', bool(q.get('tuck'))) for o_ in s.parts for m_ in o_.modifiers if m_.name == 'tuck']; q.get('tuck') and A.tuck(); l, a, f, fo, ro = cam_at(c, t); aimcam(bpy.context.scene.camera, loc_(l), loc_(a), f, ro, A_ if q.get('tilt') else None); hk_ = getattr(M, 'moment', None); hk_ and hk_(s, who, c, q, t)
+                MD.act(s, t, tuple(gz), q['mood'], life, lips, head=(3 + pi_ * hk + hn[0], hn[1], ya * hk + hn[2]), yaw=((0, 0),), arms=arms, body=body, **kw); q.get('namaste') and A.namaste(track([(q['namaste'][0], 0), (q['namaste'][1], 1)], t)); A.cloth(R, t, sw, q.get('gust', .15)); A.s.hidehair = None; [setattr(m_, 'show_render', bool(q.get('tuck'))) or setattr(m_, 'show_viewport', bool(q.get('tuck'))) for o_ in s.parts for m_ in o_.modifiers if m_.name == 'tuck']; q.get('tuck') and A.tuck(); l, a, f, fo, ro = cam_at(c, t); aimcam(bpy.context.scene.camera, loc_(l), loc_(a), f, ro, A_ if q.get('tilt') else None); hk_ = getattr(M, 'moment', None); hk_ and hk_(s, who, c, q, t)
                 hairlight((c['id'], who) in getattr(M, 'RIMHAIR', ()))
                 if fl_: fl_.data.energy = 60 * track(q['flood'], t)
             nf = c['n'] if not at_ else len(TT); SP.queue3(s, act, nf, M.FPS if not at_ else 1, ((0, -5, 1), (0, 0, 1), 50), d, *((360, 640) if at_ else (w, h)), spl); print(c['id'], who, 'done %.0f s' % (time.time() - T0), flush=True)

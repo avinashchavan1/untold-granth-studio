@@ -55,8 +55,9 @@ class Motion:
       hold=True: he stands; the feet stay where the take before left them, only the weight, the back, the shoulders and the arms live (amp = how much of it).
     anchor = (t, x, y, heading): there he is at that moment. leg = hip to ankle of OUR figure."""
     cap = True; wide = .085; toe = 9
-    def __init__(R, takes, anchor=(0, 0, 0, 0), leg=.86, T=(-2.0, 12.0), fade=.7, quiet=.12, ground=lambda x, y: 0.0, shift=0.0, toeup=24, tall=(1.0, 3.0), over=-.055):   # toeup: how many degrees the toes may lift (24 = a real walk, 7 = a slow royal turn on a planted foot)
+    def __init__(R, takes, anchor=(0, 0, 0, 0), leg=.86, T=(-2.0, 12.0), fade=.7, quiet=.12, ground=lambda x, y: 0.0, shift=0.0, toeup=24, tall=(1.0, 3.0), over=-.055, track=0.0):   # toeup: how many degrees the toes may lift (24 = a real walk, 7 = a slow royal turn on a planted foot)
         R.tall = tall   # who stands is upright: slow lean of pelvis and chest in degrees (some recorded people stand tipped back 12 degrees: the owner's "weird lean"); over = hips against the balls of the feet, metres (None = as recorded)
+        # track: every foot lands at least this far (metres) to its own side of his path: recorded people often walk on one line, which under a dhoti looks like a fashion walk (owner, Dec 24 2026)
         R.toeup = toeup   # shift: this shot begins so many seconds into the movement (the next shot goes on where the last one stopped)
         dt = .01; R.tt = tt = np.arange(T[0], T[1], dt); n = len(tt); R.ground = ground; R.walk = [(0, (0, 0))]; W = np.zeros((len(takes), n)); S = []
         for i, k in enumerate(takes):
@@ -65,6 +66,7 @@ class Motion:
         dh, v = mix('dh'), mix('v'); H = np.concatenate([[0], np.cumsum((dh[1:] + dh[:-1]) / 2 * dt)]); vw = np.einsum('nij,nj->ni', rz(H)[:, :2, :2], v); P = np.concatenate([[[0, 0]], np.cumsum((vw[1:] + vw[:-1]) / 2 * dt, 0)])
         i0 = int(np.searchsorted(tt, anchor[0])); da = math.radians(anchor[3]) - H[i0]; H = H + da; P = (P - P[i0]) @ rz(da)[:2, :2].T + np.array(anchor[1:3]); R.P, R.H = P, H; R.V = np.gradient(P, dt, axis=0); R.moving = smooth(np.linalg.norm(smooth(R.V, .4, 100), axis=1), .3, 100)
         R.z = mix('z'); R.pel, R.che = [np.stack([ortho(m) for m in mix(k)]) for k in ('pel', 'che')]; R.arm = {q: mix('arm' + q) for q in 'LR'}; R.armlow = {q: smooth(R.arm[q], 2.4, 100) for q in 'LR'}; R.F = {}; hold = sum(W[i] for i, k in enumerate(takes) if k.get('hold')) if any(k.get('hold') for k in takes) else np.zeros(n)
+        PP, PH = smooth(P, 1.4, 100), smooth(H, 1.4, 100)
         for q in 'LR':   # the ball of the foot: where it rests it is nailed to the ground; the step between two rests keeps its recorded path
             rel = mix('foot' + q); X = np.c_[P, np.zeros(n)] + np.einsum('nij,nj->ni', rz(H), rel); yaw = H + mix('yaw' + q); pit = mix('pit' + q); on = mix('on' + q) > .5; on = on | (hold > .45); on[0] = on[-1] = on[0]; X[:, 2] = np.maximum(X[:, 2], 0)
             E = np.flatnonzero(np.diff(on.astype(int))) + 1; L = np.split(np.arange(n), E); C = np.zeros((n, 3)); G = np.zeros(n); keep = None; rest = []
@@ -73,6 +75,8 @@ class Motion:
                     stand = hold[g] > .45; use = g[~stand] if (~stand).sum() > 8 else g[:1] if keep is None else None
                     if use is not None: c = np.median(X[use], 0); y = float(np.median(yaw[use]))
                     else: c, y = keep
+                    if track and use is not None:
+                        e = 1 if q == 'L' else -1; hm = float(np.mean(PH[use])); side = np.array([math.cos(hm), math.sin(hm)]); gap = track - e * float((c[:2] - PP[use].mean(0)) @ side); c = c + np.append(side * e * .5 * (gap + math.sqrt(gap * gap + .0009)), 0)
                     keep = (np.array([c[0], c[1], 0.0]), y); rest.append((g, *keep))
             for g, c, y in rest: C[g] = c - X[g]; G[g] = y - yaw[g]
             for g in L:
@@ -103,7 +107,8 @@ class Motion:
         q = getattr(c, key); o = {a: g(v) for a, v in q.items() if a != 'h'}; hold = k.get('hold'); s_ = rt * r
         o['v'] = o['v'] * s_[:, None] * (amp if hold else 1); o['dh'] = o['dh'] * rt * (amp if hold else 1)
         ref = np.percentile(q['z'], 92); o['z'] = (o['z'] / ref - 1) * leg * (amp if hold else 1)
-        for S_ in 'LR': o['foot' + S_] = o['foot' + S_] * r
+        sd = k.get('stride', 1.0); o['v'] = o['v'] * sd   # stride: shorter steps at the same beat (an old man)
+        for S_ in 'LR': o['foot' + S_] = o['foot' + S_] * r * np.array([1, sd, .5 + .5 * sd])
         if amp != 1.0 or hold:   # smaller than life: the upright pose keeps the rest
             for a in ('pel', 'che'): o[a] = np.eye(3) * (1 - amp) + o[a] * amp
         if hold and R.tall is not None:   # the slow part of the lean goes, the breathing and swaying stay
