@@ -60,6 +60,26 @@ def petals(im, c, t, T):   # a few marigold and rose petals, real points in the 
         if X1 <= X0 or Y1 <= Y0: continue
         m = g[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, None] * .92; im[Y0:Y1, X0:X1] = im[Y0:Y1, X0:X1] * (1 - m) + np.array(q['c'], 'f') / 255 * m
     return im
+@functools.lru_cache(maxsize=1)
+def puffs():   # eight soft pieces of cloud, lit from above: (colour BGR, thickness)
+    R = np.random.default_rng(11); n = 256; y, x = np.mgrid[0:n, 0:n].astype('f') / n * 2 - 1; o = []
+    for k in range(8):
+        z = sum(cv2.GaussianBlur(R.normal(size=(n, n)).astype('f'), (0, 0), s_) * s_ * w_ for s_, w_ in ((34, 1.0), (17, .62), (8, .36), (4, .18))); z = z / z.std()
+        e = np.hypot(x, y * 1.25); m = np.clip((.62 - e + z * .13) / .42, 0, 1); m = m * m * (3 - 2 * m) * np.clip((.97 - np.hypot(x, y)) / .2, 0, 1); lit = np.clip(.62 - .45 * y + .10 * z, 0, 1)[..., None]; o.append((np.array([.60, .75, .90], 'f') * (1 - lit) + np.array([.86, .95, 1.0], 'f') * lit, m[..., None]))
+    return o
+def cloudbed(im, c, t, T, front):
+    """a bed of cloud under the feet of people who stand in the sky: 'bed': [(x, y, z of the feet, half width), ...]; each piece is a real point in the world, half of them behind the feet, half before them"""
+    l, at, lens, fo, ro = cam_at(c, t); f = np.array(at) - l; f /= np.linalg.norm(f); r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); u = np.cross(r, f); h, w = im.shape[:2]; k = lens / 24 * h; R = np.random.default_rng(5); g = np.array([f[0], f[1], 0]) / np.hypot(f[0], f[1]); Q = []
+    for bx, by, bz, bw in c['bed']:
+        for j in range(44):
+            s, d, e, z, n, v = R.uniform(-1, 1), R.uniform(.05, .5), R.uniform(.20, .38), R.uniform(-.13, .0), int(R.integers(8)), R.uniform(.010, .035); front_ = j % 2 == 0
+            p = np.array([bx, by, bz]) + r * (s * bw + v * T) + g * (-d if front_ else d) + np.array([0, 0, z - e * (.52 if front_ else .30) - .25 * bw * abs(s) ** 3 * .5]); Q.append((front_, p, e, n, .92 * (1 - abs(s) ** 4)))
+    for fr, p, e, n, al in sorted(Q, key=lambda q: -((q[1] - l) @ f)):
+        if fr != front: continue
+        d = p - l; z = d @ f; q = e / z * k; x, y = w / 2 + d @ r / z * k, h / 2 - d @ u / z * k; col, m = puffs()[n]; A_ = np.float32([[q / 128, 0, x - q], [0, q / 128 * .72, y - q * .72]]); X0, Y0, X1, Y1 = max(0, int(x - q)), max(0, int(y - q)), min(w, int(x + q) + 1), min(h, int(y + q) + 1)
+        if X1 <= X0 or Y1 <= Y0: continue
+        A_[:, 2] -= (X0, Y0); B = lambda p_: cv2.warpAffine(p_, A_, (X1 - X0, Y1 - Y0), flags=cv2.INTER_LINEAR); m = B(m)[..., None] * al; im[Y0:Y1, X0:X1] = im[Y0:Y1, X0:X1] * (1 - m) + B(col) * m
+    return im
 def frame(c, i, t, T, suf=''):
     bg = place_at('%s/%s_set%s' % (a.root, c['id'], suf), i); bg = np.full((640, 360, 3), .5, 'f') if bg is None else bg; L = []
     for q in c['who']:
@@ -70,10 +90,12 @@ def frame(c, i, t, T, suf=''):
         l, at, lens, fo, ro = cam_at(c, t); f = np.array(at) - l; f /= np.linalg.norm(f); r_ = np.cross(f, (0, 0, 1)); r_ /= np.linalg.norm(r_); u = np.cross(r_, f); d = (np.array(c['halo']) if c['halo'] != 1 else np.array(M.SE) + (0, .25, .04)) - l; soft_ = min(1, z / 3.0) if (z := d @ f) else 1; k = lens / 24 * h; cx, cy, R0 = w / 2 + d @ r_ / z * k, h / 2 - d @ u / z * k, .30 / z * k; y_, x_ = np.mgrid[0:h, 0:w].astype('f'); rr = np.hypot(x_ - cx, y_ - cy) / R0; an = np.arctan2(y_ - cy, x_ - cx)
         g = .85 / (1 + np.exp((rr - 1) * 14)) + .55 * np.exp(-rr / 1.5) + .26 * np.exp(-rr / 2.6) * (.5 + .5 * np.sin(an * 22 + T * .5) * np.sin(an * 9 - T * .3)); im = 1 - (1 - im) * (1 - np.clip(g * (.42 + .50 * soft_), 0, 1)[..., None] * np.array([.62, .86, 1.0], 'f'))
     im = petals(im, c, t, T) if c.get('petals', c['set'] == 'ghat') else im   # always behind the people: a soft petal in front of a face looks like a smudge on the skin
+    if 'bed' in c: im = cloudbed(np.ascontiguousarray(im, 'f'), c, t, T, False)
     for q, p in L:
         r = q.get('blur', 0) * h / 1280
         if r > .6: p = disc(p, r)
         al = p[..., 3:]; ed = cv2.GaussianBlur(1 - al[..., 0], (0, 0), h * .010)[..., None]; col = p[..., :3] / np.maximum(al, 1e-4); col = unwash.unwash(np.clip(col, 0, 1), al, **q['unwash']) if 'unwash' in q else col; col = 1 - (1 - col) * (1 - .14 * ed * amb); im = col * al + im * (1 - al)
+    if 'bed' in c: im = cloudbed(im, c, t, T, True)
     yy, xx = np.mgrid[0:h, 0:w].astype('f'); sx, sy = c.get('sun', (.86, .02)); d = np.hypot((xx / w - sx) * w / h, yy / h - sy); veil = (np.exp(-(d / .42) ** 1.5) * .20 * c.get('veil', 1 if c['set'] == 'ghat' else 0))[..., None] * np.array([.62, .84, 1.0], 'f'); im = 1 - (1 - np.clip(im, 0, 1)) * (1 - veil)
     br = np.clip(im - .78, 0, 1) * 2.0; im = 1 - (1 - im) * (1 - .13 * (cv2.GaussianBlur(br, (0, 0), h * .005) + cv2.GaussianBlur(br, (0, 0), h * .022))); rr = np.hypot((xx - w / 2) / (w * .75), (yy - h * .46) / (h * .75)); im = im * (1 - .16 * np.clip(rr - .35, 0, 1) ** 1.6)[..., None]; im = np.clip(im, 0, 1); im = im * .80 + (im * im * (3 - 2 * im)) * .20; L_ = im @ np.array([.11, .59, .30], 'f'); im = L_[..., None] + (im - L_[..., None]) * 1.06; return np.clip(im, 0, 1)   # true colours (owner, Dec 23 2026): no colour is pushed; skin, hair, gold and cloth stay as in the approved pictures
 def big(im): im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); return (np.clip(im + .38 * (im - cv2.GaussianBlur(im, (0, 0), 1.3)), 0, 1) * 255 + .5).astype('u1')

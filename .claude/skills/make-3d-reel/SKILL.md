@@ -35,6 +35,10 @@ After every film: each new fault goes into the table below the same day, with th
 | Namaste made only from arm directions: palms 5 cm apart, one higher, fingers bent back; hands up in half a second | shots 3 and 14 again | `namaste=(start, end)` in the shot (works the palms together exactly); a close-up of every gesture where hands meet; gestures take 1.5-2 s |
 | Early look joined with every 20th background picture: the background jumped 10 px three times a second | the owner saw jerks | never show a join before the shot has every 4th place picture; `jerk.py film.mp4 box` on every shot: under 0.8 px |
 | Karna beside Surya Dev (shot 7): the light on him was made for a camera in front; seen from the side his face went almost white and his dhoti pink | caught before the owner saw it; cured in the joining (`unwash.py`), else 226 pictures again | on the test stills measure the FACE: brown skin stays under ~200 of 255; compare every shot's skin with the approved picture side by side |
+| Shot 9 (chamber): a bed post close to the camera swept past behind him and the background jumped up to 285 px; only every 6th place picture was made | 111 place pictures again | `placejerk.py` on every PLACE before anything is joined (under 0.8 px); look at the place alone at its first, middle and last picture; nothing thin and near passes behind a face (`hide=[(name, x, y)]`); indoor places at 60 fps every 3rd picture |
+| Shot 7 (dream sky): both men stood on empty air | one shot joined again | full-height shots need a ground under the feet; in the sky `bed=[(x, y, z, half width), ...]` puts clouds there |
+| The river scene in the full film was still the FIRST, leaning version: the joining folder had its own old copy although the upright pictures were ready | caught in the every-frame check; two shots joined again | before the final join, compare each picture folder with the newest render (date + one picture, `cmp`); the joining folder holds only links, never copies |
+| The title that comes back in the last second lay over his crown and forehead | caught in the every-frame check | see the words over EVERY shot's picture, the last second too |
 
 ## 1. Start (a fresh machine)
 ```
@@ -55,11 +59,11 @@ No kit: `setup.sh` fetches everything again from free (CC0) sources; the sound e
 | recorded human movement (walk, turn, stand), planted feet | `mocap3.py` (`Motion`), clips in `$B3D_HOME/mocap` |
 | fast tests: a built figure stays open and runs small jobs | `bench3.py <film> <who> <folder>` (`again()` reloads the code) |
 | one machine's share, or a repair of some pictures | `PART=1/5 bash share.sh <film> <folder>`; `LANES="karna;karna" SHOTS=R1 FRAMES=64-185 ...` |
-| places (river ghat, palace, bedchamber, sky) | `sets3.py`, `cine_set.py` |
+| places (river ghat, palace, bedchamber, sky) | `sets3.py`, `cine_set.py`; `PICK="i % 30 in (0, 3)"` renders only chosen pictures; `hide` takes a thing of the place away |
 | joining, true colours, petals, glow | `cine_reel.py`; `unwash=dict()` on a person whom strong light washed out; logo away while the big title shows: `logohide.py`, `logotail.py` |
 | sound: voices, music, effects, silences | `cine_sound.py` |
 | sharing the work over machines, 60 fps | `cine_helper.sh`, `farm3.py`, `progress.sh`, `cine60.py` |
-| checks: feet and steps before rendering; cloth, knees or hands that pop after rendering; background jumps after joining | `movecheck.py`; `jumps.py`; `jerk.py` (try a new check on a KNOWN fault first: the first `jumps.py` called the broken shot 3 even) |
+| checks: feet and steps before rendering; cloth, knees or hands that pop after rendering; background jumps after joining | `movecheck.py`; `jumps.py`; `placejerk.py` (places alone), `jerk.py` (joined film) (try a new check on a KNOWN fault first: the first `jumps.py` called the broken shot 3 even) |
 | speed (skin patterns stored once) | `bake3.py` |
 | one file per character | `series/<series>/art/b3d/<who>_real.py` |
 | one file per film: lines, light, shots, camera, acting, sound | `series/<series>/art/b3d/m22f.py` (helpers, props), `m22g.py` = the 15-shot film with recorded movement (**copy this one to start a new film**) |
