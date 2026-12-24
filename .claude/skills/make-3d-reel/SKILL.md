@@ -29,6 +29,7 @@ After every film: each new fault goes into the table below the same day, with th
 | Crown, elbows cut by the picture edge | shots reframed; places again | gate 3 |
 | Pictures kept only on the machines | nothing to go back to after a stop | gate 5 |
 | Disk nearly full in the middle of a render | caught in time (Dec 24) | gate 5 |
+| Joining shots beside three render lanes (each figure ~3.5 GB, each join ~0.5 GB): memory ran out and a lane was killed | ~10 minutes of one lane | join only with one lane stopped, one shot at a time; after a kill delete that lane's `.lock` or the picture stays missing |
 | Waking shot: his hair touches the edge while he rises (tested only at still moments) | half a second, to judge in the joined film | gate 3 |
 
 ## 1. Start (a fresh machine)
