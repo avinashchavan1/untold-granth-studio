@@ -55,7 +55,8 @@ class Motion:
       hold=True: he stands; the feet stay where the take before left them, only the weight, the back, the shoulders and the arms live (amp = how much of it).
     anchor = (t, x, y, heading): there he is at that moment. leg = hip to ankle of OUR figure."""
     cap = True; wide = .085; toe = 9
-    def __init__(R, takes, anchor=(0, 0, 0, 0), leg=.86, T=(-2.0, 12.0), fade=.7, quiet=.12, ground=lambda x, y: 0.0, shift=0.0):   # shift: this shot begins so many seconds into the movement (the next shot goes on where the last one stopped)
+    def __init__(R, takes, anchor=(0, 0, 0, 0), leg=.86, T=(-2.0, 12.0), fade=.7, quiet=.12, ground=lambda x, y: 0.0, shift=0.0, toeup=24):   # toeup: how many degrees the toes may lift (24 = a real walk, 7 = a slow royal turn on a planted foot)
+        R.toeup = toeup   # shift: this shot begins so many seconds into the movement (the next shot goes on where the last one stopped)
         dt = .01; R.tt = tt = np.arange(T[0], T[1], dt); n = len(tt); R.ground = ground; R.walk = [(0, (0, 0))]; W = np.zeros((len(takes), n)); S = []
         for i, k in enumerate(takes):
             t0 = k['at']; t1 = takes[i + 1]['at'] if i + 1 < len(takes) else 1e9; up = 1.0 * np.ones(n) if i == 0 else np.clip((tt - t0) / fade, 0, 1); dn = np.ones(n) if t1 > 1e8 else 1 - np.clip((tt - t1) / fade, 0, 1); s_ = lambda u: u * u * u * (10 - 15 * u + 6 * u * u); W[i] = s_(up) * s_(dn); S.append(R._local(clip(k['clip']), k, tt, leg, quiet))

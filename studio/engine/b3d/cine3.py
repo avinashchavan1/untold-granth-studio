@@ -125,16 +125,25 @@ class Actor:
             H = np.array(pb['upperleg01.' + S_].head); T_ = tgt[S_] + lift; d = T_ - H; n = min(np.linalg.norm(d), .9985 * leg); d = d / np.linalg.norm(d); f, fd = dirs[S_]; ca = min(1, max(-1, (A.th ** 2 + n * n - A.sh ** 2) / (2 * A.th * n))); pole = f * .55 + np.array([q * .06, -.5, 0]); pole = pole - d * pole.dot(d); pole /= np.linalg.norm(pole); K = H + d * A.th * ca + pole * A.th * math.sqrt(1 - ca * ca)
             swingto('upperleg01.' + S_, H, np.array(pb['lowerleg01.' + S_].head), K - H); K = np.array(pb['lowerleg01.' + S_].head); swingto('lowerleg01.' + S_, K, np.array(pb['foot.' + S_].head), T_ - K); s.aim('foot.' + S_, tuple(fd))
         A.F = F; return drop
-    def steps(A, R, t, P, h):   # where both ankles are, in his own space, and which way the feet point
-        tgt = {}; dirs = {}
+    def low(A, R, t):   # how far the lowest sole is above the ground: somebody who walks or turns slowly always stands on one foot, so this much goes off again (a pivot on the heel used to float for a third of a second)
+        C_ = A.__dict__.setdefault('_low', {})
+        def gap(k):
+            if (id(R), k) not in C_:
+                u = k / 50; P, h, _ = R.place(u); tgt, dirs = A.steps(R, u, P, h, True); L = []
+                for S_ in 'LR': w = A.ball[S_] - A.an[S_]; l = np.linalg.norm(w); a_ = math.asin(max(-1, min(1, dirs[S_][1][2]))) - math.atan2(w[2], math.hypot(w[0], w[1])); L += [tgt[S_][2] - A.an[S_][2] * math.cos(a_) - .045 * math.sin(a_), tgt[S_][2] + l * dirs[S_][1][2] - A.ball[S_][2] * math.cos(a_)]   # heel, ball
+                C_[id(R), k] = max(0, min(L) - .002)
+            return C_[id(R), k]
+        x = t * 50; k0 = int(math.floor(x)); g = lambda k: sum(max(gap(k + a + b) for b in (-1, 0, 1)) * w for a, w in zip(range(-5, 6), HAN)); return g(k0) * (1 - x + k0) + g(k0 + 1) * (x - k0)
+    def steps(A, R, t, P, h, raw=False):   # where both ankles are, in his own space, and which way the feet point
+        tgt = {}; dirs = {}; lo = 0 if raw else A.low(R, t)
         for S_ in 'LR':
-            p, hh, sw_, pit, _ = R.foot(S_, t); w = A.ball[S_] - A.an[S_]; l = np.linalg.norm(w); base = math.atan2(w[2], math.hypot(w[0], w[1])); e = base + math.radians(max(-62, min(24, pit))); f = rz(hh - h) @ np.array([0, -1.0, 0]); d = f * math.cos(e) + np.array([0, 0, math.sin(e)]); b = inv(P, h, p); b[2] = p[2] + A.ball[S_][2] + .012 * min(1, max(0, -pit) / 12) + max(0, math.sin(math.radians(max(0, pit)))) * l * .55; dirs[S_] = (f, d); tgt[S_] = b - d * l
+            p, hh, sw_, pit, _ = R.foot(S_, t); w = A.ball[S_] - A.an[S_]; l = np.linalg.norm(w); base = math.atan2(w[2], math.hypot(w[0], w[1])); pit = min(getattr(R, 'toeup', 24), pit); e = base + math.radians(max(-62, pit)); f = rz(hh - h) @ np.array([0, -1.0, 0]); d = f * math.cos(e) + np.array([0, 0, math.sin(e)]); b = inv(P, h, p); b[2] = p[2] + A.ball[S_][2] + .012 * min(1, max(0, -pit) / 12) + max(0, math.sin(math.radians(max(0, pit)))) * l * .55; dirs[S_] = (f, d); tgt[S_] = b - d * l - np.array([0, 0, lo])
         return tgt, dirs
     def sink(A, R, t):   # how much the hips go down: as recorded, and enough for both legs to reach; the largest need of the moment, softened, so no knee ever snaps straight
         C_ = A.__dict__.setdefault('_sink', {}); leg = A.th + A.sh; l = .992 * leg
         def need(k):
             if (id(R), k) not in C_:
-                u = k / 50; P, h, _ = R.place(u); tgt, _ = A.steps(R, u, P, h); pel = R._i(R.pel, u); d_ = max(-.015, .010 - R._i(R.z, u) * leg / .86)
+                u = k / 50; P, h, _ = R.place(u); tgt, _ = A.steps(R, u, P, h); pel = R._i(R.pel, u); d_ = max(-.015, .010 - R._i(R.z, u) * leg / .86) + A.low(R, u)
                 for _ in range(2):
                     for S_ in 'LR':
                         H = A.piv + pel @ (A.hip[S_] - A.piv) - np.array([0, 0, d_]); d = tgt[S_] - H
