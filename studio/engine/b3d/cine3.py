@@ -171,6 +171,10 @@ class Actor:
                 if b not in M: M[b] = np.array(pb[b].matrix @ db[b].matrix_local.inverted())
                 o += (H @ M[b].T)[:, :3] * w[:, None]
             return o
+        for c in A.cl:   # the cloth was built with a small step under the belt: the front falls straight from the belt instead (once per figure)
+            if c['n'] not in ('fan', 'dhoti') or c.get('hung'): continue
+            c['hung'] = True; V = c['V'].reshape(c['nv'], c['nu'], 3).copy(); zm = np.median(V[..., 2], 1); k = int(np.argmin(np.abs(zm - (zm[0] - .30)))); u = ((zm[0] - zm[:k + 1]) / (zm[0] - zm[k]))[:, None]; y0 = V[0, :, 1][None]; ch = y0 * (1 - u) + V[k, :, 1][None] * u
+            m = np.clip((-.02 - V[:k + 1, :, 1]) / .06, 0, 1) if c['n'] == 'dhoti' else 1.0; V[:k + 1, :, 1] += (np.minimum(ch, V[:k + 1, :, 1] + .012) - V[:k + 1, :, 1]) * m; V[..., 1] += (cv2.GaussianBlur(V[..., 1].astype('f'), (0, 0), sigmaX=.01, sigmaY=1.2) - V[..., 1]) * (np.linspace(0, 1, c['nv'])[:, None] > .02) * m if c['n'] == 'fan' else 0; c['V'] = V.reshape(-1, 3)
         P = {id(c): skin_(c).reshape(c['nv'], c['nu'], 3) for c in A.cl}; q = sw.at(t); v = R.at(t)[2]; X0, X1, Z0, Z1, st = -.75, .75, -.1, 1.45, .0125; nx, nz = int((X1 - X0) / st), int((Z1 - Z0) / st); front = np.full((nz, nx), 9.0, 'f'); back = np.full((nz, nx), -9.0, 'f')
         for c in A.cl:
             if c['n'] != 'dhoti': continue
@@ -199,6 +203,11 @@ class Actor:
                 a = v_ ** 1.5 * A.fan_; G[..., 0] += a * .45 * q[0]; G[..., 1] += a * .38 * np.clip(q[1], -.4, .5) + a * .012 * np.sin(v_ * 5 - t * 5) * min(1, .2 + v); 
                 if c['n'] == 'fan': z1 = float(np.median(G[-1, :, 2])); zk = z1 + .55; lo = max(A.hem_, z1); G[..., 2] = np.where(G[..., 2] < zk, zk - (zk - G[..., 2]) * (zk - lo) / (zk - z1), G[..., 2])   # the pleats end just above the feet
                 for _ in range(2): need = np.maximum(G[..., 1] - (look_(front, G) - (.014 if c['n'] == 'fan' else .032)), 0).astype('f'); rw = max(3, int(.10 / 1.0 * nv) | 1); need = cv2.GaussianBlur(cv2.dilate(need, np.ones((rw, 21))), (0, 0), sigmaX=6, sigmaY=max(1.0, rw / 4)); G[..., 1] -= need   # wide and soft: the pleats keep their shape
+                if c['n'] == 'fan':   # hanging cloth is taut: over a hip or a knee it runs straight from the belt and comes back only slowly below, never a kink that shows the skirt behind it
+                    y = G[..., 1].copy(); dz = np.abs(np.diff(G[..., 2], axis=0)); fr = np.linspace(0, 1, nv)
+                    for i in range(1, nv): y[i] = np.minimum(y[i], y[i - 1] + .22 * dz[i - 1])
+                    for i in range(nv - 2, 0, -1): y[i] = np.minimum(y[i], y[i + 1] + .45 * dz[i])
+                    d_ = (y - G[..., 1]).astype('f'); G[..., 1] += cv2.GaussianBlur(d_, (0, 0), sigmaX=2, sigmaY=max(1.0, nv * .03)) * np.clip(fr / .06, 0, 1)[:, None]
             me = c['o'].data; me.vertices.foreach_set('co', G.reshape(-1, 3).astype('f').ravel()); me.update()
     def tuck(A):   # seen from behind: what lies under the cape (shoulder plates, their rims) or under the mantle (hair) is left out, so nothing can prick through the cloth
         from mathutils.bvhtree import BVHTree

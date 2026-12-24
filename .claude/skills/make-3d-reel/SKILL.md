@@ -93,3 +93,6 @@ Look at sheets of ALL frames, people on grey, then the joined film. Zoom in wher
 - Two people in one 9:16 picture: side by side, about 1 m apart, camera 5-6 m away with a 50-57 lens; check the crown and hands at the LAST picture of the push-in, not only the first.
 - Steps, cape and armour sounds follow the new feet: take the landing times from the movement, not from the old cut.
 - At most two film lanes and one bench figure in 15 GB; a third lane plus two bench figures ran out of memory.
+- Check the cloth just under the belt from the side: a step in the modelled cloth showed as a kink in every pose, with pale cloth behind it (river scene, first version). `Actor.cloth` now straightens it once per figure (`hung`).
+- Captions: a character's line lights up from the start of its sound file; when the file opens with a breath (Karna's "Devraj" starts 0.7 s in), start the caption at the first word (`<line>.align.json`).
+- The approved-for-review scene: masters repo `3d/films/M22R_river_scene_60fps.mp4` (12.35 s, 741 pictures; five machines, about 1.5 h with one repair).
