@@ -1,12 +1,12 @@
 """Only the heads of finished pictures again (Dec 24 2026), when hair, crown or face changed after a film was made. The rest of every picture stays as it is.
-  headfix.py make <module> <who> <root> <list>     renders the head boxes; list = "01:0-58 08:3,5,7-9" (PART=k/N shares it)
+  headfix.py make <module> <who> <root> <list>     renders the head boxes (HEADBOX=mouth: only lips and chin); list = "01:0-58 08:3,5,7-9" (PART=k/N shares it)
   headfix.py lay <boxes root> <old root> <new root> [step]   lays them into the finished pictures (step 2: 30 fps numbers into a 60 fps folder)"""
 import os, sys, glob
 def pics(t): return {a.split(':')[0]: [k for q in a.split(':')[1].split(',') for k in range(int(q.split('-')[0]), int(q.split('-')[-1]) + 1)] for a in open(t).read().split()}
 if __name__ == '__main__':
     A = sys.argv[1:]
     if A[0] == 'make':
-        import runpy, importlib; mod, who, root, L = A[1], A[2], A[3], pics(A[4]); os.environ['HEADBOX'] = '1'; here = os.path.dirname(os.path.abspath(__file__))
+        import runpy, importlib; mod, who, root, L = A[1], A[2], A[3], pics(A[4]); os.environ.setdefault('HEADBOX', '1'); here = os.path.dirname(os.path.abspath(__file__))
         for c, K in L.items():
             d = '%s/%s_%s' % (root, c, who); os.makedirs(d, exist_ok=True); [open('%s/%04d.lock' % (d, i), 'a').close() for i in range(400) if i not in K]   # a locked picture is left alone
         sys.argv = ['cine3.py', mod, who, root, ','.join(L)]; runpy.run_path(here + '/cine3.py', run_name='__main__')

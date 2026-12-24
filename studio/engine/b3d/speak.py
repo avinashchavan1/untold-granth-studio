@@ -155,7 +155,7 @@ def perform3(s, t, look, lips=None, life=None, yaw=((0, 8),), head=((0, (2.5, 1.
             u, l, w, p_, c = track(arms[S_], t, lambda n: G[n] if isinstance(n, str) else n); f = lambda v, e=0.0: Rz @ Vector((q * v[0], v[1], v[2] + e)); s.aim('upperarm01.' + S_, f(u, .012 * br)); s.aim('lowerarm01.' + S_, f(l, .02 * br)); s.aim('wrist.' + S_, f(w)); palm(s, S_, f(p_)); curl(s, S_, c)
     cfg = getattr(s, 'facecfg', {}).get('look', {}); F = {**dict(mouthSmile=.26, cheekSquint=0, eyeSquint=.10, browDown=.14, eyeBlink=-.18, jawOpen=0, browInnerUp=0, browOuterUp=0), **cfg}; F.update({k: track(v, t) for k, v in face.items()}); b = blinkat(t, L_.blinks); F.update({k: F[k] * (1 - b) + b for k in ('eyeBlink', 'eyeBlinkLeft', 'eyeBlinkRight') if k in F})   # a feeling sets each eye by itself: both must still blink
     F['jawOpen'] = F.get('jawOpen', 0) * (1 - .28 * sk + .56 * wv)
-    if lips: F.update(lips(t))
+    F.update(lips(t) if lips else dict.fromkeys(VN, 0.0))   # silent = no word shape at all: without this the lips keep the last word of whatever shot was rendered before (M22R, Dec 24 2026)
     if lips and L_.slow is not None:   # the brows lift a little with the stressed words, a moment before the sound
         e = .20 * float(np.interp(t + .08, np.arange(len(L_.slow)) * .01, L_.slow)) - .07
         for k in ('browInnerUp', 'browOuterUp', 'browOuterUpLeft', 'browOuterUpRight'):
@@ -167,7 +167,7 @@ def light3(s):   # posing needs only the skeleton and the hair guides; everythin
         if o.name.split('.')[0] in SPLIT: continue
         for m in o.modifiers: m.show_viewport = False
 def headbox(s, w, h):   # HEADBOX=1: only the head is rendered again (hair, crown or face changed after the film was made); headfix.py lays it into the finished picture
-    from bpy_extras.object_utils import world_to_camera_view as W; sc = bpy.context.scene; r = sc.render; r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, 100; bpy.context.view_layer.update(); e = s.j('l-eye'); M = s.rig.matrix_world @ s.rig.pose.bones['head'].matrix @ s.rig.data.bones['head'].matrix_local.inverted(); Q = [W(sc, sc.camera, M @ Vector((x, y, e.z + z))) for x in (-.13, .13) for y in (-.15, .13) for z in (-.14, .17)]
+    from bpy_extras.object_utils import world_to_camera_view as W; sc = bpy.context.scene; r = sc.render; r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, 100; bpy.context.view_layer.update(); e = s.j('l-eye'); M = s.rig.matrix_world @ s.rig.pose.bones['head'].matrix @ s.rig.data.bones['head'].matrix_local.inverted(); Q = [W(sc, sc.camera, M @ Vector((x, y, e.z + z))) for x in ((-.065, .065) if os.environ['HEADBOX'] == 'mouth' else (-.13, .13)) for y in (-.15, -.03 if os.environ['HEADBOX'] == 'mouth' else .13) for z in ((-.135, -.025) if os.environ['HEADBOX'] == 'mouth' else (-.14, .17))]   # HEADBOX=mouth: only lips and chin
     c = lambda v, n: int(min(n, max(0, v))); x0, x1 = c(min(q.x for q in Q) * w - 28, w - 8), c(max(q.x for q in Q) * w + 28, w); y0, y1 = c(min(q.y for q in Q) * h - 28, h - 8), c(max(q.y for q in Q) * h + 28, h); x1, y1 = max(x1, x0 + 8), max(y1, y0 + 8)
     r.use_border = True; r.use_crop_to_border = False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0 / w, x1 / w, y0 / h, y1 / h; return x0, x1, h - y1, h - y0   # rows counted from the top, as in the picture
 def mine(i): p = os.environ.get('PART'); return not p or i % int(p.split('/')[1]) == int(p.split('/')[0])   # PART=2/5: this machine renders every fifth frame, from frame 2
