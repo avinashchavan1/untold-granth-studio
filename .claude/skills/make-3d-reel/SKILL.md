@@ -26,6 +26,9 @@ No kit: `setup.sh` fetches everything again from free (CC0) sources; the sound e
 | people: body, skin, eyes, hair, face solving | `engine/b3d/` `base wear real eye3 hair3 sculpt3 facefit look3 props3 outfit` |
 | feelings, speech, gestures | `moods.py`, `speak.py`, `acting.py` |
 | film: actors in one world, walking, cape, layers | `cine3.py` |
+| recorded human movement (walk, turn, stand), planted feet | `mocap3.py` (`Motion`), clips in `$B3D_HOME/mocap` |
+| fast tests: a built figure stays open and runs small jobs | `bench3.py <film> <who> <folder>` (`again()` reloads the code) |
+| one machine's share, or a repair of some pictures | `PART=1/5 bash share.sh <film> <folder>`; `LANES="karna;karna" SHOTS=R1 FRAMES=64-185 ...` |
 | places (river ghat, palace, bedchamber, sky) | `sets3.py`, `cine_set.py` |
 | joining, true colours, petals, glow | `cine_reel.py` |
 | sound: voices, music, effects, silences | `cine_sound.py` |
@@ -79,3 +82,14 @@ Look at sheets of ALL frames, people on grey, then the joined film. Zoom in wher
 - **A silent face is set to silent** (`speak.perform3`): the lips used to keep the last word of the shot rendered before, and twitched. When looking at every frame, look at the lips of people who do NOT speak, too: a few frames side by side, large.
 - 60 fps from helpers without the 30 fps pictures: `FPS60=1 PART=1/10` (3, 5, 7, 9 of 10 for five machines) = only the pictures in between.
 - Audit helpers: `sheet2.py <folder> <prefix> <shots> [who]` = every picture on sheets; `heads.py <shot> out.jpg <folders>` = only the heads, in order (shows flicker between hair and collar).
+
+## 6. Movement from recordings (Dec 24 2026, example: `m22s.py`, the river scene)
+- A person's `route` is a `mocap3.Motion`: takes of recorded clips that melt into each other, `rate` .75-.85 (slowed = royal), `anchor` = where he stands and looks at a moment, `hold=True` = he stands with planted feet but
+  weight, back and arms live. `leg` = hip to ankle of OUR figure; `shift` lets the next shot go on where the last one stopped. Hands, face and gaze are still acted by us (`arms`, 'cap' = the recorded arm).
+- Clips used: 142_13 (calm walk with a turn), 137_41 and 18_08 (standing), 16_33 (slow walk, stop). From the CMU database through Hugging Face `codepawl/cmu-mocap-glb`: free also for commercial films, never pass the clips on
+  as data, never put them in this public repository. Credit line: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." 100STYLE clips need "The 100STYLE Dataset - Ian Mason" (CC BY 4.0).
+- Order: stick figures through the real camera first (seconds), numbers for jerks (head and hips: acceleration under ~4 m/s2), 4 small pictures per shot, then the full render.
+- Look at the feet and their shadows: in a turn both feet were once 1 cm off the ground. `cine3.Actor.low` now keeps the lowest foot on the ground; `toeup=6` keeps the foot flat in a slow turn (24 for a walk).
+- Two people in one 9:16 picture: side by side, about 1 m apart, camera 5-6 m away with a 50-57 lens; check the crown and hands at the LAST picture of the push-in, not only the first.
+- Steps, cape and armour sounds follow the new feet: take the landing times from the movement, not from the old cut.
+- At most two film lanes and one bench figure in 15 GB; a third lane plus two bench figures ran out of memory.
