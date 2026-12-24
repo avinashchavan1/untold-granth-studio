@@ -85,6 +85,7 @@ Look at sheets of ALL frames, people on grey, then the joined film. Zoom in wher
   Knees: the leg that carries him is nearly straight (about 10 degrees, the other 15-20); 25-30 on both looks like crouching (`Motion.still` + `cine3.sink`).
 - **joined palms (namaste)**: wrists ~6 cm, finger tips ~4 cm apart, both hands equally high, `life=.05` on that person in that shot (the arms' own small life would part them); a blade never points at a face
 - skirt pleats swinging into the legs in a quick turn → `fan=.15`
+- **cloth on the thighs in every walk, large**: a small grey spot came through Karna's dhoti for 25 pictures → `patchhole.py` mends it in the pictures, no new render
 - faces: both eyes on one point, irises human size, mouth shapes not shouting, every person a different face, Indian
 - specks around white hair (`dust` in `cine_reel.py`), dark holes in a pillow or floor where nobody covers them
 - colours: skin, black hair, white, gold and blue sky as in the approved stills; no orange or golden wash
