@@ -64,7 +64,7 @@ No kit: `setup.sh` fetches everything again from free (CC0) sources; the sound e
 | joining, true colours, petals, glow | `cine_reel.py`; `unwash=dict()` on a person whom strong light washed out; logo away while the big title shows: `logohide.py`, `logotail.py` |
 | sound: voices, music, effects, silences | `cine_sound.py` |
 | sharing the work over machines, 60 fps | `cine_helper.sh`, `farm3.py`, `progress.sh`, `cine60.py` |
-| checks: feet and steps before rendering; cloth, knees or hands that pop after rendering; background jumps after joining | `movecheck.py`; `jumps.py`; `placejerk.py` (places alone), `jerk.py` (joined film) (try a new check on a KNOWN fault first: the first `jumps.py` called the broken shot 3 even) |
+| checks: feet and steps before rendering; cloth, knees or hands that pop after rendering; background jumps after joining | `movecheck.py`; `jumps.py`; `placejerk.py` (places alone; big numbers: look with `motionline.py`, smooth curves = fine), `jerk.py` (joined film) (try a new check on a KNOWN fault first: the first `jumps.py` called the broken shot 3 even) |
 | speed (skin patterns stored once) | `bake3.py` |
 | one file per character | `series/<series>/art/b3d/<who>_real.py` |
 | one file per film: lines, light, shots, camera, acting, sound | `series/<series>/art/b3d/m22f.py` (helpers, props), `m22g.py` = the 15-shot film with recorded movement (**copy this one to start a new film**) |
