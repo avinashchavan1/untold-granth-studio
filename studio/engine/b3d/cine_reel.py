@@ -2,7 +2,7 @@
 Every frame: the place, then the people from back to front (each softened by its own distance), the light of the place creeping round their edges, a veil of golden sun, petals on the wind, a little glow; 720 -> 1080, sharpened."""
 import sys, os, glob, math, subprocess, importlib, argparse
 A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('root'); A.add_argument('out'); A.add_argument('--audio'); A.add_argument('--overlay'); A.add_argument('--at'); A.add_argument('--seg'); A.add_argument('--only'); A.add_argument('--workers', type=int, default=4); A.add_argument('--size', default='1080x1920'); a = A.parse_args(); sys.argv = sys.argv[:1]
-import cv2, numpy as np; from concurrent.futures import ThreadPoolExecutor; import cine3; from cine3 import cam_at
+import functools, cv2, numpy as np; from concurrent.futures import ThreadPoolExecutor; import cine3; from cine3 import cam_at
 M = importlib.import_module(a.mod); W, H = map(int, a.size.split('x')); FPS = M.FPS
 def near(d, i):
     for k in range(0, 40):
@@ -10,15 +10,37 @@ def near(d, i):
             f = '%s/%04d.png' % (d, j)
             if j >= 0 and os.path.exists(f): return f
 DIS = None
-def between(a_, b_, k):   # the picture between two pictures of the place, moved along the camera's own flow
-    d = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); d.setFinestScale(0); g = lambda p: cv2.cvtColor(p, 6); ga, gb = g(a_), g(b_); f, r = d.calc(ga, gb, None), d.calc(gb, ga, None); h, w = ga.shape; y, x = np.mgrid[0:h, 0:w].astype('f'); W_ = lambda p, q, s: cv2.remap(p, x + q[..., 0] * s, y + q[..., 1] * s, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); f2, r2 = W_(f, f, -k), W_(r, r, k - 1)
-    return W_(a_.astype('f'), f2, -k) * (1 - k) + W_(b_.astype('f'), r2, k - 1) * k
+@functools.lru_cache(maxsize=10)
+def flows(pa, pb):   # one pair of real pictures serves every picture between them
+    a_, b_ = cv2.imread(pa), cv2.imread(pb)
+    d = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); d.setFinestScale(0); g = lambda p: cv2.cvtColor(p, 6); ga, gb = g(a_), g(b_); f, r = d.calc(ga, gb, None), d.calc(gb, ga, None); h, w = ga.shape; y, x = np.mgrid[0:h, 0:w].astype('f')
+    def mend(f, r):
+        X, Y = x + f[..., 0], y + f[..., 1]; c = cv2.remap(r, X, Y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(1e4, 1e4)); bad = np.hypot(*(np.moveaxis(f + c, 2, 0))) > 1.5
+        s = np.zeros((h, w), bool); s[4::12, 4::12] = 1; s &= ~bad; p = np.dstack([x, y])[s]
+        if len(p) < 60: return f
+        H, _ = cv2.findHomography(p, p + f[s], cv2.RANSAC, 2.5)
+        if H is None: return f
+        z = H[2, 0] * x + H[2, 1] * y + H[2, 2]; q = np.dstack([(H[0, 0] * x + H[0, 1] * y + H[0, 2]) / z - x, (H[1, 0] * x + H[1, 1] * y + H[1, 2]) / z - y]).astype('f')
+        # only the strip at the edge that the other picture does not show (plus a soft rim), never the middle
+        rim = np.minimum.reduce([x + q[..., 0], y + q[..., 1], w - 1 - x - q[..., 0], h - 1 - y - q[..., 1]]); ok = ((rim > 14) & ~bad).astype('f'); S = (0, 0); B = lambda p: cv2.resize(cv2.GaussianBlur(cv2.resize(p, (w // 4, h // 4), interpolation=cv2.INTER_AREA), S, w / 80), (w, h)); q = q + B((f - q) * ok[..., None]) / (B(ok) + .02)[..., None]   # things close to the camera move more than the plane: carry on what the good flow beside the edge does
+        X, Y = x + q[..., 0], y + q[..., 1]; o = np.minimum.reduce([X, Y, w - 1 - X, h - 1 - Y]); m = np.clip((14 - o) / 14, 0, 1)[..., None]
+        return f * (1 - m) + q * m
+    return a_.astype('f'), b_.astype('f'), mend(f, r), mend(r, f)
+def between(pa, pb, k):
+    """the picture between two pictures of the place, moved along the camera's own flow. Near an edge where new scenery comes in the flow has nothing to follow:
+    there the camera's own movement (one plane fitted to the good flow) takes over, and only the picture that really shows that spot is used."""
+    a_, b_, f, r = flows(pa, pb); h, w = f.shape[:2]; y, x = np.mgrid[0:h, 0:w].astype('f')
+    W_ = lambda p, q, s: cv2.remap(p, x + q[..., 0] * s, y + q[..., 1] * s, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    f2, r2 = W_(f, f, -k), W_(r, r, k - 1)
+    def inside(q, s): X, Y = x + q[..., 0] * s, y + q[..., 1] * s; return np.clip(np.minimum.reduce([X, Y, w - 1 - X, h - 1 - Y]) / 4 + 1, 0, 1)[..., None]
+    wa, wb = (1 - k) * inside(f2, -k) + 1e-4 * (1 - k), k * inside(r2, k - 1) + 1e-4 * k
+    return (W_(a_, f2, -k) * wa + W_(b_, r2, k - 1) * wb) / (wa + wb)
 def place_at(d, i):
     f = '%s/%04d.png' % (d, i)
     if os.path.exists(f): return cv2.imread(f).astype('f') / 255
     lo = next((j for j in range(i - 1, max(-1, i - 9), -1) if os.path.exists('%s/%04d.png' % (d, j))), None); hi = next((j for j in range(i + 1, i + 9) if os.path.exists('%s/%04d.png' % (d, j))), None)
     if lo is None or hi is None: f = near(d, i); return cv2.imread(f).astype('f') / 255 if f else None
-    return np.clip(between(cv2.imread('%s/%04d.png' % (d, lo)), cv2.imread('%s/%04d.png' % (d, hi)), (i - lo) / (hi - lo)) / 255, 0, 1)
+    return np.clip(between('%s/%04d.png' % (d, lo), '%s/%04d.png' % (d, hi), (i - lo) / (hi - lo)) / 255, 0, 1)
 def dust(im):   # tiny hairs of the neck that turned with the head hang in the air as loose specks: whatever is that thin goes, beard and hair stay
     al = im[..., 3].astype('f') / 65535; d = cv2.GaussianBlur(al, (0, 0), 3.2 * im.shape[0] / 1280); k = np.clip((d - .21) / .16, 0, 1); im[..., 3] = im[..., 3] * (k * k * (3 - 2 * k)); return im
 def tidy(im):   # few light samples leave thin hair speckled along the outline (as in reel3.py); -> premultiplied
