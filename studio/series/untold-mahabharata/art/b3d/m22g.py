@@ -37,7 +37,7 @@ def shots():
         who=[K(route=M['g7k'], floor=0, mood=[(0, 'respect', .6), (2.4, 'resolve', .4)], look=[(0, (0, 0, 1.96))], arms={}, wind=wind, gust=.35, blinks=(1.8,), unwash=dict(gm=1.45, tint=(.46, .65, .86), red=2.0, hue=(23, 31), face=(.276, .357, .074, .049))), D(route=M['g7d'], floor=0, light=LIGHT['aura'], lips=(6, 28.60), mood=[(0, 'sad', .3), (1.2, 'calm'), (2.4, 'resolve', .5)], look=[(0, (0, -1.02, 1.74))], arms={'L': [(0, 'cap'), (.4, 'cap'), (2.0, 'explain'), (3.75, 'explain')]}, head=[(0, (4, 0, 0)), (1.2, (1, 0, 0))], wind=wind, gust=.3, blinks=(.8, 2.9), seed=11, unwash=dict(gm=1, tint=(1, 1, 1), red=2.0))]),
     {**spear, 'id': 'G8', 'at': 32.35, 'fine': 2},
     # 5 he wakes, and understands
-    dict(id='G9', at=34.45, set='chamber', light='night', stop=2.4, ev=.10, spl=10, cam=cam([(0, (.95, 2.42, 1.46)), (2.6, (.80, 1.86, 1.58)), (5.5, (.62, 1.62, 1.62))], [(0, (-.55, 3.16, 1.06)), (.7, (-.55, 3.10, 1.12)), (2.6, (-.53, 2.62, 1.56)), (5.5, (-.53, 2.60, 1.60))], [(0, 33), (5.5, 44)], (-.5, 2.7, 1.5)),
+    dict(id='G9', at=34.45, set='chamber', hide=[('post', .55, 1.80)], light='night', stop=2.4, ev=.10, spl=10, cam=cam([(0, (.95, 2.42, 1.46)), (2.6, (.80, 1.86, 1.58)), (5.5, (.62, 1.62, 1.62))], [(0, (-.55, 3.16, 1.06)), (.7, (-.55, 3.10, 1.12)), (2.6, (-.53, 2.62, 1.56)), (5.5, (-.53, 2.60, 1.60))], [(0, 33), (5.5, 44)], (-.5, 2.7, 1.5)),
         who=[K(top=1, route=old['19']['who'][0]['route'], tilt=((0, -78), (.65, -78), (2.45, -4), (5.5, -6)), bed=((0, BED),), floor=0, open_=((0, 1), (.22, 1), (.50, 0)), mood=[(0, 'calm'), (.35, 'surprise', .55), (2.2, 'fear', .2), (3.3, 'doubt', .35), (4.6, 'knowing', .7)], look=[(0, (-.55, 3.4, 9)), (.6, (-.3, 2.0, 5)), (2.3, (1.6, 0, 1.75)), (3.3, (1.6, 0, 1.75)), (4.3, (.75, .4, 1.66))], head=[(0, (4, 0, 0)), (1.6, (7, 0, 0)), (2.8, (2, 0, 0)), (4.4, (0, 2, 0))], arms={'R': [(0, 'chest'), (.8, 'chest'), (2.3, 'low')], 'L': [(0, 'low')]}, wear='sleep', shake=((0, 0), (2.0, 0), (2.6, .3), (4.0, .1)), blinks=(1.5, 3.1, 4.9))]),
     # 6 the river: the approved scene
     {k: v for k, v in r1.items() if k not in ('n', 'dur', 'every')}, {k: v for k, v in r2.items() if k not in ('n', 'dur', 'every')},
@@ -70,4 +70,4 @@ SOUND = sound()
 import importlib.util
 if importlib.util.find_spec('bpy'):
     SHOTS = shots()
-    for c in SHOTS: c['n'] = int(round(c['dur'] * FPS)) + 1; c['every'] = (1 if c.get('fine') else 3 if c['set'] == 'chamber' else 2) * FPS // 30
+    for c in SHOTS: c['n'] = int(round(c['dur'] * FPS)) + 1; c['every'] = 3 if c['set'] == 'chamber' and FPS == 60 else (1 if c.get('fine') else 2) * FPS // 30

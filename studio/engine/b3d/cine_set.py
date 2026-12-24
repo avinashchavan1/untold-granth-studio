@@ -18,6 +18,9 @@ if __name__ == '__main__':
             if c.get('gold', 1) and cur == 'ghat': golden()
             k = camera((0, -5, 1), (0, 0, 1), 50); k.data.dof.use_dof = True; k.data.clip_end = 2000; k.data.clip_start = .05; s = bpy.context.scene; s.render.engine = 'CYCLES'; y = s.cycles; y.device = 'CPU'; y.samples = spl; y.use_adaptive_sampling = False; y.use_denoising = True; y.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; y.denoising_prefilter = 'FAST'; y.max_bounces = 4; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.seed = 3; s.render.use_persistent_data = True; s.render.film_transparent = False; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = H * 9 // 16, H, 100; s.render.image_settings.file_format = 'PNG'
         if hasattr(M, 'props_of'): X_ = M.props_of(sets3, c, X_)   # things that belong to one shot only
+        for o in bpy.data.objects:   # 'hide': [(name, x, y)] = things of the place the camera brushes past (they would show BEHIND the person, who is his own layer)
+            if any(o.name.startswith(n) for n, x, y in c.get('hide', ())) or o.get('hid'):
+                b = sum((o.matrix_world @ V3(v) for v in o.bound_box), V3((0, 0, 0))) / 8; o.hide_render = any(o.name.startswith(n) and math.hypot(b[0] - x, b[1] - y) < .12 for n, x, y in c.get('hide', ())); o['hid'] = 1; o.hide_render and print('hidden', o.name, '%.2f %.2f' % (b[0], b[1]))
         d = os.path.join(out, c['id'] + '_set' + ('_at' if at_ else '')); os.makedirs(d, exist_ok=True); s.view_settings.exposure = ev + c.get('ev', -.22); TT = [float(x) for x in at_.split(',')] if at_ else [i / M.FPS for i in range(c['n'])]
         from cine3 import aimcam
         s.cycles.samples = c.get('spl', spl)
@@ -25,6 +28,7 @@ if __name__ == '__main__':
         for i in sorted(range(len(TT)), key=lambda i: (next(j for j, q in enumerate((8, 4, 2, 1)) if i % q == 0), i)):
             f = '%s/%04d' % (d, i)
             if not at_ and i % c.get('every', 1) and i != len(TT) - 1: continue   # soft backgrounds: every second picture, the film camera's own movement fills the others (cine_reel.py)
+            if os.environ.get('PICK') and not at_ and not eval(os.environ['PICK'], dict(i=i, id=c['id'])): continue   # e.g. PICK="i % 6 == 3": only these pictures
             if os.path.exists(f + '.png') or (p_ and i % int(p_.split('/')[1]) != int(p_.split('/')[0])): continue
             try: os.close(os.open(f + '.lock', os.O_CREAT | os.O_EXCL))
             except FileExistsError: continue
