@@ -61,7 +61,7 @@ No kit: `setup.sh` fetches everything again from free (CC0) sources; the sound e
 | fast tests: a built figure stays open and runs small jobs | `bench3.py <film> <who> <folder>` (`again()` reloads the code) |
 | one machine's share, or a repair of some pictures | `PART=1/5 bash share.sh <film> <folder>`; `LANES="karna;karna" SHOTS=R1 FRAMES=64-185 ...` |
 | places (river ghat, palace, bedchamber, sky) | `sets3.py`, `cine_set.py`; `PICK="i % 30 in (0, 3)"` renders only chosen pictures; `hide` takes a thing of the place away |
-| joining, true colours, petals, glow | `cine_reel.py`; `unwash=dict()` on a person whom strong light washed out; logo away while the big title shows: `logohide.py`, `logotail.py` |
+| joining, true colours, petals, glow | `cine_reel.py`; `unwash=dict()` on a person whom strong light washed out; logo away while the big title shows: `logohide.py`, `logotail.py`; closing title off a crown: `tailclean.py` |
 | sound: voices, music, effects, silences | `cine_sound.py` |
 | sharing the work over machines, 60 fps | `cine_helper.sh`, `farm3.py`, `progress.sh`, `cine60.py` |
 | checks: feet and steps before rendering; cloth, knees or hands that pop after rendering; background jumps after joining | `movecheck.py`; `jumps.py`; `placejerk.py` (places alone; big numbers: look with `motionline.py`, smooth curves = fine), `jerk.py` (joined film) (try a new check on a KNOWN fault first: the first `jumps.py` called the broken shot 3 even) |
@@ -132,4 +132,5 @@ Look at sheets of ALL frames, people on grey, then the joined film. Zoom in wher
 - At most two film lanes and one bench figure in 15 GB; a third lane plus two bench figures ran out of memory.
 - Check the cloth just under the belt from the side: a step in the modelled cloth showed as a kink in every pose, with pale cloth behind it (river scene, first version). `Actor.cloth` now straightens it once per figure (`hung`).
 - Captions: a character's line lights up from the start of its sound file; when the file opens with a breath (Karna's "Devraj" starts 0.7 s in), start the caption at the first word (`<line>.align.json`).
+- **The full film (15 shots, 68.2 s, 60 fps, Dec 24 2026):** masters repo `3d/films/`: `M22R_full_60fps.mp4`, `M22R_words.mov` (words alone), `M22R_sound.wav`, `M22R_shots_60fps.tar` (every shot joined, to change one shot and join again).
 - The approved-for-review scene: masters repo `3d/films/M22R_river_scene_60fps.mp4` (12.35 s, 741 pictures; five machines, about 1.5 h with one repair).
