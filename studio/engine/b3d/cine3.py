@@ -5,7 +5,7 @@ An actor is always computed at the origin facing -y (skin, hair and gaze stay ex
   Track / curve       smooth movement through keys
   Route               a walk: [(t, x, y), ...] + turns -> body, heading, feet
 Angles in degrees; heading 0 = facing -y, 90 = facing +x, 180 = facing +y."""
-import sys; ARGV0 = sys.argv[1:]; sys.argv = sys.argv[:1]
+import sys; ARGV0 = sys.argv[1:] or globals().get("ARGV0", []); sys.argv = sys.argv[:1]
 from look3 import *
 from acting import track, sm
 import numpy as np
@@ -54,6 +54,7 @@ class Swing:   # a hanging hem as a pendulum in the world: it lags when he walks
         for i, t in enumerate(W.t): w = track(wind, t) if len(wind) else (0, 0); g = np.array(w) * (1 + .35 * math.sin(t * 2.3) + .25 * math.sin(t * 5.1 + 1)); a = -k * (x - A[i]) - c * (v - g); v = v + a / 120; x = x + v / 120; W.q.append(x - A[i])
         W.q = np.array(W.q); W.H = np.array([R.at(t)[1] for t in W.t])
     def at(W, t): q = np.array([np.interp(t, W.t, W.q[:, j]) for j in (0, 1)]); h = float(np.interp(t, W.t, W.H)); return (rz(-h) @ np.array([*q, 0]))[:2]
+HAN = np.hanning(13)[1:-1] / np.hanning(13).sum()
 LOOSE = ('cape', 'fan', 'tail', 'dhoti'); HEM = .165   # the front pleats end this high above the floor
 class Actor:
     hem_ = HEM; fan_ = 1.0
@@ -93,6 +94,7 @@ class Actor:
             for k in kb: q_ = np.zeros(n * 3, 'f'); k.data.foreach_get('co', q_); k.data.foreach_set('co', q_ + D.ravel())
             me.update(); print('legs slimmer under the cloth: hem %.2f, %d points, up to %.3f m' % (hem, int((np.abs(D).max(1) > .001).sum()), float(np.hypot(D[:, 0], D[:, 1]).max())), flush=True)
     def legs(A, R, t, P, h, v, bob=1.0):   # called inside perform3, after the standing pose
+        if getattr(R, 'cap', 0): return A.recorded(R, t, P, h)
         s = A.s; pb = s.rig.pose.bones; go = min(1, v / .9); F = {S_: R.foot(S_, t) for S_ in 'LR'}; tgt = {}; roll = {}; 
         for q, S_ in ((1, 'L'), (-1, 'R')):
             p, hh, u, heel, land = F[S_]; a = inv(P, h, p); d = hh - h; f = rz(d + q * R.toe) @ np.array([0, -1.0, 0]); up = .085 * heel; a = a + np.array([0, 0, A.ank + A.sole + up]) + f * (.060 * heel); tgt[S_] = a; roll[S_] = (f, heel, land)
@@ -109,6 +111,42 @@ class Actor:
             swingto('upperleg01.' + S_, H, np.array(pb['lowerleg01.' + S_].head), K - H); K = np.array(pb['lowerleg01.' + S_].head); swingto('lowerleg01.' + S_, K, np.array(pb['foot.' + S_].head), T_ - K)
             pitch = math.radians(-34 * heel + 17 * land * (0 if heel else 1)); w = A.ball[S_] - A.an[S_]; w = w / np.linalg.norm(w); base = math.atan2(w[2], math.hypot(w[0], w[1])); e = base + pitch; s.aim('foot.' + S_, tuple(f * math.cos(e) + np.array([0, 0, math.sin(e)])))
         A.F = F; return drop
+    def turnm(A, bone, M3):   # turn a bone by a matrix, about its own head
+        x = A.s.rig.pose.bones[bone]; bpy.context.view_layer.update(); hd = x.head.copy(); x.matrix = Matrix.Translation(hd) @ Matrix([tuple(map(float, r)) for r in M3]).to_4x4() @ Matrix.Translation(-hd) @ x.matrix; bpy.context.view_layer.update()
+    def recorded(A, R, t, P, h, still=.85):   # mocap3.Motion: hips, back, shoulders and legs of a real person; called inside perform3 after the standing pose
+        from mocap3 import power, ortho
+        s = A.s; pb = s.rig.pose.bones; pel, che = ortho(R._i(R.pel, t)), ortho(R._i(R.che, t)); s.rig.location = (0, 0, 0); bpy.context.view_layer.update(); A.turnm('root', pel); part = power(che @ pel.T, .25)
+        for b in ('spine04', 'spine03', 'spine02', 'spine01'): A.turnm(b, part)
+        back = power(che.T, still * .5); A.turnm('neck02', back); A.turnm('head', back)   # the head stays level while the chest turns and sways, as with everybody who looks at something
+        F = {S_: R.foot(S_, t) for S_ in 'LR'}; leg = A.th + A.sh; tgt, dirs = A.steps(R, t, P, h); A.piv = np.array(s.rig.data.bones['root'].head_local)
+        drop = A.sink(R, t); A.drop = drop; s.rig.location = (0, 0, -drop); bpy.context.view_layer.update(); lift = np.array([0, 0, drop])
+        def swingto(bone, a, b, d): A.turnm(bone, np.array(Vector(b - a).rotation_difference(Vector(d)).to_matrix()))
+        for q, S_ in ((1, 'L'), (-1, 'R')):
+            H = np.array(pb['upperleg01.' + S_].head); T_ = tgt[S_] + lift; d = T_ - H; n = min(np.linalg.norm(d), .9985 * leg); d = d / np.linalg.norm(d); f, fd = dirs[S_]; ca = min(1, max(-1, (A.th ** 2 + n * n - A.sh ** 2) / (2 * A.th * n))); pole = f * .55 + np.array([q * .06, -.5, 0]); pole = pole - d * pole.dot(d); pole /= np.linalg.norm(pole); K = H + d * A.th * ca + pole * A.th * math.sqrt(1 - ca * ca)
+            swingto('upperleg01.' + S_, H, np.array(pb['lowerleg01.' + S_].head), K - H); K = np.array(pb['lowerleg01.' + S_].head); swingto('lowerleg01.' + S_, K, np.array(pb['foot.' + S_].head), T_ - K); s.aim('foot.' + S_, tuple(fd))
+        A.F = F; return drop
+    def steps(A, R, t, P, h):   # where both ankles are, in his own space, and which way the feet point
+        tgt = {}; dirs = {}
+        for S_ in 'LR':
+            p, hh, sw_, pit, _ = R.foot(S_, t); w = A.ball[S_] - A.an[S_]; l = np.linalg.norm(w); base = math.atan2(w[2], math.hypot(w[0], w[1])); e = base + math.radians(max(-62, min(24, pit))); f = rz(hh - h) @ np.array([0, -1.0, 0]); d = f * math.cos(e) + np.array([0, 0, math.sin(e)]); b = inv(P, h, p); b[2] = p[2] + A.ball[S_][2] + .012 * min(1, max(0, -pit) / 12) + max(0, math.sin(math.radians(max(0, pit)))) * l * .55; dirs[S_] = (f, d); tgt[S_] = b - d * l
+        return tgt, dirs
+    def sink(A, R, t):   # how much the hips go down: as recorded, and enough for both legs to reach; the largest need of the moment, softened, so no knee ever snaps straight
+        C_ = A.__dict__.setdefault('_sink', {}); leg = A.th + A.sh; l = .992 * leg
+        def need(k):
+            if (id(R), k) not in C_:
+                u = k / 50; P, h, _ = R.place(u); tgt, _ = A.steps(R, u, P, h); pel = R._i(R.pel, u); d_ = max(-.015, .010 - R._i(R.z, u) * leg / .86)
+                for _ in range(2):
+                    for S_ in 'LR':
+                        H = A.piv + pel @ (A.hip[S_] - A.piv) - np.array([0, 0, d_]); d = tgt[S_] - H
+                        if np.linalg.norm(d) > l: d_ += max(0, (H[2] - tgt[S_][2]) - math.sqrt(max(l * l - d[0] ** 2 - d[1] ** 2, .01)))
+                C_[id(R), k] = d_
+            return C_[id(R), k]
+        x = t * 50; k0 = int(math.floor(x)); g = lambda k: sum(max(need(k + a + b) for b in range(-3, 4)) * w for a, w in zip(range(-5, 6), HAN)); return g(k0) * (1 - x + k0) + g(k0 + 1) * (x - k0)
+    def captured(A, R, t):   # the recorded arms as gestures (acting.G): a wider upper arm, because of armour and shawl
+        o = {}
+        for S_ in 'LR':
+            u, l, w = R._i(R.arm[S_], t); u = u + np.array([.10, 0, 0]); l = l + np.array([.03, 0, 0]); w = w * .5 + l * .5; up = max(0, min(1, (l[2] + .75) / .6)); o[S_] = (tuple(u), tuple(l), tuple(w), (-1 + .7 * up, .1, .9 * up), 30)
+        return o
     def arms(A, R, t, v):   # swinging opposite to the legs: {'L': gesture tuple, 'R': ...} for perform3(arms=)
         go = min(1, v / .9); o = {}
         for q, S_ in ((1, 'L'), (-1, 'R')):
@@ -210,9 +248,19 @@ def cam_at(c, t):   # a shot's camera at time t: place, target, lens, focus dist
     k = c['cam']; f = curve if k.get('flow', 1) else line; l, a = f(k['loc'], t), f(k['at'], t); n = float(f([(q, (v,)) for q, v in k['lens']], t)[0]); s = k.get('shake', 0)
     if s: l = l + s * np.array([math.sin(t * 2.1) + .5 * math.sin(t * 4.7 + 1), 0, .8 * math.sin(t * 1.7 + 2) + .4 * math.sin(t * 5.3)]) * .01
     fo = np.linalg.norm(l - np.array(k['focus'] if 'focus' in k else a)); return l, a, n, float(fo), float(k.get('roll', 0))
-def film_actor(M, who, root, ask='all', w=720, h=1280, spl=5):
+def flow(K, t, f):   # like acting.track, but every change starts and ends without any jerk; the last value = how much of it is a held gesture (0 = recorded arm)
+    from acting import mix
+    k = lambda n: tuple(f(n)) + (0.0 if n == 'cap' else 1.0,)
+    if t <= K[0][0]: return k(K[0][1])
+    for (a, u), (b, v) in zip(K, K[1:]):
+        if t < b: x = (t - a) / (b - a); x = x ** 3 * (10 - 15 * x + 6 * x * x); return mix(k(u), k(v), x)
+    return k(K[-1][1])
+def film_actor(M, who, root, ask='all', w=720, h=1280, spl=5): s, A = build(M, who); shoot(M, who, s, A, root, ask, w, h, spl)
+def build(M, who):   # the figure, dressed and ready (~5 min); then shoot() as often as wanted
+    import importlib, time, speak as SP, moods as MD; T0 = time.time(); clear(); cast_ = importlib.import_module(who + '_real'); hook = getattr(M, 'before', None); hook and hook(cast_, who); s = getattr(cast_, who + '_real')(); hook = getattr(M, 'dress', None); hook and hook(s, who); MD.prepare(s); SP.ready(s, who); MD.creases(s); MD.MOODS['calm']['face'].update(eyeBlink=.10, eyeSquint=.12); MD.MOODS['smile']['face'].update(eyeBlink=.17); A = Actor(s); hook = getattr(M, 'after', None); hook and hook(s, who, A); print(who, 'ready %.0f s' % (time.time() - T0), flush=True); return s, A
+def shoot(M, who, s, A, root, ask='all', w=720, h=1280, spl=5):
     """renders every appearance of one actor in M.SHOTS as <root>/<shot>_<who>/0000.png (transparent). AT=.5,1.2 = chosen moments, small; PART=k/N = this machine's share"""
-    import importlib, time, speak as SP, moods as MD; T0 = time.time(); clear(); cast_ = importlib.import_module(who + '_real'); hook = getattr(M, 'before', None); hook and hook(cast_, who); s = getattr(cast_, who + '_real')(); hook = getattr(M, 'dress', None); hook and hook(s, who); MD.prepare(s); SP.ready(s, who); MD.creases(s); MD.MOODS['calm']['face'].update(eyeBlink=.10, eyeSquint=.12); MD.MOODS['smile']['face'].update(eyeBlink=.17); A = Actor(s); hook = getattr(M, 'after', None); hook and hook(s, who, A); print(who, 'ready %.0f s' % (time.time() - T0), flush=True); at_ = os.environ.get('AT')
+    import time, speak as SP, moods as MD; T0 = time.time(); at_ = os.environ.get('AT')
     for c in M.SHOTS:
         for q in c['who']:
             if q['who'] != who or (ask != 'all' and c['id'] not in ask.split(',')): continue
@@ -227,14 +275,22 @@ def film_actor(M, who, root, ask='all', w=720, h=1280, spl=5):
                 me = bpy.data.meshes.new('floorcatch'); me.from_pydata([(-3, -3, 0), (3, -3, 0), (3, 3, 0), (-3, 3, 0)], [], [[0, 1, 2, 3]]); fl = bpy.data.objects.new('floorcatch', me); bpy.context.collection.objects.link(fl); fl.is_shadow_catcher = True
             if q.get('lips'): L0, off = M.voice(SP, q['lips']); lips = lambda t: L0[0](t + off); env = L0[1]
             A.fan_ = q.get('fan', 1.0)   # how freely the front pleats swing (less in a quick turn)
-            life = SP.Life(env, blinks=q.get('blinks', (.9,)), glances=q.get('glances', ((0, (0, 0)),)), seed=q.get('seed', ord(c['id'][0]) * .7), nod=2.0)
+            life = SP.Life(env, blinks=q.get('blinks', (.9,)), glances=q.get('glances', ((0, (0, 0)),)), seed=q.get('seed', ord(c['id'][0]) * .7), nod=2.0); life.free = q.get('free')
             def act(s, i, c=c, q=q, R=R, sw=sw, lips=lips, life=life):
-                t = TT[int(round(i * (1 if at_ else M.FPS)))]; P, hd, v, loc_, A_ = frame_of(q, R, t); turn(q.get('lit', 0) - hd); look = loc_(curve(q['look'], t)); e = np.array([0, -.05, s.j('l-eye').z]); g = look - e; ya = math.degrees(math.atan2(g[0], -g[1])); pi_ = math.degrees(math.atan2(-g[2], math.hypot(g[0], g[1]))); ya = max(-q.get('neck', 62), min(q.get('neck', 62), ya)); pi_ = max(-28, min(28, pi_)); hn = curve(q.get('head', [(0, (0, 0, 0))]), t); hk = q.get('follow', .82)
+                t = TT[int(round(i * (1 if at_ else M.FPS)))]; P, hd, v, loc_, A_ = frame_of(q, R, t); turn(q.get('lit', 0) - hd); look = loc_(curve(q['look'], t))
+                eyes_ = None
+                if getattr(R, 'cap', 0): eyes_ = look; ws = [(d_, math.sin(math.pi * (d_ + .03) / .66) ** 2) for d_ in np.arange(0, .61, .05)]; look = loc_(sum(curve(q['look'], t - d_) * w for d_, w in ws) / sum(w for _, w in ws))   # the eyes go first, the head follows softly
+                e = np.array([0, -.05, s.j('l-eye').z]); g = look - e; ya = math.degrees(math.atan2(g[0], -g[1])); pi_ = math.degrees(math.atan2(-g[2], math.hypot(g[0], g[1]))); ya = max(-q.get('neck', 62), min(q.get('neck', 62), ya)); pi_ = max(-28, min(28, pi_)); hn = curve(q.get('head', [(0, (0, 0, 0))]), t); hk = q.get('follow', .82)
                 far = max(1.2, np.linalg.norm(g)); gz = e + np.array([math.sin(math.radians(ya)) * math.cos(math.radians(pi_)), -math.cos(math.radians(ya)) * math.cos(math.radians(pi_)), -math.sin(math.radians(pi_))]) * far
-                arms = {k: [(0, g_)] for k, g_ in A.arms(R, t, v).items()}; K = q.get('arms') or {}; w_ = sm(v, .05, .5)
+                cap = getattr(R, 'cap', 0); arms = {k: [(0, g_)] for k, g_ in (A.captured if cap else lambda R, t: A.arms(R, t, v))(R, t).items()}; K = q.get('arms') or {}; w_ = 0 if cap else sm(v, .05, .5)
                 from acting import G, mix
+                if cap:   # a gesture is one flowing movement: the upper arm leads, forearm, hand and fingers follow a little later; between gestures ('cap') the arm is the recorded one, and its small life stays in every held pose
+                    for S_, tr in K.items():
+                        own = arms[S_][0][1]; g_ = lambda n: own if n == 'cap' else (G[n] if isinstance(n, str) else n); X = [flow(tr, t - dl, g_) for dl in (0, .09, .17, .20)]; calm_ = [R._i(R.armlow[S_], t)[i] for i in range(3)]; lf = [np.array(own[i]) - calm_[i] for i in range(3)]; arms[S_] = [(0, tuple(tuple(np.array(X[i][i]) + .5 * lf[i] * X[i][5]) for i in range(3)) + (X[2][3], X[3][4]))]
+                    K = {}
                 for S_, tr in K.items(): a = track(tr, t, lambda n: G[n] if isinstance(n, str) else n); arms[S_] = [(0, mix(a, arms[S_][0][1], w_))]
                 kw = dict(shake=q.get('shake', ((0, 0),)), lean=q.get('lean', ((0, 0),))); sp = track(q.get('chest', ((0, 0),)), t)
+                if eyes_ is not None: g2 = eyes_ - e; y2 = max(ya - 24, min(ya + 24, math.degrees(math.atan2(g2[0], -g2[1])))); p2 = max(pi_ - 16, min(pi_ + 16, math.degrees(math.atan2(-g2[2], math.hypot(g2[0], g2[1]))))); gz = e + np.array([math.sin(math.radians(y2)) * math.cos(math.radians(p2)), -math.cos(math.radians(y2)) * math.cos(math.radians(p2)), -math.sin(math.radians(p2))]) * max(1.2, np.linalg.norm(g2))
                 def body(s, t_): s.turn('spine02', 0, 0, sp); A.legs(R, t, P, hd, v)
                 MD.act(s, t, tuple(gz), q['mood'], life, lips, head=(3 + pi_ * hk + hn[0], hn[1], ya * hk + hn[2]), yaw=((0, 0),), arms=arms, body=body, **kw); A.cloth(R, t, sw, q.get('gust', .15)); A.s.hidehair = None; [setattr(m_, 'show_render', bool(q.get('tuck'))) or setattr(m_, 'show_viewport', bool(q.get('tuck'))) for o_ in s.parts for m_ in o_.modifiers if m_.name == 'tuck']; q.get('tuck') and A.tuck(); l, a, f, fo, ro = cam_at(c, t); aimcam(bpy.context.scene.camera, loc_(l), loc_(a), f, ro, A_ if q.get('tilt') else None); hk_ = getattr(M, 'moment', None); hk_ and hk_(s, who, c, q, t)
                 hairlight((c['id'], who) in getattr(M, 'RIMHAIR', ()))

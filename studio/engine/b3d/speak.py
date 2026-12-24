@@ -155,7 +155,8 @@ def perform3(s, t, look, lips=None, life=None, yaw=((0, 8),), head=((0, (2.5, 1.
             u, l, w, p_, c = track(arms[S_], t, lambda n: G[n] if isinstance(n, str) else n); f = lambda v, e=0.0: Rz @ Vector((q * v[0], v[1], v[2] + e)); s.aim('upperarm01.' + S_, f(u, .012 * br)); s.aim('lowerarm01.' + S_, f(l, .02 * br)); s.aim('wrist.' + S_, f(w)); palm(s, S_, f(p_)); curl(s, S_, c)
     cfg = getattr(s, 'facecfg', {}).get('look', {}); F = {**dict(mouthSmile=.26, cheekSquint=0, eyeSquint=.10, browDown=.14, eyeBlink=-.18, jawOpen=0, browInnerUp=0, browOuterUp=0), **cfg}; F.update({k: track(v, t) for k, v in face.items()}); b = blinkat(t, L_.blinks); F.update({k: F[k] * (1 - b) + b for k in ('eyeBlink', 'eyeBlinkLeft', 'eyeBlinkRight') if k in F})   # a feeling sets each eye by itself: both must still blink
     F['jawOpen'] = F.get('jawOpen', 0) * (1 - .28 * sk + .56 * wv)
-    F.update(lips(t) if lips else dict.fromkeys(VN, 0.0))   # silent = no word shape at all: without this the lips keep the last word of whatever shot was rendered before (M22R, Dec 24 2026)
+    own = F.get('jawOpen', 0) * track(getattr(L_, 'free', None) or ((0, 0.0),), t)   # life.free 1 = a laugh or a sigh before (after) the words may open the mouth by itself
+    F.update(lips(t) if lips else dict.fromkeys(VN, 0.0)); F['jawOpen'] = max(F.get('jawOpen', 0), own)   # silent = no word shape at all: without this the lips keep the last word of whatever shot was rendered before (M22R, Dec 24 2026)
     if lips and L_.slow is not None:   # the brows lift a little with the stressed words, a moment before the sound
         e = .20 * float(np.interp(t + .08, np.arange(len(L_.slow)) * .01, L_.slow)) - .07
         for k in ('browInnerUp', 'browOuterUp', 'browOuterUpLeft', 'browOuterUpRight'):
