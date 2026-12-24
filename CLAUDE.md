@@ -97,6 +97,8 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   **MISTAKES COST RENDERS (owner, Dec 24 2026: "i hope you are learning from your mistakes and keeping note of all of them"):** before ANY full 3D render pass the GATE at the top of the `make-3d-reel` skill (rough moving preview
   to the owner, posture, every shot at its first/middle/last/fastest picture, looks frozen, disk + online saving), and write every new fault into its table the same day, with the check that would have caught it.
   Also check HOW EVERY BODY STANDS before sending: hips over the feet, chest upright, no odd leaning, natural knees ("from next time check such issues too").
+  **WHO STANDS IS STILL (owner, Dec 24 2026, full film: "standing characters are just shaking for no reason"):** standing people breathe softly and shift their weight very slowly, nothing else; no trembling, no head bobbing with the voice.
+  `wobble.py` must say `calm` for everybody before a render (gate 6); a finished film is corrected with `steady.py`, without rendering again.
   Film files: shots + cameras + acting + sound in one module (`art/b3d/m22f.py`), people `cine3.py`, places `cine_set.py`, joining + colours `cine_reel.py`, sound `cine_sound.py`, one machine's share `cine_helper.sh`. 30 fps first, then a real 60 fps version to compare.
 - **HOOK RULES (owner, Dec 17 2026, from "The Instagram Hook Guide" + our own views): state the myth-bust as a FLAT CLAIM, not a yes/no question**
   ("Kansa was not Mata Devaki's own brother." 1,915 IG views vs "Did Mata Sita really have a swayamvara?" 340), and BROADEN it: line 1 names a figure

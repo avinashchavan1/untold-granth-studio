@@ -16,6 +16,7 @@ A full film is about 5,000 people pictures + 1,000 place pictures, 3-4 hours on 
 2. **Bodies measured and seen from front and side:** posture, knees, feet, palms, props (section 4).
 3. **Every shot tested at its first, middle and LAST picture and at its fastest moment** (rising, turning, gestures): crown, hair, hands and elbows inside the picture edges, nothing covering a face. **And every walk and every gesture as a small MOVING picture (15 a second)**: still moments do not show a knee that flips for 0.1 s. First `movecheck.py <film module>` (seconds, no rendering).
 4. **Looks frozen:** no change to hair, skin, light, cloth or acting code once a render has started. A change that must happen means the WHOLE shot again on every machine, under a new folder name.
+6. **Who stands is STILL (owner, Dec 24 2026: "standing characters are just shaking for no reason"):** `posedump.py` (bones of every picture without rendering, ~15 s a shot) + `wobble.py <poses> still` must say `calm` for every standing person BEFORE a render. Real people tremble; recorded standing is therefore smoothed over 4 s and kept at 40% (`mocap3.STILL`), the head drifts slowly and nods with the phrase, never with each syllable, no fast head shakes in the shot list. Found after rendering? Nothing needs rendering again: `steady.py` moves the finished pixels by the exact difference of the two poses (~1 s a picture).
 5. **Machines:** disk needs ~2.5 MB per picture (a full film ~15 GB on the machine that collects); finished pictures go online every 10 minutes (`farm3.py keep`, built into `cine_helper.sh`); one command, one folder, the same commit everywhere.
 6. **In the first 15 minutes of the render look at the first pictures of each shot as they arrive**, and stop that shot at once if something is wrong.
 After every film: each new fault goes into the table below the same day, with the check that would have caught it.
@@ -24,6 +25,7 @@ After every film: each new fault goes into the table below the same day, with th
 |---|---|---|
 | Whole film rendered with 38 cuts and stiff hand-made walking before the owner saw the pace | the whole film again | gate 1 |
 | Karna's hair changed while the film was rendering | flicker at 60 fps, pictures redone | gate 4 |
+| people who stand shake all the time, in every part of the film (the recording trembles: chest 3°, 2-3 turns a second; the head nodded with every syllable) | found by the owner after the whole film; ~1.5 h | gate 6: `wobble.py` before rendering |
 | Karna leaning back as he stood | found by the owner; the river scene again | gate 2 |
 | Bent knees, palms apart, dagger at the face, armour over the chin | a started render thrown away | gates 2, 3 |
 | Crown, elbows cut by the picture edge | shots reframed; places again | gate 3 |

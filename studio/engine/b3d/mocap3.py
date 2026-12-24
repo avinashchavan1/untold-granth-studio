@@ -43,6 +43,7 @@ def power(R, k):   # a part of a rotation
     a = math.acos(max(-1, min(1, (np.trace(R) - 1) / 2)))
     if a < 1e-6: return np.eye(3)
     x = np.array([R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]]) / (2 * math.sin(a)); a *= k; K = np.array([[0, -x[2], x[1]], [x[2], 0, -x[0]], [-x[1], x[0], 0]]); return np.eye(3) + math.sin(a) * K + (1 - math.cos(a)) * K @ K
+STILL = 0 if os.environ.get('STILL') == 'raw' else float(os.environ.get('STILL') or .4)   # how much of the slow shifting of weight stays in people who stand; STILL=raw = the recording as it is (the first films)
 LIB = os.environ.get('MOCAP') or os.path.join(os.environ.get('B3D_HOME', os.path.expanduser('~/.b3d')), 'mocap'); _C = {}
 def clip(n):
     import glob
@@ -112,6 +113,10 @@ class Motion:
         for S_ in 'LR': o['foot' + S_] = o['foot' + S_] * r * np.array([1, sd, .5 + .5 * sd])
         if amp != 1.0 or hold:   # smaller than life: the upright pose keeps the rest
             for a in ('pel', 'che'): o[a] = np.eye(3) * (1 - amp) + o[a] * amp
+        if hold and STILL:   # who stands is STILL: the recorded people tremble and twitch (their chest 3 degrees, 2-3 times a second = the head shakes 2-3 cm; owner, Dec 24 2026: "standing characters are just shaking for no reason"). Only a very slow, small shift of the weight stays; breathing comes from speak.Life
+            for a in ('pel', 'che'): x = smooth(o[a], 4.0, 100); m_ = x.mean(0); o[a] = m_ + (x - m_) * STILL
+            for a in ('v', 'dh', 'z'): o[a] = smooth(o[a], 4.0, 100) * STILL
+            for a in ('armL', 'armR'): x = smooth(o[a], 4.0, 100); m_ = x.mean(0); o[a] = m_ + (x - m_) * STILL
         if hold and R.tall is not None:   # the slow part of the lean goes, the breathing and swaying stay
             for a, want in zip(('pel', 'che'), R.tall): x = np.radians(want) - smooth(np.arctan2(-o[a][:, 1, 2], o[a][:, 2, 2]), 3.0, 100); c_, s_, z_ = np.cos(x), np.sin(x), x * 0; o[a] = np.stack([np.stack([z_ + 1, z_, z_], -1), np.stack([z_, c_, -s_], -1), np.stack([z_, s_, c_], -1)], -2) @ o[a]
         return o

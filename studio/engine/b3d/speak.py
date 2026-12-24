@@ -131,9 +131,11 @@ def blinkat(t, T, close=.085, hold=.035, open_=.19):   # lids fall fast and open
     return b
 class Life:
     """small movements that never stop: breathing, a drifting head, nods on the loud words, glances, blinks"""
-    def __init__(L_, env=None, blinks=(1.2, 4.1), glances=((0, (0, 0)),), seed=0.0, nod=2.0): L_.env, L_.blinks, L_.glances, L_.seed, L_.nod = env, blinks, glances, seed, nod; L_.slow = None if env is None else np.convolve(env, np.hanning(31) / np.hanning(31).sum(), 'same')
+    raw_ = os.environ.get('STILL') == 'raw'   # raw = as in the first films; now the head of somebody who stands and speaks drifts slowly and little, and nods with the phrase, not with every syllable
+    def __init__(L_, env=None, blinks=(1.2, 4.1), glances=((0, (0, 0)),), seed=0.0, nod=2.0): L_.env, L_.blinks, L_.glances, L_.seed, L_.nod = env, blinks, glances, seed, nod if L_.raw_ else nod * .7; NW_ = 31 if L_.raw_ else 91; L_.slow = None if env is None else np.convolve(env, np.hanning(NW_) / np.hanning(NW_).sum(), 'same')
     def head(L_, t):
         s_ = L_.seed; w = lambda f, p: math.sin(math.tau * f * t + p + s_); e = float(np.interp(t + .02, np.arange(len(L_.slow)) * .01, L_.slow)) if L_.slow is not None else 0
+        if not L_.raw_: return (.40 * w(.15, 0) + L_.nod * e, .35 * w(.12, 2.1), .50 * w(.10, .7))
         return (.55 * w(.21, 0) + .30 * w(.47, 1.3) + L_.nod * e, .50 * w(.17, 2.1) + .25 * w(.39, .4) + .5 * e * w(.31, .9), .75 * w(.13, .7) + .35 * w(.33, 2.6))
     def breath(L_, t): return math.sin(math.tau * t / 3.6 + L_.seed)
     def eyes(L_, t):   # the eyes jump, then rest
