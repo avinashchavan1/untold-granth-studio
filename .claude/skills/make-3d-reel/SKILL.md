@@ -14,7 +14,7 @@ Research, verses, script, voices, music, cover, upload and every rule in CLAUDE.
 A full film is about 5,000 people pictures + 1,000 place pictures, 3-4 hours on five machines. Everything below was once found AFTER rendering.
 1. **The owner has seen the plan cheaply:** number of shots, pace, camera and movement as a rough moving preview (stick figures or small pictures with the real voices), then ONE finished 10 s scene. Then the film.
 2. **Bodies measured and seen from front and side:** posture, knees, feet, palms, props (section 4).
-3. **Every shot tested at its first, middle and LAST picture and at its fastest moment** (rising, turning, gestures): crown, hair, hands and elbows inside the picture edges, nothing covering a face.
+3. **Every shot tested at its first, middle and LAST picture and at its fastest moment** (rising, turning, gestures): crown, hair, hands and elbows inside the picture edges, nothing covering a face. **And every walk and every gesture as a small MOVING picture (15 a second)**: still moments do not show a knee that flips for 0.1 s. First `movecheck.py <film module>` (seconds, no rendering).
 4. **Looks frozen:** no change to hair, skin, light, cloth or acting code once a render has started. A change that must happen means the WHOLE shot again on every machine, under a new folder name.
 5. **Machines:** disk needs ~2.5 MB per picture (a full film ~15 GB on the machine that collects); finished pictures go online every 10 minutes (`farm3.py keep`, built into `cine_helper.sh`); one command, one folder, the same commit everywhere.
 6. **In the first 15 minutes of the render look at the first pictures of each shot as they arrive**, and stop that shot at once if something is wrong.
@@ -31,6 +31,9 @@ After every film: each new fault goes into the table below the same day, with th
 | Disk nearly full in the middle of a render | caught in time (Dec 24) | gate 5 |
 | Joining shots beside three render lanes (each figure ~3.5 GB, each join ~0.5 GB): memory ran out and a lane was killed | ~10 minutes of one lane | join only with one lane stopped, one shot at a time; after a kill delete that lane's `.lock` or the picture stays missing |
 | Waking shot: his hair touches the edge while he rises (tested only at still moments) | half a second, to judge in the joined film | gate 3 |
+| The brahmin's walk (shot 3, found by the owner: "something feels off"): his foot spun 130 degrees in mid-step, the knee flipped inward and the skirt caved in for 0.2 s; feet on one line; arms held wide | 304 pictures again | `movecheck.py`; small moving preview (gate 3) |
+| Namaste made only from arm directions: palms 5 cm apart, one higher, fingers bent back; hands up in half a second | shots 3 and 14 again | `namaste=(start, end)` in the shot (works the palms together exactly); a close-up of every gesture where hands meet; gestures take 1.5-2 s |
+| Early look joined with every 20th background picture: the background jumped 10 px three times a second | the owner saw jerks | never show a join before the shot has every 4th place picture; `jerk.py film.mp4 box` on every shot: under 0.8 px |
 
 ## 1. Start (a fresh machine)
 ```
@@ -55,6 +58,7 @@ No kit: `setup.sh` fetches everything again from free (CC0) sources; the sound e
 | joining, true colours, petals, glow | `cine_reel.py` |
 | sound: voices, music, effects, silences | `cine_sound.py` |
 | sharing the work over machines, 60 fps | `cine_helper.sh`, `farm3.py`, `progress.sh`, `cine60.py` |
+| checks: feet and steps before rendering; background jumps after joining | `movecheck.py`; `jerk.py` |
 | speed (skin patterns stored once) | `bake3.py` |
 | one file per character | `series/<series>/art/b3d/<who>_real.py` |
 | one file per film: lines, light, shots, camera, acting, sound | `series/<series>/art/b3d/m22f.py` (helpers, props), `m22g.py` = the 15-shot film with recorded movement (**copy this one to start a new film**) |

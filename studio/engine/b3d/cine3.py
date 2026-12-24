@@ -156,7 +156,7 @@ class Actor:
         for S_ in 'LR':
             u, l, w = R._i(R.arm[S_], t); u = u + np.array([getattr(A, 'wide_', .10), 0, 0]); l = l + np.array([.03, 0, 0]); w = w * .5 + l * .5; up = max(0, min(1, (l[2] + .75) / .6)); o[S_] = (tuple(u), tuple(l), tuple(w), (-1 + .7 * up, .1, .9 * up), getattr(A, 'curl_', 30))
         return o
-    def namaste(A, w, at=(.25, -.165), gap=.0185, tip=.30):   # after the pose: palm on palm in the middle of the chest, worked out from where the shoulders are now (gestures alone left the palms 5 cm apart, one higher, fingers bent back: owner, Dec 24 2026 "hands"). w 0..1; at = in front of / below the shoulders; gap = half the space between the two hand bones; tip = how far the fingers lean forward
+    def namaste(A, w, at=(.22, -.165), gap=.0185, tip=.30):   # after the pose: palm on palm in the middle of the chest, worked out from where the shoulders are now (gestures alone left the palms 5 cm apart, one higher, fingers bent back: owner, Dec 24 2026 "hands"). w 0..1; at = in front of / below the shoulders; gap = half the space between the two hand bones; tip = how far the fingers lean forward
         if w <= 0: return
         from acting import palm, palm_n
         s = A.s; pb = s.rig.pose.bones; up_ = bpy.context.view_layer.update; up_(); p = lambda n: np.array(pb[n].head); L, R_ = p('upperarm01.L'), p('upperarm01.R'); x = L - R_; x[2] = 0; x /= np.linalg.norm(x); fw = np.array([x[1], -x[0], 0]); m = (L + R_) / 2; d = fw * tip + np.array([0, 0, 1.0]); d /= np.linalg.norm(d); side = np.cross(x, d); un = lambda v: v / np.linalg.norm(v); C0 = m + fw * at[0] + np.array([0, 0, at[1]])
