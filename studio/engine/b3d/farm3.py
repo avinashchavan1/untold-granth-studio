@@ -19,6 +19,7 @@ if __name__ == '__main__':
     if A[0] in ('keep', 'back'):   # keep <frames folder> <prefix in the repo>: send the pictures not sent yet as one more small tar; back: fetch all that this prefix holds (after a machine was reset, or to collect every machine's share)
         O, pre = A[1:3]; os.makedirs(O, exist_ok=True); log = O + '/kept.txt'; done = set(open(log).read().split()) if os.path.exists(log) else set()
         if A[0] == 'keep':
+            time.sleep(6)   # a picture finished a moment ago counts too (the last one of two helpers stayed behind, Dec 24 2026)
             new = [f for f in sorted(os.path.relpath(x, O) for x in glob.glob(O + '/*/????.png')) if f not in done and time.time() - os.path.getmtime(O + '/' + f) > 5]
             if new:
                 t = '%s/keep%d.tar' % (O, os.getpid()); x = tarfile.open(t, 'w'); [x.add(O + '/' + f, f) for f in new]; x.close(); send(t, '%s_%d.tar' % (pre, int(time.time()))); os.remove(t); open(log, 'a').write('\n'.join(new) + '\n')

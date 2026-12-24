@@ -38,6 +38,7 @@ After every film: each new fault goes into the table below the same day, with th
 | Shot 9 (chamber): a bed post close to the camera swept past behind him and the background jumped up to 285 px; only every 6th place picture was made | 111 place pictures again | `placejerk.py` on every PLACE before anything is joined (under 0.8 px); look at the place alone at its first, middle and last picture; nothing thin and near passes behind a face (`hide=[(name, x, y)]`); indoor places at 60 fps every 3rd picture |
 | Shot 7 (dream sky): both men stood on empty air | one shot joined again | full-height shots need a ground under the feet; in the sky `bed=[(x, y, z, half width), ...]` puts clouds there |
 | The river scene in the full film was still the FIRST, leaning version: the joining folder had its own old copy although the upright pictures were ready | caught in the every-frame check; two shots joined again | before the final join, compare each picture folder with the newest render (date + one picture, `cmp`); the joining folder holds only links, never copies |
+| Two helpers' very last picture was left out of the parcel (too young to be sent), and the waiting script waited 15 minutes for it | 15 minutes | fixed in `farm3.py keep`; when a helper says done, compare its count with what arrived, at once |
 | The title that comes back in the last second lay over his crown and forehead | caught in the every-frame check | see the words over EVERY shot's picture, the last second too |
 
 ## 1. Start (a fresh machine)
