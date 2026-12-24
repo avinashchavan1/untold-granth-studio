@@ -10,6 +10,27 @@ Two systems live side by side and never mix:
 
 Research, verses, script, voices, music, cover, upload and every rule in CLAUDE.md are the same for both. Only the pictures are made differently.
 
+## 0. GATE: no full render before every line here is true (owner, Dec 24 2026: mistakes "are costing us renders")
+A full film is about 5,000 people pictures + 1,000 place pictures, 3-4 hours on five machines. Everything below was once found AFTER rendering.
+1. **The owner has seen the plan cheaply:** number of shots, pace, camera and movement as a rough moving preview (stick figures or small pictures with the real voices), then ONE finished 10 s scene. Then the film.
+2. **Bodies measured and seen from front and side:** posture, knees, feet, palms, props (section 4).
+3. **Every shot tested at its first, middle and LAST picture and at its fastest moment** (rising, turning, gestures): crown, hair, hands and elbows inside the picture edges, nothing covering a face.
+4. **Looks frozen:** no change to hair, skin, light, cloth or acting code once a render has started. A change that must happen means the WHOLE shot again on every machine, under a new folder name.
+5. **Machines:** disk needs ~2.5 MB per picture (a full film ~15 GB on the machine that collects); finished pictures go online every 10 minutes (`farm3.py keep`, built into `cine_helper.sh`); one command, one folder, the same commit everywhere.
+6. **In the first 15 minutes of the render look at the first pictures of each shot as they arrive**, and stop that shot at once if something is wrong.
+After every film: each new fault goes into the table below the same day, with the check that would have caught it.
+
+| Mistake | What it cost | Check that stops it |
+|---|---|---|
+| Whole film rendered with 38 cuts and stiff hand-made walking before the owner saw the pace | the whole film again | gate 1 |
+| Karna's hair changed while the film was rendering | flicker at 60 fps, pictures redone | gate 4 |
+| Karna leaning back as he stood | found by the owner; the river scene again | gate 2 |
+| Bent knees, palms apart, dagger at the face, armour over the chin | a started render thrown away | gates 2, 3 |
+| Crown, elbows cut by the picture edge | shots reframed; places again | gate 3 |
+| Pictures kept only on the machines | nothing to go back to after a stop | gate 5 |
+| Disk nearly full in the middle of a render | caught in time (Dec 24) | gate 5 |
+| Waking shot: his hair touches the edge while he rises (tested only at still moments) | half a second, to judge in the joined film | gate 3 |
+
 ## 1. Start (a fresh machine)
 ```
 bash scripts/bootstrap.sh
@@ -35,19 +56,19 @@ No kit: `setup.sh` fetches everything again from free (CC0) sources; the sound e
 | sharing the work over machines, 60 fps | `cine_helper.sh`, `farm3.py`, `progress.sh`, `cine60.py` |
 | speed (skin patterns stored once) | `bake3.py` |
 | one file per character | `series/<series>/art/b3d/<who>_real.py` |
-| one file per film: lines, light, shots, camera, acting, sound | `series/<series>/art/b3d/m22f.py` (**copy this one to start a new film**) |
+| one file per film: lines, light, shots, camera, acting, sound | `series/<series>/art/b3d/m22f.py` (helpers, props), `m22g.py` = the 15-shot film with recorded movement (**copy this one to start a new film**) |
 
 Characters so far: Karna (approved), Surya Dev, Shri Krishna, Arjuna (drafts the owner called good), the old brahmin. A NEW major character: solve the face with `facefit.py` from real Indian measurements, its own person every time, show the owner stills BEFORE a film uses it. Voices: Claude picks.
 
 ## 3. Making a film
 1. Script and voices as in `make-reel`. Characters speak their own lines. `speak.py` needs the letter timings (`<wav>.align.json`, made from the recording itself).
-2. Copy `m22f.py`. Fill `LINES`, `LIGHT`, `SHOTS` (time, place, camera path, who: route, mood per phrase, gaze, arms, head, blinks, wind) and `SOUND`. A new picture about every 2 s; wide, low, over the shoulder, profile, close-ups; the camera moves with the story.
+2. Copy `m22g.py`. Fill `LINES`, `LIGHT`, `SHOTS` (time, place, camera path, who: route, mood per phrase, gaze, arms, head, blinks, wind) and `SOUND`. About one shot per 5 s (14-15 in ~68 s), ONE slow gentle camera move each, simple front and side angles; bodies from recorded movement (section 6).
 3. Test cheaply, in a FRESH folder: `AT=0.3,1.2 python3 engine/b3d/cine3.py <film> <who> <folder> <shots>` (small pictures, 2-4 moments per shot, starts after ~5 min of building). Places: `AT=... cine_set.py <film> <folder> <shots>`. Look at every shot this way before the full render.
-4. Full render, 720x1280: `LANES="karna;karna;brahmana surya set" PART=0/1 bash engine/b3d/cine_helper.sh - <film> <reel dir> <folder>`. Finished pictures are kept; run the same command again after a restart. `PART=k/N` splits it over machines (helper sessions only when the owner agrees).
+4. Pass the GATE (section 0). Full render, 720x1280, 60 fps from the start: `PART=0/5 LANES="karna;karna;brahmana surya set karna" bash studio/engine/b3d/share.sh <film> <folder>`. Finished pictures are kept; run the same command again after a restart. `PART=k/N` splits it over machines (helper sessions only when the owner agrees).
 5. Sound: `cine_sound.py <film> $B3D_HOME/sfx film.wav` (-14 LUFS). Words: `engine/js/render.js overlay`.
 6. Film: `cine_reel.py <film> <folder> out.mp4 --audio film.wav --overlay words.mov`.
 7. **Audit EVERY frame** (section 4), fix, render only the faulty shots again, join again. Then send it.
-8. 60 fps only after the 30 fps film: `cine60.py <30 folder> <60 folder>`, then `FPS60=1` with the same commands renders only the pictures in between.
+8. The film is 60 fps; a 30 fps copy is every second picture of it. (Only for an old 30 fps film: `cine60.py <30 folder> <60 folder>`, then `FPS60=1` renders the pictures in between.)
 9. Save: git push, `audiopack.py push <ID>`, `restore.sh save` if the kit changed. Rendered pictures live only on the machine; the code makes them again.
 
 Cost: about 60 s per picture of a person with three renders at once on 4 cores. M22R (68 s, 38 shots) is about 2,400 people pictures + 1,080 place pictures.
