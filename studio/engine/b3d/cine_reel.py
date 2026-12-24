@@ -71,7 +71,7 @@ if a.seg:   # one file per shot in the folder --seg: only shots without a file a
     for c in M.SHOTS:
         ks = [k for k in range(N) if J[k][0] is c]; f = '%s/%s.mp4' % (a.seg, c['id']); L.append(f)
         if (a.only and c['id'] not in a.only.split(',')) or os.path.exists(f): continue
-        encode(ks, f + '.tmp.mp4'); os.replace(f + '.tmp.mp4', f); print('shot', c['id'], len(ks), flush=True)
+        t = '%s.%d.tmp.mp4' % (f, os.getpid()); encode(ks, t); os.replace(t, f); print('shot', c['id'], len(ks), flush=True)
     if not a.only:
         open(a.seg + '/list.txt', 'w').write(''.join("file '%s'\n" % os.path.abspath(f) for f in L)); subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', a.seg + '/list.txt'] + (['-i', a.audio, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000'] if a.audio else []) + ['-c:v', 'copy', '-movflags', '+faststart', '-t', '%.3f' % M.TOTAL, a.out]); print('film', a.out, N, 'frames')
 else: encode(list(range(N)), a.out, a.audio); print('film', a.out, N, 'frames')
