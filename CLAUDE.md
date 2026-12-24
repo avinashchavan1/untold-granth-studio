@@ -93,6 +93,8 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   About 14 shots in a ~68 s film (~5 s each, was 38), ONE slow gentle camera move per shot from simple front and side angles. Bodies move slow and royal: few, big, flowing movements that start and settle softly; walking, turning, hands, head
   and standing still were ALL stiff, so walking, turning and gestures come from recorded movement of real people (free motion capture whose licence allows our use), slowed down; people who stand breathe, shift weight and sway.
   The longest, calmest shots: Surya Dev's warning, the brahmin asking, Karna's laugh, the giving of the armour. Voices, words, music and length stay. The owner checks one finished 10 s scene (the river) at 60 fps before the whole film is rendered.
+  **River scene approved (owner, Dec 24 2026: "everything is spot on, crazy good", except Karna leaning back while he stood): this movement (recorded people, 2 calm shots in 12 s, 60 fps) is the standard for all 3D films.**
+  Also check HOW EVERY BODY STANDS before sending: hips over the feet, chest upright, no odd leaning, natural knees ("from next time check such issues too").
   Film files: shots + cameras + acting + sound in one module (`art/b3d/m22f.py`), people `cine3.py`, places `cine_set.py`, joining + colours `cine_reel.py`, sound `cine_sound.py`, one machine's share `cine_helper.sh`. 30 fps first, then a real 60 fps version to compare.
 - **HOOK RULES (owner, Dec 17 2026, from "The Instagram Hook Guide" + our own views): state the myth-bust as a FLAT CLAIM, not a yes/no question**
   ("Kansa was not Mata Devaki's own brother." 1,915 IG views vs "Did Mata Sita really have a swayamvara?" 340), and BROADEN it: line 1 names a figure

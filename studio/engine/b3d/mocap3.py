@@ -55,7 +55,8 @@ class Motion:
       hold=True: he stands; the feet stay where the take before left them, only the weight, the back, the shoulders and the arms live (amp = how much of it).
     anchor = (t, x, y, heading): there he is at that moment. leg = hip to ankle of OUR figure."""
     cap = True; wide = .085; toe = 9
-    def __init__(R, takes, anchor=(0, 0, 0, 0), leg=.86, T=(-2.0, 12.0), fade=.7, quiet=.12, ground=lambda x, y: 0.0, shift=0.0, toeup=24):   # toeup: how many degrees the toes may lift (24 = a real walk, 7 = a slow royal turn on a planted foot)
+    def __init__(R, takes, anchor=(0, 0, 0, 0), leg=.86, T=(-2.0, 12.0), fade=.7, quiet=.12, ground=lambda x, y: 0.0, shift=0.0, toeup=24, tall=(1.0, 3.0), over=-.055):   # toeup: how many degrees the toes may lift (24 = a real walk, 7 = a slow royal turn on a planted foot)
+        R.tall = tall   # who stands is upright: slow lean of pelvis and chest in degrees (some recorded people stand tipped back 12 degrees: the owner's "weird lean"); over = hips against the balls of the feet, metres (None = as recorded)
         R.toeup = toeup   # shift: this shot begins so many seconds into the movement (the next shot goes on where the last one stopped)
         dt = .01; R.tt = tt = np.arange(T[0], T[1], dt); n = len(tt); R.ground = ground; R.walk = [(0, (0, 0))]; W = np.zeros((len(takes), n)); S = []
         for i, k in enumerate(takes):
@@ -78,6 +79,8 @@ class Motion:
                 if not on[g[0]]:
                     a, b = g[0] - 1, g[-1] + 1; ca, ga = (C[a], G[a]) if a >= 0 else (C[b], G[b]); cb, gb = (C[b], G[b]) if b < n else (ca, ga); u = np.linspace(0, 1, len(g) + 2)[1:-1]; u = u * u * (3 - 2 * u); C[g] = ca + (cb - ca) * u[:, None]; G[g] = ga + (gb - ga) * u
             pit = pit * (1 - np.clip(hold, 0, 1)) if hold.any() else pit; R.F[q] = dict(p=smooth(X + C, .05, 100), yaw=smooth(yaw + G, .08, 100), pit=smooth(pit, .06, 100), on=on, rest=[(tt[g[0]], tt[g[-1]], c[:2].round(3).tolist(), round(math.degrees(y))) for g, c, y in rest])
+        if over is not None:   # nobody stands where he would fall over: when he is slow, the hips drift until they are over the feet
+            mid = (R.F['L']['p'][:, :2] + R.F['R']['p'][:, :2]) / 2; f = np.c_[np.sin(H), -np.cos(H)]; w = 1 - np.clip((smooth(R.moving, .5, 100) - .2) / .35, 0, 1); d = smooth(np.clip(w * (over - ((R.P - mid) * f).sum(1)), -.14, .14), 1.4, 100); R.P = R.P + f * d[:, None]
         R.tt = R.tt - shift
     def _local(R, c, k, tt, leg, quiet):
         F = c.fps; r = leg / c.leg; f = np.clip((k.get('a', 0) + (tt - k['at']) * k.get('rate', 1.0)) * F, 0, c.n - 1); run = ((f > 0) & (f < c.n - 1)).astype('d'); rt = k.get('rate', 1.0) * run; amp = k.get('amp', 1.0); m = k.get('mirror', False); M = np.diag([-1.0, 1, 1])
@@ -102,6 +105,8 @@ class Motion:
         for S_ in 'LR': o['foot' + S_] = o['foot' + S_] * r
         if amp != 1.0 or hold:   # smaller than life: the upright pose keeps the rest
             for a in ('pel', 'che'): o[a] = np.eye(3) * (1 - amp) + o[a] * amp
+        if hold and R.tall is not None:   # the slow part of the lean goes, the breathing and swaying stay
+            for a, want in zip(('pel', 'che'), R.tall): x = np.radians(want) - smooth(np.arctan2(-o[a][:, 1, 2], o[a][:, 2, 2]), 3.0, 100); c_, s_, z_ = np.cos(x), np.sin(x), x * 0; o[a] = np.stack([np.stack([z_ + 1, z_, z_], -1), np.stack([z_, c_, -s_], -1), np.stack([z_, s_, c_], -1)], -2) @ o[a]
         return o
     # ---- what cine3 asks for ----
     def _i(R, X, t): x = min(max((t - R.tt[0]) * 100, 0), len(R.tt) - 1.001); i = int(x); return X[i] * (1 - x + i) + X[i + 1] * (x - i)
