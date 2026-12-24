@@ -60,6 +60,8 @@ Look at sheets of ALL frames, people on grey, then the joined film. Zoom in wher
 - **eyes closed**: a second row of lashes, wet eyes shining through → `sleep=1` / `open_` (the lashes follow the lids)
 - **how every body STANDS (owner, Dec 24 2026: "weird lean ... from next time check such issues too"):** seen from the side and the front: hips over the feet, chest upright, nobody tipping back or sideways, knees natural, weight on a leg that could carry it.
   Measure it too: hips about 5 cm behind the balls of the feet, chest 0-6 degrees forward (`mocap3.Motion`: `tall`, `over` do this for people who stand; a recorded "strong man" stood 12 degrees back)
+  Knees: the leg that carries him is nearly straight (about 10 degrees, the other 15-20); 25-30 on both looks like crouching (`Motion.still` + `cine3.sink`).
+- **joined palms (namaste)**: wrists ~6 cm, finger tips ~4 cm apart, both hands equally high, `life=.05` on that person in that shot (the arms' own small life would part them); a blade never points at a face
 - skirt pleats swinging into the legs in a quick turn → `fan=.15`
 - faces: both eyes on one point, irises human size, mouth shapes not shouting, every person a different face, Indian
 - specks around white hair (`dust` in `cine_reel.py`), dark holes in a pillow or floor where nobody covers them

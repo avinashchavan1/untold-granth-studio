@@ -159,7 +159,7 @@ def moment(s, who, c, q, t):
     w = q.get('wear', 'full'); off = w in ('gift', 'bare'); vis = lambda L, on: [setattr(o, 'hide_render', not on) for o in L]; vis(s.armour, not off); vis(s.under, off); vis(s.crownparts, w != 'sleep'); vis(s.fillet, w == 'sleep'); vis(s.backs, not off and not q.get('back')); vis([o for o in s.parts if o.name.split('.')[0] == 'cape'], not off and w != 'sleep'); vis([o for o in s.parts if o.name.split('.')[0] in JEWEL], not off); vis(s.gift, w == 'gift'); vis(s.blade, w == 'blade')
     pb = s.rig.pose.bones; W = s.rig.matrix_world
     if w == 'blade': m = W @ pb['wrist.R'].matrix; p = (W @ pb['finger3-1.R'].head).lerp(W @ pb['wrist.R'].head, .10); y = (m.to_3x3() @ Vector((0, 1, 0))).normalized(); n = (m.to_3x3() @ s._pn['R']).normalized(); ax = y.cross(n).normalized(); ax = ax if BLADE > 0 else -ax; X = n; Z = ax; Y = Z.cross(X); R = Matrix((X, Y, Z)).transposed().to_4x4(); R.translation = p + n * .022 + Z * .058; [setattr(o, 'matrix_world', R) for o in s.blade]
-    if w == 'gift': a, b = [W @ pb['finger3-1.' + k].head for k in 'LR']; p = (a + b) / 2; R = Matrix.Rotation(math.radians(-34), 4, 'X'); R.translation = p + Vector((0, .085, .118)); [setattr(o, 'matrix_world', R) for o in s.gift]
+    if w == 'gift': a, b = [W @ pb['finger3-1.' + k].head for k in 'LR']; p = (a + b) / 2; g_ = q.get('giftlie'); R = Matrix.Rotation(math.radians(g_ or -34), 4, 'X'); R.translation = p + Vector((0, .03, .125) if g_ else (0, .085, .118)); [setattr(o, 'matrix_world', R) for o in s.gift]
 BLADE = 1
 def props_of(S3, c, old):   # the Amogh Shakti: a golden spear with a leaf of light
     if old: [S3.bpy.data.objects.remove(o) for o in old]

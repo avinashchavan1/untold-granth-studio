@@ -79,6 +79,7 @@ class Motion:
                 if not on[g[0]]:
                     a, b = g[0] - 1, g[-1] + 1; ca, ga = (C[a], G[a]) if a >= 0 else (C[b], G[b]); cb, gb = (C[b], G[b]) if b < n else (ca, ga); u = np.linspace(0, 1, len(g) + 2)[1:-1]; u = u * u * (3 - 2 * u); C[g] = ca + (cb - ca) * u[:, None]; G[g] = ga + (gb - ga) * u
             pit = pit * (1 - np.clip(hold, 0, 1)) if hold.any() else pit; R.F[q] = dict(p=smooth(X + C, .05, 100), yaw=smooth(yaw + G, .08, 100), pit=smooth(pit, .06, 100), on=on, rest=[(tt[g[0]], tt[g[-1]], c[:2].round(3).tolist(), round(math.degrees(y))) for g, c, y in rest])
+        busy = np.clip((smooth(R.moving, .5, 100) - .12) / .3, 0, 1); busy = np.maximum.reduce([busy] + [1.0 * ~np.asarray(R.F[q]['on'], bool) for q in 'LR']); K_ = 45; busy = np.max(np.lib.stride_tricks.sliding_window_view(np.pad(busy, K_, mode='edge'), 2 * K_ + 1), 1); x_ = smooth(1 - busy, 1.0, 100); R.still = x_ * x_ * (3 - 2 * x_)   # 1 = he stands on both feet (cine3.sink: straight knees); while a foot is in the air, and just before and after, it stays 0
         if over is not None:   # nobody stands where he would fall over: when he is slow, the hips drift until they are over the feet
             mid = (R.F['L']['p'][:, :2] + R.F['R']['p'][:, :2]) / 2; f = np.c_[np.sin(H), -np.cos(H)]; w = 1 - np.clip((smooth(R.moving, .5, 100) - .2) / .35, 0, 1); d = smooth(np.clip(w * (over - ((R.P - mid) * f).sum(1)), -.14, .14), 1.4, 100); R.P = R.P + f * d[:, None]
         R.tt = R.tt - shift

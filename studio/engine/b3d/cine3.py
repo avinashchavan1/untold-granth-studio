@@ -139,11 +139,11 @@ class Actor:
         for S_ in 'LR':
             p, hh, sw_, pit, _ = R.foot(S_, t); w = A.ball[S_] - A.an[S_]; l = np.linalg.norm(w); base = math.atan2(w[2], math.hypot(w[0], w[1])); pit = min(getattr(R, 'toeup', 24), pit); e = base + math.radians(max(-62, pit)); f = rz(hh - h) @ np.array([0, -1.0, 0]); d = f * math.cos(e) + np.array([0, 0, math.sin(e)]); b = inv(P, h, p); b[2] = p[2] + A.ball[S_][2] + .012 * min(1, max(0, -pit) / 12) + max(0, math.sin(math.radians(max(0, pit)))) * l * .55; dirs[S_] = (f, d); tgt[S_] = b - d * l - np.array([0, 0, lo])
         return tgt, dirs
-    def sink(A, R, t):   # how much the hips go down: as recorded, and enough for both legs to reach; the largest need of the moment, softened, so no knee ever snaps straight
+    def sink(A, R, t):   # how much the hips go down: as recorded while he moves, and enough for both legs to reach; the largest need of the moment, softened, so no knee ever snaps straight
         C_ = A.__dict__.setdefault('_sink', {}); leg = A.th + A.sh; l = .992 * leg
         def need(k):
             if (id(R), k) not in C_:
-                u = k / 50; P, h, _ = R.place(u); tgt, _ = A.steps(R, u, P, h); pel = R._i(R.pel, u); d_ = max(-.015, .010 - R._i(R.z, u) * leg / .86) + A.low(R, u)
+                u = k / 50; P, h, _ = R.place(u); tgt, _ = A.steps(R, u, P, h); pel = R._i(R.pel, u); w_ = float(R._i(R.still, u)) if R.tall else 0; l = leg * (.992 + .0045 * w_); d_ = max(-.015, .010 - R._i(R.z, u) * leg / .86) * (1 - w_) - .03 * w_ + A.low(R, u)   # who stands stands tall: the leg that carries him is nearly straight
                 for _ in range(2):
                     for S_ in 'LR':
                         H = A.piv + pel @ (A.hip[S_] - A.piv) - np.array([0, 0, d_]); d = tgt[S_] - H
@@ -304,7 +304,7 @@ def shoot(M, who, s, A, root, ask='all', w=720, h=1280, spl=5):
                 from acting import G, mix
                 if cap:   # a gesture is one flowing movement: the upper arm leads, forearm, hand and fingers follow a little later; between gestures ('cap') the arm is the recorded one, and its small life stays in every held pose
                     for S_, tr in K.items():
-                        own = arms[S_][0][1]; g_ = lambda n: own if n == 'cap' else (G[n] if isinstance(n, str) else n); X = [flow(tr, t - dl, g_) for dl in (0, .09, .17, .20)]; calm_ = [R._i(R.armlow[S_], t)[i] for i in range(3)]; lf = [np.array(own[i]) - calm_[i] for i in range(3)]; arms[S_] = [(0, tuple(tuple(np.array(X[i][i]) + .5 * lf[i] * X[i][5]) for i in range(3)) + (X[2][3], X[3][4]))]
+                        own = arms[S_][0][1]; g_ = lambda n: own if n == 'cap' else (G[n] if isinstance(n, str) else n); X = [flow(tr, t - dl, g_) for dl in (0, .09, .17, .20)]; calm_ = [R._i(R.armlow[S_], t)[i] for i in range(3)]; lf = [np.array(own[i]) - calm_[i] for i in range(3)]; arms[S_] = [(0, tuple(tuple(np.array(X[i][i]) + q.get('life', .5) * lf[i] * X[i][5]) for i in range(3)) + (X[2][3], X[3][4]))]
                     K = {}
                 for S_, tr in K.items(): a = track(tr, t, lambda n: G[n] if isinstance(n, str) else n); arms[S_] = [(0, mix(a, arms[S_][0][1], w_))]
                 kw = dict(shake=q.get('shake', ((0, 0),)), lean=q.get('lean', ((0, 0),))); sp = track(q.get('chest', ((0, 0),)), t)
