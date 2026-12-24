@@ -16,6 +16,22 @@ def send(f, to):
 if __name__ == '__main__':
     if A[0] == 'send': send(A[1], A[2]); sys.exit()
     if A[0] == 'get': api, repo = hub(); import shutil; from huggingface_hub import hf_hub_download as g; shutil.copy(g(repo, A[2], repo_type='dataset'), A[1]); sys.exit()
+    if A[0] in ('keep', 'back'):   # keep <frames folder> <prefix in the repo>: send the pictures not sent yet as one more small tar; back: fetch all that this prefix holds (after a machine was reset, or to collect every machine's share)
+        O, pre = A[1:3]; os.makedirs(O, exist_ok=True); log = O + '/kept.txt'; done = set(open(log).read().split()) if os.path.exists(log) else set()
+        if A[0] == 'keep':
+            new = [f for f in sorted(os.path.relpath(x, O) for x in glob.glob(O + '/*/????.png')) if f not in done and time.time() - os.path.getmtime(O + '/' + f) > 5]
+            if new:
+                t = '%s/keep%d.tar' % (O, os.getpid()); x = tarfile.open(t, 'w'); [x.add(O + '/' + f, f) for f in new]; x.close(); send(t, '%s_%d.tar' % (pre, int(time.time()))); os.remove(t); open(log, 'a').write('\n'.join(new) + '\n')
+            print('kept', len(new), 'more, in all', len(done) + len(new), flush=True)
+        else:
+            api, repo = hub(); from huggingface_hub import hf_hub_download as g; import re; ds = os.path.dirname(pre); got = O + '/got.txt'; had = set(open(got).read().split()) if os.path.exists(got) else set()
+            try: L = [x.path for x in api.list_repo_tree(repo, ds, repo_type='dataset') if x.path.startswith(pre) and x.path.endswith('.tar') and x.path not in had]
+            except Exception as e: L = []; print('nothing there', type(e).__name__)
+            for f in L:
+                x = tarfile.open(g(repo, f, repo_type='dataset', local_dir=O + '/.dl')); N = [m for m in x.getmembers() if m.isfile() and re.fullmatch(r'[\w]+/\d{4}\.png', m.name)]; x.extractall(O, N, filter='data'); x.close(); os.remove(O + '/.dl/' + f); open(got, 'a').write(f + '\n')
+                if len(A) > 3: open(log, 'a').write('\n'.join(m.name for m in N) + '\n')   # `mine`: these are already in the repo
+            print('fetched', len(L), 'parcels', flush=True)
+        sys.exit()
     if A[0] == 'kit':
         with tarfile.open(A[1], 'w') as t:
             for n in ('blhome', 'cache', 'real', 'set'): t.add(os.path.join(A[2], n), 'b3/' + n)
