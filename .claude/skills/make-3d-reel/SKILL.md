@@ -34,6 +34,7 @@ After every film: each new fault goes into the table below the same day, with th
 | The brahmin's walk (shot 3, found by the owner: "something feels off"): his foot spun 130 degrees in mid-step, the knee flipped inward and the skirt caved in for 0.2 s; feet on one line; arms held wide | 304 pictures again | `movecheck.py`; small moving preview (gate 3) |
 | Namaste made only from arm directions: palms 5 cm apart, one higher, fingers bent back; hands up in half a second | shots 3 and 14 again | `namaste=(start, end)` in the shot (works the palms together exactly); a close-up of every gesture where hands meet; gestures take 1.5-2 s |
 | Early look joined with every 20th background picture: the background jumped 10 px three times a second | the owner saw jerks | never show a join before the shot has every 4th place picture; `jerk.py film.mp4 box` on every shot: under 0.8 px |
+| Karna beside Surya Dev (shot 7): the light on him was made for a camera in front; seen from the side his face went almost white and his dhoti pink | caught before the owner saw it; cured in the joining (`unwash.py`), else 226 pictures again | on the test stills measure the FACE: brown skin stays under ~200 of 255; compare every shot's skin with the approved picture side by side |
 
 ## 1. Start (a fresh machine)
 ```
@@ -55,7 +56,7 @@ No kit: `setup.sh` fetches everything again from free (CC0) sources; the sound e
 | fast tests: a built figure stays open and runs small jobs | `bench3.py <film> <who> <folder>` (`again()` reloads the code) |
 | one machine's share, or a repair of some pictures | `PART=1/5 bash share.sh <film> <folder>`; `LANES="karna;karna" SHOTS=R1 FRAMES=64-185 ...` |
 | places (river ghat, palace, bedchamber, sky) | `sets3.py`, `cine_set.py` |
-| joining, true colours, petals, glow | `cine_reel.py` |
+| joining, true colours, petals, glow | `cine_reel.py`; `unwash=dict()` on a person whom strong light washed out; logo away while the big title shows: `logohide.py`, `logotail.py` |
 | sound: voices, music, effects, silences | `cine_sound.py` |
 | sharing the work over machines, 60 fps | `cine_helper.sh`, `farm3.py`, `progress.sh`, `cine60.py` |
 | checks: feet and steps before rendering; cloth, knees or hands that pop after rendering; background jumps after joining | `movecheck.py`; `jumps.py`; `jerk.py` (try a new check on a KNOWN fault first: the first `jumps.py` called the broken shot 3 even) |

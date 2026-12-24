@@ -2,7 +2,7 @@
 Every frame: the place, then the people from back to front (each softened by its own distance), the light of the place creeping round their edges, a veil of golden sun, petals on the wind, a little glow; 720 -> 1080, sharpened."""
 import sys, os, glob, math, subprocess, importlib, argparse
 A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('root'); A.add_argument('out'); A.add_argument('--audio'); A.add_argument('--overlay'); A.add_argument('--at'); A.add_argument('--seg'); A.add_argument('--only'); A.add_argument('--workers', type=int, default=4); A.add_argument('--size', default='1080x1920'); a = A.parse_args(); sys.argv = sys.argv[:1]
-import functools, cv2, numpy as np; from concurrent.futures import ThreadPoolExecutor; import cine3; from cine3 import cam_at
+import functools, cv2, numpy as np; from concurrent.futures import ThreadPoolExecutor; import cine3, unwash; from cine3 import cam_at
 M = importlib.import_module(a.mod); W, H = map(int, a.size.split('x')); FPS = M.FPS
 def near(d, i):
     for k in range(0, 40):
@@ -73,7 +73,7 @@ def frame(c, i, t, T, suf=''):
     for q, p in L:
         r = q.get('blur', 0) * h / 1280
         if r > .6: p = disc(p, r)
-        al = p[..., 3:]; ed = cv2.GaussianBlur(1 - al[..., 0], (0, 0), h * .010)[..., None]; col = p[..., :3] / np.maximum(al, 1e-4); col = 1 - (1 - col) * (1 - .14 * ed * amb); im = col * al + im * (1 - al)
+        al = p[..., 3:]; ed = cv2.GaussianBlur(1 - al[..., 0], (0, 0), h * .010)[..., None]; col = p[..., :3] / np.maximum(al, 1e-4); col = unwash.unwash(np.clip(col, 0, 1), al, **q['unwash']) if 'unwash' in q else col; col = 1 - (1 - col) * (1 - .14 * ed * amb); im = col * al + im * (1 - al)
     yy, xx = np.mgrid[0:h, 0:w].astype('f'); sx, sy = c.get('sun', (.86, .02)); d = np.hypot((xx / w - sx) * w / h, yy / h - sy); veil = (np.exp(-(d / .42) ** 1.5) * .20 * c.get('veil', 1 if c['set'] == 'ghat' else 0))[..., None] * np.array([.62, .84, 1.0], 'f'); im = 1 - (1 - np.clip(im, 0, 1)) * (1 - veil)
     br = np.clip(im - .78, 0, 1) * 2.0; im = 1 - (1 - im) * (1 - .13 * (cv2.GaussianBlur(br, (0, 0), h * .005) + cv2.GaussianBlur(br, (0, 0), h * .022))); rr = np.hypot((xx - w / 2) / (w * .75), (yy - h * .46) / (h * .75)); im = im * (1 - .16 * np.clip(rr - .35, 0, 1) ** 1.6)[..., None]; im = np.clip(im, 0, 1); im = im * .80 + (im * im * (3 - 2 * im)) * .20; L_ = im @ np.array([.11, .59, .30], 'f'); im = L_[..., None] + (im - L_[..., None]) * 1.06; return np.clip(im, 0, 1)   # true colours (owner, Dec 23 2026): no colour is pushed; skin, hair, gold and cloth stay as in the approved pictures
 def big(im): im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); return (np.clip(im + .38 * (im - cv2.GaussianBlur(im, (0, 0), 1.3)), 0, 1) * 255 + .5).astype('u1')
