@@ -596,23 +596,22 @@
     0.0
    ],
    "audio": "audio/proc/s03.wav",
-   "dur": 5.25
+   "dur": 5.283
   },
   {
    "id": 4,
    "voice": "surya",
    "en": "Karna! Indra Dev will come, dressed as a brahmin. Don't give him the earrings!",
    "hi": "कर्ण! इंद्र देव, ब्राह्मण के वेश में आएँगे। उन्हें कुंडल मत देना!",
-   "start": 18.0,
-   "vStart": 18.1,
-   "aStart": 18.1,
-   "speech": 5.5,
-   "audioLen": 5.84,
+   "start": 18.033,
+   "vStart": 18.133333333333336,
+   "aStart": 18.133333333333336,
+   "speech": 5.467,
+   "audioLen": 5.807,
    "sent": [
     0.0
    ],
    "env": [
-    0.0,
     0.0,
     0.0,
     0.003,
@@ -801,7 +800,7 @@
     "en": "“For the Pandavas' good, Shakra will come to you, Karna, disguised as a brahmin, to take your earrings.”",
     "band": "ब्राह्मणच्छद्मना कर्ण कुण्डलापजिहीर्षया"
    },
-   "dur": 5.9
+   "dur": 5.867
   },
   {
    "id": 5,
@@ -1353,25 +1352,22 @@
     0.0
    ],
    "audio": "audio/proc/s08.wav",
-   "dur": 2.45
+   "dur": 2.55
   },
   {
    "id": 10,
    "voice": "brahmana",
    "en": "Just give me your armour and earrings.",
    "hi": "मुझे बस, आपका कवच और कुंडल दे दीजिए।",
-   "start": 42.4,
-   "vStart": 42.5,
-   "aStart": 42.5,
-   "speech": 3.767,
-   "audioLen": 4.08,
+   "start": 42.5,
+   "vStart": 42.6,
+   "aStart": 42.6,
+   "speech": 3.667,
+   "audioLen": 3.98,
    "sent": [
     0.0
    ],
    "env": [
-    0.0,
-    0.0,
-    0.0,
     0.0,
     0.0,
     0.013,
@@ -1494,7 +1490,7 @@
    ],
    "audio": "audio/proc/c_brahmana_ask.wav",
    "cite": "Mahabharata 3.294.2-6 (CE)",
-   "dur": 4.2
+   "dur": 4.1
   },
   {
    "id": 11,
@@ -1565,23 +1561,22 @@
    ],
    "audio": "audio/proc/s09_short.wav",
    "cite": "Mahabharata 3.294.13 (CE)",
-   "dur": 2.0
+   "dur": 2.033
   },
   {
    "id": 12,
    "voice": "karna",
    "en": "King of the gods, I already know who you are!",
    "hi": "देवराज, मैं तो आपको पहले से ही जानता हूँ!",
-   "start": 48.6,
-   "vStart": 48.7,
-   "aStart": 48.7,
-   "speech": 3.4,
-   "audioLen": 3.46,
+   "start": 48.633,
+   "vStart": 48.733333333333334,
+   "aStart": 48.733333333333334,
+   "speech": 3.367,
+   "audioLen": 3.427,
    "sent": [
     0.0
    ],
    "env": [
-    0.005,
     0.003,
     0.007,
     0.034,
@@ -1698,7 +1693,7 @@
     "en": "“Lord of the gods, you were known to me already. But it is not right, Shakra, for me to give you a gift for nothing.”",
     "band": "विदितो देवदेवेश प्रागेवासि मम प्रभो"
    },
-   "dur": 3.8
+   "dur": 3.767
   },
   {
    "id": 13,
