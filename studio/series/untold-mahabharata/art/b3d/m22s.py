@@ -18,3 +18,6 @@ import importlib.util
 if importlib.util.find_spec('bpy'):
     SHOTS = shots()
     for c in SHOTS: c['n'] = int(round(c['dur'] * FPS)) + 1; c['every'] = 2 * FPS // 30
+# sound: voices, music and air exactly as in the film; only the steps, cloth and armour follow the new movement (each foot heard when it lands: measured on the recorded walk)
+_hit = [(.47, .23, -15), (1.17, 1.05, -15), (1.50, 1.85, -18), (1.85, 2.79, -15), (2.35, 3.73, -18), (3.32, .23, -19)]   # (lands at, where that step is in steps.mp3, dB)
+SOUND = dict(F.SOUND, fx=[x for x in F.SOUND['fx'] if not (START - .1 <= x[1] < END and x[0] in ('steps', 'cape', 'armour'))] + [('steps', START + a - .06, g, b - .06, b + .42) for a, b, g in _hit] + [('cape', START + 1.0, -15, .1, 1.7), ('armour', START + 2.2, -17, .05, 1.4), ('armour', CUT + 1.35, -19, .7, 1.5)])
