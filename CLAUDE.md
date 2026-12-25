@@ -17,6 +17,7 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
 6. **Two reel systems (owner, Dec 24 2026: "current one stays as 2d ... this new one we are planning to use in future for many upcoming reels"):** normal reels = 2D
    (`make-reel`, unchanged, the default). Realistic 3D reels = their own system: skill **make-3d-reel** (`.claude/skills/make-3d-reel/SKILL.md`), engine `studio/engine/b3d`, one-step
    setup `studio/engine/b3d/restore.sh` (kit in the private masters repo, `3d/kit.tar`: never delete it). Everything 3D is saved after every step: code in git, kit + voices + sounds in the masters repo.
+   **Both styles stay (owner, Dec 25 2026: "have 2D and 3d styles both"):** never replace or remove one with the other. M22R (Karna) is the first approved 3D film.
 
 ## Non-negotiable rules (the owner's, learned the hard way)
 - **SHORT40 FORMAT (owner, Dec 3 2026): the next 5–10 new reels are ≤ 40 s, crisp, one clear story, the best hook; up to 45–50 s is fine
