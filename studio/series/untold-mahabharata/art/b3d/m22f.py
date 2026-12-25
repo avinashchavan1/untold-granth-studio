@@ -20,6 +20,7 @@ LINES = [   # who, file, from, to, film time, Hindi, English
     ('narrator', 's11.wav', 0, 1.56, 56.20, 'कर्ण ठगे नहीं गए!', 'Karna was not fooled!'),
     ('narrator', 's11.wav', 3.72, 6.44, 58.06, 'और अपने हाथों से कवच काटकर दे दिया।', 'And with his own hands, he cut off his armour and gave it.'),
     ('narrator', 's12.wav', 0, 6.46, 61.50, 'कर्ण दानवीर थे, या ये सौदा था? बताइए। ऐसे सच के लिए, फ़ॉलो करें।', 'Was Karna a true giver, or was it a deal? Tell us. Follow for more such truths.')]
+if os.environ.get('PLATFORM') == 'youtube': LINES[-1] = ('narrator', 's12y.wav', 0, 6.41, 61.50, LINES[-1][5].replace('फ़ॉलो', 'सब्सक्राइब'), LINES[-1][6].replace('Follow', 'Subscribe'))   # YouTube says SUBSCRIBE: own recording, own words; only the last two shots are joined again
 RIMHAIR = {('01', 'karna'), ('04', 'karna'), ('07', 'karna'), ('19', 'karna'), ('09', 'surya'), ('05', 'brahmana')}   # shots whose hair takes the light from behind (cine3.hairlight): the 30 fps pictures were made so, the ones in between must match
 LIGHT = dict(gold=dict(k=.50, key=1.05, rim=2.7, cards=.32, fill=1.05), close=dict(k=.55, key=1.25, rim=2.5, cards=.30, fill=1.05), night=dict(k=.24, key=1.0, rim=1.6, cards=.19, fill=3.2, back='#a9c0ff', front='#ffd9b0'), glow=dict(k=.50, key=1.30, rim=2.6, cards=.32, fill=1.2, back='#ffe6b8'), aura=dict(k=.54, key=1.5, rim=3.2, cards=.36, fill=1.2, back='#ffe0a4'))
 KE, BE = (0, 0, 1.76), (-.16, -1.45, 1.60); UP = .20; SE, KD = (0, 0, 1.79 + UP), (0, -1.75, 1.76); BED = (-.55, 2.60, .855)

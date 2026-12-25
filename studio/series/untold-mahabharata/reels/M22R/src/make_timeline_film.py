@@ -1,4 +1,4 @@
-"""The words of the film (m22f.LINES) -> timeline_film.json for render.js overlay: one entry per spoken line, from its first real word (captions, hook card, verse bands, FOLLOW). python3 make_timeline_film.py"""
+"""The words of the film (m22f.LINES) -> timeline_film.json for render.js overlay: one entry per spoken line, from its first real word (captions, hook card, verse bands, FOLLOW). python3 make_timeline_film.py (PLATFORM=youtube: the SUBSCRIBE ending -> timeline_film_youtube.json)"""
 import json, os, sys, wave, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H + '/../../../art/b3d']; import m22f as M
 old = json.load(open(H + '/timeline_short.json')); Q = {s['id']: s.get('quote') for s in old['shots']}; CITE = {4: 'Mahabharata 3.284.11, 15 (CE)', 5: 'Mahabharata 3.284.24-29 (CE)', 6: 'Mahabharata 3.284.24-29 (CE)', 7: 'Mahabharata 3.286.13-14 (CE)', 10: 'Mahabharata 3.294.2-6 (CE)', 11: 'Mahabharata 3.294.13 (CE)', 12: 'Mahabharata 3.294.14 (CE)', 13: 'Mahabharata 3.294.21 (CE)', 15: 'Mahabharata 3.294.38 (CE)'}
@@ -14,4 +14,4 @@ for i, (who, f, a, b, t, hi, en) in enumerate(M.LINES, 1):
     if i == 16: s.update(cta=True, sent=[0.0, round(4.108 - lead, 3)], audio_youtube='audio/proc/s12y.wav')
     S.append(s)
 for a, b in zip(S, S[1:] + [None]): a['dur'] = round((b['start'] if b else M.TOTAL) - a['start'], 3)
-json.dump({**{k: v for k, v in old.items() if k != 'shots'}, 'total': M.TOTAL, 'shots': S}, open(H + '/timeline_film.json', 'w'), ensure_ascii=False, indent=1); print([(s['id'], s['start'], s['dur'], s['speech']) for s in S])
+json.dump({**{k: v for k, v in old.items() if k != 'shots'}, 'total': M.TOTAL, 'shots': S}, open(H + ('/timeline_film_youtube.json' if os.environ.get('PLATFORM') == 'youtube' else '/timeline_film.json'), 'w'), ensure_ascii=False, indent=1); print([(s['id'], s['start'], s['dur'], s['speech']) for s in S])

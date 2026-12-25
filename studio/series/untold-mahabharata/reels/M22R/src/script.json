@@ -4,7 +4,7 @@
  "series": "untold-mahabharata",
  "fps": 30,
  "palette": "dawn",
- "status": "REALISTIC 3D version of M22 (Dec 23 2026). M22 itself is untouched. Karna speaks his own two lines (voice: owner's pick, Ruhaan).",
+ "status": "REALISTIC 3D film of the M22 story (15 shots, 68.2 s, 60 fps). The owner approved the film on Dec 25 2026 (\"Looks good\"). The 2D M22 is untouched and already scheduled: post only one of the two at a time.",
  "idea": "mbh-karna-knew-indra",
  "growth_test": {
   "test_reel": 1,
@@ -309,17 +309,18 @@
   "en": "Was Karna a true giver, or was it a deal? Tell us 👇"
  },
  "thumbnail": {
-  "frame": "1.0s",
+  "frame": "51.5s",
   "hook": "Did Indra Dev really fool Karna?",
   "stamp": "Episode #22",
   "line": "The Mahabharata",
   "badge": "Vana 3.294.14",
-  "zoom": 1.2,
+  "zoom": 1.0,
   "focus": [
-   500,
-   860
+   540,
+   960
   ],
-  "art_shift": 120
+  "art_shift": 575,
+  "art_feather": 150
  },
  "score": {
   "engine": "library",
@@ -394,5 +395,6 @@
   "gore when Karna cuts off the armour: show light and the gift, no wound",
   "claiming Karna gave without asking anything: the text has him ask for the spear"
  ],
- "verify_note": "MBh CE 3.284, 3.285, 3.286 and 3.294 read on sacred-texts.com (Tokunaga/Smith CE e-text, Book 3 = 299 chapters) on Dec 22 2026; 3.294.14 agrees with the idea bank's GRETIL read (Dec 20). Research: series/untold-mahabharata/research/M22_karna_indra.md"
+ "verify_note": "MBh CE 3.284, 3.285, 3.286 and 3.294 read on sacred-texts.com (Tokunaga/Smith CE e-text, Book 3 = 299 chapters) on Dec 22 2026; 3.294.14 agrees with the idea bank's GRETIL read (Dec 20). Research: series/untold-mahabharata/research/M22_karna_indra.md",
+ "credits": "Body movement: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
 }
