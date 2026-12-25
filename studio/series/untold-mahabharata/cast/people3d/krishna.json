@@ -1,0 +1,166 @@
+{
+ "name": "Shri Krishna",
+ "kind": "person",
+ "build": "krishna_real.py",
+ "face": [
+  [
+   "LR:eyes/{}-eye-scale-incr",
+   1
+  ],
+  [
+   "LR:eyes/{}-eye-trans-in",
+   0.21
+  ],
+  [
+   "LR:eyes/{}-eye-trans-out",
+   0.5
+  ],
+  [
+   "LR:eyes/{}-eye-push1-out",
+   1
+  ],
+  [
+   "LR:eyes/{}-eye-push2-out",
+   0.75
+  ],
+  [
+   "LR:eyes/{}-eye-height1-incr",
+   0.22
+  ],
+  [
+   "LR:eyes/{}-eye-height2-incr",
+   0.29
+  ],
+  [
+   "LR:eyes/{}-eye-height3-incr",
+   0.11
+  ],
+  [
+   "LR:eyes/{}-eye-corner1-up",
+   0.14
+  ],
+  [
+   "LR:eyes/{}-eye-corner2-down",
+   0.22
+  ],
+  [
+   "nose/nose-hump-incr",
+   0.29
+  ],
+  [
+   "nose/nose-width3-decr",
+   0.17
+  ],
+  [
+   "nose/nose-nostrils-width-decr",
+   0.16
+  ],
+  [
+   "nose/nose-point-down",
+   0.18
+  ],
+  [
+   "nose/nose-scale-depth-incr",
+   0.26
+  ],
+  [
+   "nose/nose-scale-vert-decr",
+   0.25
+  ],
+  [
+   "nose/nose-trans-down",
+   0.33
+  ],
+  [
+   "nose/nose-septumangle-decr",
+   0.06
+  ],
+  [
+   "nose/nose-base-up",
+   0.16
+  ],
+  [
+   "mouth/mouth-scale-horiz-decr",
+   0.58
+  ],
+  [
+   "mouth/mouth-trans-up",
+   0.28
+  ],
+  [
+   "head/head-scale-horiz-decr",
+   0.3
+  ],
+  [
+   "head/head-fat-decr",
+   0.3
+  ],
+  [
+   "chin/chin-height-decr",
+   0.13
+  ],
+  [
+   "chin/chin-prominent-incr",
+   0.24
+  ],
+  [
+   "chin/chin-prognathism-incr",
+   0.19
+  ],
+  [
+   "head/head-oval",
+   0.55
+  ],
+  [
+   "head/head-round",
+   0.15
+  ],
+  [
+   "LR:cheek/{}-cheek-volume-incr",
+   0.4
+  ],
+  [
+   "mouth/mouth-lowerlip-volume-incr",
+   0.36
+  ],
+  [
+   "mouth/mouth-upperlip-volume-incr",
+   0.22
+  ],
+  [
+   "mouth/mouth-cupidsbow-incr",
+   0.3
+  ],
+  [
+   "mouth/mouth-angles-up",
+   0.22
+  ],
+  [
+   "nose/nose-point-width-decr",
+   0.45
+  ]
+ ],
+ "mm": {
+  "eyeW": 35.748906492866354,
+  "gap": 29.932959005236626,
+  "eyeH": 11.71720027923584,
+  "pupils": 59.96897902029256,
+  "tilt": 3.654045607370078,
+  "bridge": 13.8092041015625,
+  "brow": 1.9588619470596313,
+  "tip": 14.951229095458984,
+  "noseH": 49.67033863067627,
+  "noseW": 32.30699524283409,
+  "nasolab": 107.52478335799584,
+  "mouthW": 48.67897555232048,
+  "faceW": 151.08932554721832,
+  "jawW": 117.85639077425003,
+  "faceH": 111.08028888702393,
+  "lipH": 16.840100288391113,
+  "chin": 44.56984996795654,
+  "chinF": 7.5309425592422485
+ },
+ "films": [],
+ "chosen": "draft: \"Good\", Dec 23 2026",
+ "picture": "reels/_rich_looks/3d_krishna_real_face.jpg"
+}

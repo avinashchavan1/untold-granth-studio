@@ -1,0 +1,299 @@
+{
+ "name": "Shakuni",
+ "kind": "person",
+ "build": "people_real.py shakuni",
+ "sheet": {
+  "m": {
+   "gender": 1.0,
+   "age": 0.68,
+   "muscle": 0.45,
+   "weight": 0.36,
+   "proportions": 0.88,
+   "height": 0.54,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.0,
+    "caucasian": 0.95,
+    "african": 0.05
+   }
+  },
+  "g": {
+   "faceW": [
+    126,
+    1
+   ],
+   "jawW": [
+    92,
+    1.2
+   ],
+   "faceH": [
+    129,
+    1
+   ],
+   "noseH": [
+    60,
+    1
+   ],
+   "noseW": [
+    33.5,
+    0.5
+   ],
+   "tip": [
+    24,
+    0.8
+   ],
+   "nasolab": [
+    88,
+    4
+   ],
+   "eyeW": [
+    35.5,
+    0.4
+   ],
+   "gap": [
+    26.8,
+    0.4
+   ],
+   "eyeH": [
+    9.8,
+    0.4
+   ],
+   "tilt": [
+    6,
+    1
+   ],
+   "mouthW": [
+    50,
+    1
+   ],
+   "chin": [
+    51,
+    1
+   ]
+  },
+  "b": {
+   "head/head-triangular": 0.1,
+   "nose/nose-hump-incr": 0.7,
+   "nose/nose-point-down": 0.5,
+   "LR:cheek/{}-cheek-volume-decr": 0.65,
+   "LR:cheek/{}-cheek-bones-incr": 0.6
+  },
+  "tone": "#8e6444",
+  "iris": [
+   [
+    0.012,
+    0.009,
+    0.004
+   ],
+   [
+    0.085,
+    0.07,
+    0.025
+   ],
+   [
+    0.21,
+    0.18,
+    0.07
+   ]
+  ],
+  "brow": {
+   "arch": 1.4,
+   "tilt": 0.005,
+   "wide": 0.8,
+   "n": 900
+  },
+  "stache": {
+   "n": 1200,
+   "thick": 1.0,
+   "reach": 0.013,
+   "lift": 0.005,
+   "curl": 0.8,
+   "groove": 0.4
+  },
+  "beard": {
+   "n": 40000,
+   "lo": 0.004,
+   "hi": 0.017,
+   "k": 1.0
+  },
+  "hc": [
+   1.0,
+   0.06,
+   0.24
+  ],
+  "head": "turban",
+  "turban": "#1c4a3a",
+  "cloth": [
+   "#22342e",
+   "#b88a2c",
+   "#2a6a50"
+  ],
+  "age": 1.0,
+  "look": {
+   "eyeSquint": 0.35,
+   "mouthSmile": 0.25,
+   "browDown": 0.2
+  }
+ },
+ "face": [
+  [
+   "LR:eyes/{}-eye-scale-incr",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-trans-in",
+   0.38
+  ],
+  [
+   "LR:eyes/{}-eye-trans-out",
+   0.5
+  ],
+  [
+   "LR:eyes/{}-eye-push1-out",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-push2-out",
+   0.75
+  ],
+  [
+   "LR:eyes/{}-eye-height1-incr",
+   0.09
+  ],
+  [
+   "LR:eyes/{}-eye-height2-incr",
+   0.07
+  ],
+  [
+   "LR:eyes/{}-eye-corner1-up",
+   0.12
+  ],
+  [
+   "LR:eyes/{}-eye-corner2-down",
+   0.72
+  ],
+  [
+   "nose/nose-greek-incr",
+   0.52
+  ],
+  [
+   "nose/nose-width3-incr",
+   0.07
+  ],
+  [
+   "nose/nose-nostrils-width-incr",
+   0.08
+  ],
+  [
+   "nose/nose-point-down",
+   1.0
+  ],
+  [
+   "nose/nose-scale-depth-incr",
+   0.24
+  ],
+  [
+   "nose/nose-scale-vert-incr",
+   0.34
+  ],
+  [
+   "nose/nose-trans-forward",
+   0.13
+  ],
+  [
+   "nose/nose-trans-up",
+   0.46
+  ],
+  [
+   "nose/nose-volume-incr",
+   0.1
+  ],
+  [
+   "nose/nose-septumangle-incr",
+   0.1
+  ],
+  [
+   "nose/nose-curve-convex",
+   0.05
+  ],
+  [
+   "nose/nose-base-down",
+   0.3
+  ],
+  [
+   "eyebrows/eyebrows-trans-forward",
+   0.47
+  ],
+  [
+   "mouth/mouth-scale-horiz-decr",
+   0.58
+  ],
+  [
+   "mouth/mouth-trans-down",
+   0.87
+  ],
+  [
+   "head/head-scale-horiz-decr",
+   0.3
+  ],
+  [
+   "head/head-fat-decr",
+   0.3
+  ],
+  [
+   "chin/chin-height-incr",
+   0.82
+  ],
+  [
+   "chin/chin-prominent-incr",
+   0.17
+  ],
+  [
+   "chin/chin-prognathism-incr",
+   0.13
+  ],
+  [
+   "head/head-triangular",
+   0.1
+  ],
+  [
+   "nose/nose-hump-incr",
+   0.7
+  ],
+  [
+   "LR:cheek/{}-cheek-volume-decr",
+   0.65
+  ],
+  [
+   "LR:cheek/{}-cheek-bones-incr",
+   0.6
+  ]
+ ],
+ "mm": {
+  "eyeW": 34.62087262896918,
+  "gap": 29.170286610780224,
+  "eyeH": 9.79969094077569,
+  "pupils": 57.88499959830229,
+  "tilt": 6.251378276394198,
+  "bridge": 15.459696977027733,
+  "brow": 4.978377719496592,
+  "tip": 23.993256180939568,
+  "noseH": 59.69709376332548,
+  "noseW": 33.4990597258154,
+  "nasolab": 88.09742497406351,
+  "mouthW": 50.03548095945392,
+  "faceW": 132.69022502422334,
+  "jawW": 105.0042477107048,
+  "faceH": 129.2070082547025,
+  "lipH": 18.737027424828057,
+  "chin": 50.77288706654895,
+  "chinF": 7.021229987070882
+ },
+ "films": [
+  "M23"
+ ],
+ "chosen": "owner, Dec 25 2026",
+ "picture": "reels/_rich_looks/3d_m23_all_faces.jpg",
+ "lock": "f0abe72a8cb62b7b"
+}

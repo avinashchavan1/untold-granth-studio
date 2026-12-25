@@ -1,7 +1,7 @@
 """Real 3D places behind the realistic figures (Dec 23 2026; the owner gave full freedom on set design). The figure stands at the origin and is rendered alone; each cut's background is one still made
 here with exactly the same camera, so size, horizon and depth agree, and the lens blurs what lies behind him the way a portrait lens does.
 sets3.py <out_dir> <module with CUTS, e.g. m22r> [cut,cut | all] [scale .75] [samples 64]
-A cut names its place:  set='ghat' | 'chamber' | 'dream', spin=degrees the whole place is turned round the figure (another angle of the same place), stop=lens opening (small = more blur).
+A cut names its place:  set='ghat' | 'chamber' | 'dream' | 'rangabhumi', spin=degrees the whole place is turned round the figure (another angle of the same place), stop=lens opening (small = more blur).
 Textures and skies: Poly Haven (CC0), expected in $B3D_HOME/set/ ; download list in setup.sh."""
 import sys, os, math, random; ARG = sys.argv[1:]; sys.argv = sys.argv[:1]
 from base import *; import palace as P, numpy as np
@@ -127,6 +127,45 @@ def chamber():
     sky('belfast_sunset_puresky', 0, .08, .35, (.40, .62, 1.5)); mo = light('SUN', (5, 9, 7.5), 5.0, 1, '#8fb2ff', (0, 0, .5)); mo.data.angle = .01
     for c, r in P.FL[::5]: light('POINT', c + V3((0, 0, .16)), 15, .1, '#ffbd80').data.shadow_soft_size = .10
     q = light('AREA', (0, 0, 4.3), 150, 5, '#7c94e6', (0, 0, 0)); q.visible_glossy = False; return .55
+def guest(x, y, z, img, h=1.78, flip=False):   # a far-away guest: a cut-out picture of a real figure (art/b3d/people_real.py <who> full), upright, facing -y
+    m = bpy.data.materials.get('g_' + img)
+    if not m:
+        m = bpy.data.materials.new('g_' + img); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new; i = N('ShaderNodeTexImage'); i.image = bpy.data.images.load(os.path.join(HOME, 'guests', img + '.png'), check_existing=True); i.extension = 'CLIP'
+        d = N('ShaderNodeBsdfDiffuse'); e = N('ShaderNodeEmission'); e.inputs[1].default_value = .42; a = N('ShaderNodeAddShader'); mx = N('ShaderNodeMixShader'); L(i.outputs[0], d.inputs[0]); L(i.outputs[0], e.inputs[0]); L(d.outputs[0], a.inputs[0]); L(e.outputs[0], a.inputs[1]); L(i.outputs[1], mx.inputs[0]); L(N('ShaderNodeBsdfTransparent').outputs[0], mx.inputs[1]); L(a.outputs[0], mx.inputs[2]); L(mx.outputs[0], N('ShaderNodeOutputMaterial').inputs[0])
+    H_ = h * 1.15; w = H_ / 4; o = A('guest', [(x - w, y, z), (x + w, y, z), (x + w, y, z + H_), (x - w, y, z + H_)], [[0, 1, 2, 3]], m, False); u = o.data.uv_layers.new(name='UVMap'); X = (1, 0, 0, 1) if flip else (0, 1, 1, 0); [setattr(o.data.uv_layers[0].uv[k], 'vector', (X[k], (0, 0, 1, 1)[k])) for k in range(4)]; return o
+DEV = (0, 7.0, 6.1); TARGET = (0, 9.0, 7.42)   # the hole in the device and the golden target beyond it, both on one line from the archer's bow (0, 0, 1.45) (M23)
+def rangabhumi():
+    """Draupadi's swayamvara ground (Adi 1.176.15-24): level open ground with a wall round it, white pavilions like Himalaya peaks with golden lattice, flowers, seated kings; the device hangs high in the air with a small hole, the golden target beyond it"""
+    fl = pbr('floor', 'large_sandstone_blocks_01', 2.6, '#f2dcbc', .5, .55, bump=.004, gain=1.5, sat=.5); st = pbr('stone', 'marble_01', 2.2, '#fbf3e4', .55, .30, bump=.001, gain=1.25, sat=.35); st2 = pbr('stone2', 'old_sandstone_02', 1.7, '#f6e4c8', .5, bump=.008, gain=1.6, sat=.5)
+    wood = pbr('wood', 'rosewood_veneer1', 1.0, '#a86a48', .5, .32, bump=.001); red = pbr('red', 'velour_velvet', .8, '#a01024', -.92, .75, bump=.001, sat=1.2); rug = mat('rug', '#5c0711', 1.0); rug.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0; blue = pbr('blue', 'crepe_satin', .7, '#1f55a8', -.86, .36, bump=.001); saf = pbr('saf', 'crepe_satin', .7, '#f0941c', -.86, .40, bump=.001); gr = pbr('green', 'crepe_satin', .7, '#1d7a56', -.86, .40, bump=.001); cr = pbr('cream', 'crepe_satin', .7, '#f3e6cc', -.80, .45, bump=.001)
+    g = mat('gold', '#d9a03c', .26, 1.0); sk = [mat('sk%d' % i, c, .55) for i, c in enumerate(('#7a4c30', '#8d5b3a', '#6a4029'))]; bl = mat('hairb', '#140d09', .6); wh = mat('hairw', '#d8d2c6', .7); m = dict(stone=st, stone2=st2, gold=g, wall=st2); R = random.Random(11)
+    P.box('ground', (-40, -40, -.12), (40, 40, 0), fl); P.box('rug', (-1.5, -7, 0), (1.5, 9.5, .012), rug); [P.box('rugg', (x - .05, -7, .012), (x + .05, 9.5, .016), g) for x in (-1.36, 1.36)]
+    for turn in range(4):   # a pavilion on each side, so every camera angle has a place behind it
+        Q = Matrix.Rotation(turn * math.pi / 2, 4, 'Z'); had = set(bpy.data.objects); Y = 13.5; P.TOP = 6.2
+        for j in range(3): P.box('step', (-9.6, Y - 1.2 + j * 1.05, 0), (9.6, Y + 5, .45 * (j + 1)), st if j % 2 else st2); P.box('stepg', (-9.6, Y - 1.215 + j * 1.05, .45 * (j + 1) - .05), (9.6, Y - 1.19 + j * 1.05, .45 * (j + 1) - .01), g)
+        for i in range(-4, 5):
+            P.pillar(i * 2.2, Y + 2.6, m, .20)
+            P.box('pier', (i * 2.2 - .36, Y + 2.46, 4.8), (i * 2.2 + .36, Y + 2.74, 6.05), st2)   # covers the joint between two arches
+            if i < 4: P.arch('arc', (i * 2.2 + 1.1, Y + 2.6, 0), V3((1, 0, 0)), .82, 4.0, .85, 6.1, st, g, .22, .30); drape(i * 2.2 + .25, i * 2.2 + 1.95, Y + 4.4, 1.35, 5.6, (red, blue, saf, gr)[(i + turn) % 4], 9, .06, g)
+        P.box('roof', (-9.7, Y + 2.2, 6.0), (9.7, Y + 5, 6.35), st2); P.box('roofg', (-9.7, Y + 2.16, 6.08), (9.7, Y + 2.2, 6.16), g); [tower((i * 4.4, Y + 3.8, 6.3), .95, 3.4 if i else 4.8, st, g, saf, 0, i) for i in (-2, -1, 0, 1, 2)]
+        P.garland((-8.8, Y + 2.3, 5.6), (0, Y + 2.3, 5.6), .7, 150, [mat('mg1', '#f09a1c', .7), mat('mg2', '#f6e6c8', .7)]); P.garland((0, Y + 2.3, 5.6), (8.8, Y + 2.3, 5.6), .7, 150, [mat('mg1', '#f09a1c', .7), mat('mg3', '#c8242c', .7)])
+        for j in range(3):   # the guests stand on the steps: kings on two sides, brahmins on the others; a low carved rail in front
+            for i in range(-6, 7):
+                if R.random() < .12: continue
+                guest(i * 1.32 + (j % 2) * .6 + R.uniform(-.16, .16), Y - .55 + j * 1.05, .45 * (j + 1), R.choice(('k1', 'k2', 'k3', 'k4') if turn % 2 == 0 else ('b1', 'b2', 'b1')), R.uniform(1.68, 1.86), R.random() < .5)
+        P.box('rail', (-9.6, Y - 1.36, .92), (9.6, Y - 1.20, 1.04), st); P.box('rail', (-9.6, Y - 1.36, 0), (9.6, Y - 1.20, .16), st); [P.lathe('bal', (i * .32, Y - 1.28, .16), [(0, .06), (.1, .085), (.3, .045), (.5, .03), (.6, .05), (.7, .03), (.78, .06)], st, 14) for i in range(-30, 31)]
+        [setattr(o, 'matrix_world', Q @ o.matrix_world) for o in bpy.data.objects if o not in had]
+    # the device: two tall gilded masts carry a beam; from it hangs a wooden wheel with a small round hole in its middle; the plain golden disc hangs behind the hole
+    x, y, z = DEV; tx, ty, tz = TARGET   # the target hangs on the archer's own line through the hole, higher and farther
+    for yy, top in ((y, 7.9), (ty, 9.3)):
+        for q in (-1, 1): P.lathe('mast', (q * 2.5, yy, 0), [(0, .26), (.25, .26), (.3, .14), (1, .10), (1.05, .15), (1.12, .10), (4, .085), (4.05, .13), (4.12, .085), (top, .075), (top + .05, .14), (top + .2, .14), (top + .4, .05), (top + .6, 0)], g, 28)
+        P.box('beam', (-2.6, yy - .08, top - .18), (2.6, yy + .08, top), wood)
+    [P.lathe('cord', (q * .55, y, z + .70), [(0, .014), (7.74 - z - .70, .014)], g, 8) for q in (-1, 1)]; [P.lathe('cord', (q * .14, ty, tz + .30), [(0, .010), (9.14 - tz - .30, .010)], g, 8) for q in (-1, 1)]
+    def ring(name, r0, r1, yy, th, mm, n=96): V = [(x + r * math.cos(a), yy + s * th, z + r * math.sin(a)) for a in (i / n * math.tau for i in range(n)) for r, s in ((r0, -1), (r1, -1), (r1, 1), (r0, 1))]; return A(name, V, [[4 * i + k, 4 * ((i + 1) % n) + k, 4 * ((i + 1) % n) + (k + 1) % 4, 4 * i + (k + 1) % 4] for i in range(n) for k in range(4)], mm)
+    ring('wheel', .17, .88, y, .045, wood); [ring('rimg', a, b, y, .06, g) for a, b in ((.17, .22), (.46, .50), (.84, .92))]
+    for i in range(16): a = i / 16 * math.tau; P.lathe('boss', (x + .67 * math.cos(a), y - .06, z + .67 * math.sin(a)), [(-.035, 0), (0, .035), (.035, 0)], g, 12)
+    P.lathe('target', (0, 0, 0), [(-.03, 0), (-.03, .06), (-.02, .09), (-.02, .20), (-.035, .23), (-.02, .26), (-.02, .33), (0, .345), (.02, .33), (.02, 0)], g, 64).matrix_world = Matrix.Translation((tx, ty, tz)) @ Matrix.Rotation(math.pi / 2, 4, 'X')
+    sky('kloofendal_48d_partly_cloudy_puresky', 200, 1.0, 1.0); s = light('SUN', (-7, -9, 13), 4.4, 1, '#fff0d8', (0, 0, 0)); s.data.angle = .012; return .45
 def lathe_(x, Y, g): P.lathe('boss', (x, Y - .19, 3.3), [(-.06, 0), (-.03, .06), (0, .07), (.03, .06), (.06, 0)], g, 18)
 def dream():
     """above the clouds: a real cloud sky turned to gold, a sea of cloud below"""

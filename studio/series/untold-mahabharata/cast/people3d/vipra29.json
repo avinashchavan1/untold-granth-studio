@@ -1,0 +1,293 @@
+{
+ "name": "Crowd brahmin",
+ "kind": "crowd",
+ "build": "people_real.py vipra29",
+ "sheet": {
+  "m": {
+   "gender": 1.0,
+   "age": 0.8,
+   "muscle": 0.4389352579866783,
+   "weight": 0.5207356160778795,
+   "proportions": 0.7114229169523454,
+   "height": 0.45724086636292377,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.0,
+    "caucasian": 0.8378837174747222,
+    "african": 0.16211628252527777
+   }
+  },
+  "g": {
+   "faceW": [
+    126.9,
+    1.0
+   ],
+   "jawW": [
+    104.5,
+    1.25
+   ],
+   "faceH": [
+    123.7,
+    1.0
+   ],
+   "noseW": [
+    40.1,
+    0.5
+   ],
+   "noseH": [
+    46.2,
+    0.5
+   ],
+   "tip": [
+    23.0,
+    0.5
+   ],
+   "eyeW": [
+    39.7,
+    0.5
+   ],
+   "gap": [
+    33.9,
+    0.5
+   ],
+   "eyeH": [
+    12.5,
+    0.4
+   ],
+   "tilt": [
+    -1.1,
+    0.75
+   ],
+   "mouthW": [
+    53.4,
+    0.5
+   ],
+   "chin": [
+    57.9,
+    0.75
+   ],
+   "bridge": [
+    17.1,
+    0.5
+   ]
+  },
+  "b": {
+   "head/head-invertedtriangular": 0.5633645497993125,
+   "nose/nose-flaring-incr": 0.34231744945593845,
+   "LR:cheek/{}-cheek-volume-incr": 0.46719806776588824,
+   "chin/chin-cleft-incr": 0.6167973002429982,
+   "head/head-age-incr": 0.4264017351173552
+  },
+  "tone": "#573826",
+  "iris": [
+   [
+    0.016,
+    0.006,
+    0.002
+   ],
+   [
+    0.12,
+    0.05,
+    0.01
+   ],
+   [
+    0.33,
+    0.15,
+    0.03
+   ]
+  ],
+  "brow": {
+   "arch": 0.18255747675520634,
+   "tilt": 0.0032972718291740186,
+   "wide": 1.434756179145476,
+   "n": 735
+  },
+  "stache": {
+   "n": 1799,
+   "thick": 1.2309230372113422,
+   "reach": 0.023643667078145688,
+   "lift": -0.0010700447902922492,
+   "curl": 0.5,
+   "groove": 0.3014194536562194
+  },
+  "beard": {
+   "n": 60000,
+   "lo": 0.006,
+   "hi": 0.02,
+   "k": 1.1
+  },
+  "hc": [
+   0.03,
+   0.05,
+   0.3
+  ],
+  "head": "fringe",
+  "wave": 2.38607523900689,
+  "yaw": 12.527132218668758,
+  "cloth": [
+   "#f2ead8",
+   "#1d7a56",
+   "#e87a1c"
+  ],
+  "age": 1.5,
+  "look": {
+   "eyeSquint": 0.023275965837767365,
+   "mouthSmile": 0.2568276585305371,
+   "browDown": 0.22144823865610092
+  }
+ },
+ "face": [
+  [
+   "LR:eyes/{}-eye-scale-incr",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-trans-out",
+   0.5
+  ],
+  [
+   "LR:eyes/{}-eye-push1-out",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-height1-incr",
+   0.21
+  ],
+  [
+   "LR:eyes/{}-eye-height2-incr",
+   0.54
+  ],
+  [
+   "LR:eyes/{}-eye-height3-incr",
+   0.54
+  ],
+  [
+   "LR:eyes/{}-eye-corner1-down",
+   0.23
+  ],
+  [
+   "LR:eyes/{}-eye-corner2-up",
+   0.81
+  ],
+  [
+   "nose/nose-hump-incr",
+   0.08
+  ],
+  [
+   "nose/nose-greek-incr",
+   1.0
+  ],
+  [
+   "nose/nose-width3-incr",
+   0.32
+  ],
+  [
+   "nose/nose-nostrils-width-incr",
+   0.34
+  ],
+  [
+   "nose/nose-point-down",
+   0.84
+  ],
+  [
+   "nose/nose-scale-depth-incr",
+   0.4
+  ],
+  [
+   "nose/nose-scale-vert-decr",
+   0.65
+  ],
+  [
+   "nose/nose-trans-forward",
+   0.88
+  ],
+  [
+   "nose/nose-trans-down",
+   0.05
+  ],
+  [
+   "nose/nose-septumangle-incr",
+   0.39
+  ],
+  [
+   "nose/nose-curve-convex",
+   0.05
+  ],
+  [
+   "nose/nose-base-up",
+   0.61
+  ],
+  [
+   "eyebrows/eyebrows-trans-forward",
+   0.97
+  ],
+  [
+   "mouth/mouth-trans-up",
+   0.85
+  ],
+  [
+   "head/head-scale-horiz-decr",
+   0.25
+  ],
+  [
+   "head/head-rectangular",
+   0.27
+  ],
+  [
+   "chin/chin-height-incr",
+   0.59
+  ],
+  [
+   "chin/chin-prominent-incr",
+   0.22
+  ],
+  [
+   "chin/chin-prognathism-incr",
+   0.17
+  ],
+  [
+   "head/head-invertedtriangular",
+   0.56
+  ],
+  [
+   "nose/nose-flaring-incr",
+   0.34
+  ],
+  [
+   "LR:cheek/{}-cheek-volume-incr",
+   0.47
+  ],
+  [
+   "chin/chin-cleft-incr",
+   0.62
+  ],
+  [
+   "head/head-age-incr",
+   0.43
+  ]
+ ],
+ "mm": {
+  "eyeW": 30.865268703395028,
+  "gap": 36.577193989434726,
+  "eyeH": 12.49392940001053,
+  "pupils": 59.90103136490416,
+  "tilt": -0.6481454309837618,
+  "bridge": 20.032847310923273,
+  "brow": 5.003286739788706,
+  "tip": 23.01781152073795,
+  "noseH": 46.368381500738906,
+  "noseW": 40.095798387457,
+  "nasolab": 101.39535237767532,
+  "mouthW": 52.14809325748703,
+  "faceW": 132.86051851886623,
+  "jawW": 104.47667386621883,
+  "faceH": 123.42590097427274,
+  "lipH": 19.214792642984094,
+  "chin": 57.842726830549736,
+  "chinF": 7.438386322032926
+ },
+ "films": [
+  "M23"
+ ]
+}

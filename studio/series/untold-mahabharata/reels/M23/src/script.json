@@ -1,0 +1,332 @@
+{
+ "reel": "M23",
+ "title": "Arjuna Never Shot a Fish's Eye",
+ "series": "untold-mahabharata",
+ "fps": 30,
+ "palette": "court",
+ "look": "3d",
+ "idea": "mbh-swayamvara-no-fish",
+ "status": "REALISTIC 3D film (make-3d-reel). Script draft Dec 25 2026.",
+ "source": "Mahabharata Critical Edition, Adi Parva 1.176-1.179 (Draupadi swayamvara), GRETIL e-text",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
+  ],
+  "sub": "ADI PARVA · CHAPTERS 176–179",
+  "edition": "CRITICAL EDITION"
+ },
+ "hook_broad": "Arjuna (everyone knows him as the greatest archer) and the picture everyone holds: he shot the eye of a turning fish by looking at its reflection",
+ "hook_shape": "turn + stake (STYLE_GUIDE 3a rule 5)",
+ "claims": [
+  {
+   "claim": "Drupada had a device made in the air and with it a golden target",
+   "ref": "Mahabharata (CE) 1.176.10",
+   "quote_sa": "यन्त्रं वैहायसं चापि कारयामास कृत्रिमम् । तेन यन्त्रेण सहितं राजा लक्ष्यं च काञ्चनम्",
+   "verified": true,
+   "sources": [
+    "GRETIL mbh_01_u.htm, read Dec 25 2026"
+   ]
+  },
+  {
+   "claim": "The challenge: through the hole of the device, hit the target with five arrows",
+   "ref": "Mahabharata (CE) 1.176.34",
+   "quote_sa": "यन्त्रच्छिद्रेणाभ्यतिक्रम्य लक्ष्यं समर्पयध्वं खगमैर्दशार्धैः",
+   "verified": true,
+   "sources": [
+    "GRETIL mbh_01_u.htm, read Dec 25 2026"
+   ]
+  },
+  {
+   "claim": "The kings, one after another, could not string the bow",
+   "ref": "Mahabharata (CE) 1.178.15",
+   "quote_sa": "तत्कार्मुकं संहननोपपन्नं सज्यं न शेकुस्तरसापि कर्तुम्",
+   "verified": true,
+   "sources": [
+    "GRETIL mbh_01_u.htm, read Dec 25 2026"
+   ]
+  },
+  {
+   "claim": "The brahmins: the bow not bent by Karna, Shalya and other kings, how can this boy string it?",
+   "ref": "Mahabharata (CE) 1.179.4-5",
+   "quote_sa": "यत्कर्णशल्यप्रमुखैः पार्थिवैर्लोकविश्रुतैः । नानतं बलवद्भिर्हि",
+   "verified": true,
+   "sources": [
+    "GRETIL mbh_01_u.htm, read Dec 25 2026"
+   ]
+  },
+  {
+   "claim": "Arjuna strung it in the blink of an eye, took five arrows, and the target, pierced through the hole, fell to the ground",
+   "ref": "Mahabharata (CE) 1.179.16",
+   "quote_sa": "सज्यं च चक्रे निमिषान्तरेण शरांश्च जग्राह दशार्धसंख्यान् । विव्याध लक्ष्यं निपपात तच्च छिद्रेण भूमौ सहसातिविद्धम्",
+   "verified": true,
+   "sources": [
+    "GRETIL mbh_01_u.htm, read Dec 25 2026"
+   ]
+  },
+  {
+   "claim": "No fish, water or reflection is tied to the target",
+   "ref": "Mahabharata (CE) 1.174-1.185 (absence, star passages included)",
+   "quote_sa": "",
+   "verified": true,
+   "sources": [
+    "GRETIL mbh_01_u.htm, read Dec 25 2026"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "अर्जुन ने, मछली की आँख नहीं भेदी थी! असली निशाना कुछ और था, और बाण एक नहीं, पाँच थे।",
+   "units": [
+    "[dramatically] अर्जुन ने, मछली की आँख नहीं भेदी थी!",
+    "[intense] असली निशाना कुछ और था, और बाण एक नहीं, पाँच थे।"
+   ],
+   "en": "Arjuna never shot a fish's eye. The real target was something else, and it took five arrows, not one.",
+   "card": [
+    [
+     "ARJUNA",
+     "#ffffff"
+    ],
+    [
+     "NO FISH’S EYE",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true,
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "सबने यही सुना है: ऊपर घूमती मछली, नीचे पानी में परछाईं, और अर्जुन का एक बाण।",
+   "units": [
+    "[storytelling] सबने यही सुना है: ऊपर घूमती मछली, नीचे पानी में परछाईं, और अर्जुन का एक बाण।"
+   ],
+   "en": "We've all heard it: a fish turning above, its reflection in the water below, and one arrow from Arjuna.",
+   "cite": "the popular story"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर महाभारत में, द्रौपदी के स्वयंवर में, मछली का नाम तक नहीं है। राजा द्रुपद ने हवा में एक यंत्र लगवाया, और साथ में, सोने का लक्ष्य।",
+   "units": [
+    "[engaged] पर महाभारत में, द्रौपदी के स्वयंवर में, मछली का नाम तक नहीं है।",
+    "[intense] राजा द्रुपद ने हवा में एक यंत्र लगवाया, और साथ में, सोने का लक्ष्य।"
+   ],
+   "en": "But in the Mahabharata, at Draupadi's swayamvara, no fish is even named. King Drupada had a device set up in the air, and with it, a golden target.",
+   "reveal": true,
+   "cite": "Mahabharata (CE) 1.176.10"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "द्रौपदी के भाई ने, शर्त सुनाई:",
+   "units": [
+    "[curious] द्रौपदी के भाई ने, शर्त सुनाई:"
+   ],
+   "en": "Draupadi's brother announced the challenge:",
+   "cite": "Mahabharata (CE) 1.176.33"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "dhrishtadyumna",
+   "hi": "यंत्र के छेद से, पाँच बाण मारकर, लक्ष्य भेदिए!",
+   "units": [
+    "[confident] [dramatically] यंत्र के छेद से, पाँच बाण मारकर, लक्ष्य भेदिए!"
+   ],
+   "en": "Shoot five arrows through the hole in the device, and hit the target!",
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "ADI PARVA 1.176.34",
+    "lines": [
+     "यन्त्रच्छिद्रेणाभ्यतिक्रम्य लक्ष्यं",
+     "समर्पयध्वं खगमैर्दशार्धैः॥"
+    ],
+    "translit": "yantra-cchidreṇābhyatikramya lakṣyaṃ samarpayadhvaṃ khagamair daśārdhaiḥ",
+    "en": "“Through the hole of the device, hit the target with five arrows.”",
+    "band": "यन्त्रच्छिद्रेणाभ्यतिक्रम्य लक्ष्यं"
+   },
+   "reveal": true,
+   "cite": "Mahabharata (CE) 1.176.34"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "एक-एक करके राजा आए, पर धनुष की डोरी तक नहीं चढ़ा पाए।",
+   "units": [
+    "[serious] एक-एक करके राजा आए, पर धनुष की डोरी तक नहीं चढ़ा पाए।"
+   ],
+   "en": "One by one the kings came, but they could not even string the bow.",
+   "cite": "Mahabharata (CE) 1.178.15-17"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "तब ब्राह्मणों में से, एक युवक उठा। एक ब्राह्मण बोले:",
+   "units": [
+    "[curious] तब ब्राह्मणों में से, एक युवक उठा। एक ब्राह्मण बोले:"
+   ],
+   "en": "Then a young man rose from among the brahmins. One brahmin said:",
+   "cite": "Mahabharata (CE) 1.179.1-3"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 8,
+   "voice": "brahmana",
+   "hi": "जो धनुष, कर्ण से नहीं झुका, उसे ये लड़का कैसे झुकाएगा?",
+   "units": [
+    "[serious] जो धनुष, कर्ण से नहीं झुका, उसे ये लड़का कैसे झुकाएगा?"
+   ],
+   "en": "The bow that even Karna could not bend, how will this boy bend it?",
+   "cite": "Mahabharata (CE) 1.179.4-5"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 9,
+   "voice": "narrator",
+   "hi": "वो ब्राह्मण के वेश में, अर्जुन थे! पलक झपकते ही डोरी चढ़ी, पाँच बाण उठे, और लक्ष्य, ज़मीन पर आ गिरा!",
+   "units": [
+    "[dramatically] वो ब्राह्मण के वेश में, अर्जुन थे!",
+    "[intense] पलक झपकते ही डोरी चढ़ी, पाँच बाण उठे, और लक्ष्य, ज़मीन पर आ गिरा!"
+   ],
+   "en": "He was Arjuna, dressed as a brahmin! In the blink of an eye the bow was strung, five arrows were taken up, and the target fell to the ground!",
+   "reveal": true,
+   "cite": "Mahabharata (CE) 1.179.14-16"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 10,
+   "voice": "narrator",
+   "hi": "ना मछली, ना परछाईं। बस पाँच बाण, और सोने का निशाना।",
+   "units": [
+    "[confident] ना मछली, ना परछाईं। बस पाँच बाण, और सोने का निशाना।"
+   ],
+   "en": "No fish, no reflection. Just five arrows and a golden target.",
+   "cite": "Mahabharata (CE) 1.176.10, 1.176.34, 1.179.16"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "id": 11,
+   "voice": "narrator",
+   "hi": "आपने बचपन में क्या सुना था, मछली की आँख, या कुछ और? बताइए। ऐसे सच के लिए, फ़ॉलो करें।",
+   "units": [
+    "[curious] आपने बचपन में क्या सुना था, मछली की आँख, या कुछ और? बताइए।",
+    "[warmly] ऐसे सच के लिए, फ़ॉलो करें।"
+   ],
+   "en": "What did you grow up hearing: the fish's eye, or something else? Tell us.",
+   "cta": true,
+   "min": 2.6,
+   "hi_youtube": "आपने बचपन में क्या सुना था, मछली की आँख, या कुछ और? बताइए। ऐसे सच के लिए, सब्सक्राइब करें।"
+  }
+ ],
+ "engage": {
+  "prompt": "question",
+  "hi": "आपने बचपन में क्या सुना था, मछली की आँख, या कुछ और? बताइए।",
+  "en": "What did you grow up hearing: the fish's eye, or something else? 👇"
+ },
+ "thumbnail": {
+  "frame": "1.0s",
+  "hook": "Did Arjuna hit a fish's eye?",
+  "stamp": "No fish at all",
+  "line": "The Mahabharata",
+  "badge": "Adi 1.176.34",
+  "zoom": 1.0,
+  "focus": [
+   540,
+   960
+  ]
+ },
+ "score": {
+  "engine": "library",
+  "style": "royal_court",
+  "cues": [
+   {
+    "shot": 1,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 3,
+    "style": "royal_court"
+   },
+   {
+    "shot": 7,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 9,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 10,
+    "style": "royal_court"
+   }
+  ],
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6,
+  "take": "0-15 s epic_pulse/epic_pulse_01 · 15-38 s royal_court/a18_alt · 38-47 s night_mystery/night_mystery_02 · 47-56 s heroic_strings/a34_main · 56-70 s royal_court/a18_alt",
+  "previous": {
+   "engine": "library",
+   "style": "royal_court",
+   "file": "audio/score.mp3",
+   "gain": 2.3,
+   "duck": 0.6
+  }
+ },
+ "short": {
+  "tight": true,
+  "cta_over_art": true,
+  "music": "royal_court",
+  "format": "written as a short; nothing dropped",
+  "max_s": 72
+ },
+ "caption": "Arjuna never shot a fish's eye. In the Mahabharata Critical Edition, King Drupada sets up a device in the air with a golden target (Adi 1.176.10). Draupadi's brother Dhrishtadyumna announces the challenge: through the hole of the device, hit the target with five arrows (यन्त्रच्छिद्रेणाभ्यतिक्रम्य लक्ष्यं, 1.176.34). King after king cannot even string the bow (1.178.15-17). When a young man rises from among the brahmins, they ask how a boy can string the bow that Karna and Shalya could not bend (1.179.4-5). He is Arjuna in disguise: he strings it in the blink of an eye, takes five arrows, and the target falls to the ground (1.179.16). No fish, water or reflection is named in the episode. The fish is a later telling, loved and told with devotion.",
+ "youtube_title": "Arjuna never shot a fish's eye #Shorts",
+ "comment_prompt": "What did you grow up hearing: the fish's eye, or something else? 👇",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Mahabharata",
+  "#Arjuna",
+  "#Draupadi",
+  "#Swayamvara",
+  "#Shorts"
+ ],
+ "avoid": [
+  "mocking the fish story",
+  "saying what shape the golden target had: the text only says golden",
+  "showing Draupadi refusing Karna"
+ ],
+ "verify_note": "MBh CE Adi 1.176-1.179 read, 1.174-1.185 searched (GRETIL). Research: series/untold-mahabharata/research/M23_no_fish.md",
+ "credits": "Body movement: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
+}

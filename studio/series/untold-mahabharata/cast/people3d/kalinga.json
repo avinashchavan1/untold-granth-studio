@@ -1,0 +1,281 @@
+{
+ "name": "King of Kalinga",
+ "kind": "person",
+ "build": "people_real.py kalinga",
+ "sheet": {
+  "m": {
+   "gender": 1.0,
+   "age": 0.62,
+   "muscle": 0.85,
+   "weight": 0.6,
+   "proportions": 0.88,
+   "height": 0.56,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.0,
+    "caucasian": 0.45,
+    "african": 0.55
+   }
+  },
+  "g": {
+   "faceW": [
+    141,
+    1
+   ],
+   "jawW": [
+    113,
+    1
+   ],
+   "faceH": [
+    115,
+    1
+   ],
+   "noseW": [
+    45,
+    0.6
+   ],
+   "noseH": [
+    48,
+    1
+   ],
+   "tip": [
+    18,
+    0.8
+   ],
+   "bridge": [
+    12,
+    0.8
+   ],
+   "eyeW": [
+    38,
+    0.4
+   ],
+   "gap": [
+    32,
+    0.5
+   ],
+   "eyeH": [
+    12.6,
+    0.4
+   ],
+   "tilt": [
+    3,
+    1
+   ],
+   "mouthW": [
+    58,
+    1
+   ],
+   "chin": [
+    46,
+    1
+   ]
+  },
+  "b": {
+   "head/head-round": 0.3,
+   "head/head-square": 0.2,
+   "mouth/mouth-lowerlip-volume-incr": 0.7,
+   "mouth/mouth-upperlip-volume-incr": 0.7,
+   "nose/nose-flaring-incr": 0.5
+  },
+  "tone": "#3f2719",
+  "iris": [
+   [
+    0.01,
+    0.0036,
+    0.0015
+   ],
+   [
+    0.06,
+    0.019,
+    0.005
+   ],
+   [
+    0.15,
+    0.052,
+    0.013
+   ]
+  ],
+  "brow": {
+   "arch": 0.7,
+   "tilt": 0.0,
+   "wide": 1.15,
+   "n": 1300
+  },
+  "stache": {
+   "n": 1600,
+   "thick": 1.5,
+   "reach": 0.006,
+   "lift": -0.008,
+   "curl": 0,
+   "groove": 0.2
+  },
+  "beard": {
+   "n": 60000,
+   "lo": 0.002,
+   "hi": 0.006,
+   "k": 1.1
+  },
+  "hc": [
+   1.0,
+   0.06,
+   0.24
+  ],
+  "head": "turban",
+  "turban": "#b3202c",
+  "cloth": [
+   "#f0e2c2",
+   "#b3202c",
+   "#e8921c"
+  ],
+  "age": 0.5,
+  "look": {
+   "mouthSmile": 0.15
+  }
+ },
+ "face": [
+  [
+   "LR:eyes/{}-eye-scale-incr",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-trans-out",
+   0.5
+  ],
+  [
+   "LR:eyes/{}-eye-push1-out",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-height1-incr",
+   0.27
+  ],
+  [
+   "LR:eyes/{}-eye-height2-incr",
+   0.52
+  ],
+  [
+   "LR:eyes/{}-eye-height3-incr",
+   0.4
+  ],
+  [
+   "LR:eyes/{}-eye-corner2-down",
+   0.08
+  ],
+  [
+   "nose/nose-hump-incr",
+   0.13
+  ],
+  [
+   "nose/nose-width3-incr",
+   0.33
+  ],
+  [
+   "nose/nose-nostrils-width-incr",
+   0.35
+  ],
+  [
+   "nose/nose-point-down",
+   0.28
+  ],
+  [
+   "nose/nose-point-up",
+   0.11
+  ],
+  [
+   "nose/nose-scale-depth-incr",
+   0.62
+  ],
+  [
+   "nose/nose-scale-vert-decr",
+   0.4
+  ],
+  [
+   "nose/nose-trans-down",
+   0.15
+  ],
+  [
+   "nose/nose-volume-incr",
+   0.43
+  ],
+  [
+   "nose/nose-septumangle-incr",
+   0.09
+  ],
+  [
+   "nose/nose-base-up",
+   0.3
+  ],
+  [
+   "eyebrows/eyebrows-trans-forward",
+   0.34
+  ],
+  [
+   "mouth/mouth-trans-up",
+   0.19
+  ],
+  [
+   "head/head-scale-horiz-decr",
+   0.28
+  ],
+  [
+   "head/head-fat-decr",
+   0.3
+  ],
+  [
+   "chin/chin-prominent-incr",
+   0.32
+  ],
+  [
+   "chin/chin-prognathism-incr",
+   0.24
+  ],
+  [
+   "head/head-round",
+   0.3
+  ],
+  [
+   "head/head-square",
+   0.2
+  ],
+  [
+   "mouth/mouth-lowerlip-volume-incr",
+   0.7
+  ],
+  [
+   "mouth/mouth-upperlip-volume-incr",
+   0.7
+  ],
+  [
+   "nose/nose-flaring-incr",
+   0.5
+  ]
+ ],
+ "mm": {
+  "eyeW": 32.94480847024598,
+  "gap": 36.251519249491096,
+  "eyeH": 12.587527226254906,
+  "pupils": 61.38173133119176,
+  "tilt": 3.6760730764929708,
+  "bridge": 13.054501973344088,
+  "brow": 4.984542369081936,
+  "tip": 17.914112587307045,
+  "noseH": 49.12941412798318,
+  "noseW": 44.99371976633503,
+  "nasolab": 101.0206822832964,
+  "mouthW": 55.951981905997926,
+  "faceW": 142.57660020909802,
+  "jawW": 114.60386261360429,
+  "faceH": 114.94060441279657,
+  "lipH": 19.462959149146855,
+  "chin": 46.34823113566654,
+  "chinF": 7.135215907696789
+ },
+ "films": [
+  "M23"
+ ],
+ "chosen": "owner, Dec 25 2026",
+ "picture": "reels/_rich_looks/3d_m23_all_faces.jpg",
+ "lock": "c511176a12780c15"
+}

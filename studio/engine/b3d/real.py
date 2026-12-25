@@ -138,8 +138,10 @@ def moustache_real(s, n=1050, long=1.0, up=1.0):   # grows from the whole upper 
             for k in range(8): a = k / 7; h, nn = s.cast((q * (x + math.cos(ang) * l * a), -.6, z + math.sin(ang) * l * a + .0042 * up * a * a * max(0, u - .45) * 1.8), (0, 1, 0), .0001 + .0021 * (.2 + .8 * lift) * math.sin(math.pi * min(.92, .1 + a * .7))); L_.append(h if h else (L_[-1] if L_ else Vector((q * x, -.1, z))))
             P.append(L_)
     s.stache = s.strands('rstache', P, .00005, kit(s)['hairm']); s.facial.append(s.stache)
-def hairmat(col=0.97, red=0.18, ro=0.3):
-    m = bpy.data.materials.new('realhair'); m.use_nodes = True; nt, N, L = nodes(m); nt.nodes.clear(); h = N('ShaderNodeBsdfHairPrincipled'); h.parametrization = 'MELANIN'; h.inputs['Melanin'].default_value = col; h.inputs['Melanin Redness'].default_value = red; h.inputs['Roughness'].default_value = ro; h.inputs['Radial Roughness'].default_value = .35; h.inputs['Random Color'].default_value = .10; h.inputs['Random Roughness'].default_value = .05; h.inputs['Coat'].default_value = 0; L(h.outputs[0], N('ShaderNodeOutputMaterial').inputs[0]); return m
+def hairmat(col=0.97, red=0.18, ro=0.3, salt=0.0):   # salt = share of white strands among the dark ones (real grey hair; one middling melanin value looks blond)
+    m = bpy.data.materials.new('realhair'); m.use_nodes = True; nt, N, L = nodes(m); nt.nodes.clear(); h = N('ShaderNodeBsdfHairPrincipled'); h.parametrization = 'MELANIN'; h.inputs['Melanin'].default_value = col; h.inputs['Melanin Redness'].default_value = red; h.inputs['Roughness'].default_value = ro; h.inputs['Radial Roughness'].default_value = .35; h.inputs['Random Color'].default_value = .10; h.inputs['Random Roughness'].default_value = .05; h.inputs['Coat'].default_value = 0; L(h.outputs[0], N('ShaderNodeOutputMaterial').inputs[0])
+    if salt: r = N('ShaderNodeHairInfo'); g = math_(N, L, 'GREATER_THAN', r.outputs['Random'], salt); L(math_(N, L, 'MULTIPLY_ADD', g, col - .03, .03), h.inputs['Melanin'])
+    return m
 def curves(name, P, rad, m):   # P: list of (k,3) arrays -> true hair curves. The same bundle in a new pose keeps its object (lights stay linked, nothing piles up in memory)
     A = np.concatenate(P).astype('f'); old = bpy.data.objects.get(name)
     if old and len(old.data.points) == len(A) and len(old.data.curves) == len(P): old.data.points.foreach_set('position', A.ravel()); old.data.update_tag(); old.hide_render = False; return old

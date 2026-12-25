@@ -1,0 +1,273 @@
+{
+ "name": "Duryodhana",
+ "kind": "person",
+ "build": "people_real.py duryodhana",
+ "sheet": {
+  "m": {
+   "gender": 1.0,
+   "age": 0.6,
+   "muscle": 1.0,
+   "weight": 0.62,
+   "proportions": 0.95,
+   "height": 0.68,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.0,
+    "caucasian": 0.74,
+    "african": 0.26
+   }
+  },
+  "g": {
+   "faceW": [
+    143,
+    1
+   ],
+   "jawW": [
+    121,
+    1.2
+   ],
+   "faceH": [
+    125,
+    1
+   ],
+   "noseW": [
+    37,
+    0.5
+   ],
+   "noseH": [
+    52,
+    0.8
+   ],
+   "tip": [
+    18.5,
+    0.7
+   ],
+   "brow": [
+    10,
+    0.6
+   ],
+   "eyeW": [
+    36.5,
+    0.4
+   ],
+   "eyeH": [
+    10.6,
+    0.4
+   ],
+   "tilt": [
+    3,
+    1
+   ],
+   "mouthW": [
+    56,
+    1
+   ],
+   "chin": [
+    53,
+    1
+   ]
+  },
+  "b": {
+   "head/head-square": 0.7,
+   "nose/nose-hump-incr": 0.55,
+   "neck/neck-scale-horiz-incr": 0.5,
+   "chin/chin-cleft-incr": 0.5
+  },
+  "tone": "#5c3c2a",
+  "iris": [
+   [
+    0.016,
+    0.006,
+    0.002
+   ],
+   [
+    0.12,
+    0.05,
+    0.01
+   ],
+   [
+    0.33,
+    0.15,
+    0.03
+   ]
+  ],
+  "brow": {
+   "arch": 0.05,
+   "tilt": 0.006,
+   "wide": 1.35,
+   "n": 1700
+  },
+  "stache": {
+   "n": 2000,
+   "thick": 1.6,
+   "reach": 0.024,
+   "lift": 0.012,
+   "curl": 1.2,
+   "groove": 0.2
+  },
+  "beard": null,
+  "hc": [
+   1.0,
+   0.06,
+   0.24
+  ],
+  "head": "mukut",
+  "wave": 1.6,
+  "cloth": [
+   "#4a1030",
+   "#e0a82c",
+   "#7a1a5a"
+  ],
+  "age": 0.5,
+  "look": {
+   "browDown": 0.55,
+   "eyeSquint": 0.3,
+   "mouthSmile": 0
+  }
+ },
+ "face": [
+  [
+   "LR:eyes/{}-eye-scale-incr",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-trans-out",
+   0.04
+  ],
+  [
+   "LR:eyes/{}-eye-push1-out",
+   0.58
+  ],
+  [
+   "LR:eyes/{}-eye-push2-out",
+   0.75
+  ],
+  [
+   "LR:eyes/{}-eye-height1-incr",
+   0.06
+  ],
+  [
+   "LR:eyes/{}-eye-height2-incr",
+   0.1
+  ],
+  [
+   "LR:eyes/{}-eye-height3-incr",
+   0.08
+  ],
+  [
+   "LR:eyes/{}-eye-corner2-down",
+   0.03
+  ],
+  [
+   "nose/nose-hump-incr",
+   0.66
+  ],
+  [
+   "nose/nose-greek-incr",
+   0.14
+  ],
+  [
+   "nose/nose-point-down",
+   0.38
+  ],
+  [
+   "nose/nose-scale-depth-incr",
+   0.3
+  ],
+  [
+   "nose/nose-scale-vert-decr",
+   0.42
+  ],
+  [
+   "nose/nose-trans-forward",
+   0.2
+  ],
+  [
+   "nose/nose-trans-down",
+   0.11
+  ],
+  [
+   "nose/nose-volume-incr",
+   0.05
+  ],
+  [
+   "nose/nose-septumangle-incr",
+   0.17
+  ],
+  [
+   "nose/nose-base-up",
+   0.36
+  ],
+  [
+   "eyebrows/eyebrows-trans-forward",
+   0.84
+  ],
+  [
+   "mouth/mouth-scale-horiz-decr",
+   0.38
+  ],
+  [
+   "mouth/mouth-trans-up",
+   0.41
+  ],
+  [
+   "head/head-scale-horiz-decr",
+   0.3
+  ],
+  [
+   "head/head-fat-decr",
+   0.3
+  ],
+  [
+   "chin/chin-height-incr",
+   0.19
+  ],
+  [
+   "chin/chin-prominent-incr",
+   0.29
+  ],
+  [
+   "chin/chin-prognathism-incr",
+   0.22
+  ],
+  [
+   "head/head-square",
+   0.7
+  ],
+  [
+   "neck/neck-scale-horiz-incr",
+   0.5
+  ],
+  [
+   "chin/chin-cleft-incr",
+   0.5
+  ]
+ ],
+ "mm": {
+  "eyeW": 36.48122196218167,
+  "gap": 30.086464097410687,
+  "eyeH": 10.597539411407979,
+  "pupils": 61.11600311577148,
+  "tilt": 3.0002968340862455,
+  "bridge": 15.444678187470117,
+  "brow": 9.986091564897777,
+  "tip": 18.49910613927736,
+  "noseH": 52.20487466976056,
+  "noseW": 36.999825824698526,
+  "nasolab": 101.06810150026689,
+  "mouthW": 56.02304454402989,
+  "faceW": 144.73989208698274,
+  "jawW": 127.62846093654632,
+  "faceH": 124.73605677815135,
+  "lipH": 19.27187467728845,
+  "chin": 53.25930743110234,
+  "chinF": 7.036019888419645
+ },
+ "films": [
+  "M23"
+ ],
+ "chosen": "owner, Dec 25 2026",
+ "picture": "reels/_rich_looks/3d_m23_all_faces.jpg",
+ "lock": "af468a15a132cdfb"
+}

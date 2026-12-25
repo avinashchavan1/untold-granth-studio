@@ -19,6 +19,8 @@ A full film is about 5,000 people pictures + 1,000 place pictures, 3-4 hours on 
 6. **Who stands is STILL (owner, Dec 24 2026: "standing characters are just shaking for no reason"):** `posedump.py` (bones of every picture without rendering, ~15 s a shot) + `wobble.py <poses> still` must say `calm` for every standing person BEFORE a render. Real people tremble; recorded standing is therefore smoothed over 4 s and kept at 40% (`mocap3.STILL`), the head drifts slowly and nods with the phrase, never with each syllable, no fast head shakes in the shot list. Found after rendering? Nothing needs rendering again: `steady.py` moves the finished pixels by the exact difference of the two poses (~1 s a picture).
 5. **Machines:** disk needs ~2.5 MB per picture (a full film ~15 GB on the machine that collects); finished pictures go online every 10 minutes (`farm3.py keep`, built into `cine_helper.sh`); one command, one folder, the same commit everywhere.
 6. **In the first 15 minutes of the render look at the first pictures of each shot as they arrive**, and stop that shot at once if something is wrong.
+7. **EVERY FACE IS A DIFFERENT PERSON, the crowd too (owner, repeated many times):** look each person up first (the text's own words, then the internet), write a sheet of his own in the 3D cast library, `faces.py solve <who>`, `python3 studio/engine/b3d/castlib.py check` (every pair 2.0 or more), then put ALL faces of the film side by side and look. Never use another person's file.
+8. **THE SAME CHARACTER KEEPS THE SAME FACE IN EVERY FILM (owner, Dec 25 2026: "save the faces/models so that next time same character you can use on what we have chosen"):** before building anybody run `castlib.py list`. He is there: build him from `series/<series>/cast/people3d/<who>.json` (`people_real.py <who>`), only clothes may change. A locked file refuses changes; unlock only when the owner asks for another face. New person approved: `castlib.put(..., lock=True)`. Finished models (.blend): `$B3D_HOME/people`, kept in the private masters repo.
 After every film: each new fault goes into the table below the same day, with the check that would have caught it.
 
 | Mistake | What it cost | Check that stops it |
@@ -45,6 +47,7 @@ After every film: each new fault goes into the table below the same day, with th
 | Usage limit reached in the evening: helpers finished one share and could not start the next, the film came a day late | one night | give each helper ALL its shares in ONE background command, so no message is needed between them |
 | `steady.py` moved armour and cloth by more than ~30-40 px: they bent | caught before the owner saw it | above 30 px render the shot again, do not correct the pictures |
 | The title that comes back in the last second lay over his crown and forehead | caught in the every-frame check | see the words over EVERY shot's picture, the last second too |
+| M23: six guests of the crowd made from only two faces (Arjuna's and the old brahmin's), recoloured | the owner angry, all guests built again (Dec 25) | gate 7: `castlib.py check` + the line-up |
 
 ## 1. Start (a fresh machine)
 ```

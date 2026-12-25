@@ -1,0 +1,296 @@
+{
+ "name": "Old brahmin (M23)",
+ "kind": "person",
+ "build": "people_real.py vipra",
+ "sheet": {
+  "m": {
+   "gender": 1.0,
+   "age": 0.76,
+   "muscle": 0.35,
+   "weight": 0.74,
+   "proportions": 0.5,
+   "height": 0.46,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.0,
+    "caucasian": 0.78,
+    "african": 0.22
+   }
+  },
+  "g": {
+   "faceW": [
+    146,
+    0.7
+   ],
+   "jawW": [
+    119,
+    1
+   ],
+   "faceH": [
+    108,
+    0.8
+   ],
+   "noseW": [
+    39,
+    0.5
+   ],
+   "noseH": [
+    45,
+    0.7
+   ],
+   "tip": [
+    16.5,
+    0.6
+   ],
+   "nasolab": [
+    113,
+    3
+   ],
+   "eyeW": [
+    33.5,
+    0.3
+   ],
+   "gap": [
+    32,
+    0.4
+   ],
+   "eyeH": [
+    11.4,
+    0.3
+   ],
+   "tilt": [
+    0,
+    0.7
+   ],
+   "mouthW": [
+    48,
+    0.7
+   ],
+   "bridge": [
+    14,
+    0.7
+   ],
+   "chin": [
+    43,
+    1
+   ]
+  },
+  "b": {
+   "head/head-round": 0.65,
+   "LR:cheek/{}-cheek-volume-incr": 0.6,
+   "neck/neck-double-incr": 0.6,
+   "LR:ears/{}-ear-scale-incr": 0.4,
+   "nose/nose-point-width-incr": 0.5
+  },
+  "tone": "#755034",
+  "iris": [
+   [
+    0.01,
+    0.0036,
+    0.0015
+   ],
+   [
+    0.06,
+    0.019,
+    0.005
+   ],
+   [
+    0.15,
+    0.052,
+    0.013
+   ]
+  ],
+  "brow": {
+   "arch": 0.9,
+   "tilt": -0.003,
+   "wide": 1.0,
+   "n": 800
+  },
+  "stache": null,
+  "beard": {
+   "n": 16000,
+   "lo": 0.0008,
+   "hi": 0.002,
+   "k": 0.35
+  },
+  "hc": [
+   1.0,
+   0.05,
+   0.28,
+   0.62
+  ],
+  "head": "fringe",
+  "cloth": [
+   "#f2ead8",
+   "#a83e08",
+   "#e8a01e"
+  ],
+  "age": 1.0,
+  "look": {
+   "eyeSquint": 0.2,
+   "browOuterUp": 0.3,
+   "mouthSmile": 0
+  }
+ },
+ "face": [
+  [
+   "LR:eyes/{}-eye-scale-incr",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-trans-out",
+   0.5
+  ],
+  [
+   "LR:eyes/{}-eye-push1-out",
+   0.85
+  ],
+  [
+   "LR:eyes/{}-eye-push2-out",
+   0.75
+  ],
+  [
+   "LR:eyes/{}-eye-height1-incr",
+   0.12
+  ],
+  [
+   "LR:eyes/{}-eye-height2-incr",
+   0.34
+  ],
+  [
+   "LR:eyes/{}-eye-height3-incr",
+   0.36
+  ],
+  [
+   "LR:eyes/{}-eye-corner1-down",
+   0.19
+  ],
+  [
+   "LR:eyes/{}-eye-corner2-up",
+   0.67
+  ],
+  [
+   "nose/nose-hump-incr",
+   0.21
+  ],
+  [
+   "nose/nose-width3-incr",
+   0.28
+  ],
+  [
+   "nose/nose-nostrils-width-incr",
+   0.3
+  ],
+  [
+   "nose/nose-point-down",
+   0.19
+  ],
+  [
+   "nose/nose-scale-depth-incr",
+   0.23
+  ],
+  [
+   "nose/nose-scale-vert-decr",
+   0.63
+  ],
+  [
+   "nose/nose-trans-forward",
+   0.23
+  ],
+  [
+   "nose/nose-trans-down",
+   0.22
+  ],
+  [
+   "nose/nose-septumangle-incr",
+   0.14
+  ],
+  [
+   "nose/nose-base-up",
+   0.53
+  ],
+  [
+   "eyebrows/eyebrows-trans-forward",
+   0.33
+  ],
+  [
+   "mouth/mouth-scale-horiz-decr",
+   1.0
+  ],
+  [
+   "mouth/mouth-trans-up",
+   0.58
+  ],
+  [
+   "head/head-scale-horiz-decr",
+   0.17
+  ],
+  [
+   "head/head-rectangular",
+   0.71
+  ],
+  [
+   "chin/chin-height-decr",
+   0.09
+  ],
+  [
+   "chin/chin-prominent-incr",
+   0.23
+  ],
+  [
+   "chin/chin-bones-incr",
+   0.05
+  ],
+  [
+   "chin/chin-prognathism-incr",
+   0.18
+  ],
+  [
+   "head/head-round",
+   0.65
+  ],
+  [
+   "LR:cheek/{}-cheek-volume-incr",
+   0.6
+  ],
+  [
+   "neck/neck-double-incr",
+   0.6
+  ],
+  [
+   "LR:ears/{}-ear-scale-incr",
+   0.4
+  ],
+  [
+   "nose/nose-point-width-incr",
+   0.5
+  ]
+ ],
+ "mm": {
+  "eyeW": 33.48476903913429,
+  "gap": 32.11074895011411,
+  "eyeH": 11.394640549121277,
+  "pupils": 61.010027840969194,
+  "tilt": 0.03742649807600849,
+  "bridge": 13.970184041918344,
+  "brow": 4.984852701044474,
+  "tip": 16.514587379567928,
+  "noseH": 45.20723237308903,
+  "noseW": 38.99630580782781,
+  "nasolab": 113.43299941140266,
+  "mouthW": 48.055744642512,
+  "faceW": 147.3838845733163,
+  "jawW": 118.9603771899338,
+  "faceH": 107.82255208774973,
+  "lipH": 19.314741463342443,
+  "chin": 43.30057825131826,
+  "chinF": 7.083160493533569
+ },
+ "films": [
+  "M23"
+ ],
+ "chosen": "owner, Dec 25 2026",
+ "picture": "reels/_rich_looks/3d_m23_all_faces.jpg",
+ "lock": "c5e4b72c67697626"
+}
