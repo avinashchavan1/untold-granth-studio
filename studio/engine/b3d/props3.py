@@ -79,14 +79,16 @@ def tube(s, name, pts, rad, m, bone, n=20, flat=1.0, side=None):   # a rod throu
     for k, p in enumerate(pts):
         d = (pts[min(K, k + 1)] - pts[max(0, k - 1)]).normalized(); u = (u - d * u.dot(d)).normalized() if u else ((side - d * side.dot(d)).normalized() if side else d.orthogonal().normalized()); v = d.cross(u); r = rad(k / K); V += [p + (u * math.cos(a) * flat + v * math.sin(a)) * r for a in [i / n * math.tau for i in range(n)]]
     return s.add(name, V, F, m, bone)
-def gandiva3(s, back=.080, bone='spine01'):
+def gandiva3(s, back=.080, bone='spine01', bow=True):
     """Arjuna's great bow across the back, dark wood bound and tipped with worked gold, and a golden quiver over the right shoulder with feathered arrows"""
     g = kit(s); sh = g['sh']; y = s.cast((0, .6, sh.z - .12), (0, -1, 0))[0].y + back; C = Vector((.02, y, sh.z - .10)); a = Vector((.60, .04, .80)).normalized(); b = a.cross(Vector((0, 1, 0))).normalized(); L_ = .74; K = 120; gold, gold2 = g['gold'], g['gold2']
     def q(u): x = abs(u); return C + a * (u * L_) + b * (.150 * math.cos(u * math.pi * .60) - .085 * max(0, x - .74) ** 1.3 / .26 ** 1.3) + Vector((0, .02, 0))
-    pts = [q(-1 + 2 * k / K) for k in range(K + 1)]; R = lambda t: .0175 * (1 - .52 * abs(t - .5) * 2) * (1.18 if abs(t - .5) < .055 else 1); tube(s, 'bow', pts, R, woodmat(), bone)
-    for i, j in ((0, 9), (26, 31), (38, 41), (54, 66), (79, 82), (89, 94), (111, 120)): seg = pts[i:j + 1]; m0 = (i + j) / 2; tube(s, 'guard', seg, lambda t, i=i, j=j: R((i + (j - i) * t) / K) + .0022 + .0016 * math.sin(t * math.pi) ** .5, gold, bone); [s.trim('rim', [pts[e] + (lambda d: (lambda u, v: u * math.cos(z) * (R(e / K) + .0030) + v * math.sin(z) * (R(e / K) + .0030))(d.orthogonal().normalized(), d.cross(d.orthogonal().normalized())))((pts[min(K, e + 1)] - pts[max(0, e - 1)]).normalized()) for z in [w / 30 * math.tau for w in range(30)]], .0022, gold2, .0014, bone) for e in (i, j)]
-    for e, f in ((0, 4), (K, K - 4)): d = (pts[e] - pts[f]).normalized(); s.balls('tip', [(pts[e] + d * .010, .0115), (pts[e] + d * .024, .0070), (pts[e] + d * .034, .0040)], .01, gold, bone, seg=18)
-    s.strands('string', [[pts[3].lerp(pts[-4], k / 10) for k in range(11)]], .0011, mat('bowstring', '#efe6cc', .6), bone)
+    pts = [q(-1 + 2 * k / K) for k in range(K + 1)]; R = lambda t: .0175 * (1 - .52 * abs(t - .5) * 2) * (1.18 if abs(t - .5) < .055 else 1);
+    if bow:   # bow=False: only the quiver (the bow is in his hands, bow3.py)
+        tube(s, 'bow', pts, R, woodmat(), bone)
+        for i, j in ((0, 9), (26, 31), (38, 41), (54, 66), (79, 82), (89, 94), (111, 120)): seg = pts[i:j + 1]; m0 = (i + j) / 2; tube(s, 'guard', seg, lambda t, i=i, j=j: R((i + (j - i) * t) / K) + .0022 + .0016 * math.sin(t * math.pi) ** .5, gold, bone); [s.trim('rim', [pts[e] + (lambda d: (lambda u, v: u * math.cos(z) * (R(e / K) + .0030) + v * math.sin(z) * (R(e / K) + .0030))(d.orthogonal().normalized(), d.cross(d.orthogonal().normalized())))((pts[min(K, e + 1)] - pts[max(0, e - 1)]).normalized()) for z in [w / 30 * math.tau for w in range(30)]], .0022, gold2, .0014, bone) for e in (i, j)]
+        for e, f in ((0, 4), (K, K - 4)): d = (pts[e] - pts[f]).normalized(); s.balls('tip', [(pts[e] + d * .010, .0115), (pts[e] + d * .024, .0070), (pts[e] + d * .034, .0040)], .01, gold, bone, seg=18)
+        s.strands('string', [[pts[3].lerp(pts[-4], k / 10) for k in range(11)]], .0011, mat('bowstring', '#efe6cc', .6), bone)
     c = Vector((-.115, y + .012, sh.z - .24)); d = Vector((-.24, .03, 1)).normalized(); u_ = Vector((1, 0, .24)).normalized(); v_ = d.cross(u_); n = 48; prof = [(0, 0), (0, .034), (.012, .040), (.10, .041), (.30, .047), (.375, .051), (.385, .056), (.400, .056), (.400, .046), (.30, .042)]; F_ = [[k * n + t, k * n + (t + 1) % n, (k + 1) * n + (t + 1) % n, (k + 1) * n + t] for k in range(len(prof) - 1) for t in range(n)]
     s.add('guard', [c + d * z + (u_ * math.cos(t / n * math.tau) + v_ * math.sin(t / n * math.tau)) * r for z, r in prof for t in range(n)], F_, gold, bone)
     for z, rr in ((.030, .043), (.14, .0445), (.27, .0480), (.365, .0525)): s.trim('rim', [c + d * z + (u_ * math.cos(t / 60 * math.tau) + v_ * math.sin(t / 60 * math.tau)) * rr for t in range(60)], .0032, gold2, .0022, bone)
