@@ -127,12 +127,15 @@ def chamber():
     sky('belfast_sunset_puresky', 0, .08, .35, (.40, .62, 1.5)); mo = light('SUN', (5, 9, 7.5), 5.0, 1, '#8fb2ff', (0, 0, .5)); mo.data.angle = .01
     for c, r in P.FL[::5]: light('POINT', c + V3((0, 0, .16)), 15, .1, '#ffbd80').data.shadow_soft_size = .10
     q = light('AREA', (0, 0, 4.3), 150, 5, '#7c94e6', (0, 0, 0)); q.visible_glossy = False; return .55
-def guest(x, y, z, img, h=1.78, flip=False):   # a far-away guest: a cut-out picture of a real figure (art/b3d/people_real.py <who> full), upright, facing -y
+def guest(x, y, z, img, flip=False):   # a far-away guest: a cut-out picture of a real figure (art/b3d/people_real.py <who> full; 2.2 m of world from top to bottom), upright, facing -y, at his own height, feet on the step
     m = bpy.data.materials.get('g_' + img)
     if not m:
         m = bpy.data.materials.new('g_' + img); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new; i = N('ShaderNodeTexImage'); i.image = bpy.data.images.load(os.path.join(HOME, 'guests', img + '.png'), check_existing=True); i.extension = 'CLIP'
-        d = N('ShaderNodeBsdfDiffuse'); e = N('ShaderNodeEmission'); e.inputs[1].default_value = .42; a = N('ShaderNodeAddShader'); mx = N('ShaderNodeMixShader'); L(i.outputs[0], d.inputs[0]); L(i.outputs[0], e.inputs[0]); L(d.outputs[0], a.inputs[0]); L(e.outputs[0], a.inputs[1]); L(i.outputs[1], mx.inputs[0]); L(N('ShaderNodeBsdfTransparent').outputs[0], mx.inputs[1]); L(a.outputs[0], mx.inputs[2]); L(mx.outputs[0], N('ShaderNodeOutputMaterial').inputs[0])
-    H_ = h * 1.15; w = H_ / 4; o = A('guest', [(x - w, y, z), (x + w, y, z), (x + w, y, z + H_), (x - w, y, z + H_)], [[0, 1, 2, 3]], m, False); u = o.data.uv_layers.new(name='UVMap'); X = (1, 0, 0, 1) if flip else (0, 1, 1, 0); [setattr(o.data.uv_layers[0].uv[k], 'vector', (X[k], (0, 0, 1, 1)[k])) for k in range(4)]; return o
+        d = N('ShaderNodeBsdfDiffuse'); e = N('ShaderNodeEmission'); e.inputs[1].default_value = .24; a = N('ShaderNodeAddShader'); mx = N('ShaderNodeMixShader'); L(i.outputs[0], d.inputs[0]); L(i.outputs[0], e.inputs[0]); L(d.outputs[0], a.inputs[0]); L(e.outputs[0], a.inputs[1]); L(i.outputs[1], mx.inputs[0]); L(N('ShaderNodeBsdfTransparent').outputs[0], mx.inputs[1]); L(a.outputs[0], mx.inputs[2]); L(mx.outputs[0], N('ShaderNodeOutputMaterial').inputs[0])
+    im = m.node_tree.nodes['Image Texture'].image; W0, H0 = im.size; px = np.empty(W0 * H0 * 4, 'f'); im.pixels.foreach_get(px); foot = int(np.flatnonzero((px.reshape(H0, W0, 4)[..., 3] > .5).any(1))[0]) / H0
+    H_ = 2.2; z -= foot * H_; w = H_ * W0 / H0 / 2; o = A('guest', [(x - w, y, z), (x + w, y, z), (x + w, y, z + H_), (x - w, y, z + H_)], [[0, 1, 2, 3]], m, False); u = o.data.uv_layers.new(name='UVMap'); X = (1, 0, 0, 1) if flip else (0, 1, 1, 0); [setattr(o.data.uv_layers[0].uv[k], 'vector', (X[k], (0, 0, 1, 1)[k])) for k in range(4)]; return o
+SEATS = (['raja07', 'raja12', 'shalya', 'raja19', 'raja05', 'shakuni', 'duryodhana', 'raja02', 'jayadratha', 'raja15', 'raja09', 'virata', 'raja20', 'kalinga', 'raja21', 'raja10'], ['vipra%02d' % i for i in (1, 6, 4, 13, 14, 9, 25, 16, 5, 22, 15, 29, 10, 27, 28)] + ['tapasvi'],
+         ['raja%02d' % i for i in (1, 3, 4, 6, 8, 11, 13, 14, 16, 17, 18, 22, 23, 24)] + ['bhagadatta', 'sudakshina'], ['vipra%02d' % i for i in (2, 3, 7, 8, 11, 12, 17, 18, 19, 20, 21, 23, 24, 26)] + ['batu', 'arcaka'])   # M23
 DEV = (0, 7.0, 6.1); TARGET = (0, 9.0, 7.42)   # the hole in the device and the golden target beyond it, both on one line from the archer's bow (0, 0, 1.45) (M23)
 def rangabhumi():
     """Draupadi's swayamvara ground (Adi 1.176.15-24): level open ground with a wall round it, white pavilions like Himalaya peaks with golden lattice, flowers, seated kings; the device hangs high in the air with a small hole, the golden target beyond it"""
@@ -149,10 +152,8 @@ def rangabhumi():
             if i < 4: P.arch('arc', (i * 2.2 + 1.1, Y + 2.6, 0), V3((1, 0, 0)), .82, 4.0, .85, 6.1, st, g, .22, .30); drape(i * 2.2 + .25, i * 2.2 + 1.95, Y + 4.4, 1.35, 5.6, (red, blue, saf, gr)[(i + turn) % 4], 9, .06, g)
         P.box('roof', (-9.7, Y + 2.2, 6.0), (9.7, Y + 5, 6.35), st2); P.box('roofg', (-9.7, Y + 2.16, 6.08), (9.7, Y + 2.2, 6.16), g); [tower((i * 4.4, Y + 3.8, 6.3), .95, 3.4 if i else 4.8, st, g, saf, 0, i) for i in (-2, -1, 0, 1, 2)]
         P.garland((-8.8, Y + 2.3, 5.6), (0, Y + 2.3, 5.6), .7, 150, [mat('mg1', '#f09a1c', .7), mat('mg2', '#f6e6c8', .7)]); P.garland((0, Y + 2.3, 5.6), (8.8, Y + 2.3, 5.6), .7, 150, [mat('mg1', '#f09a1c', .7), mat('mg3', '#c8242c', .7)])
-        for j in range(3):   # the guests stand on the steps: kings on two sides, brahmins on the others; a low carved rail in front
-            for i in range(-6, 7):
-                if R.random() < .12: continue
-                guest(i * 1.32 + (j % 2) * .6 + R.uniform(-.16, .16), Y - .55 + j * 1.05, .45 * (j + 1), R.choice(('k1', 'k2', 'k3', 'k4') if turn % 2 == 0 else ('b1', 'b2', 'b1')), R.uniform(1.68, 1.86), R.random() < .5)
+        side = SEATS[turn]   # the guests stand on the steps: kings on two sides, brahmins on the other two; nobody is there twice
+        for k, who in enumerate(side): j = k % 2; i = k // 2 - (len(side) // 2 - 1) / 2; guest(i * 2.25 + (.56 if j else -.56) + R.uniform(-.14, .14), Y - .55 + j * 1.05, .45 * (j + 1), who, R.random() < .5)
         P.box('rail', (-9.6, Y - 1.36, .92), (9.6, Y - 1.20, 1.04), st); P.box('rail', (-9.6, Y - 1.36, 0), (9.6, Y - 1.20, .16), st); [P.lathe('bal', (i * .32, Y - 1.28, .16), [(0, .06), (.1, .085), (.3, .045), (.5, .03), (.6, .05), (.7, .03), (.78, .06)], st, 14) for i in range(-30, 31)]
         [setattr(o, 'matrix_world', Q @ o.matrix_world) for o in bpy.data.objects if o not in had]
     # the device: two tall gilded masts carry a beam; from it hangs a wooden wheel with a small round hole in its middle; the plain golden disc hangs behind the hole
