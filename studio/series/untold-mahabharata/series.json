@@ -190,11 +190,11 @@
       "approved_by": "user",
       "date": "Dec 5 2026",
       "b3d": {
-        "file": "art/b3d/surya.py",
-        "look": "surya_a in 3D: golden skin, sun-ray crown, pearls, red + gold; the engine adds the sun halo",
-        "still": "reels/_rich_looks/3d_surya_brahmin.jpg",
-        "approved_by": "user",
-        "date": "Dec 22 2026"
+        "file": "art/b3d/surya_real.py",
+        "look": "REALISTIC 3D: broad, full face of a father and king, open honey eyes, great curled moustache, golden skin, sun-ray crown, pearls, red + gold",
+        "still": "reels/_rich_looks/3d_surya_real_half.jpg",
+        "approved_by": "user (approved film M22R)",
+        "date": "Dec 25 2026"
       }
     },
     "krishna": {
