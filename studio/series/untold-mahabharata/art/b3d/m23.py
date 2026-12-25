@@ -15,8 +15,8 @@ RELEASE, FLY = 3.30, .42   # shot 12: when the string goes, how long the arrows 
 def motions():
     from mocap3 import Motion; import bow3; H = bow3.heading; wait = lambda a, amp=.6: [dict(clip='137_41', a=a, at=-1.5, rate=.8, hold=True, amp=amp)]; talk = lambda a, rate=.5: [dict(clip='18_08', a=a, at=-1.5, rate=rate, hold=True, amp=.9)]
     stand = lambda x, y, h, takes, **k: Motion(takes, anchor=(1.5, x, y, h), T=(-2, 10), **k)
-    return dict(a1=stand(0, 0, H((0, 0), FISH), wait(4.0, .4)), a3=stand(0, 0, 0, wait(4.0, .4)), d6=stand(*DP, -6, talk(6.7, .50)), a9=Motion([dict(clip='142_13', a=11.9, at=-.6, rate=.85)], anchor=(2.0, 7.4, 0, -90), T=(-1.5, 6)),
-        v10=stand(*VP, -90, talk(2.9, .52), over=-.02), a11=stand(0, 0, 0, wait(4.0)), a12=stand(0, 0, H((0, 0), HOLE), wait(4.0, .4)), a13=stand(.30, 1.5, 0, wait(4.0)), a14=stand(0, 0, -6, talk(2.9, .48)))
+    return dict(a1=stand(0, 0, H((0, 0), FISH), wait(4.0, .4)), a3=stand(0, 0, 0, wait(4.0, .4)), d6=stand(*DP, -6, talk(6.7, .50)), a9=Motion([dict(clip='142_13', a=11.9, at=-.6, rate=.85)], anchor=(2.0, 7.4, 0, -90), T=(-1.5, 6), track=.07),
+        v10=stand(*VP, -90, talk(2.9, .52), over=-.02), a11=stand(0, 0, 0, wait(4.0)), a12=stand(0, 0, H((0, 0), HOLE), wait(4.0, .4)), a13=stand(.80, 1.9, -8, wait(4.0)), a14=stand(0, 0, -6, talk(2.9, .48)))
 def shots():
     F.shots() if not getattr(F, 'SHOTS', None) else None; import acting
     acting.G.update(up=((.30, -.55, -.60), (-.02, -.80, .62), (.02, -.75, .75), (-.35, -.2, .8), 9), tell=((.12, -.40, -.93), (-.34, -1, .06), (-.24, -1, .10), (-.10, -.05, 1), 14), hangbow=((.26, -.10, -1), (.02, -.30, -1), (0, -.30, -1), (-1, -.1, 0), 62))
@@ -50,22 +50,24 @@ def shots():
         who=[W('vipra', route=M['v10'], lit=-90, floor=0, lips=(7, 42.46), mood=[(0, 'doubt', .6), (3.6, 'doubt', .7)], look=[(0, (4.0, 1.6, 1.6)), (2.2, (4.0, 1.6, 1.6)), (3.2, (5.2, -.9, 1.5))], arms={'R': [(0, 'cap'), (1.0, 'cap'), (2.8, 'tell'), (4.7, 'tell')]}, wide=.03, curl=22, head=[(0, (0, 0, 0)), (2.6, (2, 3, 0)), (4.3, (3, -2, 0))], blinks=(1.2, 3.3), seed=11)]),
     # 11 he was Arjuna
     dict(id='11', at=47.23, set='rangabhumi', light='close', stop=2.0, near=0, cam=cam([(0, (-.50, -2.25, 1.55)), (3.0, (-.34, -2.02, 1.58))], [(0, (0, 0, 1.56)), (3.0, (0, 0, 1.59))], [(0, 44), (3.0, 44)], (0, -.08, 1.7)),
-        who=[W('arjunav', route=M['a11'], mood=[(0, 'calm'), (1.0, 'knowing', .5), (2.2, 'resolve', .6)], look=[(0, (-.45, -3, 1.66)), (1.1, (-.45, -3, 1.66)), (2.6, (2.6, -4.5, 3.6))], arms={}, blinks=(.6, 1.75), seed=13)]),
+        who=[W('arjunav', route=M['a11'], wide=.03, curl=22, mood=[(0, 'resolve', .4), (1.0, 'knowing', .5), (2.2, 'resolve', .6)], look=[(0, (-.45, -3, 1.66)), (1.1, (-.45, -3, 1.66)), (2.6, (2.6, -4.5, 3.6))], arms={}, blinks=(.6, 1.75), seed=13)]),
     # 12 strung, drawn, five arrows, the target falls
-    dict(id='12', at=50.2, set='rangabhumi', extra='volley', stop=8, cam=cam([(0, (2.15, -3.25, .95)), (5.6, (2.40, -3.60, 1.02))], [(0, (.42, 1.2, 2.50)), (5.6, (.40, 1.2, 2.62))], [(0, 20.5), (5.6, 20.5)], (0, 0, 1.5)),
+    dict(id='12', at=50.2, set='rangabhumi', extra='volley', stop=8, cam=cam([(0, (2.15, -3.25, .95)), (5.6, (2.40, -3.60, 1.02))], [(0, (.30, 1.2, 2.50)), (5.6, (.28, 1.2, 2.62))], [(0, 20.5), (5.6, 20.5)], (0, 0, 1.5)),
         who=[W('arjunav', route=M['a12'], mood=[(0, 'resolve', .7), (3.6, 'pride', .4)], look=[(0, HOLE)], arms={}, bow=dict(aim=HOLE, up=((-.5, 0), (1.5, 1)), pull=((1.75, 0), (3.05, 1)), loose=RELEASE), side_=((-.5, 0), (1.7, -9)), blinks=(.5, 4.2), seed=15)]),
     # 13 the golden disc on the ground, five arrows in it
-    dict(id='13', at=55.83, set='rangabhumi', extra='fallen', stop=5.6, cam=cam([(0, (-.62, -1.95, .74)), (5.5, (-.30, -1.70, .80))], [(0, (.12, .6, .84)), (5.5, (.12, .6, .88))], [(0, 25), (5.5, 25)], (0, 0, .3)),
-        who=[W('arjunav', route=M['a13'], mood=[(0, 'calm'), (2.5, 'smile', .25)], look=[(0, (0, 0, .3)), (2.6, (0, 0, .3)), (4.2, (-.5, -3, 1.5))], arms={'L': [(0, 'hangbow')]}, bow=dict(aim=HOLE, up=((0, 0),), pull=((0, 0),), arrows=0), blinks=(1.4, 3.6), seed=17)]),
+    dict(id='13', at=55.83, set='rangabhumi', extra='fallen', stop=5.6, cam=cam([(0, (.34, -2.05, .86)), (5.5, (.16, -1.80, .92))], [(0, (.27, .6, .80)), (5.5, (.27, .6, .84))], [(0, 23.5), (5.5, 23.5)], (0, 0, .3)),
+        who=[W('arjunav', route=M['a13'], wide=.03, curl=22, mood=[(0, 'calm'), (2.5, 'smile', .25)], look=[(0, (0, 0, .3)), (2.6, (0, 0, .3)), (4.2, (-.5, -3, 1.5))], arms={'L': [(0, 'hangbow')]}, bow=dict(aim=HOLE, up=((0, 0),), pull=((0, 0),), arrows=0), blinks=(1.4, 3.6), seed=17)]),
     # 14 the question
     dict(id='14', at=61.33, set='rangabhumi', light='close', stop=2.0, near=0, cam=cam([(0, (-.52, -2.35, 1.55)), (8.3, (-.28, -1.95, 1.60))], [(0, (0, 0, 1.52)), (8.3, (0, 0, 1.56))], [(0, 44), (8.3, 44)], (0, -.08, 1.7)),
-        who=[W('arjunav', route=M['a14'], mood=[(0, 'calm'), (1.2, 'doubt', .3), (4.0, 'smile', .5)], look=[(0, (2.6, -6, 1.9)), (.7, (2.6, -6, 1.9)), (2.0, (-.42, -3, 1.66)), (8.3, (-.40, -3, 1.66))], arms={}, head=[(0, (0, 0, 0)), (2.4, (0, 3, 0)), (5.4, (3, 1, 0)), (6.6, (0, 1, 0))], blinks=(.8, 2.9, 5.0, 7.1), seed=19)])]
+        who=[W('arjunav', route=M['a14'], wide=.03, curl=22, mood=[(0, 'knowing', .3), (1.2, 'doubt', .3), (4.0, 'smile', .5)], look=[(0, (2.6, -6, 1.9)), (.7, (2.6, -6, 1.9)), (2.0, (-.42, -3, 1.66)), (8.3, (-.40, -3, 1.66))], arms={}, head=[(0, (0, 0, 0)), (2.4, (0, 3, 0)), (5.4, (3, 1, 0)), (6.6, (0, 1, 0))], blinks=(.8, 2.9, 5.0, 7.1), seed=19)])]
     for a, b in zip(S, S[1:] + [None]): a['dur'] = round((b['at'] if b else TOTAL) - a['at'], 3)
     return S
 # ---- people
 def before(cast_, who):
     if who == 'arjuna': import functools, props3; cast_.gandiva3 = functools.partial(props3.gandiva3, bow=False)   # the quiver stays on his back, the bow is in his hands
 def after(s, who, A):
+    if not s.b.modifiers.get('underdhoti'):   # knees and thighs are never seen: hidden, so none comes through the dhoti in a step
+        g_ = s.b.vertex_groups.new(name='underdhoti'); g_.add([i for i, p in enumerate(s.co) if .38 < p.z < s.top - .10 and s.isb[i] and abs(p.x) < .30 and s.kit['arm'](i) < .05], 1, 'REPLACE'); m_ = s.b.modifiers.new('underdhoti', 'MASK'); m_.vertex_group = 'underdhoti'; m_.invert_vertex_group = True; s.b.modifiers.move(len(s.b.modifiers) - 1, 0)
     if who in ('arjuna', 'arjunav'):
         import bow3; from look3 import mat; from props3 import woodmat; s.bow = bow3.Bow(woodmat('handbow'), mat('hgold', '#d9a03c', .24, 1.0), mat('hstr', '#efe6cc', .6), mat('hvane', '#f1ead9', .8), 5, mat('hvane2', '#a5151e', .7)); s.bow.show(False)
 def moment(s, who, c, q, t):
