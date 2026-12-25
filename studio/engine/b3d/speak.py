@@ -3,6 +3,7 @@ mouth(s) after face3: teeth, gums, tongue, 13 mouth shapes; beard and down then 
 letters(wav, text): when each letter is spoken (ElevenLabs forced alignment, kept beside the wav as <name>.align.json). Lips(letters, env)(t) -> weights for expr().
 Life(...)(t): blinks, glances, nods on the stressed words, breathing."""
 from look3 import *
+from claim import claim
 import json, wave
 VIS = ('PP', 'FF', 'DD', 'kk', 'CH', 'SS', 'nn', 'RR', 'aa', 'E', 'I', 'O', 'U'); VN = tuple('viseme_' + v for v in VIS)
 def _refs(f):   # which three body points carry each point of a MakeHuman piece, and how much
@@ -180,8 +181,7 @@ def queue3(s, act, n, fps, cam, d, w=720, h=1280, spl=5):
     for i in order:
         f = os.path.join(d, '%04d' % i)
         if not mine(i) or os.path.exists(f + '.png') or os.path.exists(d + '/STOP'): continue
-        try: os.close(os.open(f + '.lock', os.O_CREAT | os.O_EXCL))
-        except FileExistsError: continue
+        if not claim(f): continue
         t0 = _t.time(); act(s, i / fps); os.environ.get('HEADBOX') and open(d + '/box.txt', 'a').write('%d %d %d %d %d\n' % (i, *headbox(s, w, h))); t1 = _t.time(); sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spl; c.use_adaptive_sampling = False; c.use_denoising = True; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'; c.max_bounces = 5; c.transparent_max_bounces = 16; sc.render.film_transparent = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .25; sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, h, 100; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_depth = '16'; sc.render.filepath = f + '.tmp.png'; bpy.ops.render.render(write_still=True); os.rename(f + '.tmp.png', f + '.png'); os.remove(f + '.lock'); open(os.path.join(d, 'log.txt'), 'a').write('%d pose %.1f picture %.1f\n' % (i, t1 - t0, _t.time() - t1))
 def ready(s, who):   # everything a moving figure needs, in the right order
     import bake3; face3(s); cloth3(s); goldsmith(s); bake3.quick(s, who); reset(s); expr(s, eyeBlink=0, eyeSquint=0, mouthSmile=0, cheekSquint=0, browDown=0); mouth(s); s.fm = hairmat(*getattr(s, 'facecfg', {}).get('beardcol', (.88, .30, .32))); s.fm.name = 'facehair'

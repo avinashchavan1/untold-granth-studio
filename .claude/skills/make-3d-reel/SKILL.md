@@ -41,6 +41,9 @@ After every film: each new fault goes into the table below the same day, with th
 | Shot 7 (dream sky): both men stood on empty air | one shot joined again | full-height shots need a ground under the feet; in the sky `bed=[(x, y, z, half width), ...]` puts clouds there |
 | The river scene in the full film was still the FIRST, leaning version: the joining folder had its own old copy although the upright pictures were ready | caught in the every-frame check; two shots joined again | before the final join, compare each picture folder with the newest render (date + one picture, `cmp`); the joining folder holds only links, never copies |
 | Two helpers' very last picture was left out of the parcel (too young to be sent), and the waiting script waited 15 minutes for it | 15 minutes | fixed in `farm3.py keep`; when a helper says done, compare its count with what arrived, at once |
+| The machine stopped in the night: two pictures stayed missing afterwards, because their old lock files said "somebody is drawing this" | 10 minutes | fixed (`claim.py`: a lock of a dead process no longer counts); after every stop compare the picture list with the wanted one, by number |
+| Usage limit reached in the evening: helpers finished one share and could not start the next, the film came a day late | one night | give each helper ALL its shares in ONE background command, so no message is needed between them |
+| `steady.py` moved armour and cloth by more than ~30-40 px: they bent | caught before the owner saw it | above 30 px render the shot again, do not correct the pictures |
 | The title that comes back in the last second lay over his crown and forehead | caught in the every-frame check | see the words over EVERY shot's picture, the last second too |
 
 ## 1. Start (a fresh machine)

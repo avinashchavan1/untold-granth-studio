@@ -1,6 +1,7 @@
 """The place, filmed by the moving camera (Dec 23 2026): one picture per film frame, same path and lens as the people in front.
 cine_set.py <module with SHOTS, e.g. m22t> <out_root> [shot,shot | all] [height 1280] [samples 20]     PART=k/N as in speak.queue3; AT=.5,1.2 renders chosen moments small"""
 import sys, os, time; ARGS = sys.argv[1:]; sys.argv = sys.argv[:1]
+from claim import claim
 from sets3 import *; import sets3, importlib; from cine3 import cam_at
 def golden(k=1.0):   # noon with a touch of gold (true colours, blue sky): the sun stands high over the river, behind the people, and glitters on the water
     for o in [o for o in bpy.data.objects if o.type == 'LIGHT']: bpy.data.objects.remove(o)
@@ -30,6 +31,5 @@ if __name__ == '__main__':
             if not at_ and i % c.get('every', 1) and i != len(TT) - 1: continue   # soft backgrounds: every second picture, the film camera's own movement fills the others (cine_reel.py)
             if os.environ.get('PICK') and not at_ and not eval(os.environ['PICK'], dict(i=i, id=c['id'])): continue   # e.g. PICK="i % 6 == 3": only these pictures
             if os.path.exists(f + '.png') or (p_ and i % int(p_.split('/')[1]) != int(p_.split('/')[0])): continue
-            try: os.close(os.open(f + '.lock', os.O_CREAT | os.O_EXCL))
-            except FileExistsError: continue
+            if not claim(f): continue
             t1 = time.time(); l, a, lens, foc, roll = cam_at(c, TT[i]); aimcam(k, l, a, lens, roll); X_ and M.props_at(sets3, c, X_, TT[i]); k.data.dof.focus_distance = foc; k.data.dof.aperture_fstop = c.get('stop', 2.0); s.render.filepath = f + '.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(f + '.tmp.png', f + '.png'); os.remove(f + '.lock'); print('set', c['id'], i, '%.1f s (%.0f)' % (time.time() - t1, time.time() - T0), flush=True)
