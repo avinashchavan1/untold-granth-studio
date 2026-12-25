@@ -191,3 +191,9 @@ function spiralGlyph(c, cx, cy, R, k, t, o = {}) {
   if (k > 0 && k < 1) { const a = 1 - k, th = a * turns * TAU, r = R * (0.12 + 0.88 * a); glow(c, cx + Math.cos(th) * r, cy + Math.sin(th) * r * (o.flat || 0.8), 40, '#fff0c0', 0.6 + 0.2 * Math.sin(t * 8)); }
   c.restore();
 }
+
+// RICH look (LOOK=rich, owner trial Dec 22 2026): each figure's own face, crown, build and jewellery (read only by engine/art/rich.js).
+// The colours stay the approved ones; the faces are proposals until the owner picks.
+CH.karna_a.rich = { jaw: 1.25, build: 1.14, brow: 1.2, nose: 1.1, beard: 'stubble', mous: 1, crown: 'low', ear: 'sun', armor: true, tilak: 'sun', gem: '#d8401a', scarf: '#8a1a1e' };
+CH.surya_a.rich = { jaw: 1.1, build: 1.08, brow: 1, eye: 1.05, mous: 1.5, crown: 'sun', ear: 'drop', tilak: 'sun', gem: '#e8501c', iris: '#8a4a10', hairCurl: 0.8 };
+CH.krishna_a.rich = { muscle: 0.4, jaw: 0.86, round: 0.9, build: 0.98, eye: 1.16, brow: 0.72, lip: 1.12, crown: 'mor', ear: 'makara', tilak: 'u', garland: 'flowers', hairCurl: 1 };

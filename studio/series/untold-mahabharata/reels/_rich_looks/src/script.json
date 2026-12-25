@@ -1,0 +1,321 @@
+{
+ "reel": "M22",
+ "title": "Karna Was Not Tricked by Indra Dev",
+ "series": "untold-mahabharata",
+ "fps": 30,
+ "palette": "dawn",
+ "status": "SHORT40 (owner, Dec 3 2026) · GROWTH TEST reel 1 (owner, Dec 22 2026): mid-reel series ask, episode #22, debate prompt, Hinglish YouTube title",
+ "idea": "mbh-karna-knew-indra",
+ "growth_test": {
+  "test_reel": 1,
+  "title_type": "hinglish",
+  "episode": 22
+ },
+ "source": "Mahabharata Critical Edition, Vana Parva 3.284-3.286 and 3.294 (Kundalaharana), Tokunaga/Smith CE e-text (sacred-texts.com 'The Mahabharata in Sanskrit', Book 3)",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
+  ],
+  "sub": "VANA PARVA · CHAPTERS 284–294",
+  "edition": "CRITICAL EDITION"
+ },
+ "hook_broad": "Karna's gift of his armour and earrings to Indra Dev (everyone knows this as the moment Indra tricked Karna), and the belief many hold: Indra came disguised as a brahmin and the trusting Karna was fooled",
+ "hook_shape": "turn + stake (STYLE_GUIDE 3a rule 5, Dec 18 2026)",
+ "claims": [
+  {
+   "claim": "In the thirteenth year, Indra resolved to beg Karna for his earrings; the Sun god, knowing this, went to Karna about the earrings",
+   "ref": "Mahabharata 3.284.5-6 (CE)",
+   "quote_sa": "भिक्षिष्ये कुण्डले चाहं कर्णाय",
+   "verified": true,
+   "sources": [
+    "https://sacred-texts.com/book/the-mahabharata-in-sanskrit/book-3-chapter-284"
+   ]
+  },
+  {
+   "claim": "The Sun god showed himself to Karna at night, at the end of a dream, in the form of a brahmin",
+   "ref": "Mahabharata 3.284.8-9 (CE)",
+   "quote_sa": "स्वप्नान्ते निशि राजेन्द्र दर्शयाम् आस रश्मिवान्",
+   "verified": true,
+   "sources": [
+    "https://sacred-texts.com/book/the-mahabharata-in-sanskrit/book-3-chapter-284"
+   ]
+  },
+  {
+   "claim": "He told Karna that Shakra (Indra) would come disguised as a brahmin to take his earrings, for the Pandavas' good, and that Karna must not give them",
+   "ref": "Mahabharata 3.284.11, 3.284.15 (CE)",
+   "quote_sa": "उपायास्यति शक्रस् त्वां पाण्डवानां हितेप्सया। ब्राह्मणच्छद्मना कर्ण कुण्डलापजिहीर्षया॥",
+   "verified": true,
+   "sources": [
+    "https://sacred-texts.com/book/the-mahabharata-in-sanskrit/book-3-chapter-284"
+   ]
+  },
+  {
+   "claim": "Karna refused: by his vow he gives brahmins whatever they ask, even his life",
+   "ref": "Mahabharata 3.284.24-29 (CE)",
+   "quote_sa": "प्राणान् अपि हि दद्यां वै",
+   "verified": true,
+   "sources": [
+    "https://sacred-texts.com/book/the-mahabharata-in-sanskrit/book-3-chapter-284"
+   ]
+  },
+  {
+   "claim": "The Sun god then told him to ask Indra, in exchange, for his unfailing spear (amogha shakti)",
+   "ref": "Mahabharata 3.286.13-14 (CE)",
+   "quote_sa": "अमोघां देहि मे शक्तिम् अमित्रविनिबर्हिणीम्",
+   "verified": true,
+   "sources": [
+    "https://sacred-texts.com/book/the-mahabharata-in-sanskrit/book-3-chapter-286"
+   ]
+  },
+  {
+   "claim": "When the brahmin came, Karna offered women, villages, cattle and land; the brahmin asked only for the armour and earrings",
+   "ref": "Mahabharata 3.294.2-6 (CE)",
+   "quote_sa": "कवचं कुण्डले चैव",
+   "verified": true,
+   "sources": [
+    "https://sacred-texts.com/book/the-mahabharata-in-sanskrit/book-3-chapter-294"
+   ]
+  },
+  {
+   "claim": "Karna laughed and said: lord of the gods, I knew you already",
+   "ref": "Mahabharata 3.294.13-14 (CE)",
+   "quote_sa": "विदितो देवदेवेश प्रागेवासि मम प्रभो। न तु न्याय्यं मया दातुं तव शक्र वृथा वरम्॥",
+   "verified": true,
+   "sources": [
+    "https://sacred-texts.com/book/the-mahabharata-in-sanskrit/book-3-chapter-294"
+   ]
+  },
+  {
+   "claim": "Karna asked for the unfailing spear in exchange for the armour and earrings, then cut the divine armour from his body and gave it, and the earrings too",
+   "ref": "Mahabharata 3.294.21, 3.294.38 (CE)",
+   "quote_sa": "वर्मणा कुण्डलाभ्यां च शक्तिं मे देहि वासव। अमोघां शत्रुसंघानां घातिनीं पृतनामुखे॥",
+   "verified": true,
+   "sources": [
+    "https://sacred-texts.com/book/the-mahabharata-in-sanskrit/book-3-chapter-294"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "दानवीर कर्ण को, इंद्र देव ने धोखा नहीं दिया था! कर्ण को, एक रात पहले ही, सब पता था।",
+   "units": [
+    "[dramatically] दानवीर कर्ण को, इंद्र देव ने धोखा नहीं दिया था!",
+    "[intense] कर्ण को, एक रात पहले ही, सब पता था।"
+   ],
+   "en": "Indra Dev did not trick the great giver Karna. Karna knew everything, a night before.",
+   "card": [
+    [
+     "KARNA",
+     "#ffffff"
+    ],
+    [
+     "WASN'T FOOLED",
+     "#f6c244"
+    ]
+   ],
+   "reveal": true,
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "हम सुनते हैं: इंद्र देव ने, ब्राह्मण बनकर, कर्ण को ठग लिया।",
+   "units": [
+    "[storytelling] हम सुनते हैं: इंद्र देव ने, ब्राह्मण बनकर, कर्ण को ठग लिया।"
+   ],
+   "en": "We've always heard it: Indra Dev came as a brahmin and tricked Karna.",
+   "cite": "the popular story"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर महाभारत में, एक रात पहले, सूर्य देव कर्ण के सपने में आए। बोले: इंद्र देव, ब्राह्मण के वेश में आएँगे। उन्हें कुंडल मत देना!",
+   "units": [
+    "[engaged] पर महाभारत में, एक रात पहले, सूर्य देव कर्ण के सपने में आए।",
+    "[intense] बोले: इंद्र देव, ब्राह्मण के वेश में आएँगे। उन्हें कुंडल मत देना!"
+   ],
+   "en": "But in the Mahabharata, the night before, the Sun god came to Karna in a dream. He said: Indra Dev will come disguised as a brahmin. Don't give him the earrings!",
+   "reveal": true,
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "VANA PARVA 3.284.11",
+    "lines": [
+     "उपायास्यति शक्रस् त्वां पाण्डवानां हितेप्सया।",
+     "ब्राह्मणच्छद्मना कर्ण कुण्डलापजिहीर्षया॥"
+    ],
+    "translit": "upāyāsyati śakras tvāṃ pāṇḍavānāṃ hitepsayā, brāhmaṇa-chadmanā karṇa kuṇḍalāpajihīrṣayā",
+    "en": "“For the Pandavas' good, Shakra will come to you, Karna, disguised as a brahmin, to take your earrings.”",
+    "band": "ब्राह्मणच्छद्मना कर्ण कुण्डलापजिहीर्षया"
+   }
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "series_ask": true,
+   "hi": "अनटोल्ड महाभारत, भाग बाईस। जुड़े रहिए!",
+   "units": [
+    "[warmly] अनटोल्ड महाभारत, भाग बाईस। जुड़े रहिए!"
+   ],
+   "en": "Untold Mahabharata, episode 22. Stay with us!",
+   "card": [
+    [
+     "UNTOLD MAHABHARATA",
+     "#ffffff"
+    ],
+    [
+     "EPISODE 22",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "कर्ण नहीं माने: ब्राह्मण माँगे, तो मैं प्राण भी दे दूँ! तब सूर्य देव बोले: बदले में, कभी न चूकने वाली शक्ति माँग लेना।",
+   "units": [
+    "[storytelling] कर्ण नहीं माने: ब्राह्मण माँगे, तो मैं प्राण भी दे दूँ!",
+    "[serious] तब सूर्य देव बोले: बदले में, कभी न चूकने वाली शक्ति माँग लेना।"
+   ],
+   "en": "Karna refused: if a brahmin asks, I would give even my life! Then the Sun god said: ask for the spear that never misses in return.",
+   "cite": "Mahabharata 3.284.24-29, 3.286.13-14 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "अगले दिन ब्राह्मण आए, और सिर्फ़ कवच-कुंडल माँगे।",
+   "units": [
+    "[storytelling] अगले दिन ब्राह्मण आए, और सिर्फ़ कवच-कुंडल माँगे।"
+   ],
+   "en": "Next day the brahmin came, and asked only for the armour and earrings.",
+   "cite": "Mahabharata 3.294.2-6 (CE)"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "तब कर्ण हँसे, और बोले: देवराज, मैं तो आपको पहले से जानता हूँ!",
+   "units": [
+    "[confident] तब कर्ण हँसे, और बोले: देवराज, मैं तो आपको पहले से जानता हूँ!"
+   ],
+   "en": "Then Karna laughed and said: King of the gods, I already know who you are!",
+   "reveal": true,
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "VANA PARVA 3.294.14",
+    "lines": [
+     "विदितो देवदेवेश प्रागेवासि मम प्रभो।",
+     "न तु न्याय्यं मया दातुं तव शक्र वृथा वरम्॥"
+    ],
+    "translit": "vidito devadeveśa prāg evāsi mama prabho, na tu nyāyyaṃ mayā dātuṃ tava śakra vṛthā varam",
+    "en": "“Lord of the gods, you were known to me already. But it is not right, Shakra, for me to give you a gift for nothing.”",
+    "band": "विदितो देवदेवेश प्रागेवासि मम प्रभो"
+   }
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 8,
+   "voice": "narrator",
+   "hi": "कर्ण ठगे नहीं गए! बदले में अमोघ शक्ति माँगी, और अपने हाथों से कवच काटकर दे दिया।",
+   "units": [
+    "[confident] कर्ण ठगे नहीं गए! बदले में अमोघ शक्ति माँगी, और अपने हाथों से कवच काटकर दे दिया।"
+   ],
+   "en": "Karna was not fooled! He asked for the unfailing spear in return, and cut off his armour with his own hands.",
+   "cite": "Mahabharata 3.294.21, 3.294.38 (CE)"
+  },
+  {
+   "id": 9,
+   "voice": "narrator",
+   "cta": true,
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.3,
+   "min": 2.6,
+   "en": "Was Karna a true giver, or was it a deal? Tell us.",
+   "hi": "कर्ण दानवीर थे, या ये सौदा था? बताइए। ऐसे सच के लिए, फ़ॉलो करें।",
+   "units": [
+    "[curious] कर्ण दानवीर थे, या ये सौदा था? बताइए।",
+    "[warmly] ऐसे सच के लिए, फ़ॉलो करें।"
+   ],
+   "hi_youtube": "कर्ण दानवीर थे, या ये सौदा था? बताइए। ऐसे सच के लिए, सब्सक्राइब करें।"
+  }
+ ],
+ "engage": {
+  "prompt": "debate",
+  "hi": "कर्ण दानवीर थे, या ये सौदा था? बताइए।",
+  "en": "Was Karna a true giver, or was it a deal? Tell us 👇"
+ },
+ "thumbnail": {
+  "frame": "1.0s",
+  "hook": "Did Indra Dev really fool Karna?",
+  "stamp": "Episode #22",
+  "line": "The Mahabharata",
+  "badge": "Vana 3.294.14",
+  "zoom": 1.2,
+  "focus": [
+   500,
+   860
+  ],
+  "art_shift": 120
+ },
+ "score": {
+  "engine": "library",
+  "style": "night_mystery",
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "short": {
+  "tight": true,
+  "cta_over_art": true,
+  "music": "night_mystery",
+  "format": "SHORT40 growth-test cut: under 60 s (docs/GROWTH_TEST.md); lines 2, 4, 5, 6, 9 tightened Dec 22",
+  "score": {
+   "style": "night_mystery",
+   "track": "night_mystery_01",
+   "from_s": 53.0
+  }
+ },
+ "caption": "Indra Dev did not trick Karna. In the Mahabharata Critical Edition, the night before, the Sun god came to Karna at the end of a dream and warned him that Shakra would come “disguised as a brahmin” (ब्राह्मणच्छद्मना) to take his earrings, and that he must not give them (Vana 3.284.8-15). Karna refused to break his vow to brahmins (3.284.24-29), so the Sun god told him to ask for Indra's unfailing spear in return (3.286.13-14). When the brahmin came, Karna laughed: “Lord of the gods, you were known to me already” (विदितो देवदेवेश प्रागेवासि मम प्रभो, 3.294.14). He asked for the spear in exchange (3.294.21), then cut the armour from his body and gave it, with the earrings (3.294.38). Was Karna a true giver, or was it a deal? Tell us 👇 Untold Mahabharata #22",
+ "youtube_title": "Karna ko Indra ne dhokha nahi diya | Untold Mahabharata #22 #Shorts",
+ "comment_prompt": "Was Karna a true giver, or was it a deal? Tell us 👇",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Mahabharata",
+  "#Karna",
+  "#DaanVeerKarna",
+  "#Indra",
+  "#SuryaDev",
+  "#Shorts"
+ ],
+ "avoid": [
+  "calling Indra Dev a cheat or mocking him (the text shows him acting for the Pandavas' good)",
+  "gore when Karna cuts off the armour: show light and the gift, no wound",
+  "claiming Karna gave without asking anything: the text has him ask for the spear"
+ ],
+ "verify_note": "MBh CE 3.284, 3.285, 3.286 and 3.294 read on sacred-texts.com (Tokunaga/Smith CE e-text, Book 3 = 299 chapters) on Dec 22 2026; 3.294.14 agrees with the idea bank's GRETIL read (Dec 20). Research: series/untold-mahabharata/research/M22_karna_indra.md"
+}

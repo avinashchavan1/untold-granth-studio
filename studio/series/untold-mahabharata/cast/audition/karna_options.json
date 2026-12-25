@@ -1,0 +1,40 @@
+{
+ "character": "karna",
+ "date": "2026-12-23",
+ "status": "picked: 2 (owner, Dec 23 2026)",
+ "model": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.8,
+  "style": 0.4,
+  "speed": 1.0
+ },
+ "text": "[calm] [confident] ब्राह्मण माँगे, तो मैं अपने प्राण भी दे दूँ। [pause] [laughs softly] देवराज, मैं तो आपको पहले से ही जानता हूँ! [pause] [serious] [intense] बदले में, मुझे अपनी अमोघ शक्ति दीजिए।",
+ "refs": [
+  "Mahabharata 3.284.24-29",
+  "3.294.13-14",
+  "3.294.21"
+ ],
+ "options": {
+  "1": [
+   "V5edweUl22SRhFZeRyuH",
+   "Bunty - Expressive & Versatile Actor"
+  ],
+  "2": [
+   "TPD092i1fgGB31iYa93J",
+   "Ruhaan - Heroic Mythology Narrator"
+  ],
+  "3": [
+   "GFPzvjIVMwZrfuxnAP4l",
+   "Kartikayy - Deep, Intense Documentary"
+  ],
+  "4": [
+   "QD3mM8iI4N1qizZxCXmc",
+   "Raunak M - Gripping, Powerful & Deep"
+  ],
+  "5": [
+   "8WmSvG0bwxybNvWVamWH",
+   "Reyaansh - Powerful Mythology Narrator"
+  ]
+ }
+}

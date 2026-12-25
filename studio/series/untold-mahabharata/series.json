@@ -168,13 +168,34 @@
         "still": "reels/_cast/flow_looks/mlook_karna_A.webp",
         "approved_by": "user",
         "date": "Dec 6 2026"
+      },
+      "b3d": {
+        "file": "art/b3d/karna_real.py",
+        "look": "REALISTIC 3D: a clearly Indian prince (face solved from measurements of Indian men), large dark-brown kajal-lined eyes, thick black brows, curled moustache, short beard, long black wavy hair, round sun tilak; full gold plate armour with covered shoulders and a great sun, crimson mantle + cape, crimson dhoti, gold crown",
+        "still": "reels/_rich_looks/3d_karna_real_v4.jpg",
+        "approved_by": "user",
+        "date": "Dec 23 2026"
+      },
+      "b3d_ink": {
+        "file": "art/b3d/karna.py (KARNA=red)",
+        "look": "full gold plate armour with covered shoulders and a great sun, crimson mantle + cape, crimson dhoti, crown (owner's reference picture; picked over the yellow dhoti)",
+        "still": "reels/_rich_looks/3d_karna_armour.jpg",
+        "approved_by": "user",
+        "date": "Dec 22 2026"
       }
     },
     "surya": {
       "look": "surya_a",
       "desc": "golden skin, red + gold, crowned, sun-disc halo with rays (sunHalo)",
       "approved_by": "user",
-      "date": "Dec 5 2026"
+      "date": "Dec 5 2026",
+      "b3d": {
+        "file": "art/b3d/surya.py",
+        "look": "surya_a in 3D: golden skin, sun-ray crown, pearls, red + gold; the engine adds the sun halo",
+        "still": "reels/_rich_looks/3d_surya_brahmin.jpg",
+        "approved_by": "user",
+        "date": "Dec 22 2026"
+      }
     },
     "krishna": {
       "look": "krishna_a",

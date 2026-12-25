@@ -1,0 +1,36 @@
+{
+ "character": "surya",
+ "date": "2026-12-23",
+ "status": "picked: 1 (Claude, Dec 23 2026)",
+ "model": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.8,
+  "style": 0.4,
+  "speed": 1.0
+ },
+ "text": "[warm] [serious] कर्ण! इंद्र देव, ब्राह्मण के वेश में आएँगे। [pause] [intense] उन्हें कुंडल मत देना! [pause] [warm] और अगर देना ही पड़े, तो बदले में, उनकी अमोघ शक्ति माँग लेना।",
+ "refs": [
+  "Mahabharata 3.284.11",
+  "3.284.15",
+  "3.286.13-14"
+ ],
+ "options": {
+  "1": [
+   "VPF8D2whCW2BL8tFWO6e",
+   "Indrajeet M - Hindu Mythology Narrator"
+  ],
+  "2": [
+   "8WmSvG0bwxybNvWVamWH",
+   "Reyaansh - Powerful Mythology Narrator"
+  ],
+  "3": [
+   "GFPzvjIVMwZrfuxnAP4l",
+   "Kartikayy - Deep, Intense Documentary"
+  ],
+  "4": [
+   "QD3mM8iI4N1qizZxCXmc",
+   "Raunak M - Gripping, Powerful & Deep"
+  ]
+ }
+}

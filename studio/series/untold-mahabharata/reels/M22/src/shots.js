@@ -13,11 +13,14 @@ const L_COURT = { rim: '#ffe6b0', rimA: 0.8, dir: 1, tint: '#3a2a14', tintA: 0.0
 const L_NIGHT22 = { rim: '#9ab8ff', rimA: 0.7, dir: -1, tint: '#101a40', tintA: 0.22 };
 const set = (ctx, bg, cam, t, mid) => { bg.layers.forEach(L => { if (L !== bg.fg) drawLayer(ctx, cam, L); }); if (mid) withCam(ctx, cam, 0.6, mid); drawLayer(ctx, cam, bg.fg); };
 const cards = (c, sh, u, st, y0 = 250, gap = 120, size = 100) => (sh.card || []).forEach(([s, col], i) => { const at = st[Math.min(i, st.length - 1)]; const q = ease(u, at - 0.05, at + 0.35); if (q > 0) textFit(c, s, 540, y0 + i * gap + (1 - q) * 22, { size, weight: 900, color: col || C_IVORY, ls: 6, alpha: q, stroke: 10, shadow: 34 }, 980); });
-const fc = (c, key, pose, x, y, s, face, light = L_COURT) => drawFigure(c, CH[key], P(Object.assign({ eye: 1 }, pose)), { x, y, s, face }, light);
+// 3D figures have natural (smaller) heads: two-shots stand closer, so the faces read on a phone
+const near3 = (x, y, s) => typeof B3D !== 'undefined' && B3D.length && s < 1200 ? [540 + (x - 540) * 1.1, y + 215, s * 1.2] : [x, y, s];
+const fc = (c, key, pose, x0, y0, s0, face, light = L_COURT) => { const [x, y, s] = near3(x0, y0, s0); return drawFigure(c, CH[key], P(Object.assign({ eye: 1 }, pose)), { x, y, s, face }, light); };
 const lamp = (c, x, y, s, t, k = 1) => { c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y - s * 0.6, s * 3, '#ffc070', 0.22 * k); c.restore(); dab(c, x, y, s * 0.5, s * 0.18, 0, '#c89a40'); dab(c, x, y - s * 0.45, s * 0.12, s * 0.3, 0, '#ffd070', 0.95 * k); dab(c, x, y - s * 0.4, s * 0.06, s * 0.16, 0, '#fff6d0', k); stroke(c, x, y, x, y + s * 4, s * 0.16, '#8a6020'); };
-const hall = (ctx, cam, t, mid) => set(ctx, BG.court, cam, t, c => { lamp(c, 120, 1180, 46, t); lamp(c, 960, 1180, 46, t); mid(c); });
+const hall = (ctx, cam, t, mid) => (typeof hall3 === 'function' && hall3(ctx, 'day', cam, t, mid)) || set(ctx, BG.court, cam, t, c => { lamp(c, 120, 1180, 46, t); lamp(c, 960, 1180, 46, t); mid(c); });
 // night: the same palace hall, lamps low, a deep blue wash; a few stars through the high window side
 function nightHall(ctx, cam, t, mid) {
+  if (typeof hall3 === 'function' && hall3(ctx, 'night', cam, t, mid)) return;
   set(ctx, BG.court, cam, t, c => { lamp(c, 120, 1180, 46, t, 0.35); lamp(c, 960, 1180, 46, t, 0.35); });
   ctx.save(); ctx.fillStyle = rgba('#070c2a', 0.55); ctx.fillRect(0, 0, W, H); ctx.restore();
   for (let i = 0; i < 26; i++) { const x = hash(i * 7) * W, y = 120 + hash(i * 13) * 520, tw = 0.5 + 0.5 * Math.sin(t * 2 + i); dab(ctx, x, y, 3, 3, 0, '#dfe8ff', 0.35 + 0.4 * tw); }
@@ -30,12 +33,12 @@ const SU_HC = {};
 function sunHalo(c, x, y, r, t, k) { c.save(); c.globalAlpha = k; c.globalCompositeOperation = 'lighter'; glow(c, x, y, r * 2.2, '#ffb84a', 0.35); c.restore();
   c.save(); c.globalAlpha = k; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + t * 0.15; stroke(c, x + Math.cos(a) * r * 1.05, y + Math.sin(a) * r * 1.05, x + Math.cos(a) * r * 1.55, y + Math.sin(a) * r * 1.55, r * 0.07, i % 2 ? '#ffd36a' : '#ff9e2e'); }
   dab(c, x, y, r, r, 0, '#ffb53a', 0.95); dab(c, x, y, r * 0.82, r * 0.82, 0, '#ffd770', 0.95); c.restore(); }
-const su = (c, x, y, s, face, t, pose = {}, k = 1) => { const key = `${x}|${y}|${s}`, hc = SU_HC[key] || [x - face * s * 0.02, y - s * 0.95];
+const su = (c, x0, y0, s0, face, t, pose = {}, k = 1) => { const [x, y, s] = near3(x0, y0, s0), key = `${x}|${y}|${s}`, hc = SU_HC[key] || [x - face * s * 0.02, y - s * 0.95];
   sunHalo(c, hc[0], hc[1] - s * 0.01, s * 0.13, t, Math.min(1, k));
-  const f = fc(c, 'surya', Object.assign({ eye: blink(t + 2, 4.5), smile: 0.3 }, pose), x, y, s, face); if (f && f.HC) SU_HC[key] = f.HC; return f; };
+  const f = fc(c, 'surya', Object.assign({ eye: blink(t + 2, 4.5), smile: 0.3 }, pose), x0, y0, s0, face); if (f && f.HC) SU_HC[key] = f.HC; return f; };
 const br = (c, x, y, s, face, t, pose = {}) => fc(c, 'brahmana', Object.assign({ eye: blink(t + 2.2, 4), smile: 0.2 }, pose), x, y, s, face);
 // gold earrings + a small gold breastplate held out in the hand (the gift), with a soft gold light
-function gift(c, x, y, s, k = 1) { c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, s * 0.09, '#ffe08a', 0.5 * k); c.restore();
+function gift(c, x, y, s, k = 1) { const d3 = typeof B3D_ON !== 'undefined' && B3D_ON; if (d3) k *= B3D_GIFT; c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, s * 0.09, '#ffe08a', 0.5 * k); c.restore(); if (d3) return;   // 3D: the earrings are modelled, only the light is added
   dab(c, x, y, s * 0.04, s * 0.03, 0, '#e6b450'); dab(c, x - s * 0.03, y - s * 0.03, s * 0.011, s * 0.013, 0, '#f6c244'); dab(c, x + s * 0.03, y - s * 0.03, s * 0.011, s * 0.013, 0, '#f6c244'); }
 // a dream: a soft round halo of warm light opening in the dark, the Sun god inside it
 function dreamRing(c, x, y, r, a) { if (a <= 0) return; c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, r, '#ffcf80', 0.18 * a); glow(c, x, y, r * 0.55, '#fff0c0', 0.1 * a); c.restore(); }

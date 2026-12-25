@@ -1,0 +1,35 @@
+{
+ "character": "brahmana",
+ "date": "2026-12-23",
+ "status": "picked: 1 (Claude, Dec 23 2026)",
+ "model": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.8,
+  "style": 0.4,
+  "speed": 0.95
+ },
+ "text": "[old voice] [humble] मुझे न सोना चाहिए, न गाएँ। [pause] [slowly] मुझे बस, आपका कवच, और कुंडल दे दीजिए। [pause] [shocked] आपको... पता था?",
+ "refs": [
+  "Mahabharata 3.294.2-6",
+  "3.294.13-14"
+ ],
+ "options": {
+  "1": [
+   "lRA0HBlvO0zSmGHFWKsd",
+   "Yatin - Husky Elderly Character"
+  ],
+  "2": [
+   "mW0rz67LKCLWYtFsB9Ex",
+   "Aakash - Gruff and Dramatic"
+  ],
+  "3": [
+   "ZqUOogETML4VGeWGLFLf",
+   "Solomon - The Ancient"
+  ],
+  "4": [
+   "aPmlD6RliUtZ7RP0CDsW",
+   "Chaitanya M - Warm Dramatic Narrator"
+  ]
+ }
+}

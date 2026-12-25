@@ -19,3 +19,7 @@ Tokunaga/Smith CE e-text (sacred-texts.com "The Mahabharata in Sanskrit", Book 3
 
 Not claimed: anything about Karna's thoughts beyond his words; the popular "tricked" version is named only as
 what people have heard.
+
+
+## Setting for the 3D film (M22R)
+- CE 3.293.21-23 (read in the CE text, indology.info Bombay/UD MBh03): at midday Karna stands in the water with joined hands and praises the Sun; brahmins come to him then, and Indra comes as a brahmin. So the giving happens at the river at noon (3D place `ghat`), the dream at night in his bedchamber (`chamber`), Surya Dev in a golden sky (`dream`).

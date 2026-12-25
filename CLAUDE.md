@@ -14,6 +14,9 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
 3. Where things stand: the app's Timeline page, or `studio/series/untold-ramayana/reels/stages.json`.
 4. To change an OLD reel: restore its recorded audio first, `python3 scripts/audiopack.py pull <ID>` (never re-record).
 5. Make a reel with the **make-reel** skill (`.claude/skills/make-reel/SKILL.md`): it has every step and command.
+6. **Two reel systems (owner, Dec 24 2026: "current one stays as 2d ... this new one we are planning to use in future for many upcoming reels"):** normal reels = 2D
+   (`make-reel`, unchanged, the default). Realistic 3D reels = their own system: skill **make-3d-reel** (`.claude/skills/make-3d-reel/SKILL.md`), engine `studio/engine/b3d`, one-step
+   setup `studio/engine/b3d/restore.sh` (kit in the private masters repo, `3d/kit.tar`: never delete it). Everything 3D is saved after every step: code in git, kit + voices + sounds in the masters repo.
 
 ## Non-negotiable rules (the owner's, learned the hard way)
 - **SHORT40 FORMAT (owner, Dec 3 2026): the next 5–10 new reels are ≤ 40 s, crisp, one clear story, the best hook; up to 45–50 s is fine
@@ -51,6 +54,52 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   (5) never build a reel by stitching fragments of an old recording: a short is WRITTEN as a short (fresh 40 s script, recorded new);
   (6) read it aloud start to finish as a stranger would hear it; if any line needs the previous video to make sense, rewrite it;
   (7) after any quoted verse or striking line, say in plain words what it MEANS (owner: "what did Mata Sita mean?").
+- **3D CHARACTERS (owner, Dec 22 2026: "Go with 3D"):** characters become Blender models finished in OUR illustrated style (ink outline, painted planes, vibrant),
+  on our painted sets; never Gemini faces on our bodies (rejected). Setup `studio/engine/b3d/setup.sh`; body + tools `wear.py`, wardrobe `outfit.py`; one file per
+  character in `studio/series/<series>/art/b3d/`; frames go to `reel/src/b3d/` (git-ignored) + `b3d.json`, shown with `LOOK=rich` (`engine/art/b3d.js`).
+  Karna wears real plate ARMOUR with covered shoulders, never anything like a blouse (owner's reference picture). **Approved Dec 22 2026: Karna (crimson dhoti) and Surya Dev**
+  (`character_looks.<who>.b3d`); every other major character's 3D look needs the owner's OK first. Acting: `engine/b3d/acting.py` + one file per reel (`art/b3d/m22.py`);
+  frames render coarse to fine with four workers (~5 s a frame overall). M22 is the first full 3D reel (trial; its reviewed 2D version is untouched).
+  **REALISTIC FIGURES FIRST (owner, Dec 22 2026: "3d figures are not at all looking real - can you first upgrade them and then we make the reels out of it"):**
+  no more 3D reels until the realistic looks are approved. This replaces the ink-outline/painted finish: `engine/b3d/real.py` (photo skin + pores, light under the
+  skin, wet eyes, true hair strands, real metal, stones and silk, studio light), one `<who>_real.py` per character (**Karna's realistic look APPROVED Dec 23 2026**, `karna_real.py`, stills `reels/_rich_looks/3d_karna_real_v4*.jpg`; the other characters follow in exactly his finish, each shown to the owner before a reel uses it). **Faces must read as INDIAN (owner, Dec 23 2026: "that guy looks like chinese, make it indian looking, his eyes and face"): never shape a face by eye alone.** `facefit.py` solves the face from measurements of real Indian men (eyes 31 mm wide, 33 mm apart, high bridge; race macro asian = 0), `sculpt3.py` seats the lids, cuts the lid fold, adds kajal + sun tilak and `facemm` checks the finished face; then thick low black brows, a full moustache, black wavy hair, warm brown skin and eyes. Eyes `eye3.py` (human-size iris, clear cornea,
+  `gaze()` to one point; turn the head toward the camera so the eyes turn < 12°), hair/beard/moustache `hair3.py`, cloth/gold/pose/palace/film finish `look3.py`
+  (`run3`); still: `python3 karna_real.py face|half|full out.jpg 1350 40` (~5-7 min on 4 cores).
+  **Realistic figures that move and speak:** `speak.py` (`perform3`: head, gaze, blinks, breath, gestures; lips from ElevenLabs forced alignment, 13 mouth shapes),
+  example `art/b3d/karna_talk.py`; `cut3.py` turns the frames into a film (15 fps, `--smooth` makes 30). About 20-30 s a frame at 720x1280, 5 samples; run at most ONE test
+  figure beside a film render (two more double its time). Real silk folds `look3.drape3`, muscles `sculpt3.muscles`, flowers/feather/flute/bow/beads/old man's hair `props3.py`.
+  **EVERY FACE IS A DIFFERENT PERSON (owner, Dec 23 2026: "arjuna and surya dev looking same, just color change"):** never reuse one set of face measurements for two characters. `facefit.py` takes each person's own goals + `base` shapes (head-square, hollow cheeks...);
+  then his own brows (`s.browfit` arch/tilt/wide), eyes, hair length and wave, moustache or beard, age and build. Arjuna = young, lean, long, fierce straight brows; Surya Dev = broad, full, a father and king, open honey eyes, great curled moustache; Shri Krishna = soft oval, CALM and DIVINE:
+  open soft eyes, a warm closed smile, rosy lips, even skin, soft front light (`s.light`). **References (owner): take the look mainly from TV shows (hair, expression, crown, light, how each carries himself) and the texts' own descriptions; no paintings; never copy an actor's face or a show's exact costume design.** The same way for every other character.
+  **Feelings (owner, Dec 23 2026: laugh, cry and "any other expression ... based on scene"):** `moods.py`: calm, smile, laugh, weep, cry, sad, anger, rage, fear, surprise, doubt, pride, devotion;
+  `prepare(s)` before `speak.ready`, then `tears(s)`, `creases(s)`, and `act(s, t, cam, [(0, 'calm'), (.7, 'laugh', .95), (3.1, 'weep')], life)`. The owner chose the QUIET cry (`weep`: wet eyes, one tear) for Karna; `cry` only for the most painful scenes.
+  Drafts waiting for the owner's OK (Dec 23 2026): `surya_real`, `krishna_real`, `arjuna_real`, `brahmana_real`. The new faces of Arjuna, Surya Dev and Shri Krishna got the owner's "Good" as drafts. **Karna's voice (owner, Dec 23 2026): Ruhaan, heroic mythology** (`cast.json → karna`).
+  **First full realistic 3D reel = M22R (Dec 23 2026; Karna speaks two lines, 30 fps, 22 shots in 3D places).** The owner gave full freedom for set design. Steps: shots + cameras in one file
+  (`untold-mahabharata/art/b3d/m22r.py`), 3D places `engine/b3d/sets3.py` (one still per shot from the same camera: river steps, bedchamber, golden sky), figures alone on a clear background, words = `render.js overlay`,
+  film = `engine/b3d/reel3.py` (joins, 30 fps, sound). Rendering: `farm3.py` here, `helper.sh` on helper sessions (ask the owner first; four helpers + this one = 944 frames in ~1 h);
+  helpers exchange frames through the private HF repo folder `tmp/<ID>`, delete it when the film is approved.
+  **Speaking shots (owner, Dec 23 2026: "open his mouth more", "more smooth and contextual to the lines spoken"):** `lips=dict(open=1.6, jaw=.36, soft=.022), fps=30` (true 30 fps; 2.0/.6 looks like shouting).
+  Act the MEANING of every phrase: a mood per phrase (`moods.py`: ask, resolve, give, respect, knowing), the eyes change first, a blink on each change of thought, ONE nod on the key word, a hand that stays in the picture (`give`, `heart`).
+  Before acting a scene, look at how the TV versions play it on YouTube (stills from i.ytimg.com work here, the videos do not play): manner only, never the actor's face. Test 5 moments with `AT=...` first; `PART=k/N` splits one shot over machines.
+  **FILM CAMERA for the 3D films (owner, Dec 23 2026: "there are no camera angles ... characters are feeling boring and static"; replaces the calm-camera rule for 3D films ONLY):**
+  cinema mix filmed the way Star Plus's Mahabharat does it (angles and pace only): wide, low angle for power, over the shoulder, profile, close-ups of eyes and hands; the camera glides, circles or rises when the story needs it.
+  Pace mixed: quick hook, slower in feeling, quick at the reveal, a new picture about every 2 s. Bodies ACT: walking and turning with a moving cape, two people in one picture looking at each other, waking from the dream, giving the armour.
+  Light golden and glowing (the river scene stays noon, as in the text). Armour: the blade, his calm face, golden light, then it lies in his hands; no blood. The brahmin at "I already know": only a shocked close-up (no Indra Dev form).
+  Up to 75 s. EVERYONE speaks his own lines (Surya Dev = Indrajeet, the brahmin = Yatin: picked by Claude). Sounds: river + temple bell, steps + armour, deep hits at the laugh and the gift, silence before the reveal. Effects: a little (slow motion at one or two moments, soft sun glow, a few petals).
+  Order: a ~10 s test of the river scene (M22R shots 8-10) first, the owner checks it, then the whole film.
+  **TRUE COLOURS + AUDIT EVERY FRAME (owner, Dec 23 2026, after the river test: "this is something crazy ... match the true colours and then render full length"; "you have to audit every frame"):** the film camera look is approved, but the grade pushes no colour:
+  skin, black hair, white, gold, cloth and blue sky stay as in the approved pictures (`cine_reel.py`; lamps behind people are warm white, never yellow). Before the owner sees a film, look at EVERY frame (sheets of all frames) for wrong hands, fingers, legs, feet, faces, eyes, cloth and props, and fix them.
+  **MOVEMENT + CUTS (owner, Dec 24 2026, after the first full film: "the body movement ... not smooth ... too many camera angles and too many cuts"; replaces the pace above):** 3D films are 60 fps.
+  About 14 shots in a ~68 s film (~5 s each, was 38), ONE slow gentle camera move per shot from simple front and side angles. Bodies move slow and royal: few, big, flowing movements that start and settle softly; walking, turning, hands, head
+  and standing still were ALL stiff, so walking, turning and gestures come from recorded movement of real people (free motion capture whose licence allows our use), slowed down; people who stand breathe, shift weight and sway.
+  The longest, calmest shots: Surya Dev's warning, the brahmin asking, Karna's laugh, the giving of the armour. Voices, words, music and length stay. The owner checks one finished 10 s scene (the river) at 60 fps before the whole film is rendered.
+  **River scene approved (owner, Dec 24 2026: "everything is spot on, crazy good", except Karna leaning back while he stood): this movement (recorded people, 2 calm shots in 12 s, 60 fps) is the standard for all 3D films.**
+  **MISTAKES COST RENDERS (owner, Dec 24 2026: "i hope you are learning from your mistakes and keeping note of all of them"):** before ANY full 3D render pass the GATE at the top of the `make-3d-reel` skill (rough moving preview
+  to the owner, posture, every shot at its first/middle/last/fastest picture, looks frozen, disk + online saving), and write every new fault into its table the same day, with the check that would have caught it.
+  Also check HOW EVERY BODY STANDS before sending: hips over the feet, chest upright, no odd leaning, natural knees ("from next time check such issues too").
+  **WHO STANDS IS STILL (owner, Dec 24 2026, full film: "standing characters are just shaking for no reason"):** standing people breathe softly and shift their weight very slowly, nothing else; no trembling, no head bobbing with the voice.
+  `wobble.py` must say `calm` for everybody before a render (gate 6); a finished film is corrected with `steady.py`, without rendering again.
+  Film files: shots + cameras + acting + sound in one module (`art/b3d/m22f.py`), people `cine3.py`, places `cine_set.py`, joining + colours `cine_reel.py`, sound `cine_sound.py`, one machine's share `cine_helper.sh`. 30 fps first, then a real 60 fps version to compare.
 - **HOOK RULES (owner, Dec 17 2026, from "The Instagram Hook Guide" + our own views): state the myth-bust as a FLAT CLAIM, not a yes/no question**
   ("Kansa was not Mata Devaki's own brother." 1,915 IG views vs "Did Mata Sita really have a swayamvara?" 340), and BROADEN it: line 1 names a figure
   almost everyone knows + a belief everyone holds; the narrow detail after 3 s (narrow hooks like Sugriva's cave year got 177). script.json `hook_broad`
@@ -84,7 +133,9 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   Dashboard ("Śloka format test": avg % viewed, watching at 0:05 / 0:20). Every other reel keeps the opening śloka until the owner decides.
 - **Length follows the information:** 60–90 s is typical, up to ~120 s is fine when the evidence needs it. Never cut a quote,
   a citation or a step of the story just to be shorter.
-- **Ask before choosing anything about a MAJOR character** (look OR voice). Major = `series.json → major_characters`
+- **Voices: Claude picks, no auditions (owner, Dec 23 2026: "You just pick what's seems best to you so you keep moving forward").** Choose the best-fitting ElevenLabs voice for every character, major or minor,
+  record it in `cast.json` and say which one was picked; never wait for a voice choice.
+- **Ask before choosing the LOOK of a MAJOR character.** Major = `series.json → major_characters`
   (`locked` + `ask_user_when_first_needed`, e.g. Ravana, Mandodari, Vibhishana, Sugriva, Jambavan...). Show stills/audio
   options with AskUserQuestion BEFORE rendering. Locked looks: `series.json → character_looks` (baby Hanuman = style 'g':
   a little human boy, small monkey ears + tail). Minor characters: Claude chooses, then says which was picked.
