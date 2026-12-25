@@ -29,7 +29,7 @@ def shots():
     # 2 not a fish: a golden disc, and five arrows
     dict(id='02', at=3.4, set='rangabhumi', extra='swap', stop=5.6, cam=cam([(0, (.55, -3.4, 1.35)), (4.5, (.10, -3.1, 1.40))], [(0, (0, 0, 1.62)), (4.5, (0, 0, 1.58))], [(0, 27), (4.5, 27)], (0, 0, 1.6)), who=[]),
     # 3 what everybody has heard: the fish in the water
-    dict(id='03', at=7.9, set='rangabhumi', extra='bowl', stop=5.6, cam=cam([(0, (-.42, -2.72, 1.98)), (7.3, (-.10, -2.52, 1.92))], [(0, (0, -.52, 1.16)), (7.3, (0, -.52, 1.17))], [(0, 24), (7.3, 24)], (0, -.3, 1.4)),
+    dict(id='03', at=7.9, set='rangabhumi', extra='bowl', stop=5.6, cam=cam([(0, (-.42, -2.72, 1.98)), (7.3, (-.10, -2.52, 1.92))], [(0, (0, -.52, .98)), (7.3, (0, -.52, .99))], [(0, 20.5), (7.3, 20.5)], (0, -.3, 1.4)),
         who=[W('arjuna', route=M['a3'], floor=0, mood=[(0, 'calm'), (2, 'resolve', .5)], look=[(0, (0, -.95, .85))], arms={'R': [(0, 'hangbow')], 'L': [(0, 'hangbow')]}, bow=dict(aim=FISH, up=((0, 0),), pull=((0, 0),), arrows=0), follow=.72, lean=((0, 4),), blinks=(1.6, 4.6), seed=5)]),
     # 4 the text: open ground, the device high in the air, no fish, no water
     dict(id='04', at=15.23, set='rangabhumi', stop=8, cam=cam([(0, (3.4, -9.6, 1.5)), (5.3, (2.5, -8.8, 1.9))], [(0, (0, 7, 3.9)), (5.3, (0, 7, 4.2))], [(0, 25), (5.3, 25)], (0, 7, 5)), who=[]),
