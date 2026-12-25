@@ -74,6 +74,21 @@ No kit: `setup.sh` fetches everything again from free (CC0) sources; the sound e
 | one file per character | `series/<series>/art/b3d/<who>_real.py` |
 | one file per film: lines, light, shots, camera, acting, sound | `series/<series>/art/b3d/m22f.py` (helpers, props), `m22g.py` = the 15-shot film with recorded movement (**copy this one to start a new film**) |
 
+### Model library: REUSE, never create again (owner, Dec 25 2026: "i dont want to keep creating them again")
+Before building anything new, look here. A character, place or prop that is listed is loaded as it is; a new one is added to this list the day it is made.
+| Kind | What we have | Where |
+|---|---|---|
+| people used in an approved film (M22R) | Karna (armour; without armour), Surya Dev, the old brahmin | `karna_real`, `surya_real`, `brahmana_real` |
+| people, drafts (stills to the owner before their first film) | Shri Krishna, Arjuna | `krishna_real`, `arjuna_real` |
+| places | river ghat at noon, royal bedchamber, golden dream sky; parts: towers, kiosks, trees, cushions, silk drapes, stone lattice | `sets3.py` `ghat chamber dream` + `tower kiosk tree cushion drape lattice` |
+| props | bow Gandiva, flute, peacock feather, flower garland, prayer beads, tilaks, old man's hair and beard | `props3.py` |
+| movement | slow walk, walk + turn, standing, talking with the hands | `$B3D_HOME/mocap`, `mocap3.py` |
+| sounds | river, bell, steps, armour, blade, conch, drum, laughs, night... | `$B3D_HOME/sfx` |
+
+- A look may change only when the owner asks. A new costume, age or hair for the same person = an option in HIS file, never a second person.
+- The figure is put together from its file + the kit by itself (~5 min at the start of a render), the same every time; no `.blend` files are kept. New finished skins, textures or sounds: `restore.sh save` the same day (Karna's last skin was made 5 minutes after a save and was missing online until Dec 25; it is in `3d/skins.tar`).
+- New for every film: script, voices, acting, cameras and the rendering itself.
+
 Characters so far: Karna (approved), Surya Dev, Shri Krishna, Arjuna (drafts the owner called good), the old brahmin. A NEW major character: solve the face with `facefit.py` from real Indian measurements, its own person every time, show the owner stills BEFORE a film uses it. Voices: Claude picks.
 
 ## 3. Making a film
