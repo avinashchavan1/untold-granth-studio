@@ -158,6 +158,42 @@
         "speed": 0.95
       },
       "f0_hz": 132
+    },
+    "gandhari": {
+      "engine": "elevenlabs",
+      "model": "eleven_v4",
+      "language": "hi",
+      "fx": "highpass=f=70,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=1.5",
+      "mix_gain": 1.0,
+      "chosen": "Claude's pick, Dec 27 2026: mature, firm, 186 Hz; out of 3",
+      "voice_id": "NU0iY2ULYR4TzJYPOm31",
+      "name": "Manoj Kumari - Mature",
+      "character": "Mata Gandhari: an old queen, firm, dignified, grieving but just",
+      "voice_settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.4,
+        "speed": 0.95
+      },
+      "f0_hz": 186
+    },
+    "yudhishthira": {
+      "engine": "elevenlabs",
+      "model": "eleven_v4",
+      "language": "hi",
+      "fx": "highpass=f=70,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=1.5",
+      "mix_gain": 1.0,
+      "chosen": "Claude's pick, Dec 27 2026: a wise, calm king, 144 Hz; out of 3",
+      "voice_id": "6Z5iST9MV6ETJweKYiob",
+      "name": "Ajay - Wise, Intense, Calm",
+      "character": "Yudhishthira: a gentle, wise king, full of guilt before her",
+      "voice_settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.4,
+        "speed": 0.95
+      },
+      "f0_hz": 144
     }
   }
 }
