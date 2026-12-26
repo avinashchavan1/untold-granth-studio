@@ -69,5 +69,6 @@ def plain(mistcol=(1.0, .86, .70), k=1.0, lamps=0.0, flowers=False):
 def _sun(p, e, c, ang=.02): s = light('SUN', p, e, 1, c, (0, 0, 0)); s.data.angle = ang; return s
 def kuru_dusk(turn=None): plain((1.0, .50, .26), .85); sky('belfast_sunset_puresky', float(os.environ.get('SKY', 0)) if turn is None else turn, .75, .75, (1.10, .92, .82)); _sun((-13, 9, 4.2), 4.6, '#ffa860'); _sun((9, -9, 9), .7, '#93a8ee', .5); return .30
 def kuru_night(): plain((.20, .28, .50), .6, 34, True); sky('kloofendal_48d_partly_cloudy_puresky', 200, .07, .10, (.32, .50, 1.5)); _sun((8, 9, 10), 1.5, '#9ab8ff'); return .55
-def kuru_dawn(): plain((1.0, .74, .48), .80, 9, True); sky('citrus_orchard_puresky', 90, .62, .95, (1.16, .97, .90)); _sun((13, 11, 5.0), 5.2, '#ffc88a'); _sun((-9, -9, 9), 1.0, '#e6e2ff', .5); return .42
+def kuru_dawn(flowers=True): plain((1.0, .74, .48), .80, 9 if flowers else 0.0, flowers); sky('citrus_orchard_puresky', 90, .62, .95, (1.16, .97, .90)); _sun((13, 11, 5.0), 5.2, '#ffc88a'); _sun((-9, -9, 9), 1.0, '#e6e2ff', .5); return .42
+def kuru_morning(): return kuru_dawn(False)   # the same dawn without Bhishma's cloth, flowers and lamps
 def kuru_day(): plain((1.0, .90, .76), .8); sky('kloofendal_48d_partly_cloudy_puresky', 200, 1.0, 1.0); _sun((-7, -9, 13), 4.0, '#fff0d8'); return .42

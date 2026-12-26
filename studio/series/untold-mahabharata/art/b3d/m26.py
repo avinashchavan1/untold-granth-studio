@@ -73,10 +73,10 @@ def shots():
     dict(id='11', at=L_[11], set='kuru_dusk', stop=3.4, cam=cam([(0, (-1.75, -1.42, 1.50)), (3.83, (-1.60, -1.12, 1.52))], [(0, (1.15, -.82, 1.42)), (3.83, (1.15, -.66, 1.44))], [(0, 31), (3.83, 32)], (1.05, -.7, 1.6)),
         who=[W('krishna', route=M['k11'], lit=90, mood=[(0, 'calm'), (2.0, 'smile', .35)], look=[(0, (0, 0, 1.5)), (1.6, (0, 0, 1.5)), (2.8, (-.6, -1.2, 1.55))], arms={'R': low, 'L': low}, blinks=(1.0, 2.9), seed=33), W('arjuna', route=M['a11'], lit=90, mood=[(0, 'fear', .6)], look=[(0, (0, -.2, 1.5))], follow=1.0, arms={}, blinks=(1.5,), seed=34)]),
     # 12 her anger goes; she comforts him like a mother
-    dict(id='12', at=L_[12], set='kuru_dawn', stop=3.4, cam=cam([(0, (-3.45, -1.10, 1.50)), (6.13, (-3.20, -.70, 1.50))], [(0, (0, -.54, 1.26)), (6.13, (0, -.53, 1.25))], [(0, 29), (6.13, 28)], (0, -.4, 1.5)),
+    dict(id='12', at=L_[12], set='kuru_morning', stop=3.4, hide=[('flag', 13.73, 4.2), ('pole', 13.0, 4.0)], cam=cam([(0, (-3.45, -1.10, 1.50)), (6.13, (-3.20, -.70, 1.50))], [(0, (0, -.54, 1.26)), (6.13, (0, -.53, 1.25))], [(0, 29), (6.13, 28)], (0, -.4, 1.5)),
         who=[W('gandhari', route=M['gf'], mood=[(0, 'sad', .4), (2.0, 'calm'), (3.6, 'smile', .5)], look=[(0, (0, -1.12, 1.55))], arms={'R': [(0, 'folded'), (1.0, 'folded'), (3.0, 'crownbless')], 'L': low}, blinks=(), seed=35), Y(route=M['y9'], lit=180, mood=[(0, 'weep', .7), (3.6, 'devotion', .7)], look=[(0, (0, 0, .9)), (3.4, (0, 0, .9)), (5.0, (0, 0, 1.45))], lean=((0, 28), (6.2, 25)), blinks=(1.4, 4.4), seed=36)]),
     # 13 the question goes to us
-    dict(id='13', at=L_[13], set='kuru_dawn', light='close', near=0, stop=2.2, cam=cam([(0, (-.48, -1.62, 1.50)), (5.9, (-.34, -1.28, 1.52))], [(0, (0, 0, 1.54)), (5.9, (0, 0, 1.595))], [(0, 42), (5.9, 41)], g),
+    dict(id='13', at=L_[13], set='kuru_morning', light='close', near=0, stop=2.2, cam=cam([(0, (-.48, -1.62, 1.50)), (5.9, (-.34, -1.28, 1.52))], [(0, (0, 0, 1.54)), (5.9, (0, 0, 1.595))], [(0, 42), (5.9, 41)], g),
         who=[W('gandhari', route=M['g1'], floor=0, mood=[(0, 'calm'), (1.8, 'smile', .4)], look=[(0, (-.3, -3, 1.5))], arms=fold, blinks=(), seed=37)])]
     for a in S: a.setdefault('light', a['set'].split('_')[1] if '_' in a['set'] else 'lamp')
     for a, b in zip(S, S[1:] + [None]): a['dur'] = round((b['at'] if b else TOTAL) - a['at'], 3)
