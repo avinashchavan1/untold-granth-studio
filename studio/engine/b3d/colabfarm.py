@@ -107,6 +107,12 @@ def work(k, n, had=False):
     F = [(f, '/content/' + os.path.basename(f)) for f in sorted(glob.glob(W + '/parts/*')) + [W + '/code.tar', W + '/setup.sh']] + [(f, '/content/extra_' + os.path.basename(f)) for f in glob.glob(W + '/extra/*')]
     if not had:
         with ThreadPoolExecutor(6) as E: list(E.map(lambda x: up(n, *x), F))
+        for tr in range(6):   # a piece can arrive full of zeros and still be called "Uploaded" (Dec 27 2026: tar stopped there without a word, every lane died): compare every piece
+            import hashlib; want = {d: hashlib.md5(open(f, 'rb').read()).hexdigest() for f, d in F}; q = W + '/md5_%s.py' % n; open(q, 'w').write("import hashlib, os\nprint('MD5 ' + repr({d: hashlib.md5(open(d, 'rb').read()).hexdigest() if os.path.exists(d) else '' for d in %r}))" % (list(want),)); m = re.search(r'MD5 (\{.*\})', colab('exec', '-s', n, '-f', q, '--timeout', '100', t=150).stdout); got = eval(m.group(1), {}) if m else {}
+            wrong = [(f, d) for f, d in F if got.get(d) != want[d]]
+            if not wrong: break
+            if m: say(n, 'pieces damaged on the way, again:', [os.path.basename(f) for f, _ in wrong]); [up(n, *x) for x in wrong]
+        else: raise RuntimeError('the kit never arrived whole')
         say(n, 'kit uploaded')
     if a.auto:
         r = None
