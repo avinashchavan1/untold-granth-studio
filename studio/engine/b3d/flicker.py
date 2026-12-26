@@ -1,5 +1,5 @@
 """Flicker in a joined film, with all movement taken out: a spot that differs from BOTH its neighbour pictures while they agree with each other. python3 flicker.py film.mp4 heat.jpg [id:first picture,id:first picture,...]
-Prints one line per shot (strong px = how many spots flicker) and paints them bright in heat.jpg."""
+Prints one line per shot (strong px = how many spots flicker) and paints them bright in heat.jpg. Walking pleats (even stripes) are marked too although their light is steady: compare the patch's brightness over neighbouring pictures."""
 import cv2,numpy as np,sys
 from concurrent.futures import ThreadPoolExecutor as P
 f,out=sys.argv[1:3]; W,H=540,960; c=cv2.VideoCapture(f); F=[]

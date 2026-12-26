@@ -1,8 +1,8 @@
 """Calm hair and skin in the moving film (owner, Dec 26 2026: "hair flickers"). With few light samples the shine on glossy hair is guessed anew in every picture.
 calm(d, i) = picture i of one person (folder d, 16-bit, transparent), averaged with its neighbours along his own movement. Only what really is the same spot is averaged:
-hair (dark, no strong colour) takes a lot from its neighbours, skin and cloth a little, and whatever moves on its own (bowstring, eyelid, arrow) nothing."""
+hair (dark, no strong colour) and gold (strong yellow: crown, armour; its engraving sparkled, M23) take a lot from their neighbours, skin and cloth a little, and whatever moves on its own (bowstring, eyelid, arrow) nothing."""
 import os, functools, cv2, numpy as np
-K, TS = 5, 2.6   # pictures before and after, how fast their share falls
+K, TS, GOLD = 5, 2.6, .20   # pictures before and after, how fast their share falls
 B = lambda x, s: cv2.GaussianBlur(x, (0, 0), s)
 @functools.lru_cache(maxsize=40)
 def load(f, prep):   # -> premultiplied colour + alpha, 0..1
@@ -22,7 +22,8 @@ def calm(d, i, prep=None, k=K):
     if not N: return P.copy()
     lum = lambda p: B(p[..., :3] @ np.array([.11, .59, .30], 'f'), 3) / (B(p[..., 3], 3) + .02); mean = np.mean([q for _, q in N] + [C], 0); c = B(mean[..., :3], 3) / (B(mean[..., 3], 3) + .02)[..., None]; dark = np.clip((.30 - c.max(2)) / .12, 0, 1) * np.clip((.17 - (c.max(2) - c.min(2))) / .06, 0, 1)   # hair
     near_ = B(cv2.dilate((dark > .5).astype('f'), np.ones((3, 3), 'u1'), iterations=9), 3); dark = np.maximum(dark, near_ * np.clip((.17 - (c.max(2) - c.min(2))) / .06, 0, 1))   # the bright rim of the hair belongs to the hair (grey, right beside dark hair); skin is coloured and stays out
-    sg = .035 + .26 * dark; S, T = C.copy(), np.ones((h, w), 'f')
+    r_ = c[..., 2] + 1e-3; gold = np.clip(((r_ - c[..., 0]) / r_ - .58) / .12, 0, 1) * np.clip((r_ - .10) / .10, 0, 1) * np.clip((c[..., 1] / r_ - .42) / .10, 0, 1); gold = np.clip(B(cv2.dilate(gold, np.ones((5, 5), "u1"), iterations=2), 2) * 1.2, 0, 1) * (1 - dark)   # white highlights inside gold belong to the gold
+    sg = .035 + .26 * dark + GOLD * gold; S, T = C.copy(), np.ones((h, w), 'f')
     for j, q in N:
         e = B(np.abs(q[..., :3] - C[..., :3]).max(2), 1.0); ea = B(np.abs(q[..., 3] - C[..., 3]), 1.2); u = np.exp(-.5 * ((j - i) / TS) ** 2) * np.exp(-.5 * (e / sg) ** 2) * np.exp(-.5 * (ea / (.10 + .16 * dark)) ** 2); S += q * u[..., None]; T += u
     O = P.copy(); O[y0:y1, x0:x1] = np.clip(S / T[..., None], 0, 1); return O
