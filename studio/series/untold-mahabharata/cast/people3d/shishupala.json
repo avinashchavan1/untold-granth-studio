@@ -1,0 +1,277 @@
+{
+ "name": "Shishupala",
+ "kind": "person",
+ "build": "people_real.py shishupala",
+ "sheet": {
+  "m": {
+   "gender": 1.0,
+   "age": 0.58,
+   "muscle": 0.95,
+   "weight": 0.5,
+   "proportions": 0.95,
+   "height": 0.72,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.0,
+    "caucasian": 0.88,
+    "african": 0.12
+   }
+  },
+  "g": {
+   "faceW": [
+    130,
+    1
+   ],
+   "jawW": [
+    97,
+    1.2
+   ],
+   "faceH": [
+    131,
+    1
+   ],
+   "noseW": [
+    32.5,
+    0.5
+   ],
+   "noseH": [
+    57,
+    0.8
+   ],
+   "tip": [
+    24.3,
+    0.5
+   ],
+   "eyeW": [
+    35,
+    0.4
+   ],
+   "gap": [
+    27.5,
+    0.5
+   ],
+   "eyeH": [
+    9.6,
+    0.4
+   ],
+   "tilt": [
+    7,
+    0.8
+   ],
+   "mouthW": [
+    60,
+    0.7
+   ],
+   "chin": [
+    55,
+    1
+   ],
+   "bridge": [
+    17.5,
+    0.7
+   ]
+  },
+  "b": {
+   "head/head-invertedtriangular": 0.45,
+   "nose/nose-hump-incr": 0.6,
+   "LR:cheek/{}-cheek-bones-incr": 0.4,
+   "LR:cheek/{}-cheek-volume-decr": 0.45,
+   "chin/chin-prominent-incr": 0.4
+  },
+  "tone": "#7a5238",
+  "iris": [
+   [
+    0.016,
+    0.006,
+    0.002
+   ],
+   [
+    0.12,
+    0.05,
+    0.01
+   ],
+   [
+    0.33,
+    0.15,
+    0.03
+   ]
+  ],
+  "brow": {
+   "arch": 1.35,
+   "tilt": 0.0075,
+   "wide": 1.15,
+   "n": 1700
+  },
+  "stache": {
+   "n": 2000,
+   "thick": 1.35,
+   "reach": 0.022,
+   "lift": 0.01,
+   "curl": 0.7,
+   "groove": 0.35
+  },
+  "beard": {
+   "n": 52000,
+   "lo": 0.003,
+   "hi": 0.009,
+   "k": 1.0
+  },
+  "hc": [
+   1.0,
+   0.06,
+   0.24
+  ],
+  "head": "leaf",
+  "wave": 1.5,
+  "cloth": [
+   "#0f5a4a",
+   "#e0a82c",
+   "#3a1450"
+  ],
+  "age": 0.5,
+  "look": {
+   "browDown": 0.35,
+   "eyeSquint": 0.18,
+   "mouthSmile": 0.15
+  }
+ },
+ "face": [
+  [
+   "LR:eyes/{}-eye-scale-incr",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-trans-in",
+   0.17
+  ],
+  [
+   "LR:eyes/{}-eye-push1-in",
+   0.64
+  ],
+  [
+   "LR:eyes/{}-eye-push2-out",
+   0.75
+  ],
+  [
+   "LR:eyes/{}-eye-corner1-up",
+   0.23
+  ],
+  [
+   "LR:eyes/{}-eye-corner2-down",
+   0.89
+  ],
+  [
+   "nose/nose-greek-incr",
+   0.16
+  ],
+  [
+   "nose/nose-width3-decr",
+   0.42
+  ],
+  [
+   "nose/nose-nostrils-width-decr",
+   0.4
+  ],
+  [
+   "nose/nose-point-down",
+   0.58
+  ],
+  [
+   "nose/nose-scale-depth-incr",
+   0.63
+  ],
+  [
+   "nose/nose-scale-vert-decr",
+   0.09
+  ],
+  [
+   "nose/nose-trans-forward",
+   0.23
+  ],
+  [
+   "nose/nose-volume-incr",
+   0.34
+  ],
+  [
+   "nose/nose-septumangle-incr",
+   0.15
+  ],
+  [
+   "nose/nose-base-up",
+   0.08
+  ],
+  [
+   "eyebrows/eyebrows-trans-forward",
+   0.55
+  ],
+  [
+   "eyebrows/eyebrows-trans-down",
+   1.0
+  ],
+  [
+   "mouth/mouth-trans-up",
+   0.05
+  ],
+  [
+   "head/head-scale-horiz-decr",
+   0.3
+  ],
+  [
+   "head/head-diamond",
+   0.35
+  ],
+  [
+   "head/head-fat-decr",
+   0.3
+  ],
+  [
+   "chin/chin-height-incr",
+   0.32
+  ],
+  [
+   "head/head-invertedtriangular",
+   0.45
+  ],
+  [
+   "nose/nose-hump-incr",
+   0.6
+  ],
+  [
+   "LR:cheek/{}-cheek-bones-incr",
+   0.4
+  ],
+  [
+   "LR:cheek/{}-cheek-volume-decr",
+   0.45
+  ],
+  [
+   "chin/chin-prominent-incr",
+   0.4
+  ]
+ ],
+ "films": [
+  "M24"
+ ],
+ "chosen": "Claude's design, Dec 26 2026 (owner approved Claude choosing him); draft until the preview",
+ "mm": {
+  "eyeW": 35.02120640089333,
+  "gap": 29.373916838711168,
+  "eyeH": 10.035563968725228,
+  "pupils": 60.89950896816732,
+  "tilt": 6.884367537074838,
+  "bridge": 17.4735385600477,
+  "brow": 4.974980822913494,
+  "tip": 24.289802548967145,
+  "noseH": 57.00595774411863,
+  "noseW": 32.5104454243503,
+  "nasolab": 101.0163693824328,
+  "mouthW": 57.56908983707427,
+  "faceW": 149.38720596790313,
+  "jawW": 114.33992617607117,
+  "faceH": 130.99869816551654,
+  "lipH": 18.999409765399378,
+  "chin": 54.993330655998534,
+  "chinF": 7.000762985137044
+ }
+}

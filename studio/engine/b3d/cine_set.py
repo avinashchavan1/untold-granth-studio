@@ -2,7 +2,7 @@
 cine_set.py <module with SHOTS, e.g. m22t> <out_root> [shot,shot | all] [height 1280] [samples 20]     PART=k/N as in speak.queue3; AT=.5,1.2 renders chosen moments small"""
 import sys, os, time; ARGS = sys.argv[1:]; sys.argv = sys.argv[:1]
 from claim import claim
-from sets3 import *; import sets3, importlib; from cine3 import cam_at
+from sets3 import *; from sets4 import *; import sets3, importlib; from cine3 import cam_at
 def golden(k=1.0):   # noon with a touch of gold (true colours, blue sky): the sun stands high over the river, behind the people, and glitters on the water
     for o in [o for o in bpy.data.objects if o.type == 'LIGHT']: bpy.data.objects.remove(o)
     s = light('SUN', (9, 15, 15.5), 4.6 * k, 1, '#fff0d6', (0, 0, 0)); s.data.angle = .012; f = light('SUN', (-7, -9, 9), 1.5 * k, 1, '#fff2e0', (0, 0, 0)); f.data.angle = .5; f.visible_glossy = False; g = light('SUN', (4, 30, 8.5), 2.2 * k, 1, '#ffe6b8', (0, 0, 0)); g.data.angle = .03; g.visible_diffuse = False   # a low sun that only the water sees: glitter

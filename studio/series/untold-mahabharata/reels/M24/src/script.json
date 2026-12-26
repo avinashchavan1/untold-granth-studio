@@ -159,7 +159,7 @@
    "voice": "krishna",
    "hi": "आज का अपराध, मैं क्षमा नहीं करूँगा।",
    "units": [
-    "[confident] [serious] आज का अपराध, मैं क्षमा नहीं करूँगा।"
+    "[calm] [serious] आज का अपराध, मैं क्षमा नहीं करूँगा।"
    ],
    "en": "Today's offence, I will not forgive.",
    "cite": "Mahabharata (CE) 2.42.14"
@@ -170,11 +170,11 @@
    "tail": 0.12,
    "id": 7,
    "voice": "narrator",
-   "hi": "शिशुपाल हँसे:",
+   "hi": "शिशुपाल ज़ोर से हँस पड़े:",
    "units": [
-    "[intense] शिशुपाल हँसे:"
+    "[intense] शिशुपाल ज़ोर से हँस पड़े:"
    ],
-   "en": "Shishupala laughed:",
+   "en": "Shishupala burst out laughing:",
    "cite": "Mahabharata (CE) 2.42.17"
   },
   {
@@ -185,7 +185,7 @@
    "voice": "shishupala",
    "hi": "क्षमा करो, या मत करो! तुम्हारे क्रोध से, मेरा क्या बिगड़ेगा?",
    "units": [
-    "[confident] [dramatically] क्षमा करो, या मत करो! तुम्हारे क्रोध से, मेरा क्या बिगड़ेगा?"
+    "[laughs] [mocking] क्षमा करो, या मत करो! [confident] तुम्हारे क्रोध से, मेरा क्या बिगड़ेगा?"
    ],
    "en": "Forgive me or do not! What can your anger do to me?",
    "cite": "Mahabharata (CE) 2.42.20"
@@ -310,5 +310,39 @@
   "showing blood or the severed head",
   "naming a source for the sari story: we have not traced it"
  ],
- "verify_note": "MBh CE Sabha 2.33-2.42 read; all 18 parvas searched for a cut finger (GRETIL, star passages included). Research: series/untold-mahabharata/research/M24_shishupala.md"
+ "verify_note": "MBh CE Sabha 2.33-2.42 read; all 18 parvas searched for a cut finger (GRETIL, star passages included). Research: series/untold-mahabharata/research/M24_shishupala.md",
+ "score": {
+  "engine": "library",
+  "style": "royal_court",
+  "cues": [
+   {
+    "shot": 1,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 3,
+    "style": "royal_court"
+   },
+   {
+    "shot": 5,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 9,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 10,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 12,
+    "style": "royal_court"
+   }
+  ],
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6,
+  "take": "0-17 s epic_pulse/epic_pulse_01 · 17-31 s royal_court/a18_alt · 31-50 s night_mystery/night_mystery_02 · 50-55 s heroic_strings/a34_alt · 55-69 s devotional_glow/devotional_glow_01 · 69-77 s royal_court/a18_alt"
+ }
 }
