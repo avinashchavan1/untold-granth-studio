@@ -28,9 +28,16 @@ def light(kind, loc, energy, size=1.0, col='#ffffff', at=(0, 0, 1.4)):
     o = bpy.data.objects.new('l', l); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(at) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return o
 def camera(loc, at, lens=70):
     c = bpy.data.cameras.new('c'); c.lens = lens; c.sensor_fit = 'VERTICAL'; o = bpy.data.objects.new('c', c); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(at) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); bpy.context.scene.camera = o; return o
-def device():   # GPU=1: the Mac's graphics chip draws the pictures (look first whether another program is using it); otherwise the processor
+def device():   # GPU=1: the graphics chip draws the pictures (Mac: Metal; NVIDIA, e.g. Google Colab: OptiX; look first whether another program is using it); otherwise the processor
     if not os.environ.get('GPU'): return 'CPU'
-    p = bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type = 'METAL'; p.get_devices(); [setattr(d, 'use', d.type == 'METAL') for d in p.devices]; return 'GPU'
+    p = bpy.context.preferences.addons['cycles'].preferences
+    for kind in (('METAL',) if sys.platform == 'darwin' else ('OPTIX', 'CUDA')):
+        try: p.compute_device_type = kind
+        except TypeError: continue   # this Blender does not know that kind of chip
+        p.get_devices(); on = [d for d in p.devices if d.type == kind]
+        for d in p.devices: d.use = d.type == kind
+        if on: return 'GPU'
+    raise RuntimeError('GPU=1 but Blender finds no graphics chip')   # never slip back to the processor unseen: a shot must come from one kind of machine
 def render(path, w, h, spl=24, transparent=False, threads=0):
     s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = device(); s.cycles.samples = spl; s.cycles.use_denoising = True; s.cycles.max_bounces = 4; s.render.film_transparent = transparent; s.render.use_persistent_data = True
     if threads: s.render.threads_mode = 'FIXED'; s.render.threads = threads
