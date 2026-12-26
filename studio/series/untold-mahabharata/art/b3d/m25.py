@@ -32,7 +32,7 @@ def shots():
     dict(id='01b', at=3.70, set='kuru_dawn', extra='lying', light='close', stop=2.4, cam=cam([(0, (-1.28, -.30, 1.84)), (3.9, (-1.08, -.06, 1.76))], [(0, (0, .64, 1.06)), (3.9, (0, .72, 1.07))], [(0, 35), (3.9, 37)], (0, .85, 1.08)),
         who=[B(let=(.9, 2.7), mood=[(0, 'calm'), (2.2, 'devotion', .8)], look=[(0, (-.5, -2.2, 3.2))], blinks=(.6,), seed=5)]),
     # 2 what everybody believes: Arjuna's bow
-    dict(id='02', at=L_[2], set='kuru_dusk', stop=3.2, cam=cam([(0, (.72, -2.75, 1.32)), (4.1, (.50, -2.45, 1.38))], [(0, (-.10, 0, 1.50)), (4.1, (-.10, 0, 1.52))], [(0, 33), (4.1, 34)], (0, -.1, 1.6)),
+    dict(id='02', at=L_[2], set='kuru_dusk', stop=3.2, cam=cam([(0, (.72, -2.75, 1.32)), (4.1, (.50, -2.45, 1.38))], [(0, (-.10, 0, 1.50)), (4.1, (-.10, 0, 1.52))], [(0, 31), (4.1, 31)], (0, -.1, 1.6)),
         who=[W('arjuna', route=M['a2'], light=dict(rim=1.2), mood=[(0, 'resolve', .6)], look=[(0, AIM)], arms={}, bow=dict(aim=AIM, up=((0, 1),), pull=((0, .35), (2.5, 1)), loose=3.05), side_=((0, -4),), follow=1.0, blinks=(.8,), seed=7)]),
     # 3 the war: he stands before his chariot, the arrows come
     dict(id='03', at=L_[3], set='kuru_dusk', extra='volley', stop=3.0, cam=cam([(0, (-.70, -2.95, 1.22)), (3.3, (-.52, -2.55, 1.30))], [(0, (0, 0, 1.46)), (3.3, (0, 0, 1.50))], [(0, 33), (3.3, 34)], (0, -.1, 1.6)),
@@ -53,7 +53,7 @@ def shots():
     dict(id='07', at=L_[7], set='kuru_night', extra='lying', light='night', near=0, stop=2.0, ev=.10, cam=cam([(0, (-.80, .30, 1.76)), (4.4, (-.68, .42, 1.69))], [(0, (0, .90, 1.11)), (4.4, (0, .92, 1.11))], [(0, 43), (4.4, 45)], f),
         who=[B(lips=(6, L_[7]), mood=[(0, 'sad', .35), (2.4, 'weep', .45)], look=[(0, (-.3, -1.2, 5)), (2.0, (-.3, -1.2, 5)), (3.4, (-.8, -1.8, 3.4))], blinks=(.8, 2.9), seed=19)]),
     # 8 the sun has turned; the family is back
-    dict(id='08', at=L_[8], set='kuru_dawn', extra='lying', stop=5.0, cam=cam([(0, (-3.90, -.70, 1.80)), (3.2, (-3.55, -.50, 1.74))], [(0, (.35, .10, 1.17)), (3.2, (.35, .13, 1.18))], [(0, 29.5), (3.2, 30)], (.3, 0, 1.2)),
+    dict(id='08', at=L_[8], set='kuru_dawn', extra='lying', stop=5.0, cam=cam([(0, (-4.15, -.70, 1.80)), (3.2, (-3.92, -.55, 1.74))], [(0, (.35, .10, 1.17)), (3.2, (.35, .11, 1.18))], [(0, 28), (3.2, 28)], (.3, 0, 1.2)),
         who=[B(mood=[(0, 'calm'), (1.4, 'smile', .4)], look=[(0, (-.6, -3, 5.5)), (.8, (-.6, -3, 5.5)), (2.4, (1.0, -.1, 2.2))], blinks=(1.0,), seed=21), W('krishna', route=M['k8'], lit=90, floor=0, mood=[(0, 'calm'), (1, 'smile', .3)], look=lk, arms={'R': low, 'L': low}, blinks=(1.6,), seed=22), W('yudhishthira', route=M['y8'], lit=90, floor=0, mood=[(0, 'sad', .4)], look=lk, arms={}, namaste=(-1, -.5), life=.05, blinks=(.9, 2.7), seed=23), W('arjuna', route=M['a8'], lit=90, floor=0, mood=[(0, 'sad', .5)], look=lk, arms={'R': low, 'L': low}, blinks=(2.1,), seed=24)]),
     # 8b he asks Shri Krishna for leave
     dict(id='08b', at=L_[8] + 3.15, set='kuru_dawn', extra='lying', light='close', near=0, stop=2.4, cam=cam([(0, (-.86, .16, 1.76)), (2.8, (-.76, .25, 1.71))], [(0, (.03, .87, 1.11)), (2.8, (.04, .88, 1.11))], [(0, 38), (2.8, 39)], f),
