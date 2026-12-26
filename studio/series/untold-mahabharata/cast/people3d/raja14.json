@@ -14,8 +14,8 @@
    "firmness": 0.5,
    "race": {
     "asian": 0.0,
-    "caucasian": 0.7411167108810321,
-    "african": 0.2588832891189678
+    "caucasian": 0.92,
+    "african": 0.08
    }
   },
   "g": {
@@ -32,7 +32,7 @@
     1.0
    ],
    "noseW": [
-    41.3,
+    40,
     0.5
    ],
    "noseH": [
@@ -79,7 +79,7 @@
    "nose/nose-curve-convex": 0.567100133814446,
    "head/head-age-incr": 0.4717846803962012
   },
-  "tone": "#714a30",
+  "tone": "#8f6646",
   "iris": [
    [
     0.016,
@@ -145,7 +145,7 @@
   ],
   [
    "LR:eyes/{}-eye-trans-in",
-   0.2
+   0.23
   ],
   [
    "LR:eyes/{}-eye-trans-out",
@@ -165,11 +165,11 @@
   ],
   [
    "LR:eyes/{}-eye-height2-incr",
-   0.53
+   0.52
   ],
   [
    "LR:eyes/{}-eye-height3-incr",
-   0.34
+   0.33
   ],
   [
    "LR:eyes/{}-eye-corner1-up",
@@ -189,47 +189,31 @@
   ],
   [
    "nose/nose-point-down",
-   0.11
-  ],
-  [
-   "nose/nose-point-up",
-   0.14
-  ],
-  [
-   "nose/nose-scale-depth-incr",
-   0.09
+   0.19
   ],
   [
    "nose/nose-scale-vert-incr",
-   0.48
-  ],
-  [
-   "nose/nose-trans-up",
-   0.07
-  ],
-  [
-   "nose/nose-volume-incr",
-   0.35
+   0.61
   ],
   [
    "nose/nose-septumangle-decr",
-   0.25
+   0.12
   ],
   [
    "nose/nose-base-down",
-   0.3
+   0.48
   ],
   [
    "eyebrows/eyebrows-trans-forward",
-   0.27
+   0.32
   ],
   [
    "mouth/mouth-scale-horiz-decr",
-   0.16
+   0.15
   ],
   [
    "mouth/mouth-trans-up",
-   0.38
+   0.53
   ],
   [
    "head/head-scale-horiz-decr",
@@ -245,15 +229,15 @@
   ],
   [
    "chin/chin-height-incr",
-   0.34
+   0.38
   ],
   [
    "chin/chin-prominent-incr",
-   0.19
+   0.2
   ],
   [
    "chin/chin-prognathism-incr",
-   0.14
+   0.15
   ],
   [
    "nose/nose-greek-incr",
@@ -273,24 +257,24 @@
   ]
  ],
  "mm": {
-  "eyeW": 33.005505461685374,
-  "gap": 30.9344268158585,
-  "eyeH": 12.188241249860539,
-  "pupils": 58.671675837105475,
-  "tilt": 6.03612075793879,
-  "bridge": 14.188593461077545,
-  "brow": 4.420209547845673,
-  "tip": 17.532724534950546,
-  "noseH": 55.79609786355354,
-  "noseW": 41.29466068721386,
-  "nasolab": 108.74948732846251,
-  "mouthW": 54.096128725257,
-  "faceW": 132.22522848760812,
-  "jawW": 94.40029462489727,
-  "faceH": 117.66515016499193,
-  "lipH": 13.0383116797816,
-  "chin": 48.83074062165679,
-  "chinF": 7.611200413177414
+  "eyeW": 32.982584244097545,
+  "gap": 31.024133685288607,
+  "eyeH": 12.18848220687346,
+  "pupils": 58.5403617444017,
+  "tilt": 6.0378561945767055,
+  "bridge": 14.069389638619697,
+  "brow": 4.985434086571928,
+  "tip": 17.799744260869005,
+  "noseH": 56.495098154325206,
+  "noseW": 39.994653122544904,
+  "nasolab": 101.02585414514418,
+  "mouthW": 54.10222058502557,
+  "faceW": 132.3415464175835,
+  "jawW": 94.34654227744483,
+  "faceH": 117.64132564556667,
+  "lipH": 11.05394832562365,
+  "chin": 50.09227916561781,
+  "chinF": 7.024436663232109
  },
  "films": [
   "M23"
