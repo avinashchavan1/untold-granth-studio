@@ -2,7 +2,7 @@
 Every frame: the place, then the people from back to front (each softened by its own distance), the light of the place creeping round their edges, a veil of golden sun, petals on the wind, a little glow; 720 -> 1080, sharpened."""
 import sys, os, glob, math, subprocess, importlib, argparse
 A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('root'); A.add_argument('out'); A.add_argument('--audio'); A.add_argument('--overlay'); A.add_argument('--at'); A.add_argument('--seg'); A.add_argument('--only'); A.add_argument('--workers', type=int, default=4); A.add_argument('--size', default='1080x1920'); a = A.parse_args(); sys.argv = sys.argv[:1]
-import functools, cv2, numpy as np; from concurrent.futures import ThreadPoolExecutor; import cine3, unwash; from cine3 import cam_at
+import functools, cv2, numpy as np; from concurrent.futures import ThreadPoolExecutor; import cine3, unwash, calm3; from cine3 import cam_at
 M = importlib.import_module(a.mod); W, H = map(int, a.size.split('x')); FPS = M.FPS
 def near(d, i):
     for k in range(0, 40):
@@ -88,7 +88,8 @@ def frame(c, i, t, T, suf=''):
     bg = place_at('%s/%s_set%s' % (a.root, c['id'], suf), i); bg = np.full((640, 360, 3), .5, 'f') if bg is None else bg; L = []
     for q in c['who']:
         f = near('%s/%s_%s%s' % (a.root, c['id'], q['who'], suf), i)
-        if f: L.append((q, tidy(dust(cv2.imread(f, -1)) if q['who'] == 'brahmana' else specks(cv2.imread(f, -1)))))
+        if not f: continue
+        prep = dust if q['who'] == 'brahmana' else specks; k = None if suf or not getattr(M, 'CALM', False) else calm3.calm(os.path.dirname(f), i, prep); L.append((q, tidy(calm3.as16(k) if k is not None else prep(cv2.imread(f, -1)))))   # CALM = True in the film's module: the shine on hair no longer flickers (calm3.py)
     h, w = (L[0][1] if L else bg).shape[:2]; im = cv2.resize(bg, (w, h), interpolation=cv2.INTER_LANCZOS4 if bg.shape[0] < h else cv2.INTER_AREA); amb = cv2.GaussianBlur(im, (0, 0), h * .02)
     if c.get('halo'):   # the sun behind Surya Dev's head: a soft disc and slow rays, a real point in the same world
         l, at, lens, fo, ro = cam_at(c, t); f = np.array(at) - l; f /= np.linalg.norm(f); r_ = np.cross(f, (0, 0, 1)); r_ /= np.linalg.norm(r_); u = np.cross(r_, f); d = (np.array(c['halo']) if c['halo'] != 1 else np.array(M.SE) + (0, .25, .04)) - l; soft_ = min(1, z / 3.0) if (z := d @ f) else 1; k = lens / 24 * h; cx, cy, R0 = w / 2 + d @ r_ / z * k, h / 2 - d @ u / z * k, .30 / z * k; y_, x_ = np.mgrid[0:h, 0:w].astype('f'); rr = np.hypot(x_ - cx, y_ - cy) / R0; an = np.arctan2(y_ - cy, x_ - cx)

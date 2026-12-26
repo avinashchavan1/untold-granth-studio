@@ -37,13 +37,13 @@ class Bow:
         for A in B.arrows: [setattr(o, 'hide_render', not (on if arrows is None else arrows)) for o in A]
     def line(B, D):   # the middle of the wood, (y, z) for every u: the farther the string is drawn, the more the limbs bend back
         p = (D - REST) / .5; x = np.abs(B.u); back = (.155 + .20 * p) * x ** 2.1 - .060 * np.maximum(0, (x - .80) / .20) ** 2; z = HALF * (x - (.035 + .10 * p) * x ** 2.4); return -back, np.sign(B.u) * z
-    def pose(B, M, D=REST, arrows=1, gone=None, fan=.011):
+    def pose(B, M, D=REST, arrows=1, gone=None, fan=.011, hand=None):   # hand = where the arrows are while the fingers still carry them (origin = the nock, +y = the point)
         Y, Z = B.line(D); T = np.stack([np.gradient(Y), np.gradient(Z)], 1); T /= np.linalg.norm(T, axis=1, keepdims=True); N = np.stack([T[:, 1], -T[:, 0]], 1)
         for o, i, r in B.parts:
             X = np.zeros((len(i), B.k, 3)); X[..., 0] = r[:, None] * .86 * B.ca; X[..., 1] = Y[i][:, None] + N[i][:, :1] * r[:, None] * B.sa; X[..., 2] = Z[i][:, None] + N[i][:, 1:] * r[:, None] * B.sa; o.data.vertices.foreach_set('co', X.ravel()); o.data.update(); o.matrix_world = M
         P = np.array([[Y[3] - .010, Z[3]], [-D, 0], [Y[-4] - .010, Z[-4]]]); a = np.arange(8) / 8 * math.tau; X = np.zeros((3, 8, 3)); X[..., 0] = .0020 * np.cos(a); X[..., 1] = P[:, :1] + .0020 * np.sin(a); X[..., 2] = P[:, 1:]; B.str.data.vertices.foreach_set('co', X.ravel()); B.str.data.update(); B.str.matrix_world = M; n = len(B.arrows)
         for j, A in enumerate(B.arrows):   # five on one string: side by side, a finger apart, all meeting far away
-            x = (j - (n - 1) / 2) * fan; g = gone[j] if gone is not None else 0; R = M @ Matrix.Translation((x + .018, -D + g, 0)) @ Matrix.Rotation(math.atan2(x, 9.0), 4, 'Z')
+            x = (j - (n - 1) / 2) * fan; g = gone[j] if gone is not None else 0; R = (hand @ Matrix.Translation((x + .018, g, 0)) if hand is not None else M @ Matrix.Translation((x + .018, -D + g, 0))) @ Matrix.Rotation(math.atan2(x, 9.0), 4, 'Z')
             for o in A: o.matrix_world = R; o.hide_render = not (arrows and g < 40 and j < (n if arrows is True else 99))
 def _two(S, W, a, b, pole):   # shoulder, wrist, the two bones, where the elbow points -> elbow, wrist (moved in when out of reach)
     d = W - S; L = min(d.length, (a + b) * .994); d = d.normalized(); W = S + d * L; x = (a * a - b * b + L * L) / (2 * L); h = math.sqrt(max(0, a * a - x * x)); p = pole - d * pole.dot(d); return S + d * x + p.normalized() * h, W
@@ -65,4 +65,7 @@ def draw(s, bow, aim, up=1.0, pull=0.0, loose=0.0, gone=None, arrows=1, side=.03
     # the string hand
     near = max(0, min(1, (up - .35) / .65)); near = near * near * (3 - 2 * near); nock = g - y * (D + .02 * loose) ; W2 = nock - y * (.085 + .03 * loose) + right * .020 - z * .004; pole = right * .40 - u * .85 + top * .30; E, W = _two(sR, _lerp(wR, W2, near), aR, bR, _lerp(eR - (sR + wR) / 2 + Vector((-.05, .06, 0)), pole, near)); s.aim('upperarm01.R', E - sR); s.aim('lowerarm01.R', W - J('lowerarm01.R')); s.aim('wrist.R', _lerp(low, y + right * -.05, near)); palm(s, 'R', _lerp(Vector((1, .1, 0)), -right, near)); curl(s, 'R', _lerp(20, 58 - 30 * loose, near))
     import look3 as H_; H_.armhair(s, s.hm) if getattr(s, 'hm', None) else None   # the down of the arms goes with them
-    bow.pose(M, Ds, arrows and near > .85, gone); return dict(grip=g, nock=nock, dir=u, D=D, full=full)
+    hand = None   # the arrows come up IN the string hand and are laid on the string; they never appear in the air (owner's 10 s scene, Dec 26 2026)
+    if arrows and near < 1:
+        bpy.context.view_layer.update(); hd = _lerp(low, y, near).normalized(); n_ = J('wrist.R') + hd * .085 - (right * .020 - z * .004) * near; n_ = _lerp(n_, nock, max(0, min(1, (near - .8) / .2))); y1 = Vector((-.10, -1, -.42)).normalized(); x1 = y1.cross(Z).normalized(); H0 = Matrix((x1, y1, x1.cross(y1))).transposed(); hand = H0.to_quaternion().slerp(M.to_3x3().to_quaternion(), near).to_matrix().to_4x4(); hand.translation = n_
+    bow.pose(M, Ds, arrows, gone, hand=hand); return dict(grip=g, nock=nock, dir=u, D=D, full=full)

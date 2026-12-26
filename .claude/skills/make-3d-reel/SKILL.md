@@ -52,6 +52,10 @@ After every film: each new fault goes into the table below the same day, with th
 | M23: the big moment (five arrows, the falling target) was shown from the archer's place: a few pixels, over in a blink | one more shot | for the payoff of a story ask: how big is it on a phone, how many seconds is it seen? Give it a close shot of its own, slower than life |
 | M23: Arjuna aiming high, filmed from the side: only the white of his eyes was seen (`look` is capped at 28 degrees up and the head took 82 % of it) | 7 pictures | archer or anybody looking far up or sideways: `follow=1.0` plus a little more in `head`, the camera nearer to where he looks; enlarge the EYES in the first full-size pictures, small tests do not show it |
 | M23: a guest with a face the owner had objected to stood in the final arrow shot | 9 pictures | look at every guest who is in the picture, at full size, before a place is rendered; `sets3.AWAY` leaves somebody out without moving the others |
+| Hair shine and thin stripes flickered in the finished scene (M23, owner Dec 26 2026): few light samples guess the shine on glossy hair anew in every picture | a second join of the scene | `CALM = True` in the film's module (`calm3.py` holds hair still while joining); `flicker.py film.mp4 heat.jpg` on every joined scene, look at what glows, compare with the last film |
+| Towers with thin stone ridges shimmered while the camera tilted: they moved a third of the ridge spacing per picture (M23 shot 12b) | the shot's places again | far ridges a little out of focus (`stop` 2), camera slower than ~1.5 px a picture over fine patterns; `flicker.py` |
+| The arrow appeared in the air beside the bow (M23 shot 12) | the shot again | whatever a hand uses is IN the hand before it is used (`bow3.draw` carries it); look at every picture around the moment a thing first shows |
+| Arjuna looked like a bodybuilder (owner, M23) | every Arjuna picture again | heroes are lean and natural: `sheet.build` in his cast file (v, shoulder, stomach, lines), show the BODY without upper cloth to the owner, not only the face |
 
 ## 1. Start (a fresh machine)
 ```

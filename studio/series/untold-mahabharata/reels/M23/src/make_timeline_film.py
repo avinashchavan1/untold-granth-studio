@@ -11,6 +11,8 @@ for s in T['shots']:
         e.update(en=en[k], start=round(a, 4), dur=round(b - a, 4), vStart=round(v0, 4), aStart=round(v0, 4), speech=round((on[-1] + 2) / f if on else n - t, 3), sent=[0.0], env=env)
         if k: e.pop('card', None); e.pop('quote', None)
         S.append(e)
+S[-1]['en'] = S[-1]['en'].rstrip() + ' Follow for more such truths.' if 'Follow' not in S[-1]['en'] else S[-1]['en']   # what the narrator says last
 for i, s in enumerate(S, 1): s['line'] = s['id']; s['id'] = i
 json.dump({**T, 'short': True, 'cta_over_art': True, 'shots': S}, open(H + '/timeline_film.json', 'w'), ensure_ascii=False, indent=1)
+y = {**S[-1], 'en': S[-1]['en'].replace('Follow for', 'Subscribe for')}; json.dump({**T, 'short': True, 'cta_over_art': True, 'shots': S[:-1] + [y]}, open(H + '/timeline_film_youtube.json', 'w'), ensure_ascii=False, indent=1)   # YouTube says SUBSCRIBE
 for s in S: print(s['id'], s['line'], '%.2f' % s['start'], '%.2f' % s['dur'], '%.2f' % s['speech'], s['en'])
