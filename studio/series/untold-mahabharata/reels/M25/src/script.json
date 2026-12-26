@@ -1,0 +1,355 @@
+{
+ "reel": "M25",
+ "title": "The Arrows Did Not Take Bhishma's Life",
+ "series": "untold-mahabharata",
+ "fps": 30,
+ "palette": "dusk",
+ "look": "3d",
+ "idea": "mbh-bhishma-58-nights",
+ "status": "REALISTIC 3D film (make-3d-reel). Script Dec 27 2026. For Makar Sankranti, Jan 14 2027.",
+ "source": "Mahabharata Critical Edition, Bhishma Parva 6.114 and Anushasana Parva 13.153-13.154, GRETIL e-text",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
+  ],
+  "sub": "BHISHMA PARVA 114 · ANUSHASANA PARVA 153–154",
+  "edition": "CRITICAL EDITION"
+ },
+ "hook_broad": "Bhishma Pitamah (everyone knows him on the bed of arrows) and the belief everyone holds: the arrows killed him",
+ "hook_shape": "turn + stake (STYLE_GUIDE 3a rule 5)",
+ "claims": [
+  {
+   "claim": "He was pierced everywhere and fell from the chariot, but the arrows kept his body off the ground",
+   "ref": "Mahabharata (CE) 6.114.80-84",
+   "quote_sa": "धरणीं नास्पृशच्चापि शरसंघैः समाचितः",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  },
+  {
+   "claim": "He held his life, waiting for the sun to turn north; he would go only then",
+   "ref": "Mahabharata (CE) 6.114.89, 6.114.96-98",
+   "quote_sa": "धारयामास च प्राणान्पतितोऽपि हि भूतले । उत्तरायणमन्विच्छन्भीष्मः कुरुपितामहः",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  },
+  {
+   "claim": "His father's boon: death at his own wish",
+   "ref": "Mahabharata (CE) 6.114.99",
+   "quote_sa": "छन्दतो मृत्युरित्येवं तस्य चास्तु वरस्तथा",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  },
+  {
+   "claim": "58 nights on the sharp arrows, like a hundred years",
+   "ref": "Mahabharata (CE) 13.153.27",
+   "quote_sa": "अष्टपञ्चाशतं रात्र्यः शयानस्याद्य मे गताः । शरेषु निशिताग्रेषु यथा वर्षशतं तथा",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  },
+  {
+   "claim": "The sun turned, Yudhishthira came back with the family, and Bhishma asked Shri Krishna's leave",
+   "ref": "Mahabharata (CE) 13.153.6-12, 13.153.26, 13.153.38",
+   "quote_sa": "",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  },
+  {
+   "claim": "Shri Krishna: death stands in your power, like a bowed servant",
+   "ref": "Mahabharata (CE) 13.153.45",
+   "quote_sa": "तेन मृत्युस्तव वशे स्थितो भृत्य इवानतः",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  },
+  {
+   "claim": "Whatever limb he left became free of arrows; in a moment, as they watched, no arrow was left in him",
+   "ref": "Mahabharata (CE) 13.154.3-4",
+   "quote_sa": "क्षणेन प्रेक्षतां तेषां विशल्यः सोऽभवत्तदा",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  },
+  {
+   "claim": "His life rose from the crown of the head like a great meteor and vanished in the sky",
+   "ref": "Mahabharata (CE) 13.154.5-6",
+   "quote_sa": "महोल्केव च भीष्मस्य मूर्धदेशाज्जनाधिप । निःसृत्याकाशमाविश्य क्षणेनान्तरधीयत",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "भीष्म पितामह के प्राण, बाणों ने नहीं लिए थे! जब वो गए, शरीर में एक भी बाण नहीं था।",
+   "units": [
+    "[dramatically] भीष्म पितामह के प्राण, बाणों ने नहीं लिए थे!",
+    "[intense] जब वो गए, शरीर में एक भी बाण नहीं था।"
+   ],
+   "en": "The arrows did not take Bhishma Pitamah's life. When he left, there was not one arrow in his body.",
+   "reveal": true,
+   "min": 3.0,
+   "card": [
+    [
+     "BHISHMA",
+     "#ffffff"
+    ],
+    [
+     "NOT THE ARROWS",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "सब मानते हैं, अर्जुन के बाणों से उनकी मृत्यु हुई।",
+   "units": [
+    "[storytelling] सब मानते हैं, अर्जुन के बाणों से उनकी मृत्यु हुई।"
+   ],
+   "en": "Everyone believes that Arjuna's arrows killed him.",
+   "cite": "the popular story"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "महाभारत के युद्ध में, वो रथ से गिरे। इतने बाण लगे थे, कि शरीर ज़मीन को छू नहीं पाया।",
+   "units": [
+    "[serious] महाभारत के युद्ध में, वो रथ से गिरे। इतने बाण लगे थे, कि शरीर ज़मीन को छू नहीं पाया।"
+   ],
+   "en": "In the Mahabharata war, he fell from his chariot. So many arrows had pierced him that his body did not touch the ground.",
+   "cite": "Mahabharata (CE) 6.114.80-84"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "पर पिता का वरदान था: मृत्यु, उनकी इच्छा से ही आएगी।",
+   "units": [
+    "[engaged] पर पिता का वरदान था: मृत्यु, उनकी इच्छा से ही आएगी।"
+   ],
+   "en": "But he had his father's boon: death would come only when he wished.",
+   "cite": "Mahabharata (CE) 6.114.99"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 5,
+   "voice": "bhishma",
+   "hi": "मैं अभी नहीं जाऊँगा। जब सूर्य उत्तर की ओर मुड़ेंगे, तब जाऊँगा।",
+   "units": [
+    "[serious] मैं अभी नहीं जाऊँगा। जब सूर्य उत्तर की ओर मुड़ेंगे, तब जाऊँगा।"
+   ],
+   "en": "I will not go yet. When the sun turns north, then I will go.",
+   "cite": "Mahabharata (CE) 6.114.96-98"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "अट्ठावन रातें, वो बाणों पर लेटे रहे।",
+   "units": [
+    "[intense] अट्ठावन रातें, वो बाणों पर लेटे रहे।"
+   ],
+   "en": "For fifty-eight nights, he lay on the arrows.",
+   "cite": "Mahabharata (CE) 13.153.27"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 7,
+   "voice": "bhishma",
+   "hi": "ये रातें, मुझे सौ बरस जैसी लगीं।",
+   "units": [
+    "[tired] [slowly] ये रातें, मुझे सौ बरस जैसी लगीं।"
+   ],
+   "en": "These nights felt like a hundred years to me.",
+   "cite": "Mahabharata (CE) 13.153.27"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 8,
+   "voice": "narrator",
+   "hi": "फिर सूर्य मुड़े। परिवार लौट आया। और पितामह ने, श्रीकृष्ण से विदा माँगी।",
+   "units": [
+    "[storytelling] फिर सूर्य मुड़े। परिवार लौट आया। और पितामह ने, श्रीकृष्ण से विदा माँगी।"
+   ],
+   "en": "Then the sun turned. The family came back. And Pitamah asked Shri Krishna for leave to go.",
+   "cite": "Mahabharata (CE) 13.153.6, 13.153.26, 13.153.38"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 9,
+   "voice": "krishna",
+   "hi": "राजर्षि, मृत्यु तो आपके सामने, सेवक की तरह झुकी खड़ी है।",
+   "units": [
+    "[warmly] राजर्षि, मृत्यु तो आपके सामने, सेवक की तरह झुकी खड़ी है।"
+   ],
+   "en": "Royal sage, death stands bowed before you, like a servant.",
+   "cite": "Mahabharata (CE) 13.153.45"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 10,
+   "voice": "narrator",
+   "hi": "पितामह ने साँस ऊपर खींची। जिस अंग से प्राण उठे, वहाँ बाण नहीं रहे। पल भर में, एक भी बाण नहीं बचा!",
+   "units": [
+    "[curious] पितामह ने साँस ऊपर खींची। जिस अंग से प्राण उठे, वहाँ बाण नहीं रहे।",
+    "[dramatically] पल भर में, एक भी बाण नहीं बचा!"
+   ],
+   "en": "Pitamah drew his breath upward. Wherever his life left the body, the arrows were gone. In a moment, not one arrow remained!",
+   "cite": "Mahabharata (CE) 13.154.2-4",
+   "reveal": true,
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "ANUSHASANA PARVA 13.154.4",
+    "lines": [
+     "क्षणेन प्रेक्षतां तेषां",
+     "विशल्यः सोऽभवत्तदा॥"
+    ],
+    "translit": "kṣaṇena prekṣatāṃ teṣāṃ viśalyaḥ so 'bhavat tadā",
+    "en": "“In a moment, as they watched, he was free of arrows.”",
+    "band": "क्षणेन प्रेक्षतां तेषां विशल्यः सोऽभवत्तदा"
+   }
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 11,
+   "voice": "narrator",
+   "hi": "और उनके प्राण, उल्का की तरह, आकाश में चले गए।",
+   "units": [
+    "[engaged] और उनके प्राण, उल्का की तरह, आकाश में चले गए।"
+   ],
+   "en": "And his life rose into the sky, like a meteor.",
+   "cite": "Mahabharata (CE) 13.154.5-6"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 12,
+   "voice": "narrator",
+   "hi": "बाणों ने उन्हें गिराया था। पर वो गए, अपनी इच्छा से।",
+   "units": [
+    "[confident] बाणों ने उन्हें गिराया था। पर वो गए, अपनी इच्छा से।"
+   ],
+   "en": "The arrows brought him down. But he left by his own wish.",
+   "cite": "Mahabharata (CE) 6.114.99, 13.154.2-6"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 13,
+   "voice": "narrator",
+   "hi": "ये कहानी, घर के बड़ों को भेजिए। ऐसे सच के लिए, फ़ॉलो करें।",
+   "units": [
+    "[warmly] ये कहानी, घर के बड़ों को भेजिए।",
+    "[warmly] ऐसे सच के लिए, फ़ॉलो करें।"
+   ],
+   "en": "Send this story to the elders in your home.",
+   "cta": true,
+   "min": 2.6,
+   "hi_youtube": "ये कहानी, घर के बड़ों को भेजिए। ऐसे सच के लिए, सब्सक्राइब करें।"
+  }
+ ],
+ "engage": {
+  "prompt": "share",
+  "hi": "ये कहानी, घर के बड़ों को भेजिए।",
+  "en": "Send this story to the elders in your home 🙏"
+ },
+ "avoid": [
+  "'he did not die on Makar Sankranti': the text does not name the day",
+  "saying the arrows flew out or fell: the text only says he became free of them",
+  "blood or wounds shown close"
+ ],
+ "verify_note": "MBh CE Bhishma 6.114.80-112, Anushasana 13.153.1-13.154.19 read (GRETIL). Research: series/untold-mahabharata/research/idea_bhishma_arrows.md",
+ "hashtags": [
+  "#Mahabharata",
+  "#BhishmaPitamah",
+  "#MakarSankranti",
+  "#Uttarayan",
+  "#UntoldGranth"
+ ],
+ "youtube_title": "The arrows did not take Bhishma's life #Shorts",
+ "score": {
+  "engine": "library",
+  "style": "tender_sorrow",
+  "cues": [
+   {
+    "shot": 1,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 4,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 8,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 10,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 12,
+    "style": "devotional_glow"
+   }
+  ],
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "thumbnail": {
+  "frame": "10",
+  "hook": "Did the arrows kill Bhishma?",
+  "stamp": "Not the arrows",
+  "line": "He chose the day.",
+  "badge": "Mahabharata · Anushasana 13.154",
+  "zoom": 1.0,
+  "focus": [
+   540,
+   960
+  ]
+ },
+ "caption": "The arrows did not take Bhishma Pitamah's life. In the Mahabharata Critical Edition he falls from his chariot covered in arrows, and still says: not yet. His father's boon lets him choose his death, so he waits for the sun to turn north. Fifty-eight nights on the arrows, \"like a hundred years\". Then Shri Krishna gives him leave, he draws his breath upward, and every part of the body his life leaves is free of arrows. In a moment not one remains.\n\nHe waited for uttarayana, the sun's turn to the north, which many homes remember on Makar Sankranti."
+}
