@@ -64,6 +64,7 @@ After every film: each new fault goes into the table below the same day, with th
 | M24 (09c, 10): the falling crown left ghosts: things that move INSIDE a place were drawn only every 4th picture and mixed | 85 place pictures again | anything that moves in a place needs `each=1` on that shot |
 | Colab: ten requests for a second GPU refused while one was held ("precondition failed") | waiting | one GPU per account at a time; and `colabfarm.py --auto` fits the lanes to the machine |
 | Every Colab picture took 25 s although the card worked only 2 s of it: Blender cleaned the grain on the processor (`denoising_use_gpu` is off by default) | half of a day's GPU time | on in `speak.queue3` and `cine_set` (Dec 26 2026): 7 s instead of 20 s, same look (0.1 of 255 apart); before a long render compare `nvidia-smi` with the time per picture |
+| M24 (02): the sari strip popped up from nothing and later changed shape from one picture to the next (`show(t > ...)` while it was already in the picture; `far if b <= 0 else None`). The 10-a-second preview hid it | 228 pictures again | a thing enters from outside the picture or grows from nothing, and two shapes are MIXED over half a second, never switched; look at 30 pictures in a row at every start/stop time in the film file before a full render |
 
 ## 1. Start (a fresh machine)
 ```

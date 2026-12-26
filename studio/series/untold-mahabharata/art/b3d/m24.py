@@ -111,8 +111,11 @@ def moment(s, who, c, q, t):
         T = X.Translation(at) @ X.Rotation(math.radians(48 * (1 - min(1, u * 3))), 4, 'X') @ X.Rotation(-11 * t, 4, 'Z') @ X.Scale(sz, 4); [setattr(o, 'matrix_world', T) for o in s.disc]; U.face_camera(s.dglow, at + (at - bpy.context.scene.camera.location).normalized() * .17, .24 * sz)
     m = q.get('strip'); s.strip.show(bool(m))
     if m == 'untie': e = max(0, t - UNTIE); s.strip.pose(mid.lerp(tip, .25), mid.lerp(tip, .75), .0100, 1.0, None, t, off=(-.10 * e - .30 * e * e, -.10 * e, .10 * e + .05 * e * e), wind=(-.45 - 1.2 * min(1, e), -.25, -1), tail=.40, k=1.7)
-    if m == 'wind':
-        w = sm(*WIND); s.strip.show(t > WIND[0] - .6); a = sm(WIND[0] - .6, WIND[0]); far = tip + V((-.75 - .8 * (1 - a), -.25, .10)); b = sm(WIND[1] - .1, WIND[1] + .7); s.strip.pose(mid.lerp(tip, .10), mid.lerp(tip, .60), .0100, w, far if b <= 0 else None, t, wind=(-1, -.2, .10 - .45 * b), tail=.20)
+    if m == 'wind':   # it flies in from outside the picture (never pops up), is wound round the finger, and its far end lets go little by little (never from one picture to the next)
+        w = sm(*WIND); T1 = WIND[0] - .6; s.strip.show(t > T1); a = sm(T1, WIND[0]); far = tip + V((-.75 - .8 * (1 - a), -.25, .10)); b = sm(WIND[1] - .1, WIND[1] + .7); c = sm(WIND[1], WIND[1] + .9)
+        P = lambda f: s.strip.pose(mid.lerp(tip, .10), mid.lerp(tip, .60), .0100, w, f, t, off=(-.62 * (1 - min(1, max(0, t - T1) / .55)) ** 2, 0, 0), wind=(-1, -.2, .10 - .45 * b), tail=.20)
+        P(far)
+        if c > 0: import numpy as np; me = s.strip.o.data; X0 = np.empty(len(me.vertices) * 3); X1 = X0.copy(); me.vertices.foreach_get('co', X0); P(None); me.vertices.foreach_get('co', X1); me.vertices.foreach_set('co', X0 + (X1 - X0) * c); me.update()
     o = q.get('orb'); l = bpy.data.objects.get('orblight'); hide([s.orb, s.orb2], bool(o))
     if o:   # it comes, bends low before him, and goes into his heart
         if not l: l = light('POINT', (0, -1, 1), 0, .1, '#ffd890'); l.name = 'orblight'; l.data.shadow_soft_size = .12
