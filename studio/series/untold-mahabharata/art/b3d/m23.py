@@ -26,7 +26,7 @@ def shots():
     S = [
     # 1 the claim: the picture everybody knows, a golden fish above, the bow drawn
     dict(id='01', at=0.0, set='rangabhumi', extra='fish', stop=5.6, cam=cam([(0, (.16, -3.55, 1.25)), (3.4, (.10, -3.25, 1.30))], [(0, (.42, 0, 2.10)), (3.4, (.42, 0, 2.12))], [(0, 25), (3.4, 25)], (0, 0, 1.6)),
-        who=[W('arjuna', route=M['a1'], mood=[(0, 'resolve', .7)], look=[(0, FISH)], arms={}, bow=dict(aim=FISH, up=((0, 1),), pull=((0, .86), (2.6, 1))), side_=((0, -9),), blinks=(1.3,), seed=3)]),
+        who=[W('arjuna', route=M['a1'], mood=[(0, 'resolve', .7)], look=[(0, FISH)], arms={}, bow=dict(aim=FISH, up=((0, 1),), pull=((0, .86), (2.6, 1))), side_=((0, -9),), follow=1.0, head=[(0, (-14, 0, -14))], blinks=(1.3,), seed=3)]),
     # 2 not a fish: a golden disc, and five arrows
     dict(id='02', at=3.4, set='rangabhumi', extra='swap', stop=5.6, cam=cam([(0, (.55, -3.4, 1.35)), (4.5, (.10, -3.1, 1.40))], [(0, (0, 0, 1.62)), (4.5, (0, 0, 1.58))], [(0, 27), (4.5, 27)], (0, 0, 1.6)), who=[]),
     # 3 what everybody has heard: the fish in the water
