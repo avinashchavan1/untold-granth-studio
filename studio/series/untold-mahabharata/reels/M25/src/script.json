@@ -312,7 +312,7 @@
  "youtube_title": "The arrows did not take Bhishma's life #Shorts",
  "score": {
   "engine": "library",
-  "style": "tender_sorrow",
+  "style": "devotional_glow",
   "cues": [
    {
     "shot": 1,
@@ -337,7 +337,15 @@
   ],
   "file": "audio/score.mp3",
   "gain": 2.3,
-  "duck": 0.6
+  "duck": 0.6,
+  "take": "0-19 s epic_pulse/epic_pulse_01 · 19-36 s night_mystery/night_mystery_02 · 36-48 s tender_sorrow/tender_sorrow_01 · 48-61 s heroic_strings/a104_main · 61-70 s devotional_glow/devotional_glow_01",
+  "previous": {
+   "engine": "library",
+   "style": "tender_sorrow",
+   "file": "audio/score.mp3",
+   "gain": 2.3,
+   "duck": 0.6
+  }
  },
  "thumbnail": {
   "frame": "10",
