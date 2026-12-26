@@ -34,7 +34,7 @@ def shots():
     dict(id='02', at=L_[2], set='chamber', light='lamp', stop=4.0, ev=.10, extra='iron', cam=cam([(0, (-3.75, -.20, 1.42)), (3.3, (-3.45, -.14, 1.46))], [(0, (0, -.02, 1.21)), (3.3, (0, -.04, 1.21))], [(0, 30), (3.3, 31)], (0, -.3, 1.5)),
         who=[W('gandhari', route=M['gc'], mood=[(0, 'calm')], look=[(0, (0, -.50, 1.70))], arms={'R': [(0, 'calm'), (.4, 'calm'), (2.0, 'bless')], 'L': low}, life=.12, blinks=(), seed=7), W('duryodhana', lit=180, route=M['d2'], iron=((1.5, 0), (3.3, .55)), mood=[(0, 'pride', .6)], look=[(0, (0, .50, 1.56))], arms={'R': low, 'L': low}, blinks=(1.3,), seed=8)]),
     # 2b hard as a thunderbolt
-    dict(id='02b', at=L_[2] + 3.30, set='chamber', light='lclose', near=0, stop=2.6, ev=.10, extra='iron2', cam=cam([(0, (-.72, 1.24, 1.44)), (3.4, (-.50, 1.02, 1.52))], [(0, (0, -.50, 1.52)), (3.4, (0, -.50, 1.58))], [(0, 38), (3.4, 40)], (0, -.55, 1.7)),
+    dict(id='02b', at=L_[2] + 3.30, set='chamber', light='lclose', near=0, stop=2.6, ev=.10, extra='iron2', cam=cam([(0, (-.72, 1.24, 1.44)), (3.4, (-.50, 1.02, 1.52))], [(0, (0, -.50, 1.61)), (3.4, (0, -.50, 1.68))], [(0, 36), (3.4, 36)], (0, -.55, 1.7)),
         who=[W('duryodhana', lit=180, floor=0, route=M['d2'], iron=((.1, .45), (1.6, .95)), mood=[(0, 'pride', .7), (2.0, 'pride', .95)], look=[(0, (-.3, 2.5, 1.75))], arms={'R': low, 'L': low}, lean=((0, 0), (2.4, -3)), blinks=(.7,), seed=9)]),
     # 3 the old text does not know it
     dict(id='03', at=L_[3], set='chamber', light='lclose', near=0, stop=2.2, ev=.10, cam=cam([(0, (-1.62, -.62, 1.52)), (4.0, (-1.50, -.38, 1.54))], [(0, (0, .45, 1.50)), (4.0, (0, .45, 1.51))], [(0, 44), (4.0, 45)], gc),
@@ -43,7 +43,7 @@ def shots():
     dict(id='04', at=L_[4], set='chamber', light='lclose', near=0, stop=2.4, ev=.10, cam=cam([(0, (.52, -.86, 1.56)), (6.5, (.20, -.98, 1.57))], [(0, (0, .46, 1.57)), (6.5, (0, .46, 1.56))], [(0, 34), (6.5, 38)], gc),
         who=[W('gandhari', route=M['gc'], floor=0, mood=[(0, 'calm'), (2.4, 'resolve', .4), (5.0, 'calm')], look=[(0, (0, -6, 1.45))], arms={'R': [(0, 'temple'), (3.9, 'temple'), (4.95, 'away'), (6.2, 'folded')], 'L': [(0, 'temple'), (4.0, 'temple'), (5.05, 'away'), (6.3, 'calm')]}, head=[(0, (6, 0, 0)), (4.0, (6, 0, 0)), (5.8, (-1, 0, 0))], life=.12, blinks=(), seed=13)]),
     # 5 her son asks for her blessing, again and again
-    dict(id='05', at=L_[5], set='chamber', light='lamp', stop=3.6, ev=.10, cam=cam([(0, (-3.55, -.85, 1.50)), (6.5, (-3.35, -.35, 1.50))], [(0, (0, .0, 1.26)), (6.5, (0, .02, 1.28))], [(0, 30), (6.5, 31)], (0, 0, 1.55)),
+    dict(id='05', at=L_[5], set='chamber', light='lamp', stop=3.6, ev=.10, cam=cam([(0, (-3.55, -.85, 1.50)), (6.5, (-3.35, -.35, 1.50))], [(0, (0, -.02, 1.23)), (6.5, (0, -.03, 1.22))], [(0, 30), (6.5, 30)], (0, 0, 1.55)),
         who=[W('gandhari', route=M['gt'], mood=[(0, 'sad', .4), (4.0, 'resolve', .4)], look=[(0, (0, -.50, 1.62))], arms=fold, blinks=(), seed=15), W('duryodhana', lit=180, route=M['d5'], mood=[(0, 'ask', .7), (3.4, 'ask', .9)], look=[(0, (0, .50, 1.52))], arms={}, namaste=(-1, -.5), life=.05, lean=((0, 0), (1.8, 10), (4.4, 10), (6.0, 4)), blinks=(1.4, 4.0), seed=16)]),
     # 6 "where there is dharma, there is victory"
     dict(id='06', at=L_[6], set='chamber', light='lclose', near=0, stop=2.0, ev=.10, cam=cam([(0, (-.52, -1.02, 1.52)), (3.2, (-.40, -.82, 1.53))], [(0, (0, .45, 1.60)), (3.2, (0, .45, 1.62))], [(0, 45), (3.2, 47)], gc),
@@ -99,7 +99,9 @@ def moment(s, who, c, q, t):
     if who == 'yudhishthira':
         N = q.get('nails'); u = 0 if not N else max(0, min(1, (t - N[0]) / (N[1] - N[0]))); u = u * u * (3 - 2 * u); real.shade(s, 'nailbed', True); nt = s.skinmat.node_tree; x = nt.nodes['Principled BSDF'].inputs['Base Color'].links[0].from_node; s.shades['nailbed'].default_value = .55 + .42 * u; x.inputs[7].default_value = (.62 * (1 - u) + .018 * u, .36 * (1 - u) + .010 * u, .27 * (1 - u) + .010 * u, 1)
     if who == 'duryodhana':
-        k = track(q['iron'], t) if q.get('iron') else 0; p = s.skinmat.node_tree.nodes['Principled BSDF']; p.inputs['Metallic'].default_value = .92 * k; p.inputs['Subsurface Weight'].default_value = 1 - k
+        k = track(q['iron'], t) if q.get('iron') else 0; p = s.skinmat.node_tree.nodes['Principled BSDF']; 
+        if not getattr(s, 'ironmix', None): nt = s.skinmat.node_tree; l = p.inputs['Base Color'].links[0].from_socket; n = nt.nodes.new('ShaderNodeVectorMath'); n.operation = 'MULTIPLY'; nt.links.new(l, n.inputs[0]); nt.links.new(n.outputs[0], p.inputs['Base Color']); s.ironmix = n   # bright bronze: metal shows only its own colour, and brown skin as metal looked black
+        s.ironmix.inputs[1].default_value = (1 + 2.2 * k, 1 + 3.2 * k, 1 + 4.2 * k); p.inputs['Metallic'].default_value = .88 * k; p.inputs['Subsurface Weight'].default_value = 1 - k
 class _P(list):
     def __init__(p, X): super().__init__(X['all']); p.X = X
 def props_of(S3, c, old):   # light only: what her gaze does (golden for the popular scene, a thin pale ray for the text's own)
