@@ -285,16 +285,17 @@
   "en": "Where did you hear the sari story: at home, or on TV? 👇"
  },
  "thumbnail": {
-  "frame": "1.0s",
-  "hook": "Did Draupadi tie a sari on Krishna's finger?",
+  "frame": "142",
+  "hook": "Did Draupadi tie a sari on Shri Krishna's finger?",
   "stamp": "Not that day",
   "line": "The Mahabharata",
   "badge": "Sabha 2.42.21",
-  "zoom": 1.0,
+  "zoom": 1.12,
   "focus": [
-   540,
-   960
-  ]
+   500,
+   900
+  ],
+  "art_shift": 150
  },
  "short": {
   "tight": true,
