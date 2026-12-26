@@ -104,6 +104,42 @@
         "style": 0.4,
         "speed": 1.0
       }
+    },
+    "krishna": {
+      "engine": "elevenlabs",
+      "model": "eleven_v4",
+      "language": "hi",
+      "fx": "highpass=f=70,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=1.5",
+      "mix_gain": 1.0,
+      "chosen": "Claude's pick, Dec 26 2026 (owner: 'You just pick what seems best'), best of 4 on his own M24 line",
+      "voice_id": "7u0hdhvWJRrAxXOSMYpp",
+      "name": "Krishna - Calm Vedic Devotional Narrator",
+      "character": "Shri Krishna: calm, divine, final; never angry in tone",
+      "voice_settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.4,
+        "speed": 1.0
+      },
+      "f0_hz": 103
+    },
+    "shishupala": {
+      "engine": "elevenlabs",
+      "model": "eleven_v4",
+      "language": "hi",
+      "fx": "highpass=f=70,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=1.5",
+      "mix_gain": 1.0,
+      "chosen": "Claude's pick, Dec 26 2026 (owner: 'You just pick what seems best'), best of 4 on his own M24 line",
+      "voice_id": "WffdYtALnWHwMOtLM7Hk",
+      "name": "Jeet - Expressive Bollywood Villain",
+      "character": "Shishupala, king of Chedi: proud, mocking, laughs aloud",
+      "voice_settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.4,
+        "speed": 1.0
+      },
+      "f0_hz": 193
     }
   }
 }
