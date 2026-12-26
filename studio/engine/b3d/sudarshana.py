@@ -12,11 +12,18 @@ def chakra(gold, dark, R=.105, n=24):   # lies in the xy plane, turns about z: h
         t = i / 8 * math.tau; c, s = math.cos(t), math.sin(t); P = [(R * .25, .0075), (R * .50, .0045), (R * .80, .0085)]; V = [(r * c - e * w * s, r * s + e * w * c, z) for r, w in P for e, z in ((-1, 0), (0, .0045), (1, 0), (0, -.0045))]; _new('chakra', V, _rings(3, 4), gold, False)
     for i in range(n): t = i / n * math.tau; d = math.tau / n; p = lambda r, q, z: (r * math.cos(t + q * d), r * math.sin(t + q * d), z); _new('chakra', [p(R * .985, 0, .002), p(R * .985, .92, .002), p(R * 1.22, 1.05, 0), p(R * .985, 0, -.002), p(R * .985, .92, -.002)], [[0, 1, 2], [4, 3, 2], [0, 2, 3], [1, 4, 2]], gold, False)
     return [o for o in bpy.data.objects if o not in had]
-def halo(name, col, strength, inner=.10, soft=2.2):   # a soft round light: a card that always faces the camera, bright in the middle, clear at the edge
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new; tc = N('ShaderNodeTexCoord'); le = N('ShaderNodeVectorMath'); le.operation = 'LENGTH'; L(tc.outputs['Object'], le.inputs[0]); r = N('ShaderNodeMapRange'); r.inputs['From Min'].default_value = inner; r.inputs['From Max'].default_value = 1; r.inputs['To Min'].default_value = 1; r.inputs['To Max'].default_value = 0; L(le.outputs['Value'], r.inputs[0])
+def halo(name, col, strength, inner=.10, soft=2.2, rays=0):   # a soft round light: a card that always faces the camera, bright in the middle, clear at the edge
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new; tc = N('ShaderNodeTexCoord'); le = N('ShaderNodeVectorMath'); le.operation = 'LENGTH'; L(tc.outputs['Object'], le.inputs[0]); r = N('ShaderNodeMapRange'); r.inputs['From Min'].default_value = inner; r.inputs['From Max'].default_value = 1; r.inputs['To Min'].default_value = 1; r.inputs['To Max'].default_value = 0; 
+    if not rays: L(le.outputs['Value'], r.inputs[0])
+    else:   # sun rays: the distance is longer or shorter round the circle
+        def ma(op, *v):
+            n = N('ShaderNodeMath'); n.operation = op
+            for i, x in enumerate(v): (L(x, n.inputs[i]) if hasattr(x, 'links') else setattr(n.inputs[i], 'default_value', x))
+            return n.outputs[0]
+        xy = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], xy.inputs[0]); an = ma('ARCTAN2', xy.outputs[1], xy.outputs[0]); w = ma('ADD', ma('MULTIPLY', ma('SINE', ma('MULTIPLY', an, 14.0)), .16 * rays), ma('MULTIPLY', ma('SINE', ma('ADD', ma('MULTIPLY', an, 9.0), 1.3)), .12 * rays)); L(ma('MULTIPLY', le.outputs['Value'], ma('ADD', w, 1.0 + .28 * rays)), r.inputs[0])
     p = N('ShaderNodeMath'); p.operation = 'POWER'; p.inputs[1].default_value = soft; L(r.outputs[0], p.inputs[0]); e = N('ShaderNodeEmission'); from base import srgb; e.inputs[0].default_value = (*srgb(col)[:3], 1); e.inputs[1].default_value = strength; x = N('ShaderNodeMixShader'); L(p.outputs[0], x.inputs[0]); L(N('ShaderNodeBsdfTransparent').outputs[0], x.inputs[1]); L(e.outputs[0], x.inputs[2]); L(x.outputs[0], N('ShaderNodeOutputMaterial').inputs[0])
     o = _new(name, [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [[0, 1, 2, 3]], m, False); o.visible_shadow = False; o.visible_diffuse = False; o.visible_glossy = False; return o
-def face_camera(o, at, size): c = bpy.context.scene.camera; o.matrix_world = Matrix.Translation(Vector(at)) @ c.matrix_world.to_3x3().normalized().to_4x4() @ Matrix.Scale(max(size, 1e-4), 4)
+def face_camera(o, at, size): c = bpy.context.scene.camera; o.matrix_world = Matrix.Translation(Vector(at)) @ (c.matrix_world if c.parent or c.constraints else c.matrix_basis).to_3x3().normalized().to_4x4() @ Matrix.Scale(max(size, 1e-4), 4)
 class Strip:
     """a strip of sari silk. pose(base, tip, r, wound, far, t): it lies in `wound` (0-1) of its turns round the finger from base to tip (radius r); the rest runs away to `far`, or, when far is None, both ends hang and blow"""
     def __init__(S, silk, gold, turns=2.4, width=.024, n=260):

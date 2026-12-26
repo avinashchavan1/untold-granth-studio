@@ -24,7 +24,7 @@ def motions():
     return dict(k1=k(wait(4.0), -4), k3=k(wait(4.0), 6), k4=k(wait(4.0)), k5=k(wait(4.0), -5), k6=k(wait(4.0)), k9=k(wait(4.0), -8), k10=k(wait(4.0)), k11=k(talk(2.9, .42)), k12=k(wait(4.0), -5), s4=s(talk(6.7, .5), 172), s7=s(talk(2.9, .5), 176), s9=s(wait(4.0), 180))
 def shots():
     F.shots() if not getattr(F, 'SHOTS', None) else None; import acting
-    acting.G.update(raised=((.46, -.46, -.62), (.10, -.46, 1), (.02, -.12, 1), (-.45, -.9, .05), 66), abhaya=((.14, -.34, -.95), (.02, -.72, .92), (.02, -.26, 1), (0, -1, .15), 6), fling=((.10, -.95, -.20), (-.08, -1, .34), (-.05, -1, .12), (-.6, -.5, -.6), 40),
+    acting.G.update(raised=((.46, -.46, -.62), (.10, -.46, 1), (.02, -.12, 1), (-.45, -.9, .05), 66), abhaya=((.40, -.10, -.91), (.16, -.62, .77), (.05, -.12, 1), (0, -1, .10), 7), heart=((.44, -.30, -.85), (-.90, -.52, .30), (-1, -.16, .10), (0, 1, .1), 12), fling=((.10, -.95, -.20), (-.08, -1, .34), (-.05, -1, .12), (-.6, -.5, -.6), 40),
         point=((.20, -.90, -.46), (-.06, -1, .06), (-.04, -1, .02), (-.75, -.1, -.65), 70), scoff=((.40, -.40, -.86), (.22, -1, .16), (.24, -1, .02), (.10, -.1, 1), 10), calm=((.30, -.06, -1), (.02, -.42, -1), (0, -.35, -1), (-1, .1, 0), 20))
     M = motions(); wind = ((0, (-.08, .06)), (2.5, (.05, .10)), (6, (-.06, .06))); W = lambda who, **k: dict(who=who, wind=wind, gust=.25, wide=.03, curl=20, **k); K = lambda **k: W('krishna', **k); B = lambda **k: W('shishupala', lit=180, **k)
     cam = lambda loc, at, lens, focus=None, **k: dict(loc=loc, at=at, lens=lens, flow=1, **({'focus': focus} if focus else {}), **k); f = (0, 1.42, 1.65); g = (0, -2.82, 1.68); low = [(0, 'calm')]
@@ -65,10 +65,10 @@ def shots():
     dict(id='10', at=L_[10], set='sabha', extra='rise', stop=4.0, cam=cam([(0, (.55, .15, .95)), (3.5, (.40, .45, 1.35))], [(0, (.06, -2.4, .55)), (3.5, (.02, -2.6, 1.75))], [(0, 32), (3.5, 32)], (*CROWN, .9)), who=[]),
     # 10b it bows to him and enters him
     dict(id='10b', at=L_[10] + 3.5, set='sabha', stop=2.8, cam=cam([(0, (-.42, -1.35, 1.45)), (3.9, (-.24, -1.10, 1.48))], [(0, (.02, 1.5, 1.44)), (3.9, (.01, 1.5, 1.48))], [(0, 36), (3.9, 36)], f),
-        who=[K(route=M['k10'], mood=[(0, 'calm'), (1.8, 'respect', .7), (3.0, 'devotion', .8)], look=[(0, (.35, .2, 1.4)), (1.2, (.20, .5, 1.2)), (2.4, (.02, .2, 1.3))], arms={'R': [(0, 'calm'), (.3, 'calm'), (1.9, 'abhaya')], 'L': low}, orb=1, blinks=(1.0,), seed=23)]),
+        who=[K(route=M['k10'], mood=[(0, 'calm'), (1.8, 'respect', .7), (3.0, 'devotion', .8)], look=[(0, (.35, .2, 1.4)), (1.2, (.20, .5, 1.2)), (2.4, (.02, .2, 1.3))], arms={'R': [(0, 'calm'), (1.9, 'calm'), (3.3, 'heart')], 'L': low}, orb=1, blinks=(1.0,), seed=23)]),
     # 11 neither the cut finger nor the sari
     dict(id='11', at=L_[11], set='sabha', stop=2.4, cam=cam([(0, (-.62, -1.00, 1.50)), (6.6, (-.40, -.70, 1.54))], [(0, (-.05, 1.5, 1.54)), (6.6, (-.03, 1.5, 1.57))], [(0, 40), (6.6, 40)], f),
-        who=[K(route=M['k11'], mood=[(0, 'calm'), (2.6, 'respect', .6), (4.6, 'smile', .35)], look=[(0, (-.62, .35, 1.62)), (1.4, (-.62, .35, 1.62)), (2.8, (-.35, -1.3, 1.58))], arms={'R': [(0, 'abhaya'), (2.4, 'abhaya'), (4.2, 'heart')], 'L': low}, blinks=(1.5, 4.0, 5.9), seed=25)]),
+        who=[K(route=M['k11'], mood=[(0, 'calm'), (2.6, 'respect', .6), (4.6, 'smile', .35)], look=[(0, (-.10, .60, 1.30)), (.9, (-.10, .60, 1.30)), (2.2, (-.35, -1.3, 1.58))], arms={'R': [(0, 'heart'), (3.4, 'heart'), (5.4, 'calm')], 'L': low}, blinks=(1.5, 4.0, 5.9), seed=25)]),
     # 12 the question
     dict(id='12', at=L_[12], set='sabha', light='close', near=0, stop=2.0, cam=cam([(0, (.40, -.85, 1.58)), (7.9, (.22, -.45, 1.61))], [(0, (0, 1.5, 1.58)), (7.9, (0, 1.5, 1.61))], [(0, 44), (7.9, 44)], f),
         who=[K(route=M['k12'], floor=0, mood=[(0, 'knowing', .3), (2.0, 'ask', .4), (5.0, 'smile', .45)], look=[(0, (2.0, -5, 1.7)), (.6, (2.0, -5, 1.7)), (1.8, (.24, -.8, 1.60)), (7.9, (.22, -.8, 1.60))], arms={'R': low, 'L': low}, head=[(0, (0, 0, 0)), (2.4, (0, 3, 0)), (5.2, (3, 1, 0)), (6.6, (0, 1, 0))], blinks=(.8, 2.9, 5.2, 7.0), seed=27)])]
@@ -81,15 +81,25 @@ def after(s, who, A):
     if not s.b.modifiers.get('underdhoti'):   # knees and thighs are never seen: hidden, so none comes through the dhoti
         g_ = s.b.vertex_groups.new(name='underdhoti'); g_.add([i for i, p in enumerate(s.co) if .38 < p.z < s.top - .10 and s.isb[i] and abs(p.x) < .30 and s.kit['arm'](i) < .05], 1, 'REPLACE'); m_ = s.b.modifiers.new('underdhoti', 'MASK'); m_.vertex_group = 'underdhoti'; m_.invert_vertex_group = True; s.b.modifiers.move(len(s.b.modifiers) - 1, 0)
     if who == 'krishna':
-        import sudarshana as U; from look3 import mat; s.disc = U.chakra(mat('cgold', '#e2a93a', .22, 1.0), mat('cdark', '#7a2a10', .35, .8)); s.dglow = U.halo('discglow', '#ffc860', .9, .0, 1.6); s.strip = U.Strip(mat('sari', '#a00820', .55), mat('sarigold', '#e0a838', .28, 1.0)); s.orb = U.halo('orb', '#fff1c4', 9, .16, 2.4); s.orb2 = U.halo('orb2', '#ffb84a', .55, .0, 2.0)
+        import sudarshana as U; from look3 import mat; s.disc = U.chakra(mat('cgold', '#e2a93a', .22, 1.0), mat('cdark', '#7a2a10', .35, .8)); s.dglow = U.halo('discglow', '#ffc860', .9, .0, 1.6); s.strip = U.Strip(mat('sari', '#a00820', .55), mat('sarigold', '#e0a838', .28, 1.0)); s.orb = U.halo('orb', '#ffe6a0', 7, .0, 3.2, rays=.75); s.orb2 = U.halo('orb2', '#ffb03a', .50, .0, 2.2, rays=.5)
 def _finger(s, w, S_='R'):   # the first finger straight, the others stay curled
     from look3 import bpy; import numpy as np
     if w <= 0: return
     pb = s.rig.pose.bones; bpy.context.view_layer.update(); h = pb['wrist.' + S_]; d = np.array((h.tail - h.head).normalized())
     for j in (1, 2, 3): b = pb['finger2-%d.%s' % (j, S_)]; c = np.array((b.tail - b.head).normalized()); s.aim('finger2-%d.%s' % (j, S_), tuple(c * (1 - w) + d * w))
     bpy.context.view_layer.update()
+def _together(s, S_, w):   # the four fingers side by side with a small natural fan, the thumb a little closer: the resting hand of the model is spread wide (owner, Dec 26 2026)
+    from look3 import bpy; import numpy as np; un = lambda v: v / np.linalg.norm(v)
+    pb = s.rig.pose.bones; bpy.context.view_layer.update(); B = lambda f: pb['finger%d-1.%s' % (f, S_)]; H = np.array(pb['wrist.' + S_].head); d = un(np.array(B(3).head) - H); a = np.array(B(5).head) - np.array(B(2).head); side = un(a - d * (a @ d))
+    for f, fan in ((1, -.62), (2, -.07), (3, -.01), (4, .05), (5, .12)):
+        c = un(np.array(B(f).tail) - np.array(B(f).head)); l = c @ side
+        if f == 1 and l > fan: continue
+        r = un(c - side * l); s.aim('finger%d-1.%s' % (f, S_), tuple(un(r * (1 - fan * fan) ** .5 + side * (fan * w + l * (1 - w)))))
+    bpy.context.view_layer.update()
 def moment(s, who, c, q, t):
     from acting import track; from look3 import bpy, light; import math; from mathutils import Vector as V, Matrix as X; import sudarshana as U; sm = lambda a, b: (lambda x: x * x * (3 - 2 * x))(max(0, min(1, (t - a) / (b - a))))
+    import real; real.tophair(s, True); real.stick(s)   # the crown is open at the top: hair under it, never bare skin
+    [_together(s, S_, .35 if q.get('finger') and S_ == 'R' else 1) for S_ in 'RL']
     if q.get('finger'): _finger(s, track(q['finger'], t))
     if who != 'krishna': return
     pb = s.rig.pose.bones; tip = pb['finger2-3.R'].tail.copy(); mid = pb['finger2-2.R'].head.copy(); up = (tip - mid).normalized(); hide = lambda L, on: [setattr(o, 'hide_render', not on) for o in L]
@@ -107,7 +117,7 @@ def moment(s, who, c, q, t):
     if o:   # it comes, bends low before him, and goes into his heart
         if not l: l = light('POINT', (0, -1, 1), 0, .1, '#ffd890'); l.name = 'orblight'; l.data.shadow_soft_size = .12
         P = [(0, (.55, -1.10, 1.45)), (.9, (.22, -.75, 1.30)), (1.6, (.10, -.62, .92)), (2.1, (.06, -.60, .92)), (3.0, (0, -.20, 1.33)), (3.9, (0, -.17, 1.33))]; p = V(track(P, t)); g = 1 - .80 * sm(2.5, 3.2); f = 1 + .35 * math.sin(math.pi * sm(2.7, 3.7))
-        U.face_camera(s.orb, p, .155 * g); U.face_camera(s.orb2, p + V((0, .02, 0)), .42 * (1 - .35 * sm(2.5, 3.2)) * f); l.location = p; l.data.energy = 11 * f * (1 - .5 * sm(3.2, 3.9))
+        U.face_camera(s.orb, p, .27 * g); U.face_camera(s.orb2, p + V((0, .02, 0)), .42 * (1 - .35 * sm(2.5, 3.2)) * f); l.location = p; l.data.energy = 11 * f * (1 - .5 * sm(3.2, 3.9))
 # ---- things of one shot only (his own crown, saved by bench or `python3 m24.py crown`)
 CROWNFILE = os.path.join(os.environ.get('B3D_HOME', os.path.expanduser('~/.b3d')), 'm24_crown.blend')
 class _P(list):   # cine_set removes the objects of the last shot by walking through this list
@@ -119,16 +129,16 @@ def props_of(S3, c, old):
             with bpy.data.libraries.load(CROWNFILE) as (a, b): b.objects = list(a.objects)
             [bpy.context.collection.objects.link(o) for o in b.objects]; X['crown'] = list(b.objects)
         else: X['crown'] = [S3.P.lathe('crownx', (0, 0, 0), [(0, .098), (.05, .100), (.12, .070), (.16, 0)], S3.mat('pgold', '#d9a03c', .22, 1.0), 40)]
-    if c.get('extra') == 'rise': X['orb'] = U.halo('orb', '#fff1c4', 9, .16, 2.4); X['orb2'] = U.halo('orb2', '#ffb84a', 1.4, .0, 2.0); X['l'] = S3.light('POINT', (0, 0, 0), 0, .1, '#ffd890')
+    if c.get('extra') == 'rise': X['orb'] = U.halo('orb', '#ffe6a0', 7, .0, 3.2, rays=.75); X['orb2'] = U.halo('orb2', '#ffb03a', 1.0, .0, 2.2, rays=.5); X['l'] = S3.light('POINT', (0, 0, 0), 0, .1, '#ffd890')
     X['all'] = [o for o in bpy.data.objects if o not in n]; return _P(X)
 def props_at(S3, c, p, t):
     import sudarshana as U; X = p.X; M = S3.Matrix; m = S3.math; e = c.get('extra'); sm = lambda a, b: (lambda x: x * x * (3 - 2 * x))(max(0, min(1, (t - a) / (b - a))))
-    if 'crown' in X:   # it falls, springs once, tips onto its side
+    if 'crown' in X:   # it falls, springs once, rocks on its rim and settles flat
         u = t if e == 'crown' else 9; t0 = .42; z = .5 * 9.8 * max(0, t0 * t0 - u * u); a = u - t0
         if a > 0: z = max(0, .85 * a - 4.9 * a * a)
-        k = min(1, max(0, a / .55)); k = 1 - (1 - k) ** 2; T = M.Translation((CROWN[0], CROWN[1], .016 + z + .075 * k)) @ M.Rotation(m.radians(200 + 35 * k), 4, 'Z') @ M.Rotation(m.radians(-14 + 82 * k), 4, 'X'); [setattr(o, 'matrix_world', T) for o in X['crown']]
+        b = max(0, a); tl = m.radians(24) * m.exp(-3.6 * b); ph = 7 * (1 - m.exp(-1.6 * b)); T = M.Translation((CROWN[0], CROWN[1], .010 + z + .100 * m.sin(tl))) @ M.Rotation(tl, 4, S3.Vector((m.cos(ph), m.sin(ph), 0))) @ M.Rotation(m.radians(200 + 30 * (1 - m.exp(-3 * b))), 4, 'Z'); [setattr(o, 'matrix_world', T) for o in X['crown']]
     if e == 'rise':
-        h = .20 + 1.75 * sm(.3, 3.4); at = S3.Vector((CROWN[0] - .10 * sm(.5, 3), CROWN[1] - .18, h)); g = sm(0, .9); f = 1 + .06 * m.sin(5 * t); U.face_camera(X['orb'], at, .20 * g * f); U.face_camera(X['orb2'], at - S3.Vector((0, .02, 0)), .75 * g * f); X['l'].location = at; X['l'].data.energy = 70 * g; X['l'].data.shadow_soft_size = .15
+        h = .20 + 1.75 * sm(.3, 3.4); at = S3.Vector((CROWN[0] - .10 * sm(.5, 3), CROWN[1] - .18, h)); g = sm(0, .9); f = 1 + .06 * m.sin(5 * t); U.face_camera(X['orb'], at, .36 * g * f); U.face_camera(X['orb2'], at - S3.Vector((0, .02, 0)), .75 * g * f * max(.3, min(1, h / 1.0))); X['l'].location = at; X['l'].data.energy = 70 * g; X['l'].data.shadow_soft_size = .15
 SOUND = dict(voice=[(A_ + l[1], l[4], 0) for l in LINES], music=(REEL + '/audio/score.mp3', 0, 0), bed=[], hush=[(L_[9] + 1.35, L_[9] + 1.70, .30)],
     fx=[('cape', UNTIE, -14, 0, 1.4), ('shimmer', L_[2] + .1, -20, 0, 2.5), ('conch', L_[4] + .1, -17, 0, 3.0), ('arrowsfly', L_[9] + THROW, -7, 0, 1.2), ('drum', L_[9] + 2.45, -6, 0, 1.6), ('discfall', L_[9] + 3.5 + .40, -9, 0, 1.4), ('rise', L_[10] + .2, -13, 0, 3.4), ('shimmer', L_[10] + 6.1, -13, 0, 2.5)])
 import importlib.util

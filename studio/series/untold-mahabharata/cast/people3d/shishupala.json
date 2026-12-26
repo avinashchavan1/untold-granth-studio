@@ -134,6 +134,22 @@
    "browDown": 0.35,
    "eyeSquint": 0.18,
    "mouthSmile": 0.15
+  },
+  "build": {
+   "v": 0.2,
+   "shoulder": 0,
+   "stomach": 0.15,
+   "lines": 0.5,
+   "more": [
+    [
+     "LR:arms/{}-upperarm-muscle-decr",
+     0.25
+    ],
+    [
+     "torso/torso-muscle-pectoral-decr",
+     0.15
+    ]
+   ]
   }
  },
  "face": [
