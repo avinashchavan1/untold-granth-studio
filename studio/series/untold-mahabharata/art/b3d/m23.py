@@ -87,24 +87,7 @@ def moment(s, who, c, q, t):
     import bow3; from acting import track; loc = frame_of(q, q['route'], t)[3]; r = k.get('loose'); go = 0 if r is None else max(0, min(1, (t - r) / .07))
     bow3.draw(s, b, loc(k['aim']), track(k['up'], t), track(k['pull'], t), go, arrows=k.get('arrows', 1) and not (r is not None and t > r))   # once loosed the arrows belong to the place (props_at)
 # ---- things of one shot only
-def _mats(S3): g = S3.mat('pgold', '#d9a03c', .22, 1.0); return g, S3.mat('pwood', '#3a1a0b', .4), S3.mat('pstr', '#efe6cc', .6), S3.mat('pvane', '#f1ead9', .8), S3.mat('pvane2', '#a5151e', .7)
-def _fish(S3, g, L=.62):   # a golden fish made of the lathe's ellipses: body, tail, fins, eye
-    n = set(S3.bpy.data.objects); m = S3.math; P = S3.P; V = []; N = 40; K = 20
-    for i in range(N + 1): u = i / N; h = .30 * L * (m.sin(m.pi * min(1, u ** .72)) ** .85) * (1 - .10 * u) + .018 * L; V += [(h * .48 * m.cos(a), (u - .5) * L, h * .62 * m.sin(a)) for a in (j / K * m.tau for j in range(K))]
-    P.add('fish', V, [[K * i + j, K * i + (j + 1) % K, K * (i + 1) + (j + 1) % K, K * (i + 1) + j] for i in range(N) for j in range(K)], g, True); y = .47 * L
-    P.add('fish', [(0, y, 0), (.006, y + .30 * L, .24 * L), (0, y + .17 * L, 0), (-.006, y + .30 * L, -.24 * L)], [[0, 1, 2], [0, 2, 3]], g, False); P.add('fish', [(0, -.18 * L, .17 * L), (0, .02 * L, .34 * L), (0, .22 * L, .24 * L), (0, .20 * L, .12 * L)], [[0, 1, 2, 3]], g, False); P.add('fish', [(0, -.06 * L, -.17 * L), (0, .10 * L, -.30 * L), (0, .12 * L, -.15 * L)], [[0, 1, 2]], g, False)
-    e = S3.mat('fisheye', '#140a06', .1)
-    for q in (-1, 1): o = P.lathe('fish', (0, 0, 0), [(-.03 * L, 0), (0, .030 * L), (.012 * L, .018 * L), (.016 * L, 0)], e, 20); o.data.transform(S3.Matrix.Translation((q * .072 * L, -.36 * L, .035 * L)) @ S3.Matrix.Rotation(q * m.pi / 2, 4, 'Y'))
-    return [o for o in S3.bpy.data.objects if o not in n]
-def _disc(S3, g): return S3.P.lathe('goldisc', (0, 0, 0), [(-.03, 0), (-.03, .06), (-.02, .09), (-.02, .20), (-.035, .23), (-.02, .26), (-.02, .33), (0, .345), (.02, .33), (.02, 0)], g, 64)
-def _stand(S3, x, y, z, turn, B, pot=(.0, -.30)):   # the great bow lying in two forked rests, five arrows before it
-    import bow3; g, w = _mats(S3)[:2]; M = S3.Matrix; T = M.Translation((x, y, 0)) @ M.Rotation(S3.math.radians(turn), 4, 'Z')
-    for q in (-1, 1):
-        for pr, mm in (([(0, .13), (.03, .13), (.05, .05), (z - .10, .032), (z - .06, .055), (z - .02, .030)], g),): o = S3.P.lathe('rest', (0, 0, 0), pr, mm, 24); o.matrix_world = T @ M.Translation((q * .42, 0, 0))
-        for e in (-1, 1): o = S3.P.lathe('rest', (0, 0, 0), [(0, .014), (.13, .010), (.14, .016), (.155, 0)], g, 14); o.matrix_world = T @ M.Translation((q * .42, 0, z - .04)) @ M.Rotation(e * .45, 4, 'X')
-    B.show(True, True); B.pose(T @ M.Translation((0, 0, z + .02)) @ M.Rotation(S3.math.pi / 2, 4, 'Y') @ M.Rotation(-S3.math.pi / 2, 4, 'Z'), arrows=1); B.str.hide_render = True   # not strung: that is what nobody could do
-    q = T @ M.Translation((pot[0], pot[1], 0)); o = S3.P.lathe('pot', (0, 0, 0), [(0, 0), (0, .10), (.04, .11), (.08, .05), (.14, .045), (.22, .075), (.46, .088), (.49, .10), (.51, .10), (.50, .08), (.30, .07), (.30, 0)], g, 40); o.matrix_world = q   # the five arrows, points down, in a golden quiver
-    for j, A in enumerate(B.arrows): a = j / 5 * S3.math.tau; R = q @ M.Rotation(a, 4, 'Z') @ M.Translation((.045, 0, .30)) @ M.Rotation(.10, 4, 'Y') @ M.Rotation(-S3.math.pi / 2, 4, 'X') @ M.Translation((0, -bow3.SHAFT, 0)); [setattr(k, 'matrix_world', R) for k in A]
+from things3 import mats as _mats, fish as _fish, disc as _disc, stand as _stand   # shared props (engine/b3d/things3.py)
 def props_of(S3, c, old):
     import bow3; bpy = S3.bpy; M = S3.Matrix; [bpy.data.objects.remove(o) for o in old] if old else None; n = set(bpy.data.objects); e = c.get('extra'); g, w, st, v, v2 = _mats(S3); X = {}
     if e in ('fish', 'swap'):
