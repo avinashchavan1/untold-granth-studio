@@ -128,7 +128,8 @@ def props_at(S3, c, p, t):
         k = min(1, max(0, a / .55)); k = 1 - (1 - k) ** 2; T = M.Translation((CROWN[0], CROWN[1], .016 + z + .075 * k)) @ M.Rotation(m.radians(200 + 35 * k), 4, 'Z') @ M.Rotation(m.radians(-14 + 82 * k), 4, 'X'); [setattr(o, 'matrix_world', T) for o in X['crown']]
     if e == 'rise':
         h = .20 + 1.75 * sm(.3, 3.4); at = S3.Vector((CROWN[0] - .10 * sm(.5, 3), CROWN[1] - .18, h)); g = sm(0, .9); f = 1 + .06 * m.sin(5 * t); U.face_camera(X['orb'], at, .20 * g * f); U.face_camera(X['orb2'], at - S3.Vector((0, .02, 0)), .75 * g * f); X['l'].location = at; X['l'].data.energy = 70 * g; X['l'].data.shadow_soft_size = .15
-SOUND = dict(voice=[(A_ + l[1], l[4], 0) for l in LINES], music=(REEL + '/audio/score.mp3', 0, 0), bed=[], hush=[], fx=[])
+SOUND = dict(voice=[(A_ + l[1], l[4], 0) for l in LINES], music=(REEL + '/audio/score.mp3', 0, 0), bed=[], hush=[(L_[9] + 1.35, L_[9] + 1.70, .30)],
+    fx=[('cape', UNTIE, -14, 0, 1.4), ('shimmer', L_[2] + .1, -20, 0, 2.5), ('conch', L_[4] + .1, -17, 0, 3.0), ('arrowsfly', L_[9] + THROW, -7, 0, 1.2), ('drum', L_[9] + 2.45, -6, 0, 1.6), ('discfall', L_[9] + 3.5 + .40, -9, 0, 1.4), ('rise', L_[10] + .2, -13, 0, 3.4), ('shimmer', L_[10] + 6.1, -13, 0, 2.5)])
 import importlib.util
 if importlib.util.find_spec('bpy'):
     SHOTS = shots()
