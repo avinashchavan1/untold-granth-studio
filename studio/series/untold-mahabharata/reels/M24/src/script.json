@@ -1,0 +1,314 @@
+{
+ "reel": "M24",
+ "title": "Draupadi Never Tied a Sari on Krishna's Finger",
+ "series": "untold-mahabharata",
+ "fps": 30,
+ "palette": "court",
+ "look": "3d",
+ "idea": "mbh-sari-finger-shishupala",
+ "status": "REALISTIC 3D film (make-3d-reel). Script and Shri Krishna's 3D look approved by the owner, Dec 26 2026.",
+ "source": "Mahabharata Critical Edition, Sabha Parva 2.33-2.42 (Shishupala), GRETIL e-text",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
+  ],
+  "sub": "SABHA PARVA · CHAPTERS 33–42",
+  "edition": "CRITICAL EDITION"
+ },
+ "hook_broad": "Draupadi and Shri Krishna (everyone knows them) and the Raksha Bandhan belief everyone holds: she tore her sari to bandage his cut finger",
+ "hook_shape": "flat claim + stake (STYLE_GUIDE 3a)",
+ "claims": [
+  {
+   "claim": "Shri Krishna receives the first honour (arghya) at the Rajasuya; Shishupala cannot bear it",
+   "ref": "Mahabharata (CE) 2.33.30-31",
+   "quote_sa": "शिशुपालस्तु तां पूजां वासुदेवे न चक्षमे",
+   "verified": true,
+   "sources": [
+    "GRETIL mbh_02_u.htm, read Dec 26 2026"
+   ]
+  },
+  {
+   "claim": "Shri Krishna promises Shishupala's mother (his father's sister) to forgive a hundred offences",
+   "ref": "Mahabharata (CE) 2.40.22",
+   "quote_sa": "अपराधशतं क्षाम्यं मया ह्यस्य पितृष्वसः",
+   "verified": true,
+   "sources": [
+    "GRETIL mbh_02_u.htm, read Dec 26 2026"
+   ]
+  },
+  {
+   "claim": "He says he cannot forgive the offence of today",
+   "ref": "Mahabharata (CE) 2.42.14",
+   "quote_sa": "इमं त्वस्य न शक्ष्यामि क्षन्तुमद्य व्यतिक्रमम्",
+   "verified": true,
+   "sources": [
+    "GRETIL mbh_02_u.htm, read Dec 26 2026"
+   ]
+  },
+  {
+   "claim": "Shishupala laughs aloud: forgive me or do not; what can come to me from you, angry or pleased?",
+   "ref": "Mahabharata (CE) 2.42.17, 2.42.20",
+   "quote_sa": "क्षम वा यदि ते श्रद्धा मा वा कृष्ण मम क्षम",
+   "verified": true,
+   "sources": [
+    "GRETIL mbh_02_u.htm, read Dec 26 2026"
+   ]
+  },
+  {
+   "claim": "While he speaks, Shri Krishna strikes off his head with the discus; he falls like a mountain struck by the thunderbolt",
+   "ref": "Mahabharata (CE) 2.42.21",
+   "quote_sa": "व्यपाहरच्छिरः क्रुद्धश्चक्रेणामित्रकर्षणः । स पपात महाबाहुर्वज्राहत इवाचलः",
+   "verified": true,
+   "sources": [
+    "GRETIL mbh_02_u.htm, read Dec 26 2026"
+   ]
+  },
+  {
+   "claim": "A light like the sun rises from his body, bows to Shri Krishna and enters him",
+   "ref": "Mahabharata (CE) 2.42.22-23",
+   "quote_sa": "ववन्दे तत्तदा तेजो विवेश च नराधिप",
+   "verified": true,
+   "sources": [
+    "GRETIL mbh_02_u.htm, read Dec 26 2026"
+   ]
+  },
+  {
+   "claim": "No finger is cut and no cloth is torn in the episode; Draupadi is named only when Shri Krishna takes leave of her",
+   "ref": "Mahabharata (CE) 2.42.17-34; 2.42.52",
+   "quote_sa": "सुभद्रां द्रौपदीं चैव सभाजयत केशवः",
+   "verified": true,
+   "sources": [
+    "GRETIL mbh_02_u.htm, read Dec 26 2026"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "महाभारत में, द्रौपदी ने श्रीकृष्ण की उँगली पर, साड़ी बाँधी ही नहीं! उस दिन हुआ, कुछ और भी अनोखा।",
+   "units": [
+    "[dramatically] महाभारत में, द्रौपदी ने श्रीकृष्ण की उँगली पर, साड़ी बाँधी ही नहीं!",
+    "[intense] उस दिन हुआ, कुछ और भी अनोखा।"
+   ],
+   "en": "In the Mahabharata, Draupadi never tied her sari on Shri Krishna's finger. What happened that day was even stranger.",
+   "card": "No sari on his finger"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "सबने सुना है: शिशुपाल पर चक्र चलाते हुए, श्रीकृष्ण की उँगली कटी, और द्रौपदी ने साड़ी फाड़कर बाँध दी।",
+   "units": [
+    "[storytelling] सबने सुना है: शिशुपाल पर चक्र चलाते हुए, श्रीकृष्ण की उँगली कटी, और द्रौपदी ने साड़ी फाड़कर बाँध दी।"
+   ],
+   "en": "We've all heard it: the discus flew at Shishupala, Shri Krishna's finger was cut, and Draupadi tore her sari to bandage it."
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर इस प्रसंग में, ना उँगली कटती है, ना साड़ी फटती है।",
+   "units": [
+    "[engaged] पर इस प्रसंग में, ना उँगली कटती है, ना साड़ी फटती है।"
+   ],
+   "en": "But in this episode, no finger is cut and no sari is torn.",
+   "cite": "Mahabharata (CE) 2.42.17-34"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "युधिष्ठिर के यज्ञ में, सबसे पहला सम्मान श्रीकृष्ण को मिला। चिढ़कर राजा शिशुपाल, भरी सभा में उनका अपमान करने लगे।",
+   "units": [
+    "[storytelling] युधिष्ठिर के यज्ञ में, सबसे पहला सम्मान श्रीकृष्ण को मिला।",
+    "[serious] चिढ़कर राजा शिशुपाल, भरी सभा में उनका अपमान करने लगे।"
+   ],
+   "en": "At Yudhishthira's sacrifice, the first honour went to Shri Krishna. Angered, King Shishupala began insulting him in the full assembly.",
+   "cite": "Mahabharata (CE) 2.33.30-32; 2.34"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "श्रीकृष्ण ने शिशुपाल की माँ को वचन दिया था, कि सौ अपराध क्षमा करेंगे। पर आज बोले:",
+   "units": [
+    "[warmly] श्रीकृष्ण ने शिशुपाल की माँ को वचन दिया था, कि सौ अपराध क्षमा करेंगे।",
+    "[serious] पर आज बोले:"
+   ],
+   "en": "Shri Krishna had promised Shishupala's mother to forgive a hundred offences. But today he said:",
+   "cite": "Mahabharata (CE) 2.40.22"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 6,
+   "voice": "krishna",
+   "hi": "आज का अपराध, मैं क्षमा नहीं करूँगा।",
+   "units": [
+    "[confident] [serious] आज का अपराध, मैं क्षमा नहीं करूँगा।"
+   ],
+   "en": "Today's offence, I will not forgive.",
+   "cite": "Mahabharata (CE) 2.42.14"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "शिशुपाल हँसे:",
+   "units": [
+    "[intense] शिशुपाल हँसे:"
+   ],
+   "en": "Shishupala laughed:",
+   "cite": "Mahabharata (CE) 2.42.17"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 8,
+   "voice": "shishupala",
+   "hi": "क्षमा करो, या मत करो! तुम्हारे क्रोध से, मेरा क्या बिगड़ेगा?",
+   "units": [
+    "[confident] [dramatically] क्षमा करो, या मत करो! तुम्हारे क्रोध से, मेरा क्या बिगड़ेगा?"
+   ],
+   "en": "Forgive me or do not! What can your anger do to me?",
+   "cite": "Mahabharata (CE) 2.42.20"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 9,
+   "voice": "narrator",
+   "hi": "वो बोल ही रहे थे, कि चक्र चला, और शिशुपाल गिर पड़े!",
+   "units": [
+    "[dramatically] वो बोल ही रहे थे, कि चक्र चला, और शिशुपाल गिर पड़े!"
+   ],
+   "en": "He was still speaking when the discus flew, and Shishupala fell!",
+   "cite": "Mahabharata (CE) 2.42.21",
+   "reveal": true,
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "SABHA PARVA 2.42.21",
+    "lines": [
+     "व्यपाहरच्छिरः",
+     "क्रुद्धश्चक्रेणामित्रकर्षणः॥"
+    ],
+    "translit": "vyapāharac chiraḥ kruddhaś cakreṇāmitrakarṣaṇaḥ",
+    "en": "“Angered, he struck off his head with the discus.”",
+    "band": "क्रुद्धश्चक्रेणामित्रकर्षणः"
+   }
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 10,
+   "voice": "narrator",
+   "hi": "तभी उनके शरीर से, सूर्य जैसा तेज उठा, श्रीकृष्ण को प्रणाम किया, और उन्हीं में समा गया!",
+   "units": [
+    "[dramatically] तभी उनके शरीर से, सूर्य जैसा तेज उठा, श्रीकृष्ण को प्रणाम किया, और उन्हीं में समा गया!"
+   ],
+   "en": "Then, from his body, rose a light like the sun. It bowed to Shri Krishna, and merged into him!",
+   "cite": "Mahabharata (CE) 2.42.22-23",
+   "reveal": true,
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "SABHA PARVA 2.42.23",
+    "lines": [
+     "ववन्दे तत्तदा तेजो",
+     "विवेश च नराधिप॥"
+    ],
+    "translit": "vavande tat tadā tejo viveśa ca narādhipa",
+    "en": "“That light bowed to him then, and entered him, O king.”",
+    "band": "ववन्दे तत्तदा तेजो विवेश च"
+   }
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 11,
+   "voice": "narrator",
+   "hi": "ना कटी उँगली, ना साड़ी। अपमान करने वाला भी, श्रीकृष्ण में ही समा गया।",
+   "units": [
+    "[confident] ना कटी उँगली, ना साड़ी।",
+    "[warmly] अपमान करने वाला भी, श्रीकृष्ण में ही समा गया।"
+   ],
+   "en": "No cut finger, no sari. Even the one who insulted him merged into Shri Krishna.",
+   "cite": "Mahabharata (CE) 2.42.23"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.12,
+   "id": 12,
+   "voice": "narrator",
+   "hi": "साड़ी वाली कहानी आपने कहाँ सुनी, घर में, या टीवी पर? बताइए। ऐसे सच के लिए, फ़ॉलो करें।",
+   "units": [
+    "[curious] साड़ी वाली कहानी आपने कहाँ सुनी, घर में, या टीवी पर? बताइए।",
+    "[warmly] ऐसे सच के लिए, फ़ॉलो करें।"
+   ],
+   "en": "Where did you hear the sari story: at home, or on TV? Tell us.",
+   "cta": true
+  }
+ ],
+ "engage": {
+  "prompt": "question",
+  "hi": "साड़ी वाली कहानी आपने कहाँ सुनी, घर में, या टीवी पर? बताइए।",
+  "en": "Where did you hear the sari story: at home, or on TV? 👇"
+ },
+ "thumbnail": {
+  "frame": "1.0s",
+  "hook": "Did Draupadi tie a sari on Krishna's finger?",
+  "stamp": "Not that day",
+  "line": "The Mahabharata",
+  "badge": "Sabha 2.42.21",
+  "zoom": 1.0,
+  "focus": [
+   540,
+   960
+  ]
+ },
+ "short": {
+  "tight": true,
+  "cta_over_art": true,
+  "music": "royal_court",
+  "format": "written as a short; nothing dropped",
+  "max_s": 75
+ },
+ "caption": "Everyone has heard it: the discus cuts Shri Krishna's finger and Draupadi tears her sari to bandage it. In the Mahabharata Critical Edition's Shishupala episode, no finger is cut and no cloth is torn. Shri Krishna is honoured first at Yudhishthira's sacrifice and Shishupala cannot bear it (Sabha 2.33.30-31). Shri Krishna had promised Shishupala's mother to forgive a hundred offences (2.40.22), but not the one of that day (2.42.14). Shishupala laughs: forgive me or do not (2.42.20). As he speaks, the discus strikes (2.42.21). Then a light like the sun rises from his body, bows to Shri Krishna and enters him (ववन्दे तत्तदा तेजो विवेश च, 2.42.23). The sari story is a later telling, loved and told with devotion.",
+ "youtube_title": "Draupadi never tied a sari on Krishna's finger #Shorts",
+ "comment_prompt": "Where did you hear the sari story: at home, or on TV? 👇",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Mahabharata",
+  "#Krishna",
+  "#Draupadi",
+  "#Shishupala",
+  "#Shorts"
+ ],
+ "avoid": [
+  "mocking the sari story or Raksha Bandhan",
+  "saying this was the 101st offence: the CE text here does not count them",
+  "showing blood or the severed head",
+  "naming a source for the sari story: we have not traced it"
+ ],
+ "verify_note": "MBh CE Sabha 2.33-2.42 read; all 18 parvas searched for a cut finger (GRETIL, star passages included). Research: series/untold-mahabharata/research/M24_shishupala.md"
+}
