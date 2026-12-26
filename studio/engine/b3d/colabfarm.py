@@ -4,7 +4,7 @@ python3 colabfarm.py <film module> <out folder> <work folder> --machines 4 [--ho
 Every machine draws small pieces of about 40 pictures; whatever is not HERE is still to be done, so a machine that is lost costs only its last minutes. Pictures come over every minute or two, checked by size.
 Machines are switched off when nothing is left, when this program ends for any reason, and by a watchdog of its own (--watch) if this program itself dies."""
 import sys, os, json, time, subprocess, threading, glob, re, argparse, importlib
-A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('out'); A.add_argument('work'); A.add_argument('--machines', type=int, default=4); A.add_argument('--hours', type=float, default=5); A.add_argument('--gpus', default='T4,L4,G4'); A.add_argument('--watch', type=int); A.add_argument('--lanes', type=int, default=3); A.add_argument('--dry', action='store_true'); A.add_argument('--who'); A.add_argument('--plan'); A.add_argument('--first', default=''); A.add_argument('--adopt', action='store_true')
+A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('out'); A.add_argument('work'); A.add_argument('--machines', type=int, default=4); A.add_argument('--hours', type=float, default=5); A.add_argument('--gpus', default='T4,L4,G4'); A.add_argument('--watch', type=int); A.add_argument('--lanes', type=int, default=3); A.add_argument('--dry', action='store_true'); A.add_argument('--who'); A.add_argument('--plan'); A.add_argument('--first', default=''); A.add_argument('--adopt', action='store_true'); A.add_argument('--auto', action='store_true')
 a = A.parse_args(); W = os.path.abspath(os.path.expanduser(a.work)); OUT = os.path.abspath(os.path.expanduser(a.out)); BEAT = W + '/beat'; names = ['m%d' % (k + 1) for k in range(a.machines)]; os.makedirs(OUT, exist_ok=True)
 def colab(*q, t=60):
     try: return subprocess.run(['colab', *q], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=t)
@@ -61,11 +61,16 @@ if Q['ack'] and os.path.exists('pack_%s.list' % Q['ack']): sent |= set(open('pac
 F = [f for f in glob.glob('f/*/0*.png') if re.search(r'/0\d{3}\.png$', f) and f not in sent][:120]; size = 0
 if F and Q['pack']: open('pack_%s.list' % Q['pack'], 'w').write('\n'.join(F)); subprocess.run('tar cf pack_%s.tar -T pack_%s.list' % (Q['pack'], Q['pack']), shell=True); size = os.path.getsize('pack_%s.tar' % Q['pack'])
 bad = {os.path.basename(o): open(o).read()[-300:] for o in glob.glob('L*/*.out') if 'Traceback' in open(o).read()}
-print('NODE ' + json.dumps(dict(ready=os.path.exists('ready'), lanes={l: [os.path.isdir(l), len(glob.glob(l + '/*.job'))] for l in Q['lanes']}, n=len(F), size=size, bad=bad, setup=open('setup.log').read()[-160:] if os.path.exists('setup.log') and not os.path.exists('ready') else '')))
+print('NODE ' + json.dumps(dict(cpu=os.cpu_count(), ready=os.path.exists('ready'), lanes={l: [os.path.isdir(l), len(glob.glob(l + '/*.job'))] for l in Q['lanes']}, n=len(F), size=size, bad=bad, setup=open('setup.log').read()[-160:] if os.path.exists('setup.log') and not os.path.exists('ready') else '')))
 '''
 ART = '/content/repo/studio/series/untold-mahabharata/art/b3d' if not os.environ.get('ART') else os.environ['ART']
 def ask(n, Q):
     f = '%s/node_%s.py' % (W, n); open(f, 'w').write('QUERY = %r\n' % json.dumps(Q) + NODE); o = colab('exec', '-s', n, '-f', f, t=75).stdout; g = re.findall(r'^NODE (\{.*\})\s*$', o, re.M); return json.loads(g[-1]) if g else None
+def auto(cpu):   # --auto: as many lanes as the machine has processor cores for. Drawing one picture is ~18 s of processor (body, hair, cloth) and only ~2 s of graphics card (measured on a T4, Dec 26 2026): cores decide the speed, not the card
+    W_ = {q['who']: sum(n for _, n in pieces(q['who'])) for c in M.SHOTS for q in c['who']}; W_ = {w: n for w, n in W_.items() if n and (not a.who or w in a.who.split(','))}; tot = sum(W_.values()) or 1; L = {}
+    sets = min(2 if cpu >= 24 else 1, len(pieces('set'))); n = max(2, round((cpu - 2 * sets) / 3.5)); who = sorted(W_, key=lambda w: W_[w])
+    S = [w for w in who for _ in range(max(1, round(n * W_[w] / tot)))]; S = (S + who[-1:] * n)[:max(n, len(who))] if who else []
+    return {**{'L%d' % j: w for j, w in enumerate(S)}, **{'Ls%d' % j: 'set' for j in range(sets)}}
 def plan(k):   # --plan S0:shishupala,L0:krishna,Ls:set = the lanes of machine 1 said outright
     if a.plan and k == 0: return dict(x.split(':') for x in a.plan.split(','))
     return share(k)
@@ -102,7 +107,12 @@ def work(k, n, had=False):
     if not had:
         with ThreadPoolExecutor(6) as E: list(E.map(lambda x: up(n, *x), F))
         say(n, 'kit uploaded')
-    lanes = plan(k); jobs = {l: {} for l in lanes}; mine = {}; ack = pack = None; c = 0; bad = 0; last = time.time(); idle = 0
+    if a.auto:
+        r = None
+        while r is None and not stopall.is_set(): r = ask(n, dict(lanes={}, jobs={}, ack=None, pack='', mod=a.mod, art=ART))
+        lanes = auto(r['cpu']); say(n, r['cpu'], 'cores, lanes', lanes)
+    else: lanes = plan(k)
+    jobs = {l: {} for l in lanes}; mine = {}; ack = pack = None; c = 0; bad = 0; last = time.time(); idle = 0
     while not stopall.is_set() and time.time() < END:
         c += 1; pack = '%s%s_%d' % (n, RUN, c); r = ask(n, dict(lanes=lanes, jobs=jobs, ack=ack, pack=pack, mod=a.mod, art=ART))
         if r is None:
