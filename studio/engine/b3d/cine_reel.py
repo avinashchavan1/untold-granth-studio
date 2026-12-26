@@ -43,6 +43,10 @@ def place_at(d, i):
     return np.clip(between('%s/%04d.png' % (d, lo), '%s/%04d.png' % (d, hi), (i - lo) / (hi - lo)) / 255, 0, 1)
 def dust(im):   # tiny hairs of the neck that turned with the head hang in the air as loose specks: whatever is that thin goes, beard and hair stay
     al = im[..., 3].astype('f') / 65535; d = cv2.GaussianBlur(al, (0, 0), 3.2 * im.shape[0] / 1280); k = np.clip((d - .21) / .16, 0, 1); im[..., 3] = im[..., 3] * (k * k * (3 - 2 * k)); return im
+def specks(im):   # loose dots in the air (ends of tiny hairs): small islands apart from the person go; a bowstring or an arrow is long and stays
+    n, L_, st, _ = cv2.connectedComponentsWithStats((im[..., 3] > 1500).astype('u1'), connectivity=8); m = 9 * im.shape[0] / 1280; bad = np.flatnonzero((st[:, 2] <= m) & (st[:, 3] <= m)); bad = bad[bad > 0]
+    if len(bad): k = cv2.dilate(np.isin(L_, bad).astype('u1'), np.ones((3, 3), 'u1')) > 0; big_ = np.isin(L_, bad, invert=True) & (L_ > 0); im[..., 3][k & ~big_] = 0
+    return im
 def tidy(im):   # few light samples leave thin hair speckled along the outline (as in reel3.py); -> premultiplied
     b = im.astype('f') / 65535; al = b[..., 3:]; p = np.dstack([b[..., :3] * al, al]); n = np.abs(al[..., 0] - cv2.medianBlur(al[..., 0], 3)); n = np.clip(cv2.GaussianBlur(n, (0, 0), 3) * 14, 0, 1)[..., None]; q = cv2.GaussianBlur(p, (0, 0), 1.15); p = p * (1 - n) + q * n; s = cv2.GaussianBlur(p[..., 3], (0, 0), 1.6); e = np.clip((.5 - np.abs(s - .5)) * 5, 0, 1)[..., None] * .85; p = p * (1 - e) + cv2.GaussianBlur(p, (0, 0), .95) * e; k = np.clip((p[..., 3:] - .06) / .94, 0, 1) / np.maximum(p[..., 3:], 1e-4); return p * k   # smooth, clean outlines
 def disc(p, r):   # out of focus the way a lens does it: every point becomes a small disc
@@ -84,7 +88,7 @@ def frame(c, i, t, T, suf=''):
     bg = place_at('%s/%s_set%s' % (a.root, c['id'], suf), i); bg = np.full((640, 360, 3), .5, 'f') if bg is None else bg; L = []
     for q in c['who']:
         f = near('%s/%s_%s%s' % (a.root, c['id'], q['who'], suf), i)
-        if f: L.append((q, tidy(dust(cv2.imread(f, -1)) if q['who'] == 'brahmana' else cv2.imread(f, -1))))
+        if f: L.append((q, tidy(dust(cv2.imread(f, -1)) if q['who'] == 'brahmana' else specks(cv2.imread(f, -1)))))
     h, w = (L[0][1] if L else bg).shape[:2]; im = cv2.resize(bg, (w, h), interpolation=cv2.INTER_LANCZOS4 if bg.shape[0] < h else cv2.INTER_AREA); amb = cv2.GaussianBlur(im, (0, 0), h * .02)
     if c.get('halo'):   # the sun behind Surya Dev's head: a soft disc and slow rays, a real point in the same world
         l, at, lens, fo, ro = cam_at(c, t); f = np.array(at) - l; f /= np.linalg.norm(f); r_ = np.cross(f, (0, 0, 1)); r_ /= np.linalg.norm(r_); u = np.cross(r_, f); d = (np.array(c['halo']) if c['halo'] != 1 else np.array(M.SE) + (0, .25, .04)) - l; soft_ = min(1, z / 3.0) if (z := d @ f) else 1; k = lens / 24 * h; cx, cy, R0 = w / 2 + d @ r_ / z * k, h / 2 - d @ u / z * k, .30 / z * k; y_, x_ = np.mgrid[0:h, 0:w].astype('f'); rr = np.hypot(x_ - cx, y_ - cy) / R0; an = np.arctan2(y_ - cy, x_ - cx)
