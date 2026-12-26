@@ -26,6 +26,7 @@ def person(w):
         if w != 'arcaka': garland(s, 'mala', .09, .0074, seed, .085, 1.8)
         if w.startswith('arjuna') or w == 'tapasvi': garland(s, 'mala2', .19, .0080, seed, .10, 1.8)
     if crowned: crown(s, hd); locks(s); temple(s)
+    if q.get('longbeard'): elder3(s, long=q['longbeard'], n=2600, only=True)   # Bhishma: a crown and a long white beard
     if hd in ('turban',): turban3(s, q['turban'], knot=-1 if w in ('shakuni', 'virata') else 1)
     if hd == 'band': turban3(s, '#c9a24a', band=True); elder3(s, r=.018, long=0, hl=(.080, .082, .076, .046, .010, .010, -.04, -.075), at=(0, .035, .2))
     if hd == 'knot': elder3(s, r=q.get('knot', .030), long=0, dens=q.get('dens', 16), fine=.0011, hl=q.get('hl', (.054, .057, .057, .040, .010, .006, -.040, -.075)))
