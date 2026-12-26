@@ -136,6 +136,7 @@ def guest(x, y, z, img, flip=False):   # a far-away guest: a cut-out picture of 
     H_ = 2.2; z -= foot * H_; w = H_ * W0 / H0 / 2; o = A('guest', [(x - w, y, z), (x + w, y, z), (x + w, y, z + H_), (x - w, y, z + H_)], [[0, 1, 2, 3]], m, False); u = o.data.uv_layers.new(name='UVMap'); X = (1, 0, 0, 1) if flip else (0, 1, 1, 0); [setattr(o.data.uv_layers[0].uv[k], 'vector', (X[k], (0, 0, 1, 1)[k])) for k in range(4)]; return o
 SEATS = (['raja07', 'raja12', 'shalya', 'raja19', 'raja05', 'shakuni', 'duryodhana', 'raja02', 'jayadratha', 'raja15', 'raja09', 'virata', 'raja20', 'kalinga', 'raja21', 'raja10'], ['vipra%02d' % i for i in (1, 6, 4, 13, 14, 9, 25, 16, 5, 22, 15, 29, 10, 27, 28)] + ['tapasvi'],
          ['raja%02d' % i for i in (1, 3, 4, 6, 8, 11, 13, 14, 16, 17, 18, 22, 23, 24)] + ['bhagadatta', 'sudakshina'], ['vipra%02d' % i for i in (2, 3, 7, 8, 11, 12, 17, 18, 19, 20, 21, 23, 24, 26)] + ['batu', 'arcaka'])   # M23
+AWAY = ('kalinga', 'arcaka')   # not in the arena until the owner decides about their faces (Dec 26 2026); their places stay empty, everybody else keeps his own
 DEV = (0, 7.0, 6.1); TARGET = (0, 9.0, 7.42)   # the hole in the device and the golden target beyond it, both on one line from the archer's bow (0, 0, 1.45) (M23)
 def rangabhumi():
     """Draupadi's swayamvara ground (Adi 1.176.15-24): level open ground with a wall round it, white pavilions like Himalaya peaks with golden lattice, flowers, seated kings; the device hangs high in the air with a small hole, the golden target beyond it"""
@@ -153,7 +154,7 @@ def rangabhumi():
         P.box('roof', (-9.7, Y + 2.2, 6.0), (9.7, Y + 5, 6.35), st2); P.box('roofg', (-9.7, Y + 2.16, 6.08), (9.7, Y + 2.2, 6.16), g); [tower((i * 4.4, Y + 3.8, 6.3), .95, 3.4 if i else 4.8, st, g, saf, 0, i) for i in (-2, -1, 0, 1, 2)]
         P.garland((-8.8, Y + 2.3, 5.6), (0, Y + 2.3, 5.6), .7, 150, [mat('mg1', '#f09a1c', .7), mat('mg2', '#f6e6c8', .7)]); P.garland((0, Y + 2.3, 5.6), (8.8, Y + 2.3, 5.6), .7, 150, [mat('mg1', '#f09a1c', .7), mat('mg3', '#c8242c', .7)])
         side = SEATS[turn]   # the guests stand on the steps: kings on two sides, brahmins on the other two; nobody is there twice
-        for k, who in enumerate(side): j = k % 2; i = k // 2 - (len(side) // 2 - 1) / 2; guest(i * 2.25 + (.56 if j else -.56) + R.uniform(-.14, .14), Y - .55 + j * 1.05, .45 * (j + 1), who, R.random() < .5)
+        for k, who in enumerate(side): j = k % 2; i = k // 2 - (len(side) // 2 - 1) / 2; p = (i * 2.25 + (.56 if j else -.56) + R.uniform(-.14, .14), Y - .55 + j * 1.05, .45 * (j + 1), who, R.random() < .5); who in AWAY or guest(*p)
         P.box('rail', (-9.6, Y - 1.36, .92), (9.6, Y - 1.20, 1.04), st); P.box('rail', (-9.6, Y - 1.36, 0), (9.6, Y - 1.20, .16), st); [P.lathe('bal', (i * .32, Y - 1.28, .16), [(0, .06), (.1, .085), (.3, .045), (.5, .03), (.6, .05), (.7, .03), (.78, .06)], st, 14) for i in range(-30, 31)]
         [setattr(o, 'matrix_world', Q @ o.matrix_world) for o in bpy.data.objects if o not in had]
     # the device: two tall gilded masts carry a beam; from it hangs a wooden wheel with a small round hole in its middle; the plain golden disc hangs behind the hole

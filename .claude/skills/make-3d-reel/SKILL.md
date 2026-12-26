@@ -50,6 +50,8 @@ After every film: each new fault goes into the table below the same day, with th
 | M23: six guests of the crowd made from only two faces (Arjuna's and the old brahmin's), recoloured | the owner angry, all guests built again (Dec 25) | gate 7: `castlib.py check` + the line-up |
 | M23: Arjuna did not read as Indian (owner, Dec 26 2026): darkest skin of the leads, .28 African share in the base head, extra lip volume, thin moustache, bare temples; he looked acceptable in the studio still, darker in film light | a new face, 22 guests again, the preview again | leads: skin about Karna's (#80-#8a), African share .03-.20, no lip volume, hair over the temples; look at every face INSIDE a film shot beside Karna before the owner sees it. `faces.py` now has these limits |
 | M23: the big moment (five arrows, the falling target) was shown from the archer's place: a few pixels, over in a blink | one more shot | for the payoff of a story ask: how big is it on a phone, how many seconds is it seen? Give it a close shot of its own, slower than life |
+| M23: Arjuna aiming high, filmed from the side: only the white of his eyes was seen (`look` is capped at 28 degrees up and the head took 82 % of it) | 7 pictures | archer or anybody looking far up or sideways: `follow=1.0` plus a little more in `head`, the camera nearer to where he looks; enlarge the EYES in the first full-size pictures, small tests do not show it |
+| M23: a guest with a face the owner had objected to stood in the final arrow shot | 9 pictures | look at every guest who is in the picture, at full size, before a place is rendered; `sets3.AWAY` leaves somebody out without moving the others |
 
 ## 1. Start (a fresh machine)
 ```

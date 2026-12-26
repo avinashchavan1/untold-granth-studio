@@ -52,8 +52,8 @@ def shots():
     dict(id='11', at=47.23, set='rangabhumi', light='close', stop=2.0, near=0, cam=cam([(0, (-.50, -2.25, 1.55)), (3.0, (-.34, -2.02, 1.58))], [(0, (0, 0, 1.56)), (3.0, (0, 0, 1.59))], [(0, 44), (3.0, 44)], (0, -.08, 1.7)),
         who=[W('arjunav', route=M['a11'], wide=.03, curl=22, mood=[(0, 'resolve', .4), (1.0, 'knowing', .5), (2.2, 'resolve', .6)], look=[(0, (-.45, -3, 1.66)), (1.1, (-.45, -3, 1.66)), (2.6, (2.6, -4.5, 3.6))], arms={}, blinks=(.6, 1.75), seed=13)]),
     # 12 strung, drawn, five arrows, the target falls
-    dict(id='12', at=50.2, dense=((RELEASE - .02, 9),), set='rangabhumi', extra='volley', stop=5.6, cam=cam([(0, (2.75, .95, 1.30)), (3.4, (2.35, .85, 1.36))], [(0, (0, .29, 1.72)), (3.4, (0, .29, 1.84))], [(0, 23), (3.4, 23)], (0, 0, 1.6)),
-        who=[W('arjunav', route=M['a12'], lit=90, mood=[(0, 'resolve', .7)], look=[(0, HOLE)], arms={}, bow=dict(aim=HOLE, up=((-.5, 0), (1.5, 1)), pull=((1.75, 0), (3.05, 1)), loose=RELEASE), side_=((-.5, 0), (1.7, -9)), blinks=(.5,), seed=15)]),
+    dict(id='12', at=50.2, dense=((RELEASE - .02, 9),), set='rangabhumi', extra='volley', stop=5.6, cam=cam([(0, (2.50, 1.62, 1.30)), (3.4, (2.14, 1.44, 1.36))], [(0, (0, .29, 1.72)), (3.4, (0, .29, 1.84))], [(0, 23), (3.4, 23)], (0, 0, 1.6)),
+        who=[W('arjunav', route=M['a12'], lit=90, follow=1.0, head=[(0, (-4, 0, 6))], mood=[(0, 'resolve', .7)], look=[(0, HOLE)], arms={}, bow=dict(aim=HOLE, up=((-.5, 0), (1.5, 1)), pull=((1.75, 0), (3.05, 1)), loose=RELEASE), side_=((-.5, 0), (1.7, -9)), blinks=(.5,), seed=15)]),
     # 12b beside the device, slower than life: five arrows go through the hole and strike, the target falls (owner's preview, Dec 26 2026: from the archer's place all this was too small to see)
     dict(id='12b', at=53.62, each=1, set='rangabhumi', extra='volley', rel=-.12, fly=.95, grav=4.2, stop=5.6, cam=cam([(0, (-3.55, 4.35, 5.65)), (2.2, (-3.40, 4.30, 5.50))], [(0, (-.32, 7.75, 6.55)), (.95, (-.32, 7.75, 6.55)), (2.2, (-.32, 7.75, 6.05))], [(0, 20.5), (2.2, 20.5)], (0, 8, 6.7)), who=[]),
     # 13 the golden disc on the ground, five arrows in it
