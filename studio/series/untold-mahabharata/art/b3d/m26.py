@@ -14,7 +14,7 @@ GF, YF = (0, 0), (0, -1.02)    # on the plain: the same
 KF, AF = (1.05, -.70), (1.60, -.88)   # Shri Krishna; Arjuna comes to a stop behind him
 def motions():
     from mocap3 import Motion; wait = lambda a, amp=.5: [dict(clip='137_41', a=a, at=-1.5, rate=.8, hold=True, amp=amp)]; talk = lambda a, rate=.5: [dict(clip='18_08', a=a, at=-1.5, rate=rate, hold=True, amp=.8)]; m = lambda p, h, takes, **q: Motion(takes, anchor=(1.5, *p, h), T=(-2, 11), **q); W = dict(leg=.80)
-    return dict(g1=m(GF, 0, wait(4.0, .35)), gc=m(GC, 0, wait(2.4, .35)), gt=m(GC, 0, wait(5.6, .35)), gs=m(GC, 0, talk(2.9, .4)), gf=m(GF, 0, wait(5.6, .35)), d2=m(DC, 180, wait(4.0)), d5=m(DC, 180, wait(2.4)), y1=m((0, 0), 0, wait(4.0)), y8=m(YF, 180, wait(2.4)), y9=m(YF, 180, wait(4.0)), k11=m(KF, -90, wait(4.0)),
+    return dict(g1=m(GF, 0, wait(4.0, .35)), gc=m(GC, 0, wait(2.4, .35)), gt=m(GC, 0, wait(4.0, .35)), gs=m(GC, 0, talk(2.9, .4)), gf=m(GF, 0, wait(2.4, .35)), d2=m(DC, 180, wait(4.0)), d5=m(DC, 180, wait(2.4)), y1=m((0, 0), 0, wait(4.0)), y8=m(YF, 180, wait(2.4)), y9=m(YF, 180, wait(4.0)), k11=m(KF, -90, wait(4.0)),
         y7=Motion([dict(clip='16_33', a=.1, at=-1.2, rate=.66, stride=.84), dict(clip='137_41', a=2.0, at=2.1, rate=.8, hold=True, amp=.5)], anchor=(2.3, *YF, 180), T=(-2, 8), over=-.02, track=.07),
         a11=Motion([dict(clip='16_33', a=.1, at=-1.1, rate=.72, stride=.84), dict(clip='137_41', a=2.0, at=2.1, rate=.8, hold=True, amp=.5)], anchor=(2.3, *AF, 180), T=(-2, 8), over=-.02, track=.07))
 def shots():
@@ -32,7 +32,7 @@ def shots():
         who=[Y(route=M['y1'], floor=0, mood=[(0, 'sad', .5), (2.0, 'surprise', .35)], follow=1.0, look=[(0, (0, -.75, 1.35))], blinks=(1.2,), seed=5)]),
     # 2 what everybody believes: her son before her, light pours over him
     dict(id='02', at=L_[2], set='chamber', light='lamp', stop=4.0, ev=.10, extra='iron', cam=cam([(0, (-3.75, -.20, 1.42)), (3.3, (-3.45, -.14, 1.46))], [(0, (0, .02, 1.26)), (3.3, (0, .02, 1.28))], [(0, 30), (3.3, 31)], (0, -.3, 1.5)),
-        who=[W('gandhari', route=M['gc'], mood=[(0, 'calm')], look=[(0, (0, -.50, 1.70))], arms={'R': [(0, 'calm'), (.4, 'calm'), (2.0, 'bless')], 'L': low}, blinks=(), seed=7), W('duryodhana', lit=180, route=M['d2'], iron=((1.5, 0), (3.3, .55)), mood=[(0, 'pride', .6)], look=[(0, (0, .50, 1.56))], arms={'R': low, 'L': low}, blinks=(1.3,), seed=8)]),
+        who=[W('gandhari', route=M['gc'], mood=[(0, 'calm')], look=[(0, (0, -.50, 1.70))], arms={'R': [(0, 'calm'), (.4, 'calm'), (2.0, 'bless')], 'L': low}, life=.12, blinks=(), seed=7), W('duryodhana', lit=180, route=M['d2'], iron=((1.5, 0), (3.3, .55)), mood=[(0, 'pride', .6)], look=[(0, (0, .50, 1.56))], arms={'R': low, 'L': low}, blinks=(1.3,), seed=8)]),
     # 2b hard as a thunderbolt
     dict(id='02b', at=L_[2] + 3.30, set='chamber', light='lclose', near=0, stop=2.6, ev=.10, extra='iron2', cam=cam([(0, (-.72, 1.24, 1.44)), (3.4, (-.50, 1.02, 1.52))], [(0, (0, -.50, 1.52)), (3.4, (0, -.50, 1.58))], [(0, 38), (3.4, 40)], (0, -.55, 1.7)),
         who=[W('duryodhana', lit=180, floor=0, route=M['d2'], iron=((.1, .45), (1.6, .95)), mood=[(0, 'pride', .7), (2.0, 'pride', .95)], look=[(0, (-.3, 2.5, 1.75))], arms={'R': low, 'L': low}, lean=((0, 0), (2.4, -3)), blinks=(.7,), seed=9)]),
@@ -41,7 +41,7 @@ def shots():
         who=[W('gandhari', route=M['gt'], floor=0, mood=[(0, 'calm')], look=[(0, (0, -6, 1.45))], arms=fold, blinks=(), seed=11)]),
     # 4 she ties the cloth over her own eyes
     dict(id='04', at=L_[4], set='chamber', light='lclose', near=0, stop=2.4, ev=.10, cam=cam([(0, (.52, -.86, 1.56)), (6.5, (.20, -.98, 1.57))], [(0, (0, .46, 1.57)), (6.5, (0, .46, 1.56))], [(0, 34), (6.5, 38)], gc),
-        who=[W('gandhari', route=M['gc'], floor=0, mood=[(0, 'calm'), (2.4, 'resolve', .4), (5.0, 'calm')], look=[(0, (0, -6, 1.45))], arms={'R': [(0, 'temple'), (4.0, 'temple'), (6.0, 'folded')], 'L': [(0, 'temple'), (4.1, 'temple'), (6.0, 'calm')]}, head=[(0, (6, 0, 0)), (4.0, (6, 0, 0)), (5.8, (-1, 0, 0))], blinks=(), seed=13)]),
+        who=[W('gandhari', route=M['gc'], floor=0, mood=[(0, 'calm'), (2.4, 'resolve', .4), (5.0, 'calm')], look=[(0, (0, -6, 1.45))], arms={'R': [(0, 'temple'), (4.0, 'temple'), (6.0, 'folded')], 'L': [(0, 'temple'), (4.1, 'temple'), (6.0, 'calm')]}, head=[(0, (6, 0, 0)), (4.0, (6, 0, 0)), (5.8, (-1, 0, 0))], life=.12, blinks=(), seed=13)]),
     # 5 her son asks for her blessing, again and again
     dict(id='05', at=L_[5], set='chamber', light='lamp', stop=3.6, ev=.10, cam=cam([(0, (-3.55, -.85, 1.50)), (6.5, (-3.35, -.35, 1.50))], [(0, (0, .0, 1.26)), (6.5, (0, .02, 1.28))], [(0, 30), (6.5, 31)], (0, 0, 1.55)),
         who=[W('gandhari', route=M['gt'], mood=[(0, 'sad', .4), (4.0, 'resolve', .4)], look=[(0, (0, -.50, 1.62))], arms=fold, blinks=(), seed=15), W('duryodhana', lit=180, route=M['d5'], mood=[(0, 'ask', .7), (3.4, 'ask', .9)], look=[(0, (0, .50, 1.52))], arms={}, namaste=(-1, -.5), life=.05, lean=((0, 0), (1.8, 10), (4.4, 10), (6.0, 4)), blinks=(1.4, 4.0), seed=16)]),
