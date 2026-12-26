@@ -31,7 +31,7 @@ def shots():
     dict(id='01b', at=4.55, set='kuru_dusk', light='dclose', near=0, stop=2.0, extra='gaze', cam=cam([(0, (-.56, -1.62, 1.54)), (3.75, (-.46, -1.36, 1.54))], [(0, (.01, -.20, 1.54)), (3.75, (.01, -.24, 1.53))], [(0, 34), (3.75, 36)], (0, -.24, 1.45)),
         who=[Y(route=M['y1'], floor=0, mood=[(0, 'sad', .5), (2.0, 'surprise', .35)], follow=1.0, look=[(0, (0, -.75, 1.35))], blinks=(1.2,), seed=5)]),
     # 2 what everybody believes: her son before her, light pours over him
-    dict(id='02', at=L_[2], set='chamber', light='lamp', stop=4.0, ev=.10, extra='iron', cam=cam([(0, (-3.75, -.20, 1.42)), (3.3, (-3.45, -.14, 1.46))], [(0, (0, .02, 1.26)), (3.3, (0, .02, 1.28))], [(0, 30), (3.3, 31)], (0, -.3, 1.5)),
+    dict(id='02', at=L_[2], set='chamber', light='lamp', stop=4.0, ev=.10, extra='iron', cam=cam([(0, (-3.75, -.20, 1.42)), (3.3, (-3.45, -.14, 1.46))], [(0, (0, .02, 1.21)), (3.3, (0, .02, 1.21))], [(0, 30), (3.3, 31)], (0, -.3, 1.5)),
         who=[W('gandhari', route=M['gc'], mood=[(0, 'calm')], look=[(0, (0, -.50, 1.70))], arms={'R': [(0, 'calm'), (.4, 'calm'), (2.0, 'bless')], 'L': low}, life=.12, blinks=(), seed=7), W('duryodhana', lit=180, route=M['d2'], iron=((1.5, 0), (3.3, .55)), mood=[(0, 'pride', .6)], look=[(0, (0, .50, 1.56))], arms={'R': low, 'L': low}, blinks=(1.3,), seed=8)]),
     # 2b hard as a thunderbolt
     dict(id='02b', at=L_[2] + 3.30, set='chamber', light='lclose', near=0, stop=2.6, ev=.10, extra='iron2', cam=cam([(0, (-.72, 1.24, 1.44)), (3.4, (-.50, 1.02, 1.52))], [(0, (0, -.50, 1.52)), (3.4, (0, -.50, 1.58))], [(0, 38), (3.4, 40)], (0, -.55, 1.7)),
@@ -73,7 +73,7 @@ def shots():
     dict(id='11', at=L_[11], set='kuru_dusk', stop=3.4, cam=cam([(0, (-1.75, -1.42, 1.50)), (3.83, (-1.60, -1.12, 1.52))], [(0, (1.15, -.82, 1.42)), (3.83, (1.15, -.66, 1.44))], [(0, 31), (3.83, 32)], (1.05, -.7, 1.6)),
         who=[W('krishna', route=M['k11'], lit=90, mood=[(0, 'calm'), (2.0, 'smile', .35)], look=[(0, (0, 0, 1.5)), (1.6, (0, 0, 1.5)), (2.8, (-.6, -1.2, 1.55))], arms={'R': low, 'L': low}, blinks=(1.0, 2.9), seed=33), W('arjuna', route=M['a11'], lit=90, mood=[(0, 'fear', .6)], look=[(0, (0, -.2, 1.5))], follow=1.0, arms={}, blinks=(1.5,), seed=34)]),
     # 12 her anger goes; she comforts him like a mother
-    dict(id='12', at=L_[12], set='kuru_dawn', stop=3.4, cam=cam([(0, (-3.45, -1.10, 1.50)), (6.13, (-3.20, -.70, 1.50))], [(0, (0, -.52, 1.28)), (6.13, (0, -.50, 1.32))], [(0, 30), (6.13, 32)], (0, -.4, 1.5)),
+    dict(id='12', at=L_[12], set='kuru_dawn', stop=3.4, cam=cam([(0, (-3.45, -1.10, 1.50)), (6.13, (-3.20, -.70, 1.50))], [(0, (0, -.54, 1.28)), (6.13, (0, -.60, 1.30))], [(0, 30), (6.13, 30)], (0, -.4, 1.5)),
         who=[W('gandhari', route=M['gf'], mood=[(0, 'sad', .4), (2.0, 'calm'), (3.6, 'smile', .5)], look=[(0, (0, -1.12, 1.55))], arms={'R': [(0, 'folded'), (1.0, 'folded'), (3.0, 'crownbless')], 'L': low}, blinks=(), seed=35), Y(route=M['y9'], lit=180, mood=[(0, 'weep', .7), (3.6, 'devotion', .7)], look=[(0, (0, 0, .9)), (3.4, (0, 0, .9)), (5.0, (0, 0, 1.45))], lean=((0, 28), (6.2, 25)), blinks=(1.4, 4.4), seed=36)]),
     # 13 the question goes to us
     dict(id='13', at=L_[13], set='kuru_dawn', light='close', near=0, stop=2.2, cam=cam([(0, (-.48, -1.62, 1.50)), (5.9, (-.34, -1.28, 1.52))], [(0, (0, 0, 1.52)), (5.9, (0, 0, 1.56))], [(0, 42), (5.9, 43)], g),
@@ -104,8 +104,8 @@ class _P(list):
     def __init__(p, X): super().__init__(X['all']); p.X = X
 def props_of(S3, c, old):   # light only: what her gaze does (golden for the popular scene, a thin pale ray for the text's own)
     import sudarshana as U; bpy = S3.bpy; [bpy.data.objects.remove(o) for o in old] if old else None; n = set(bpy.data.objects); X = {}; e = c.get('extra')
-    if e in ('iron', 'iron2'): X['h'] = U.halo('ironglow', '#ffc862', 2.4, .0, 2.4); X['l'] = S3.light('POINT', (0, 0, 1), 0, .1, '#ffd080')
-    if e in ('gaze', 'gaze2'): X['h'] = U.halo('gazeglow', '#ffe6b0', 1.5, .0, 2.6)
+    if e in ('iron', 'iron2'): X['h'] = U.halo('ironglow', '#ff9e36', 1.1, .0, 2.2, add=True); X['l'] = S3.light('POINT', (0, 0, 1), 0, .1, '#ffd080')
+    if e in ('gaze', 'gaze2'): X['h'] = U.halo('gazeglow', '#ffd58a', 1.0, .0, 2.6, add=True)
     X['all'] = [o for o in bpy.data.objects if o not in n]; return _P(X)
 def props_at(S3, c, p, t):
     import sudarshana as U; X = p.X; e = c.get('extra'); V = S3.Vector; sm = lambda a, b: (lambda x: x * x * (3 - 2 * x))(max(0, min(1, (t - a) / (b - a))))
