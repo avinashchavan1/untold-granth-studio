@@ -31,7 +31,7 @@ def shots():
     dict(id='01b', at=4.55, set='kuru_dusk', light='dclose', near=0, stop=2.0, extra='gaze', cam=cam([(0, (-.56, -1.62, 1.54)), (3.75, (-.46, -1.36, 1.54))], [(0, (.01, -.20, 1.54)), (3.75, (.01, -.24, 1.53))], [(0, 34), (3.75, 36)], (0, -.24, 1.45)),
         who=[Y(route=M['y1'], floor=0, mood=[(0, 'sad', .5), (2.0, 'surprise', .35)], follow=1.0, look=[(0, (0, -.75, 1.35))], blinks=(1.2,), seed=5)]),
     # 2 what everybody believes: her son before her, light pours over him
-    dict(id='02', at=L_[2], set='chamber', light='lamp', stop=4.0, ev=.10, extra='iron', cam=cam([(0, (-3.75, -.20, 1.42)), (3.3, (-3.45, -.14, 1.46))], [(0, (0, .02, 1.21)), (3.3, (0, .02, 1.21))], [(0, 30), (3.3, 31)], (0, -.3, 1.5)),
+    dict(id='02', at=L_[2], set='chamber', light='lamp', stop=4.0, ev=.10, extra='iron', cam=cam([(0, (-3.75, -.20, 1.42)), (3.3, (-3.45, -.14, 1.46))], [(0, (0, -.02, 1.21)), (3.3, (0, -.04, 1.21))], [(0, 30), (3.3, 31)], (0, -.3, 1.5)),
         who=[W('gandhari', route=M['gc'], mood=[(0, 'calm')], look=[(0, (0, -.50, 1.70))], arms={'R': [(0, 'calm'), (.4, 'calm'), (2.0, 'bless')], 'L': low}, life=.12, blinks=(), seed=7), W('duryodhana', lit=180, route=M['d2'], iron=((1.5, 0), (3.3, .55)), mood=[(0, 'pride', .6)], look=[(0, (0, .50, 1.56))], arms={'R': low, 'L': low}, blinks=(1.3,), seed=8)]),
     # 2b hard as a thunderbolt
     dict(id='02b', at=L_[2] + 3.30, set='chamber', light='lclose', near=0, stop=2.6, ev=.10, extra='iron2', cam=cam([(0, (-.72, 1.24, 1.44)), (3.4, (-.50, 1.02, 1.52))], [(0, (0, -.50, 1.52)), (3.4, (0, -.50, 1.58))], [(0, 38), (3.4, 40)], (0, -.55, 1.7)),
@@ -46,7 +46,7 @@ def shots():
     dict(id='05', at=L_[5], set='chamber', light='lamp', stop=3.6, ev=.10, cam=cam([(0, (-3.55, -.85, 1.50)), (6.5, (-3.35, -.35, 1.50))], [(0, (0, .0, 1.26)), (6.5, (0, .02, 1.28))], [(0, 30), (6.5, 31)], (0, 0, 1.55)),
         who=[W('gandhari', route=M['gt'], mood=[(0, 'sad', .4), (4.0, 'resolve', .4)], look=[(0, (0, -.50, 1.62))], arms=fold, blinks=(), seed=15), W('duryodhana', lit=180, route=M['d5'], mood=[(0, 'ask', .7), (3.4, 'ask', .9)], look=[(0, (0, .50, 1.52))], arms={}, namaste=(-1, -.5), life=.05, lean=((0, 0), (1.8, 10), (4.4, 10), (6.0, 4)), blinks=(1.4, 4.0), seed=16)]),
     # 6 "where there is dharma, there is victory"
-    dict(id='06', at=L_[6], set='chamber', light='lclose', near=0, stop=2.0, ev=.10, cam=cam([(0, (-.52, -1.02, 1.52)), (3.2, (-.40, -.82, 1.53))], [(0, (0, .45, 1.59)), (3.2, (0, .45, 1.60))], [(0, 45), (3.2, 47)], gc),
+    dict(id='06', at=L_[6], set='chamber', light='lclose', near=0, stop=2.0, ev=.10, cam=cam([(0, (-.52, -1.02, 1.52)), (3.2, (-.40, -.82, 1.53))], [(0, (0, .45, 1.60)), (3.2, (0, .45, 1.62))], [(0, 45), (3.2, 47)], gc),
         who=[W('gandhari', route=M['gs'], floor=0, lips=(5, L_[6]), mood=[(0, 'resolve', .6), (1.5, 'resolve', .8)], look=[(0, (0, -.50, 1.62))], arms={'R': low, 'L': low}, head=[(0, (0, 0, 0)), (1.3, (0, 0, 0)), (1.9, (4, 0, 0)), (2.7, (0, 0, 0))], blinks=(), seed=17)]),
     # 7 the empty plain
     dict(id='07', at=L_[7], set='kuru_dusk', stop=5.0, cam=cam([(0, (-2.30, -4.60, 1.60)), (4.1, (-2.00, -3.95, 1.60))], [(0, (.05, 0, 1.55)), (4.1, (.05, 0, 1.52))], [(0, 30), (4.1, 31)], (0, 0, 1.4)),
@@ -58,10 +58,10 @@ def shots():
     dict(id='08', at=L_[8], set='kuru_dusk', light='dclose', near=0, stop=2.0, cam=cam([(0, (-.56, .52, 1.58)), (4.95, (-.42, .30, 1.61))], [(0, (0, -1.00, 1.62)), (4.95, (0, -1.00, 1.64))], [(0, 41), (4.95, 44)], yh),
         who=[Y(route=M['y8'], lit=180, floor=0, lips=(7, L_[8]), mood=[(0, 'respect', .7), (1.6, 'sad', .9), (3.4, 'weep', .8)], look=[(0, (0, 0, 1.50)), (3.0, (0, 0, 1.50)), (4.4, (0, 0, 1.1))], head=[(0, (0, 0, 0)), (2.2, (0, 0, 0)), (2.9, (4, 0, 0)), (4.6, (7, 0, 0))], blinks=(.8, 2.9), seed=23)]),
     # 9 she is silent
-    dict(id='09', at=L_[9], set='kuru_dusk', light='dclose', near=0, stop=2.0, cam=cam([(0, (-.50, -1.38, 1.50)), (2.05, (-.42, -1.24, 1.52))], [(0, (0, 0, 1.58)), (2.05, (0, 0, 1.565))], [(0, 44), (2.05, 45)], g),
+    dict(id='09', at=L_[9], set='kuru_dusk', light='dclose', near=0, stop=2.0, cam=cam([(0, (-.50, -1.38, 1.50)), (2.05, (-.42, -1.24, 1.52))], [(0, (0, 0, 1.59)), (2.05, (0, 0, 1.60))], [(0, 43), (2.05, 43)], g),
         who=[W('gandhari', route=M['g1'], floor=0, mood=[(0, 'anger', .45), (1.6, 'anger', .6)], look=[(0, (0, -1.12, 1.5)), (.8, (0, -1.12, 1.5)), (2.05, (0, -1.0, 1.1))], arms=fold, head=[(0, (0, 0, 0)), (.9, (0, 0, 0)), (2.05, (6, 0, 0))], blinks=(), seed=25)]),
     # 9b he bows toward her feet
-    dict(id='09b', at=L_[9] + 2.05, set='kuru_dusk', stop=3.6, extra='gaze2', cam=cam([(0, (-3.55, -.95, 1.44)), (3.4, (-3.30, -.75, 1.36))], [(0, (0, -.52, 1.22)), (3.4, (0, -.50, 1.16))], [(0, 29), (3.4, 30)], (0, -.5, 1.4)),
+    dict(id='09b', at=L_[9] + 2.05, set='kuru_dusk', stop=3.6, extra='gaze2', cam=cam([(0, (-3.55, -.95, 1.44)), (3.4, (-3.30, -.75, 1.36))], [(0, (0, -.53, 1.22)), (3.4, (0, -.54, 1.17))], [(0, 29), (3.4, 29)], (0, -.5, 1.4)),
         who=[W('gandhari', route=M['g1'], mood=[(0, 'anger', .5)], look=[(0, (0, -.9, .9))], arms=fold, head=[(0, (9, 0, 0))], blinks=(), seed=27), Y(route=M['y9'], lit=180, mood=[(0, 'sad', .9)], look=[(0, (0, 0, .6))], lean=((0, 2), (.3, 2), (2.9, 40), (3.5, 41)), head=[(0, (5, 0, 0)), (2.6, (12, 0, 0))], blinks=(.9,), seed=28)]),
     # 9c the gaze falls on the tips of his fingers
     dict(id='09c', at=L_[9] + 5.55, set='kuru_dusk', light='dclose', near=0, stop=2.0, extra='gaze', cam=cam([(0, (-.62, -1.12, 1.58)), (3.2, (-.52, -.98, 1.57))], [(0, (.02, -.24, 1.57)), (3.2, (.02, -.26, 1.575))], [(0, 31), (3.2, 33.5)], (.02, -.30, 1.51)),
@@ -73,10 +73,10 @@ def shots():
     dict(id='11', at=L_[11], set='kuru_dusk', stop=3.4, cam=cam([(0, (-1.75, -1.42, 1.50)), (3.83, (-1.60, -1.12, 1.52))], [(0, (1.15, -.82, 1.42)), (3.83, (1.15, -.66, 1.44))], [(0, 31), (3.83, 32)], (1.05, -.7, 1.6)),
         who=[W('krishna', route=M['k11'], lit=90, mood=[(0, 'calm'), (2.0, 'smile', .35)], look=[(0, (0, 0, 1.5)), (1.6, (0, 0, 1.5)), (2.8, (-.6, -1.2, 1.55))], arms={'R': low, 'L': low}, blinks=(1.0, 2.9), seed=33), W('arjuna', route=M['a11'], lit=90, mood=[(0, 'fear', .6)], look=[(0, (0, -.2, 1.5))], follow=1.0, arms={}, blinks=(1.5,), seed=34)]),
     # 12 her anger goes; she comforts him like a mother
-    dict(id='12', at=L_[12], set='kuru_dawn', stop=3.4, cam=cam([(0, (-3.45, -1.10, 1.50)), (6.13, (-3.20, -.70, 1.50))], [(0, (0, -.54, 1.28)), (6.13, (0, -.60, 1.30))], [(0, 30), (6.13, 30)], (0, -.4, 1.5)),
+    dict(id='12', at=L_[12], set='kuru_dawn', stop=3.4, cam=cam([(0, (-3.45, -1.10, 1.50)), (6.13, (-3.20, -.70, 1.50))], [(0, (0, -.54, 1.26)), (6.13, (0, -.53, 1.25))], [(0, 29), (6.13, 28)], (0, -.4, 1.5)),
         who=[W('gandhari', route=M['gf'], mood=[(0, 'sad', .4), (2.0, 'calm'), (3.6, 'smile', .5)], look=[(0, (0, -1.12, 1.55))], arms={'R': [(0, 'folded'), (1.0, 'folded'), (3.0, 'crownbless')], 'L': low}, blinks=(), seed=35), Y(route=M['y9'], lit=180, mood=[(0, 'weep', .7), (3.6, 'devotion', .7)], look=[(0, (0, 0, .9)), (3.4, (0, 0, .9)), (5.0, (0, 0, 1.45))], lean=((0, 28), (6.2, 25)), blinks=(1.4, 4.4), seed=36)]),
     # 13 the question goes to us
-    dict(id='13', at=L_[13], set='kuru_dawn', light='close', near=0, stop=2.2, cam=cam([(0, (-.48, -1.62, 1.50)), (5.9, (-.34, -1.28, 1.52))], [(0, (0, 0, 1.52)), (5.9, (0, 0, 1.56))], [(0, 42), (5.9, 43)], g),
+    dict(id='13', at=L_[13], set='kuru_dawn', light='close', near=0, stop=2.2, cam=cam([(0, (-.48, -1.62, 1.50)), (5.9, (-.34, -1.28, 1.52))], [(0, (0, 0, 1.54)), (5.9, (0, 0, 1.595))], [(0, 42), (5.9, 41)], g),
         who=[W('gandhari', route=M['g1'], floor=0, mood=[(0, 'calm'), (1.8, 'smile', .4)], look=[(0, (-.3, -3, 1.5))], arms=fold, blinks=(), seed=37)])]
     for a in S: a.setdefault('light', a['set'].split('_')[1] if '_' in a['set'] else 'lamp')
     for a, b in zip(S, S[1:] + [None]): a['dur'] = round((b['at'] if b else TOTAL) - a['at'], 3)
