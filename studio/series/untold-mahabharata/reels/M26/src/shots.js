@@ -6,5 +6,5 @@ const cards = (c, sh, u, st, y0 = 250, gap = 120, size = 100, o = 1) => (sh.card
 const plain = (ctx, u, p, sh, t, post) => { post.ownCam = true; };
 // the film camera cut (timeline_film.json, art/b3d/m26.py): one entry per spoken sentence; the hook card only over the first wide picture (2.6 s), then the face is free
 const FILM = () => typeof TL !== 'undefined' && TL.total > 65;
-const SHOTS = { 1(ctx, u, p, sh, t, post) { post.ownCam = true; post.ui = c => { const F = FILM(), o = F ? 1 - map(u, 2.4, 2.6) : 1; if (o <= 0) return; cards(c, sh, u, [-1, -1], 250, 120, 100, o); }; } };
+const SHOTS = { 1(ctx, u, p, sh, t, post) { post.ownCam = true; post.ui = c => { const F = FILM(), o = F ? 1 - map(u, 2.4, 2.6) : 1; if (o <= 0) return; cards(c, sh, u, [-1, -1], 290, 120, 100, o); }; } };
 for (let i = 2; i <= 16; i++) SHOTS[i] = plain;
