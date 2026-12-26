@@ -2,7 +2,7 @@
 Shri Krishna stands at KP looking toward -y, Shishupala at SP looking toward +y. The guests are real people of the 3D cast library (sets3.guest)."""
 from sets3 import *; import sets3
 KP, SP, FIRE = (0, 1.5), (0, -2.9), (-3.9, 3.9)
-ROWS = (['raja07', 'raja12', 'shalya', 'raja19', 'raja05', 'raja24', 'raja02', 'raja15', 'raja09', 'virata', 'raja20', 'raja21'], ['raja10', 'jayadratha', 'raja23', 'raja22', 'raja18', 'sudakshina', 'raja17', 'raja16'],
+ROWS = (['raja07', 'raja18', 'shalya', 'raja19', 'raja05', 'raja24', 'raja02', 'raja15', 'raja09', 'virata', 'raja20', 'raja21'], ['raja10', 'jayadratha', 'raja23', 'raja22', 'raja12', 'sudakshina', 'raja17', 'raja16'],
         ['shakuni', 'raja01', 'duryodhana', 'raja03', 'raja04', 'raja06', 'raja08', 'bhagadatta', 'raja11', 'raja13', 'raja14'], ['vipra%02d' % i for i in (1, 6, 4, 13, 9, 25, 16, 5, 22, 15)])   # behind Krishna, his left, behind Shishupala, the priests by the fire; nobody twice
 def throne(x, y, turn, g, red, k=1.0):   # a broad golden seat on lion-less turned legs, high back with a round sun, cushions
     had = set(bpy.data.objects); P.box('seat', (-.62, -.42, .40), (.62, .42, .52), g); P.box('seatr', (-.56, -.36, .52), (.56, .36, .55), red); cushion((0, 0, .60), .52, .33, .09, red, g, e=.3)
