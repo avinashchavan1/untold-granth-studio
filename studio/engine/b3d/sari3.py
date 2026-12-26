@@ -94,3 +94,37 @@ def _reach(H, x, y):   # how far the tight cloth lies from the middle in directi
         r = (-x1 * dy + y1 * dx) / det; u = (x * y1 - y * x1) / det
         if r > 0 and -1e-6 <= u <= 1 + 1e-6: b = max(b, r)
     return b
+def bodyonly(s, name='drape', fade=.08):
+    """after drape3(): below the armpits the silk hangs on the body alone. Tied to the arm bones its edge is dragged along by the elbow and curls up (Mata Gandhari, M26). Over the shoulders it still follows the arms."""
+    from mathutils import kdtree; o = [x for x in s.parts if x.name.split('.')[0] == name][0]; arm = lambda n: n.startswith(('upperarm', 'lowerarm', 'wrist', 'finger', 'metacarpal')); nm = {v: k for k, v in s.bones.items()} if isinstance(s.bones, dict) else {}
+    B = s.bones; ids = [i for i in range(len(s.co)) if s.isb[i] and sum(w for k, w in s.W[i].items() if k in B and arm(B[k])) < .03]; kd = kdtree.KDTree(len(ids)); [kd.insert(s.co[i], i) for i in ids]; kd.balance()
+    top = min(v.z for v in (s.rig.data.bones['upperarm01.L'].head_local, s.rig.data.bones['upperarm01.R'].head_local)) - .05; G = {g.index: g.name for g in o.vertex_groups}; n = 0
+    for v in o.data.vertices:
+        W = {G[g.group]: g.weight for g in v.groups}; a = sum(w for k, w in W.items() if arm(k)); f = 1.0 if v.co.x < -.04 else max(0, min(1, (top - v.co.z) / fade)); f = f * f * (3 - 2 * f)
+        if a < .005 or f <= 0: continue
+        T = {}; q = kd.find_n(v.co, 8); far = q[-1][2] + 1e-6
+        for _, i, d in q:
+            for k, w in s.W[i].items():
+                if k in B and not arm(B[k]): T[B[k]] = T.get(B[k], 0) + w * ((1 - d / far) ** 2 + 1e-4)
+        t = sum(T.values()) or 1; N_ = {k: w * (1 - f) + 0 for k, w in W.items()}
+        for k, w in T.items(): N_[k] = N_.get(k, 0) + f * w / t
+        for k, w in N_.items(): (o.vertex_groups.get(k) or o.vertex_groups.new(name=k)).add([v.index], w, 'REPLACE')
+        n += 1
+    k = 0
+    for v in o.data.vertices:   # and it lies against her side: what stood away from the body there would stick out like a wing when the arm goes up
+        sd = max(0, min(1, (abs(v.co.x) - .10) / .05)) * (1 if v.co.x < 0 else max(0, min(1, (top + .02 - v.co.z) / .05)))   # her right side (x < 0) goes over no shoulder
+        if sd <= 0: continue
+        p, _, d = kd.find(v.co)
+        if d > .030: v.co = v.co.lerp(p + (v.co - p) * ((.030 + min(.006, (d - .030) * .12)) / d), sd); k += 1
+    import numpy as np; from look3 import shell; NU = 201; n_ = len(o.data.vertices); P = np.array([v.co for v in o.data.vertices]).reshape(n_ // NU, NU, 3); m = np.clip((-P[..., :1] - .05) / .05, 0, 1); m = m * m * (3 - 2 * m)
+    for _ in range(3): e = np.pad(m, ((2, 2), (0, 0), (0, 0)), 'edge'); m = np.maximum(m, (e[:-4] + e[4:] + np.roll(m, 4, 1) + np.roll(m, -4, 1)) / 4)
+    for _ in range(70):   # the border runs round her side in one clean line, no loops
+        P[:, -1] = P[:, 0]; Q = P[:, :-1]; al = (np.roll(Q, 1, 1) + np.roll(Q, -1, 1)) / 2; ac = al.copy(); ac[1:-1] = (Q[:-2] + Q[2:]) / 2; w = m[:, :-1] * .5; P[:, :-1] = Q * (1 - w) + w * (al * .5 + ac * .5)
+    P[:, -1] = P[:, 0]; T_ = shell(s, ('choli',)); C_ = Vector((0, .02, 0))
+    for v, p, w in zip(o.data.vertices, P.reshape(-1, 3), m.reshape(-1)):
+        v.co = Vector(p)
+        if w > .05:
+            h, nn, _, d = T_.find_nearest(v.co); out = Vector((h.x - C_.x, h.y - C_.y, 0)); nn = nn if nn.dot(out) > 0 else -nn
+            if (v.co - h).dot(nn) < .011: v.co = h + nn * .011
+    print(k, 'points laid against her side', flush=True)
+    print(name, 'tied to the body alone:', n, 'points', flush=True); return n

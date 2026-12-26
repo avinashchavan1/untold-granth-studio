@@ -13,7 +13,7 @@ def gandhari_real():
     skin(s, tex='middleage_asian_female/*diffuse*.png', tone=q['tone'], red=.10, oil=.18, lipc=(.86, .50, .50), body=.15); detail(s, age=q['age'], shade=.45); deepen(s); eyes(s); kit(s); wet(s); jewels(s)
     blindfold(s, q['blind'])
     if not os.environ.get('HEAD'):
-        blouse(s, q['blouse']); dhoti(s, d, b, .03, True); flare(s); s.zw = {**getattr(s, 'zw', {}), 'fan': .03}; waist(s, d, belt=True, tails=False); drape3(s, u, w=.40, folds=8, shoulder=.55, zw=.034, on=('choli',)); rings(s, armlet=False, wrists=(.72, .80, .88, .94)); garland(s, 'chain', .05, .0045, s.kit['gold'], .07)
+        blouse(s, q['blouse']); dhoti(s, d, b, .03, True); flare(s); s.zw = {**getattr(s, 'zw', {}), 'fan': .03}; waist(s, d, belt=True, tails=False); drape3(s, u, w=.40, folds=8, shoulder=.55, zw=.034, on=('choli',)); bodyonly(s); rings(s, armlet=False, wrists=(.72, .80, .88, .94)); garland(s, 'chain', .05, .0045, s.kit['gold'], .07)
         veil(s, u)
     s.cams = {'half': ((-.90, -3.00, 1.50), (0, -.02, 1.40), 58, .8), 'face': ((-.62, -1.95, 1.60), (0, -.05, 1.560), 90, .8), 'full': ((0, -8, 1.1), (0, 0, .85), 85, .5)}; s.light = dict(k=.70, key=1.4, cards=.40); return finish(s, 1.0)
 if __name__ == '__main__': run3(gandhari_real)
