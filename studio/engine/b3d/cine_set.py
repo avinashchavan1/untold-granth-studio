@@ -28,7 +28,7 @@ if __name__ == '__main__':
         if not at_: hh = min(H, c.get('seth', H)); s.render.resolution_x, s.render.resolution_y = hh * 9 // 16, hh
         for i in sorted(range(len(TT)), key=lambda i: (next(j for j, q in enumerate((8, 4, 2, 1)) if i % q == 0), i)):
             f = '%s/%04d' % (d, i)
-            if not at_ and i % c.get('every', 1) and i != len(TT) - 1: continue   # soft backgrounds: every second picture, the film camera's own movement fills the others (cine_reel.py)
+            if not at_ and i % c.get('every', 1) and i != len(TT) - 1 and not any(a_ <= TT[i] <= b_ for a_, b_ in c.get('dense', ())): continue   # soft backgrounds: every second picture, the film camera's own movement fills the others (cine_reel.py)
             if os.environ.get('PICK') and not at_ and not eval(os.environ['PICK'], dict(i=i, id=c['id'])): continue   # e.g. PICK="i % 6 == 3": only these pictures
             if os.path.exists(f + '.png') or (p_ and i % int(p_.split('/')[1]) != int(p_.split('/')[0])): continue
             if not claim(f): continue

@@ -56,8 +56,8 @@ def draw(s, bow, aim, up=1.0, pull=0.0, loose=0.0, gone=None, arrows=1, side=.03
     N = eye + u * ahead - top * chin + right * side   # the string comes to the corner of the jaw
     sL, eL, wL = J('upperarm01.L'), J('lowerarm01.L'), J('wrist.L'); sR, eR, wR = J('upperarm01.R'), J('lowerarm01.R'), J('wrist.R'); aL, bL, aR, bR = (eL - sL).length, (wL - eL).length, (eR - sR).length, (wR - eR).length
     q = N - sL; k = q.dot(u); reach = (aL + bL) * .985; far = -k + math.sqrt(max(.01, k * k - q.length_squared + reach * reach)); full = far + .075   # how far the bow arm can push the grip away along the arrow
-    G1 = N + u * full; D = _lerp(REST, full, pull); Ds = _lerp(D, REST, min(1, loose * 1.0))
-    # the bow hand: from where it hangs into the line of aim
+    G1 = N + u * _lerp(min(full, .43), full, pull); D = _lerp(REST, full, pull); Ds = _lerp(D, REST, min(1, loose * 1.0))
+    # the bow hand: from where it hangs into the line of aim; while the arrow is laid on, the bow arm is bent (else the other hand cannot reach the string), then one hand pushes and the other pulls
     W1 = G1 - u * .075 - top * .012; E, W = _two(sL, _lerp(wL, W1, up), aL, bL, _lerp(eL - (sL + wL) / 2 + Vector((.05, .06, 0)), -top * .5 - front * .15, up)); s.aim('upperarm01.L', E - sL); s.aim('lowerarm01.L', W - J('lowerarm01.L')); low = Vector((.05, -.35, -1)).normalized(); s.aim('wrist.L', _lerp(low, u - top * .10, up)); palm(s, 'L', _lerp(Vector((-1, .1, 0)), front, up)); curl(s, 'L', 62)
     bpy.context.view_layer.update(); w, f = J('wrist.L'), J('finger3-1.L'); pn = (pb['wrist.L'].matrix.to_3x3() @ s._pn['L']).normalized(); g = _lerp(w, f, .80) + pn * .026
     # the bow itself: upright in the aim, tilted forward while it hangs
