@@ -9,7 +9,7 @@ L_ = {c['id']: c['start'] for c in T_['shots']}
 LIGHT = dict(dusk=dict(k=.46, key=1.05, rim=2.0, cards=.28, fill=.95, back='#ffb070', front='#ffdcb8'), dawn=dict(k=.55, key=1.10, rim=1.7, cards=.36, fill=1.05, back='#ffe0b0'), close=dict(k=.60, key=1.18, rim=1.5, cards=.40, fill=1.10, back='#ffe0b0'), dclose=dict(k=.50, key=1.15, rim=1.8, cards=.32, fill=1.0, back='#ffb878', front='#ffe2c4'), night=dict(k=.24, key=.95, rim=1.7, cards=.19, fill=2.2, back='#a9c0ff', front='#ffd2a0'))
 from m22f import voice as _v; import m22f as F
 def voice(SP, q): F.LINES, F.A_ = LINES, A_; return _v(SP, q)
-BED, LOW = (0, 0, .86), (0, 0, .175); LIE = -82
+BED, LOW = (0, 0, .86), (0, 0, .115); LIE = -82
 FACE = (0, .90, 1.08); KP, YP, AP = (1.05, .60), (1.00, -.02), (1.28, -.62)   # Shri Krishna at his head, Yudhishthira at his side, Arjuna by his knees
 FREE = (1.5, 5.3)   # shot 10: the arrows leave him
 def motions():
@@ -71,7 +71,7 @@ def shots():
     dict(id='11', at=L_[11], set='kuru_dawn', extra='meteor', stop=5.0, cam=cam([(0, (-3.3, -1.7, 1.50)), (4.2, (-3.2, -1.6, 1.38))], [(0, (0, .40, .75)), (.7, (0, .45, .85)), (4.2, (.45, 1.2, 3.35))], [(0, 30), (4.2, 27)], (0, .8, .7)),
         who=[B(arrows=0, tilt=((0, -88),), bed=((0, LOW),), sleep=1, mood=[(0, 'calm')], blinks=(), seed=35)]),
     # 12 he went by his own wish
-    dict(id='12', at=L_[12], set='kuru_dawn', extra='laid', light='close', near=0, stop=2.4, cam=cam([(0, (-1.04, .12, 1.20)), (4.3, (-.86, .28, 1.08))], [(0, (0, .78, .35)), (4.3, (0, .82, .36))], [(0, 42), (4.3, 44)], (0, .92, .36)),
+    dict(id='12', at=L_[12], set='kuru_dawn', extra='laid', light='close', near=0, stop=2.4, cam=cam([(0, (-1.04, .12, 1.20)), (4.3, (-.86, .28, 1.08))], [(0, (0, .84, .30)), (4.3, (0, .88, .31))], [(0, 42), (4.3, 44)], (0, .92, .36)),
         who=[B(arrows=0, tilt=((0, -88),), bed=((0, LOW),), sleep=1, mood=[(0, 'smile', .35)], look=[(0, (0, -1, 6))], arms={'L': [(0, 'side')], 'R': [(0, 'heart')]}, blinks=(), seed=37)]),
     # 13 the question goes to us
     dict(id='13', at=L_[13], set='kuru_dawn', extra='laid', light='close', near=0, stop=2.6, cam=cam([(0, (-.95, -.62, 1.42)), (5.5, (-.70, -.42, 1.50))], [(0, (.96, .10, 1.42)), (5.5, (.96, .10, 1.52))], [(0, 35), (5.5, 37)], (.9, .1, 1.6)),
@@ -101,7 +101,7 @@ def _shaft(P_, D, L, m, vanes, r=.0050):   # one arrow as one object, from P_ al
     for p, i in zip(me.polygons, Mi): p.material_index = i; p.use_smooth = i == 0
     o = bpy.data.objects.new('harr', me); bpy.context.collection.objects.link(o); o['base'] = [x for row in (__import__('mathutils').Matrix.Translation(Vector(P_)) @ Vector(D).normalized().to_track_quat('Z', 'Y').to_matrix().to_4x4()) for x in row]; o['z'] = float(P_[2]); o['len'] = L; return o
 def _glowmat(name, col, rough):
-    from look3 import mat; m = mat(name, col, rough); nt = m.node_tree; p = nt.nodes['Principled BSDF']; i = nt.nodes.new('ShaderNodeObjectInfo'); q = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(i.outputs['Color'], q.inputs[0]); mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 2.6; nt.links.new(q.outputs[0], mu.inputs[0]); nt.links.new(mu.outputs[0], p.inputs['Emission Strength']); from base import srgb; p.inputs['Emission Color'].default_value = (*srgb('#ffb63a')[:3], 1); return m
+    from look3 import mat; m = mat(name, col, rough); nt = m.node_tree; p = nt.nodes['Principled BSDF']; i = nt.nodes.new('ShaderNodeObjectInfo'); q = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(i.outputs['Color'], q.inputs[0]); mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = .95; nt.links.new(q.outputs[0], mu.inputs[0]); nt.links.new(mu.outputs[0], p.inputs['Emission Strength']); from base import srgb; p.inputs['Emission Color'].default_value = (*srgb('#ffa21c')[:3], 1); mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; old = p.inputs['Base Color']; src = old.links[0].from_socket if old.links else None; mix.inputs[6].default_value = tuple(old.default_value); nt.links.new(src, mix.inputs[6]) if src else None; mix.inputs[7].default_value = (*srgb('#7a3a04')[:3], 1); nt.links.new(q.outputs[0], mix.inputs[0]); nt.links.new(mix.outputs[2], old); return m
 def _arrows(s):   # worked out once on the resting body (never on a posed one: every machine must get the same places)
     import random; from mathutils import Vector; from cine3 import rx; import numpy as np; R = random.Random(25); m = [_glowmat('hwood', '#8a5a2a', .5), _glowmat('hvane', '#f2ead8', .8), _glowmat('hvane2', '#c0202c', .8)]; s.up, s.down = [], []
     for x, z, a, b in UP:
@@ -148,9 +148,11 @@ def props_of(S3, c, old):
         for o in [o for o in bpy.data.objects if o not in n]: o.visible_camera = False; o.visible_glossy = False
     if e == 'volley':   # arrows in flight past him
         X['v'] = [(sets5._arrow((0, 0, 0), (0, -1, 0), .86, sets5.arrowmats(), 'fly', .0060), x, z, t0) for x, z, t0 in ((-.95, 1.9, .1), (.80, 1.5, .5), (-.60, 2.25, .9), (1.10, 2.0, 1.2), (-1.2, 1.3, 1.6), (.62, 2.35, 2.0), (-.85, 1.6, 2.4), (.95, 1.7, 2.8))]
-    if e in ('free', 'sink', 'meteor'): X['glow'] = U.halo('bodyglow', '#ffd98a', 2.6, .0, 2.4); X['l'] = S3.light('POINT', (0, 0, 1), 0, .1, '#ffd890'); X['l'].data.shadow_soft_size = .4
-    if e == 'meteor': X['orb'] = U.halo('orb', '#fff0c0', 9, .0, 3.0, rays=.75); X['tr'] = [U.halo('trail%d' % i, '#ffcf70', 5.0, .0, 2.2) for i in range(44)]; bpy.context.scene.cycles.transparent_max_bounces = 128
+    if e in ('free', 'sink', 'meteor'): X['glow'] = U.halo('bodyglow', '#ffcb80', 2.6, .0, 2.4); X['l'] = S3.light('POINT', (0, 0, 1), 0, .1, '#ffd890'); X['l'].data.shadow_soft_size = .4
+    if e == 'meteor': X['orb'] = U.halo('orb', '#fff0c8', 8, .0, 2.0); X['aura'] = _thin(U.halo('aura', '#ffb23c', 2.2, .0, 2.0), .75); X['tr'] = [_thin(U.halo('trail%d' % i, '#ffdc94' if i < 14 else '#ffc766' if i < 32 else '#ffb44a', 3.4 - 1.7 * i / 64, .0, 2.4), .42 * (1 - i / 66) ** 1.3) for i in range(64)]; bpy.context.scene.cycles.transparent_max_bounces = 128
     X['all'] = [o for o in bpy.data.objects if o not in n]; return _P(X)
+def _thin(o, k):   # a halo that lets more of the sky through
+    nt = o.data.materials[0].node_tree; x = next(n for n in nt.nodes if n.type == 'MIX_SHADER'); src = x.inputs[0].links[0].from_socket; m = nt.nodes.new('ShaderNodeMath'); m.operation = 'MULTIPLY'; m.inputs[1].default_value = k; nt.links.new(src, m.inputs[0]); nt.links.new(m.outputs[0], x.inputs[0]); return o
 def _life(t): u = max(0, min(1, (t - .55) / 3.2)); u = u * u * (1.6 - .6 * u); return (.02 + .75 * u, 1.10 + 1.0 * u + 2.0 * u * u, .34 + 1.0 * u + 7.5 * u * u)   # from the crown of his head into the sky
 def props_at(S3, c, p, t):
     import sudarshana as U; from acting import track; X = p.X; e = c.get('extra'); V = S3.Vector; sm = lambda a, b: (lambda x: x * x * (3 - 2 * x))(max(0, min(1, (t - a) / (b - a)))); M = S3.Matrix
@@ -168,8 +170,8 @@ def props_at(S3, c, p, t):
     if 'glow' in X:
         g = {'free': .55 * sm(FREE[0], FREE[0] + 1), 'sink': 1 - .55 * sm(1.6, 3.2), 'meteor': .45 * (1 - sm(1.0, 2.2))}[e]; y = {'free': -.7 + 1.35 * sm(FREE[0], FREE[1])}.get(e, .1); U.face_camera(X['glow'], V((.25, y, b[2] + .05)), 1.25 * g + .001); X['l'].location = (0, y, b[2] + .55); X['l'].data.energy = 42 * g
     if 'orb' in X:
-        at = V(_life(t)); g = sm(.05, .7); U.face_camera(X['orb'], at, .26 * g * (1 + .05 * S3.math.sin(6 * t)) + .001)
-        for i, o in enumerate(X['tr']): q = t - .013 * (i + 1); U.face_camera(o, V(_life(q)), (.15 * (1 - i / 48) * g if q > .55 else 0) + .0001)
+        at = V(_life(t)); g = sm(.05, .7); U.face_camera(X['orb'], at, .22 * g * (1 + .05 * S3.math.sin(6 * t)) + .001); U.face_camera(X['aura'], at + (at - V(S3.bpy.context.scene.camera.matrix_world.translation)).normalized() * .06, .62 * g * (1 + .04 * S3.math.sin(4 * t)) + .001)
+        for i, o in enumerate(X['tr']): q = t - .60 * ((i + 1) / 64) ** .75; U.face_camera(o, V(_life(q)), (.15 * (1 - .82 * i / 64) * g if q > .55 else 0) + .0001)
         X['l'].location = at; X['l'].data.energy = 60 * g
 SOUND = dict(voice=[(A_ + (l[1].replace('s13.', 's13y.') if os.environ.get('PLATFORM') == 'youtube' else l[1]), l[4], 0) for l in LINES], music=(REEL + '/audio/score.mp3', 0, 0), bed=[], hush=[(L_[10] + 5.35, L_[10] + 5.75, .30)],
     fx=[('shimmer', 4.6, -15, 0, 2.4), ('bowdraw', L_[2] + .9, -13, 0, 1.6), ('bowshot', L_[2] + 3.01, -7, 0, 1.2), ('arrowsfly', L_[3] + .3, -10, 0, 1.2), ('arrowsfly', L_[3] + 1.7, -12, 0, 1.2), ('drum', L_[3] + 5.6, -8, 0, 1.6), ('night', L_[6], -16, 0, 7.9), ('bell', L_[8] + .1, -17, 0, 3.0), ('shimmer', L_[10] + FREE[0], -13, 0, 2.5), ('shimmer', L_[10] + 3.9, -11, 0, 2.5), ('rise', L_[11] + .4, -11, 0, 3.4)])
