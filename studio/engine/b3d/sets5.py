@@ -2,10 +2,10 @@
 The bed: his hips are at BED, his head points to +y, his feet to -y; the arrows stand in the earth and end under his body. Nothing of the bed is in the way of a camera that looks from the sides, from his feet or from above."""
 from sets3 import *; import sets3
 BED = (0, 0, .86); LOW = .36   # where his hips lie on the arrows; on the flowers, when the arrows are gone
-def _arrow(c, d, L=.92, m=None, name='arr', r=.0050):   # nock end -> point; one arrow from the place c (its point) back along d
+def _arrow(c, d, L=.92, m=None, name='arr', r=.0050, vanes=True):   # nock end -> point; one arrow from the place c (its point) back along d
     wood, tip, fe, fe2 = m; d = V3(d).normalized(); Q = d.to_track_quat('Z', 'Y').to_matrix().to_4x4(); W = Matrix.Translation(V3(c)) @ Q; O = []
     O.append(P.lathe(name, (0, 0, 0), [(.05, 0), (.05, r), (L, r), (L + .012, r * 1.35), (L + .022, r * .6)], wood, 8)); O.append(P.lathe(name, (0, 0, 0), [(0, 0), (.035, .011), (.052, .0075), (.060, r)], tip, 6))
-    for k in range(3): a = k * math.tau / 3; u = (math.cos(a), math.sin(a)); O.append(A(name, [(u[0] * r, u[1] * r, L - .17), (u[0] * .026, u[1] * .026, L - .13), (u[0] * .026, u[1] * .026, L - .03), (u[0] * r, u[1] * r, L - .015)], [[0, 1, 2, 3]], fe if k else fe2, False))
+    for k in range(3 if vanes else 0): a = k * math.tau / 3; u = (math.cos(a), math.sin(a)); O.append(A(name, [(u[0] * r, u[1] * r, L - .17), (u[0] * .026, u[1] * .026, L - .13), (u[0] * .026, u[1] * .026, L - .03), (u[0] * r, u[1] * r, L - .015)], [[0, 1, 2, 3]], fe if k else fe2, False))
     [setattr(o, 'matrix_world', W @ o.matrix_world) for o in O]; return O
 def arrowmats(): return mat('arrwood', '#8a5a2a', .5), mat('arrtip', '#c9ced6', .25, 1.0), mat('arrf', '#f2ead8', .8), mat('arrf2', '#c0202c', .8)
 def under(x, y):   # height of his underside over the bed line, and whether his body is above this place: (half width by place along him)
@@ -16,7 +16,7 @@ def bedarrows(seed=7):   # arrows stand from the earth up to him: a loose grid, 
         for j in range(-12, 11):
             x, y = i * .068 + R.uniform(-.016, .016), j * .078 + R.uniform(-.020, .020)
             if not under(x, y): continue
-            top = BED[2] - .115 + (.055 if y > .55 else 0) + (.03 if y < -.5 else 0) - .25 * max(0, abs(x) - .12); tx, ty = R.uniform(-.10, .10) + x * .5, R.uniform(-.10, .10); d = V3((tx, ty, 1)); _arrow((x - tx * (top + .06), y - ty * (top + .06), -.06), d, top + .06, (M[0], M[1], M[0], M[0]), 'bedarr', .0052); n += 1   # they went through him from the front: the points are in the earth, the feathers above him (m25.py)
+            top = BED[2] - .115 + (.055 if y > .55 else 0) + (.03 if y < -.5 else 0) - .25 * max(0, abs(x) - .12); tx, ty = R.uniform(-.10, .10) + x * .5, R.uniform(-.10, .10); d = V3((tx, ty, 1)); _arrow((x - tx * (top + .06), y - ty * (top + .06), -.06), d, top + .06, M, 'bedarr', .0052, False); n += 1   # they went through him from the front: the points are in the earth, the feathers above him (m25.py)
     print('arrows under him', n)
 def banner(x, y, h, col, g, wood, turn=0, torn=False):
     P.lathe('pole', (x, y, 0), [(0, .035), (h, .022), (h + .05, .05), (h + .16, 0)], wood, 10); n = 14; V = []; a = math.radians(turn)
@@ -65,9 +65,9 @@ def plain(mistcol=(1.0, .86, .70), k=1.0, lamps=0.0, flowers=False):
             if i < 330: a = i / 330 * math.tau; k = 1 / max(abs(math.cos(a)) / .66, abs(math.sin(a)) / 1.32); q = 1 + R.uniform(-.05, .06); x, y = k * math.cos(a) * q, k * math.sin(a) * q; s = R.uniform(.016, .024); P.lathe('flower', (x, y, .012), [(0, 0), (.004, s * .8), (s * .5, s), (s * .9, s * .75), (s * 1.15, s * .3), (s * 1.18, 0)], pet[(i // 6) % 3], 11)
             else: x, y, a, s, z = R.uniform(-.56, .56), R.uniform(-1.2, 1.2), R.uniform(0, 6.3), R.uniform(.010, .019), .036; u, v = s * math.cos(a), s * math.sin(a); A('petal', [(x - u, y - v, z), (x + v * .55, y - u * .55, z + .004), (x + u, y + v, z + .006), (x - v * .55, y + u * .55, z + .004)], [[0, 1, 2, 3]], pet[i % 5], False)
     if lamps:
-        lm = dict(gold=g, fire=glow('lampf', '#ffb648', 14)); [P.standing(x, y, lm, .95) for x, y in ((-1.45, 1.5), (1.45, 1.5), (-1.5, -1.6), (1.5, -1.6))]; [setattr(light('POINT', (x, y, 1.15), lamps, .1, '#ffb070').data, 'shadow_soft_size', .08) for x, y in ((-1.45, 1.5), (1.45, 1.5), (-1.5, -1.6), (1.5, -1.6))]
+        lm = dict(gold=g, fire=glow('lampf', '#ffb648', 14)); [P.standing(x, y, lm, .95) for x, y in ((1.55, 1.75), (1.95, -1.9), (-1.7, 2.6))]; [setattr(light('POINT', (x, y, 1.15), lamps, .1, '#ffb070').data, 'shadow_soft_size', .08) for x, y in ((1.55, 1.75), (1.95, -1.9), (-1.7, 2.6))]
 def _sun(p, e, c, ang=.02): s = light('SUN', p, e, 1, c, (0, 0, 0)); s.data.angle = ang; return s
 def kuru_dusk(turn=None): plain((1.0, .50, .26), .85); sky('belfast_sunset_puresky', float(os.environ.get('SKY', 0)) if turn is None else turn, .75, .75, (1.10, .92, .82)); _sun((-13, 9, 4.2), 4.6, '#ffa860'); _sun((9, -9, 9), .7, '#93a8ee', .5); return .30
 def kuru_night(): plain((.20, .28, .50), .6, 34, True); sky('kloofendal_48d_partly_cloudy_puresky', 200, .07, .10, (.32, .50, 1.5)); _sun((8, 9, 10), 1.5, '#9ab8ff'); return .55
-def kuru_dawn(): plain((1.0, .84, .62), .9, 10, True); sky('citrus_orchard_puresky', 90, .95, .95); _sun((14, 10, 7.5), 4.4, '#ffe0b0'); _sun((-9, -9, 9), 1.0, '#dfe6ff', .5); return .40
+def kuru_dawn(): plain((1.0, .74, .48), .80, 9, True); sky('citrus_orchard_puresky', 90, .62, .95, (1.16, .97, .90)); _sun((13, 11, 5.0), 5.2, '#ffc88a'); _sun((-9, -9, 9), 1.0, '#e6e2ff', .5); return .42
 def kuru_day(): plain((1.0, .90, .76), .8); sky('kloofendal_48d_partly_cloudy_puresky', 200, 1.0, 1.0); _sun((-7, -9, 13), 4.0, '#fff0d8'); return .42

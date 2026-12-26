@@ -14,6 +14,7 @@ def person(w):
     if bald: s.hl = (.30,) * 8 if hd == 'tuft' else (.30, .30, .30, .10, .020, .010, -.040, -.075); s.hln = 1500 if hd == 'tuft' else 9000
     if strong: slim(s, .0025)
     e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); ((muscles(s, B_['lines']) if B_['lines'] else None) if B_ else muscles(s, 1.5) if strong and not armed else None); seat(s); fold(s, **(dict(hang=.0018, down=.0020) if q['age'] > 1.1 else {})); fit(s); aperture(s); facemm(s)
+    s.evencloth = q.get('evencloth', 0)
     s.facecfg = dict(brow=dict(n=q['brow']['n']), stache=q['stache'], beard=q['beard'], hair=dict(wave=q.get('wave', 1.8), long=.85, wisps=12) if crowned else None, haircol=q['hc'], beardcol=q['hc'], iris=dict(zip(('dark', 'mid', 'warm'), q['iris'])), look=q['look'])
     tuck(s) if crowned else None; skin(s, tone=q['tone'], red=.07, oil=.22, lipc=(.76, .49, .48)); detail(s, age=q['age'], shade=.35 + .3 * min(1, q['age'])); deepen(s); eyes(s); kit(s, **(dict(hair='#e8e2d6') if q['hc'] == (.03, .05, .30) else {})); (kajal(s) if king or w.startswith('arjuna') else None); wet(s); jewels(s); d, b, u = q.get('cloth', ('#f2ead8', '#c9a86a', '#f4ecdc'))
     if not os.environ.get('HEAD'):
