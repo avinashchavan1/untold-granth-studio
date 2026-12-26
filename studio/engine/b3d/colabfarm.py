@@ -69,7 +69,8 @@ def ask(n, Q):
     f = '%s/node_%s.py' % (W, n); open(f, 'w').write('QUERY = %r\n' % json.dumps(Q) + NODE); o = colab('exec', '-s', n, '-f', f, t=75).stdout; g = re.findall(r'^NODE (\{.*\})\s*$', o, re.M); return json.loads(g[-1]) if g else None
 def auto(cpu, vram=0):   # --auto: as many lanes as the machine has processor cores and card memory for (measured on a T4, Dec 26 2026: a picture = ~5 s posing on ~1 core, then ~7 s drawing with the grain cleaned on the card; ~3 GB of card memory a lane)
     W_ = {q['who']: sum(n for _, n in pieces(q['who'])) for c in M.SHOTS for q in c['who']}; W_ = {w: n for w, n in W_.items() if n and (not a.who or w in a.who.split(','))}; tot = sum(W_.values()) or 1; L = {}
-    sets = min(2 if cpu >= 24 else 1, len(pieces('set'))); n = max(2, round((cpu - sets) / 1.8)); n = min(n, max(2, int((vram - 1500) / 3300))) if vram else n; who = sorted(W_, key=lambda w: W_[w])
+    sets = min(2 if cpu >= 24 else 1, len(pieces('set'))); n = max(2, round((cpu - sets) / 1.2)); n = min(n, max(2, int((vram - 1500) / 2000))) if vram else n   # Dec 27 2026: with 4 lanes on 8 cores a third of the processor and most of the card stood idle
+   ; who = sorted(W_, key=lambda w: W_[w])
     S = [w for w in who for _ in range(max(1, round(n * W_[w] / tot)))]; S = (S + who[-1:] * n)[:max(n, len(who))] if who else []
     return {**{'L%d_%s' % (j, w): w for j, w in enumerate(S)}, **{'Ls%d' % j: 'set' for j in range(sets)}}   # the person is part of the name: a lane keeps its person for life
 def plan(k):   # --plan S0:shishupala,L0:krishna,Ls:set = the lanes of machine 1 said outright

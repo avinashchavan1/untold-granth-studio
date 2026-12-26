@@ -303,7 +303,7 @@
  "youtube_title": "Gandhari's Gaze Did NOT Make Duryodhana Iron | Mahabharata",
  "score": {
   "engine": "library",
-  "style": "royal_court",
+  "style": "devotional_glow",
   "cues": [
    {
     "shot": 1,
@@ -332,7 +332,15 @@
   ],
   "file": "audio/score.mp3",
   "gain": 2.3,
-  "duck": 0.6
+  "duck": 0.6,
+  "take": "0-18 s epic_pulse/epic_pulse_01 · 18-35 s royal_court/a18_alt · 35-46 s tender_sorrow/tender_sorrow_01 · 46-56 s night_mystery/night_mystery_02 · 56-63 s heroic_strings/a23_main · 63-75 s devotional_glow/devotional_glow_01",
+  "previous": {
+   "engine": "library",
+   "style": "royal_court",
+   "file": "audio/score.mp3",
+   "gain": 2.3,
+   "duck": 0.6
+  }
  },
  "thumbnail": {
   "frame": "10",
