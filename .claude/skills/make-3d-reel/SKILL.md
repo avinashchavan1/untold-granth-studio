@@ -65,6 +65,7 @@ After every film: each new fault goes into the table below the same day, with th
 | Colab: ten requests for a second GPU refused while one was held ("precondition failed") | waiting | one GPU per account at a time; and `colabfarm.py --auto` fits the lanes to the machine |
 | Every Colab picture took 25 s although the card worked only 2 s of it: Blender cleaned the grain on the processor (`denoising_use_gpu` is off by default) | half of a day's GPU time | on in `speak.queue3` and `cine_set` (Dec 26 2026): 7 s instead of 20 s, same look (0.1 of 255 apart); before a long render compare `nvidia-smi` with the time per picture |
 | M24 (02): the sari strip popped up from nothing and later changed shape from one picture to the next (`show(t > ...)` while it was already in the picture; `far if b <= 0 else None`). The 10-a-second preview hid it | 228 pictures again | a thing enters from outside the picture or grows from nothing, and two shapes are MIXED over half a second, never switched; look at 30 pictures in a row at every start/stop time in the film file before a full render |
+| A light floating beside a person was cut along his outline (M24 10b): bright over the body, nearly gone beside it, because the light is stored half clear where nothing is behind it | `orb` in the person's dict: `cine_reel.py` `shine()` gives it its full strength beside him | Look at every glow on the REAL background (`cine_still.py`), at the moment it crosses a person's edge, never only on the grey sheet |
 
 ## 1. Start (a fresh machine)
 ```

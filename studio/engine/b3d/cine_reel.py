@@ -49,6 +49,9 @@ def specks(im):   # loose dots in the air (ends of tiny hairs): small islands ap
     return im
 def tidy(im):   # few light samples leave thin hair speckled along the outline (as in reel3.py); -> premultiplied
     b = im.astype('f') / 65535; al = b[..., 3:]; p = np.dstack([b[..., :3] * al, al]); n = np.abs(al[..., 0] - cv2.medianBlur(al[..., 0], 3)); n = np.clip(cv2.GaussianBlur(n, (0, 0), 3) * 14, 0, 1)[..., None]; q = cv2.GaussianBlur(p, (0, 0), 1.15); p = p * (1 - n) + q * n; s = cv2.GaussianBlur(p[..., 3], (0, 0), 1.6); e = np.clip((.5 - np.abs(s - .5)) * 5, 0, 1)[..., None] * .85; p = p * (1 - e) + cv2.GaussianBlur(p, (0, 0), .95) * e; k = np.clip((p[..., 3:] - .06) / .94, 0, 1) / np.maximum(p[..., 3:], 1e-4); return p * k   # smooth, clean outlines
+def shine(p, k=2.6):   # a light that floats beside a person ('orb' in his dict) is stored half clear, so it was bright over the body and nearly gone right beside it, cut along his outline: beside him it now shines as strongly as over him. Outlines and hair stay: only wide half-clear areas change
+    a_ = p[..., 3]; h = p.shape[0] / 1280; part = ((a_ > .004) & (a_ < .985)).astype('f'); free = (a_ < .985).astype('f'); B = lambda x: cv2.GaussianBlur(x, (0, 0), 7 * h); n = np.clip((B(part) / (B(free) + 1e-3) - .45) / .35, 0, 1) * np.clip((B(free) - .06) / .12, 0, 1); n = n * n * (3 - 2 * n)
+    q = 1 - (1 - np.clip(a_, 0, 1)) ** (1 + (k - 1) * n); return p * np.where(a_ > 1e-4, q / np.maximum(a_, 1e-4), 1)[..., None]
 def disc(p, r):   # out of focus the way a lens does it: every point becomes a small disc
     k = int(math.ceil(r)); y, x = np.mgrid[-k:k + 1, -k:k + 1]; m = np.clip(r + .5 - np.hypot(x, y), 0, 1).astype('f'); return cv2.filter2D(p, -1, m / m.sum(), borderType=cv2.BORDER_REPLICATE)
 R_ = np.random.default_rng(7); PET = [dict(p=R_.uniform((-3.5, -5.5, .3), (3.5, 2.5, 3.2)), v=R_.uniform((-.5, -.9, -.32), (.1, -.3, -.10)), s=R_.uniform(.016, .028), f=R_.uniform(0, 6.28, 3), w=R_.uniform(1.5, 4, 3), c=((60, 150, 245), (70, 190, 255), (110, 60, 220))[i % 3]) for i in range(46)]
@@ -89,7 +92,7 @@ def frame(c, i, t, T, suf=''):
     for q in c['who']:
         f = near('%s/%s_%s%s' % (a.root, c['id'], q['who'], suf), i)
         if not f: continue
-        prep = dust if q['who'] == 'brahmana' else specks; k = None if suf or not getattr(M, 'CALM', False) else calm3.calm(os.path.dirname(f), i, prep); L.append((q, tidy(calm3.as16(k) if k is not None else prep(cv2.imread(f, -1)))))   # CALM = True in the film's module: the shine on hair no longer flickers (calm3.py)
+        prep = dust if q['who'] == 'brahmana' else specks; k = None if suf or not getattr(M, 'CALM', False) else calm3.calm(os.path.dirname(f), i, prep); L.append((q, (lambda p: shine(p) if q.get('orb') else p)(tidy(calm3.as16(k) if k is not None else prep(cv2.imread(f, -1))))))   # CALM = True in the film's module: the shine on hair no longer flickers (calm3.py)
     h, w = (L[0][1] if L else bg).shape[:2]; im = cv2.resize(bg, (w, h), interpolation=cv2.INTER_LANCZOS4 if bg.shape[0] < h else cv2.INTER_AREA); amb = cv2.GaussianBlur(im, (0, 0), h * .02)
     if c.get('halo'):   # the sun behind Surya Dev's head: a soft disc and slow rays, a real point in the same world
         l, at, lens, fo, ro = cam_at(c, t); f = np.array(at) - l; f /= np.linalg.norm(f); r_ = np.cross(f, (0, 0, 1)); r_ /= np.linalg.norm(r_); u = np.cross(r_, f); d = (np.array(c['halo']) if c['halo'] != 1 else np.array(M.SE) + (0, .25, .04)) - l; soft_ = min(1, z / 3.0) if (z := d @ f) else 1; k = lens / 24 * h; cx, cy, R0 = w / 2 + d @ r_ / z * k, h / 2 - d @ u / z * k, .30 / z * k; y_, x_ = np.mgrid[0:h, 0:w].astype('f'); rr = np.hypot(x_ - cx, y_ - cy) / R0; an = np.arctan2(y_ - cy, x_ - cx)
