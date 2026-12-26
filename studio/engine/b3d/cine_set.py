@@ -17,7 +17,7 @@ if __name__ == '__main__':
         if cur != c['set']:
             clear(); P.O.clear(); P.FL.clear(); [bpy.data.materials.remove(m) for m in list(bpy.data.materials)]; ev = globals()[c['set']](); cur = c['set']; X_ = None
             if c.get('gold', 1) and cur == 'ghat': golden()
-            k = camera((0, -5, 1), (0, 0, 1), 50); k.data.dof.use_dof = True; k.data.clip_end = 2000; k.data.clip_start = .05; s = bpy.context.scene; s.render.engine = 'CYCLES'; y = s.cycles; y.device = 'CPU'; y.samples = spl; y.use_adaptive_sampling = False; y.use_denoising = True; y.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; y.denoising_prefilter = 'FAST'; y.max_bounces = 4; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.seed = 3; s.render.use_persistent_data = True; s.render.film_transparent = False; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = H * 9 // 16, H, 100; s.render.image_settings.file_format = 'PNG'
+            k = camera((0, -5, 1), (0, 0, 1), 50); k.data.dof.use_dof = True; k.data.clip_end = 2000; k.data.clip_start = .05; s = bpy.context.scene; s.render.engine = 'CYCLES'; y = s.cycles; y.device = device(); y.samples = spl; y.use_adaptive_sampling = False; y.use_denoising = True; y.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; y.denoising_prefilter = 'FAST'; y.max_bounces = 4; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.seed = 3; s.render.use_persistent_data = True; s.render.film_transparent = False; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = H * 9 // 16, H, 100; s.render.image_settings.file_format = 'PNG'
         if hasattr(M, 'props_of'): X_ = M.props_of(sets3, c, X_)   # things that belong to one shot only
         for o in bpy.data.objects:   # 'hide': [(name, x, y)] = things of the place the camera brushes past (they would show BEHIND the person, who is his own layer)
             if any(o.name.startswith(n) for n, x, y in c.get('hide', ())) or o.get('hid'):
@@ -28,7 +28,7 @@ if __name__ == '__main__':
         if not at_: hh = min(H, c.get('seth', H)); s.render.resolution_x, s.render.resolution_y = hh * 9 // 16, hh
         for i in sorted(range(len(TT)), key=lambda i: (next(j for j, q in enumerate((8, 4, 2, 1)) if i % q == 0), i)):
             f = '%s/%04d' % (d, i)
-            if not at_ and i % c.get('every', 1) and i != len(TT) - 1: continue   # soft backgrounds: every second picture, the film camera's own movement fills the others (cine_reel.py)
+            if not at_ and i % c.get('every', 1) and i != len(TT) - 1 and not any(a_ <= TT[i] <= b_ for a_, b_ in c.get('dense', ())): continue   # soft backgrounds: every second picture, the film camera's own movement fills the others (cine_reel.py)
             if os.environ.get('PICK') and not at_ and not eval(os.environ['PICK'], dict(i=i, id=c['id'])): continue   # e.g. PICK="i % 6 == 3": only these pictures
             if os.path.exists(f + '.png') or (p_ and i % int(p_.split('/')[1]) != int(p_.split('/')[0])): continue
             if not claim(f): continue

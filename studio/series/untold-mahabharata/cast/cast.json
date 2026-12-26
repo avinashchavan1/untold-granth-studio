@@ -87,6 +87,23 @@
       },
       "f0_hz": 189,
       "audition": "cast/audition/brahmana_options.json"
+    },
+    "dhrishtadyumna": {
+      "engine": "elevenlabs",
+      "model": "eleven_v4",
+      "language": "hi",
+      "fx": "highpass=f=70,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=1.5",
+      "mix_gain": 1.0,
+      "chosen": "Claude's pick, Dec 25 2026 (owner: 'You just pick what seems best')",
+      "voice_id": "VcyCaegGH6XcoAS3Qy3A",
+      "name": "Pranit - Powerful Mythology Storyteller",
+      "character": "Dhrishtadyumna, prince of Panchala, Draupadi's brother: young, ringing court announcement (off screen in M23)",
+      "voice_settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.4,
+        "speed": 1.0
+      }
     }
   }
 }

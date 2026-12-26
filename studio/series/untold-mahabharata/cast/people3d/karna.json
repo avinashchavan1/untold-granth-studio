@@ -1,0 +1,181 @@
+{
+ "name": "Karna",
+ "kind": "person",
+ "build": "karna_real.py",
+ "face": [
+  [
+   "LR:eyes/{}-eye-scale-incr",
+   1
+  ],
+  [
+   "LR:eyes/{}-eye-trans-in",
+   0.4
+  ],
+  [
+   "LR:eyes/{}-eye-trans-out",
+   0.49
+  ],
+  [
+   "LR:eyes/{}-eye-push1-out",
+   1
+  ],
+  [
+   "LR:eyes/{}-eye-push2-out",
+   0.75
+  ],
+  [
+   "LR:eyes/{}-eye-height1-incr",
+   0.24
+  ],
+  [
+   "LR:eyes/{}-eye-height2-incr",
+   0.44
+  ],
+  [
+   "LR:eyes/{}-eye-height3-incr",
+   0.32
+  ],
+  [
+   "LR:eyes/{}-eye-corner1-up",
+   0.03
+  ],
+  [
+   "LR:eyes/{}-eye-corner2-down",
+   0.22
+  ],
+  [
+   "nose/nose-hump-incr",
+   0.09
+  ],
+  [
+   "nose/nose-greek-incr",
+   0.22
+  ],
+  [
+   "nose/nose-width3-incr",
+   0.04
+  ],
+  [
+   "nose/nose-nostrils-width-incr",
+   0.04
+  ],
+  [
+   "nose/nose-point-down",
+   0.34
+  ],
+  [
+   "nose/nose-scale-depth-incr",
+   0.32
+  ],
+  [
+   "nose/nose-scale-vert-decr",
+   0.15
+  ],
+  [
+   "nose/nose-trans-forward",
+   0.21
+  ],
+  [
+   "nose/nose-trans-down",
+   0.08
+  ],
+  [
+   "nose/nose-septumangle-incr",
+   0.14
+  ],
+  [
+   "nose/nose-base-up",
+   0.14
+  ],
+  [
+   "eyebrows/eyebrows-trans-forward",
+   0.43
+  ],
+  [
+   "mouth/mouth-scale-horiz-decr",
+   0.63
+  ],
+  [
+   "mouth/mouth-trans-up",
+   0.24
+  ],
+  [
+   "head/head-scale-horiz-decr",
+   0.3
+  ],
+  [
+   "head/head-diamond",
+   0.35
+  ],
+  [
+   "head/head-fat-decr",
+   0.3
+  ],
+  [
+   "chin/chin-height-incr",
+   0.12
+  ],
+  [
+   "chin/chin-prominent-incr",
+   0.25
+  ],
+  [
+   "chin/chin-prognathism-incr",
+   0.19
+  ],
+  [
+   "neck/neck-scale-horiz-incr",
+   0.2
+  ],
+  [
+   "mouth/mouth-lowerlip-volume-incr",
+   0.3
+  ],
+  [
+   "mouth/mouth-upperlip-volume-incr",
+   0.2
+  ],
+  [
+   "nose/nose-point-width-decr",
+   0.6
+  ],
+  [
+   "nose/nose-volume-decr",
+   0.15
+  ],
+  [
+   "LR:cheek/{}-cheek-bones-incr",
+   0.25
+  ],
+  [
+   "LR:cheek/{}-cheek-volume-decr",
+   0.08
+  ]
+ ],
+ "mm": {
+  "eyeW": 36.46657843732958,
+  "gap": 30.2549060434103,
+  "eyeH": 12.39776611328125,
+  "pupils": 60.51020414775444,
+  "tilt": 3.838658586416852,
+  "bridge": 15.465468168258667,
+  "brow": 4.931598901748657,
+  "tip": 19.358694553375244,
+  "noseH": 53.168416023254395,
+  "noseW": 35.972218960523605,
+  "nasolab": 103.02366649847313,
+  "mouthW": 52.001211792230606,
+  "faceW": 139.7974044084549,
+  "jawW": 113.94371837377548,
+  "faceH": 121.695876121521,
+  "lipH": 18.738269805908203,
+  "chin": 49.7891902923584,
+  "chinF": 7.177442312240601
+ },
+ "films": [
+  "M22R"
+ ],
+ "chosen": "owner, Dec 23 2026",
+ "picture": "reels/_rich_looks/3d_karna_real_v4_face.jpg",
+ "lock": "f6e972dfa5fe17ac"
+}

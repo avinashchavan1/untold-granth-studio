@@ -28,8 +28,11 @@ def light(kind, loc, energy, size=1.0, col='#ffffff', at=(0, 0, 1.4)):
     o = bpy.data.objects.new('l', l); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(at) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return o
 def camera(loc, at, lens=70):
     c = bpy.data.cameras.new('c'); c.lens = lens; c.sensor_fit = 'VERTICAL'; o = bpy.data.objects.new('c', c); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(at) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); bpy.context.scene.camera = o; return o
+def device():   # GPU=1: the Mac's graphics chip draws the pictures (look first whether another program is using it); otherwise the processor
+    if not os.environ.get('GPU'): return 'CPU'
+    p = bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type = 'METAL'; p.get_devices(); [setattr(d, 'use', d.type == 'METAL') for d in p.devices]; return 'GPU'
 def render(path, w, h, spl=24, transparent=False, threads=0):
-    s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = spl; s.cycles.use_denoising = True; s.cycles.max_bounces = 4; s.render.film_transparent = transparent; s.render.use_persistent_data = True
+    s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = device(); s.cycles.samples = spl; s.cycles.use_denoising = True; s.cycles.max_bounces = 4; s.render.film_transparent = transparent; s.render.use_persistent_data = True
     if threads: s.render.threads_mode = 'FIXED'; s.render.threads = threads
     s.view_settings.view_transform = 'Standard'; s.render.resolution_x = w; s.render.resolution_y = h; s.render.resolution_percentage = 100; s.render.filepath = path; s.render.image_settings.file_format = 'PNG'; bpy.ops.render.render(write_still=True)
 

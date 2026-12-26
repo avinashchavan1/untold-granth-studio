@@ -79,14 +79,16 @@ def tube(s, name, pts, rad, m, bone, n=20, flat=1.0, side=None):   # a rod throu
     for k, p in enumerate(pts):
         d = (pts[min(K, k + 1)] - pts[max(0, k - 1)]).normalized(); u = (u - d * u.dot(d)).normalized() if u else ((side - d * side.dot(d)).normalized() if side else d.orthogonal().normalized()); v = d.cross(u); r = rad(k / K); V += [p + (u * math.cos(a) * flat + v * math.sin(a)) * r for a in [i / n * math.tau for i in range(n)]]
     return s.add(name, V, F, m, bone)
-def gandiva3(s, back=.080, bone='spine01'):
+def gandiva3(s, back=.080, bone='spine01', bow=True):
     """Arjuna's great bow across the back, dark wood bound and tipped with worked gold, and a golden quiver over the right shoulder with feathered arrows"""
     g = kit(s); sh = g['sh']; y = s.cast((0, .6, sh.z - .12), (0, -1, 0))[0].y + back; C = Vector((.02, y, sh.z - .10)); a = Vector((.60, .04, .80)).normalized(); b = a.cross(Vector((0, 1, 0))).normalized(); L_ = .74; K = 120; gold, gold2 = g['gold'], g['gold2']
     def q(u): x = abs(u); return C + a * (u * L_) + b * (.150 * math.cos(u * math.pi * .60) - .085 * max(0, x - .74) ** 1.3 / .26 ** 1.3) + Vector((0, .02, 0))
-    pts = [q(-1 + 2 * k / K) for k in range(K + 1)]; R = lambda t: .0175 * (1 - .52 * abs(t - .5) * 2) * (1.18 if abs(t - .5) < .055 else 1); tube(s, 'bow', pts, R, woodmat(), bone)
-    for i, j in ((0, 9), (26, 31), (38, 41), (54, 66), (79, 82), (89, 94), (111, 120)): seg = pts[i:j + 1]; m0 = (i + j) / 2; tube(s, 'guard', seg, lambda t, i=i, j=j: R((i + (j - i) * t) / K) + .0022 + .0016 * math.sin(t * math.pi) ** .5, gold, bone); [s.trim('rim', [pts[e] + (lambda d: (lambda u, v: u * math.cos(z) * (R(e / K) + .0030) + v * math.sin(z) * (R(e / K) + .0030))(d.orthogonal().normalized(), d.cross(d.orthogonal().normalized())))((pts[min(K, e + 1)] - pts[max(0, e - 1)]).normalized()) for z in [w / 30 * math.tau for w in range(30)]], .0022, gold2, .0014, bone) for e in (i, j)]
-    for e, f in ((0, 4), (K, K - 4)): d = (pts[e] - pts[f]).normalized(); s.balls('tip', [(pts[e] + d * .010, .0115), (pts[e] + d * .024, .0070), (pts[e] + d * .034, .0040)], .01, gold, bone, seg=18)
-    s.strands('string', [[pts[3].lerp(pts[-4], k / 10) for k in range(11)]], .0011, mat('bowstring', '#efe6cc', .6), bone)
+    pts = [q(-1 + 2 * k / K) for k in range(K + 1)]; R = lambda t: .0175 * (1 - .52 * abs(t - .5) * 2) * (1.18 if abs(t - .5) < .055 else 1);
+    if bow:   # bow=False: only the quiver (the bow is in his hands, bow3.py)
+        tube(s, 'bow', pts, R, woodmat(), bone)
+        for i, j in ((0, 9), (26, 31), (38, 41), (54, 66), (79, 82), (89, 94), (111, 120)): seg = pts[i:j + 1]; m0 = (i + j) / 2; tube(s, 'guard', seg, lambda t, i=i, j=j: R((i + (j - i) * t) / K) + .0022 + .0016 * math.sin(t * math.pi) ** .5, gold, bone); [s.trim('rim', [pts[e] + (lambda d: (lambda u, v: u * math.cos(z) * (R(e / K) + .0030) + v * math.sin(z) * (R(e / K) + .0030))(d.orthogonal().normalized(), d.cross(d.orthogonal().normalized())))((pts[min(K, e + 1)] - pts[max(0, e - 1)]).normalized()) for z in [w / 30 * math.tau for w in range(30)]], .0022, gold2, .0014, bone) for e in (i, j)]
+        for e, f in ((0, 4), (K, K - 4)): d = (pts[e] - pts[f]).normalized(); s.balls('tip', [(pts[e] + d * .010, .0115), (pts[e] + d * .024, .0070), (pts[e] + d * .034, .0040)], .01, gold, bone, seg=18)
+        s.strands('string', [[pts[3].lerp(pts[-4], k / 10) for k in range(11)]], .0011, mat('bowstring', '#efe6cc', .6), bone)
     c = Vector((-.115, y + .012, sh.z - .24)); d = Vector((-.24, .03, 1)).normalized(); u_ = Vector((1, 0, .24)).normalized(); v_ = d.cross(u_); n = 48; prof = [(0, 0), (0, .034), (.012, .040), (.10, .041), (.30, .047), (.375, .051), (.385, .056), (.400, .056), (.400, .046), (.30, .042)]; F_ = [[k * n + t, k * n + (t + 1) % n, (k + 1) * n + (t + 1) % n, (k + 1) * n + t] for k in range(len(prof) - 1) for t in range(n)]
     s.add('guard', [c + d * z + (u_ * math.cos(t / n * math.tau) + v_ * math.sin(t / n * math.tau)) * r for z, r in prof for t in range(n)], F_, gold, bone)
     for z, rr in ((.030, .043), (.14, .0445), (.27, .0480), (.365, .0525)): s.trim('rim', [c + d * z + (u_ * math.cos(t / 60 * math.tau) + v_ * math.sin(t / 60 * math.tau)) * rr for t in range(60)], .0032, gold2, .0022, bone)
@@ -99,11 +101,11 @@ def gandiva3(s, back=.080, bone='spine01'):
             for k in range(9): b_ = k / 8; hgt = .0165 * math.sin(math.pi * min(.96, .10 + b_ * .82)) ** .7; z = -.010 - .088 * b_; Fv += [e + d * z + o * .002, e + d * (z + .010) + o * (hgt * .55), e + d * (z + .020) + o * hgt]; cc = tuple(x + (y_ - x) * (.15 if int(b_ * 5) % 2 else .80) for x, y_ in zip(w0, w1)); Fc += [cc, cc, cc]
             Ff += [[k0 + 3 * k + e_, k0 + 3 * k + e_ + 1, k0 + 3 * k + e_ + 4, k0 + 3 * k + e_ + 3] for k in range(8) for e_ in (0, 1)]
     s.strands('arrow', A, .0026, mat('shaft', '#c79a58', .45), bone); s.add('fletch', Fv, Ff, petalmat(), bone, solid=0, cols=Fc)
-def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.075), n=2300, seed=3):
+def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.075), n=2300, seed=3, dens=4, fine=.0016, at=(0, .006, .72)):
     """an old sage: thin white hair combed back from a high, receding hairline into a small knot; a beard that is short beside the ears, long at the chin, and falls to a soft point on the chest"""
     from hair3 import beardmask, mid_, fine_, mouth
-    g = kit(s); m = g['hairm']; s.hl = hl; s.hln = 9000; ez = g['eye'].z; C = Vector((0, -.045, ez + .03)); HL = lambda t: np.interp(t, (0, 25, 50, 66, 78, 95, 115, 180), hl); rg = np.random.default_rng(seed); S_ = s.group('scalp'); top = max(p.z for p in S_); K = Vector((0, .006, top + r * .72)); P = []; stray = 0; s.eyebrows.hide_render = True
-    for p in S_ * 4:
+    g = kit(s); m = g['hairm']; s.hl = hl; s.hln = 9000; ez = g['eye'].z; C = Vector((0, -.045, ez + .03)); HL = lambda t: np.interp(t, (0, 25, 50, 66, 78, 95, 115, 180), hl); rg = np.random.default_rng(seed); S_ = s.group('scalp'); top = max(p.z for p in S_); K = Vector((at[0], at[1], top + r * at[2])); P = []; stray = 0; s.eyebrows.hide_render = True
+    for p in S_ * dens:
         p = p + Vector(rg.uniform(-.011, .011, 3)); t = abs(math.degrees(math.atan2(p.x, -(p.y + .045))))
         if p.z < ez + HL(t) + rg.exponential(.004): continue
         a = (p - C).normalized(); b = (K - C).normalized(); hh = rg.uniform(.0006, .0046); L = []
@@ -111,9 +113,11 @@ def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.
         if max((q - C).length for q in L) < .150: P.append(L)   # from low on the neck the ray can meet the shoulder first: such a hair would stretch across the air
         else: stray += 1
     print('combed hairs', len(P), 'left out', stray)
-    s.strands('combed', P, .0016, m); s.balls('knot', [K], r, m, 'head', sc=(1, 1, .92), seg=24); W_ = []; random.seed(seed)
+    s.strands('combed', P, fine, m); s.balls('knot', [K], r, m, 'head', sc=(1, 1, .92), seg=24); W_ = []; random.seed(seed)
     for i in range(80): a0 = random.random() * 6.3; inc = random.uniform(-.5, .5); W_.append([K + (Euler((inc, inc * .7, a0)).to_matrix() @ Vector((math.cos(k / 14 * 3.4), math.sin(k / 14 * 3.4), .9 * math.sin(inc * 2 + k / 14 * 2 - 1)))).normalized() * r * 1.03 for k in range(15)])
-    s.strands('wrap', W_, .0018, m); f = beardmask(s); tr = fine_(s); chin = min((p for p in (s.co[i] for i in s.bidx) if abs(p.x) < .004 and ez - .125 < p.z < ez - .085), key=lambda p: p.y)
+    s.strands('wrap', W_, .0018, m)
+    if not long: return   # long=0: only the combed hair and the knot (a young man's topknot), no beard
+    f = beardmask(s); tr = fine_(s); chin = min((p for p in (s.co[i] for i in s.bidx) if abs(p.x) < .004 and ez - .125 < p.z < ez - .085), key=lambda p: p.y)
     fs = [q for q in s.b.data.polygons if all(s.isb[i] for i in q.vertices) and ez - .20 < mid_(s, q).z < ez and mid_(s, q).y < .03]; _, _, lo, mc, _ = mouth(s); free = lambda p: abs(p.x) > mc + .010 or p.z < float(np.min(lo)) - .005   # long hair never starts at the lips: only the moustache grows there
     w = np.array([q.area * f(mid_(s, q)) * free(mid_(s, q)) for q in fs]); P = []
     for i in rg.choice(len(fs), n, p=w / w.sum()):
@@ -126,3 +130,20 @@ def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.
             L.append(p)
         P.append(L)
     s.beard = s.strands('beard', P, .00095, m); s.facial.append(s.beard)
+def turban3(s, col='#b3202c', gem=True, z0=.040, wraps=9, band=False, knot=1):
+    """a knotted turban (ushnisha), as nearly every man wears in the reliefs of Bharhut and Sanchi: cloth ropes wound round the head, each at its own slant, a knot at one side. band=True: one flat cloth tied round the brow"""
+    g = kit(s); ez = s.j('l-eye').z; C = Vector((0, -.045, 0)); N_ = 72; top = max(p.z for p in s.group('scalp')); m = [mat('turb%d' % i, '#%02x%02x%02x' % tuple(min(255, int(int(col[j:j + 2], 16) * k)) for j in (1, 3, 5)), .72) for i, k in enumerate((1.0, .84, 1.14))]
+    def r_(t, z): d = Vector((math.sin(t), -math.cos(t), 0)); p, _ = s.cast(Vector((C.x, C.y, z)) + d * .4, -d); return (p - Vector((C.x, C.y, p.z))).length if p else .05
+    if band:
+        L = lambda t: ez + .036 + .006 * math.cos(t)
+        def f(u, v): t = u * math.tau; z = L(t) + (v - .5) * .030; return Vector((math.sin(t), -math.cos(t), 0)) * (max(r_(t, z), .07) + .0045 + .0012 * math.sin(v * 9 + 2 * math.sin(t * 3))) + Vector((C.x, C.y, z))
+        s.grid('turb', f, 120, 10, m[0], 'head', .002, 1); return
+    H = top - ez - z0 + .028
+    for k in range(wraps):
+        a = k / (wraps - 1); q = -1 if k % 2 else 1; tilt = q * .016 * (1 - .6 * a); P_ = []
+        for i in range(N_ + 1):
+            t = i / N_ * math.tau + math.pi; z = ez + z0 + H * a ** .9 + tilt * math.sin(t) + .010 * (1 - math.cos(t)) * .5 * (1 - a); rr = max(r_(t, min(z, top - .030)) * math.sqrt(max(.03, 1 - a ** 3.2)), .012) + .010 + .010 * math.sin(math.pi * min(1, a * 1.3)); P_.append(Vector((C.x + math.sin(t) * rr, C.y - math.cos(t) * rr, z)))
+        tube(s, 'turb', P_, lambda u, k=k: .0175 * (1 + .10 * math.sin(u * 40 + k)), m[k % 3], 'head', n=18, flat=1.0)
+    s.balls('turbtop', [Vector((C.x, C.y, top + .012))], .052, m[1], 'head', sc=(1.25, 1.35, .55), seg=28)
+    if knot: K = Vector((knot * .072, C.y - .050, ez + z0 + H * .62)); s.balls('turbknot', [K], .024, m[2], 'head', sc=(1, 1, .9), seg=24)
+    if gem: p, nr = s.cast((0, -.6, ez + z0 + .030), (0, 1, 0), .020); s.sun('brooch', p + Vector((0, -.012, 0)), (0, -1, .15), .017, g['gold'], g['ruby'], 'head', 12)

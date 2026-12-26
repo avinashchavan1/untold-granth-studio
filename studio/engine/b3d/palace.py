@@ -41,7 +41,7 @@ def arch(name, at, ax, w, spring, h, top, m, rim, depth=0.24, gap=0.0):
     for sd in (-1, 1):
         for i_, p in enumerate([Vector((-W_, 0, 0))] * 1 + A + [Vector((W_, 0, 0))]):
             for q in (Vector((p.x, 0, spring + p.z)), Vector((p.x, 0, top))): V.append(Vector(at) + ax * q.x + Vector((0, 0, q.z)) + nv * sd)
-    n += 2; b = 2 * n; F_ += [[2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2] for i in range(n - 1)] + [[b + 2 * i, b + 2 * i + 2, b + 2 * i + 3, b + 2 * i + 1] for i in range(n - 1)] + [[2 * i, 2 * i + 2, b + 2 * i + 2, b + 2 * i] for i in range(n - 1)]; n -= 2; R_ = [add(name, V, F_, m, False)]
+    n += 2; b = 2 * n; o_ = [1, 2 * n - 1] + [2 * i for i in range(n - 1, -1, -1)]; F_ += [o_, [b + q for q in o_[::-1]]] + [[2 * i, 2 * i + 2, b + 2 * i + 2, b + 2 * i] for i in range(n - 1)] + [[0, b, b + 1, 1], [2 * n - 2, 2 * n - 1, b + 2 * n - 1, b + 2 * n - 2]]; n -= 2; R_ = [add(name, V, F_, m, False)]
     for off, r in ((0.05, 0.022), (0.16, 0.011)):   # gold line round the opening
         T = []; Fq = []; P = [p + (p - Vector((0, 0, h * .15))).normalized() * off for p in A]
         for sd in (-1, 1):

@@ -1,0 +1,285 @@
+{
+ "name": "Shalya",
+ "kind": "person",
+ "build": "people_real.py shalya",
+ "sheet": {
+  "m": {
+   "gender": 1.0,
+   "age": 0.72,
+   "muscle": 0.85,
+   "weight": 0.64,
+   "proportions": 0.9,
+   "height": 0.74,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.0,
+    "caucasian": 0.9,
+    "african": 0.1
+   }
+  },
+  "g": {
+   "faceW": [
+    142,
+    1
+   ],
+   "jawW": [
+    112,
+    1
+   ],
+   "faceH": [
+    133,
+    1
+   ],
+   "noseH": [
+    58,
+    1
+   ],
+   "noseW": [
+    38,
+    0.6
+   ],
+   "tip": [
+    22,
+    0.8
+   ],
+   "eyeW": [
+    38.5,
+    0.4
+   ],
+   "gap": [
+    30,
+    0.5
+   ],
+   "eyeH": [
+    11.8,
+    0.4
+   ],
+   "tilt": [
+    1.5,
+    1
+   ],
+   "mouthW": [
+    54,
+    1
+   ],
+   "bridge": [
+    18,
+    0.8
+   ]
+  },
+  "b": {
+   "head/head-rectangular": 0.65,
+   "nose/nose-greek-incr": 0.3,
+   "LR:ears/{}-ear-lobe-incr": 0.5
+  },
+  "tone": "#8c6040",
+  "iris": [
+   [
+    0.01,
+    0.0036,
+    0.0015
+   ],
+   [
+    0.06,
+    0.019,
+    0.005
+   ],
+   [
+    0.15,
+    0.052,
+    0.013
+   ]
+  ],
+  "brow": {
+   "arch": 0.6,
+   "tilt": -0.001,
+   "wide": 1.35,
+   "n": 1500
+  },
+  "stache": {
+   "n": 2200,
+   "thick": 1.7,
+   "reach": 0.018,
+   "lift": -0.006,
+   "curl": 0,
+   "groove": 0.15
+  },
+  "beard": {
+   "n": 70000,
+   "lo": 0.006,
+   "hi": 0.024,
+   "k": 1.2
+  },
+  "hc": [
+   1.0,
+   0.05,
+   0.28,
+   0.62
+  ],
+  "head": "low",
+  "wave": 1.0,
+  "cloth": [
+   "#e6c05a",
+   "#8c1220",
+   "#1f55a8"
+  ],
+  "age": 0.9,
+  "look": {
+   "eyeSquint": 0.1,
+   "mouthSmile": 0.1
+  }
+ },
+ "face": [
+  [
+   "LR:eyes/{}-eye-scale-incr",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-trans-in",
+   0.4
+  ],
+  [
+   "LR:eyes/{}-eye-trans-out",
+   0.22
+  ],
+  [
+   "LR:eyes/{}-eye-push1-out",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-push2-out",
+   0.75
+  ],
+  [
+   "LR:eyes/{}-eye-height1-incr",
+   0.09
+  ],
+  [
+   "LR:eyes/{}-eye-height2-incr",
+   0.23
+  ],
+  [
+   "LR:eyes/{}-eye-height3-incr",
+   0.23
+  ],
+  [
+   "LR:eyes/{}-eye-corner1-down",
+   0.1
+  ],
+  [
+   "LR:eyes/{}-eye-corner2-up",
+   0.34
+  ],
+  [
+   "nose/nose-greek-incr",
+   0.68
+  ],
+  [
+   "nose/nose-width3-incr",
+   0.09
+  ],
+  [
+   "nose/nose-nostrils-width-incr",
+   0.09
+  ],
+  [
+   "nose/nose-point-down",
+   0.52
+  ],
+  [
+   "nose/nose-scale-depth-incr",
+   0.28
+  ],
+  [
+   "nose/nose-trans-forward",
+   0.23
+  ],
+  [
+   "nose/nose-trans-up",
+   0.04
+  ],
+  [
+   "nose/nose-septumangle-incr",
+   0.16
+  ],
+  [
+   "nose/nose-base-up",
+   0.04
+  ],
+  [
+   "eyebrows/eyebrows-trans-forward",
+   0.53
+  ],
+  [
+   "mouth/mouth-scale-horiz-decr",
+   0.58
+  ],
+  [
+   "mouth/mouth-trans-up",
+   0.09
+  ],
+  [
+   "head/head-scale-horiz-decr",
+   0.3
+  ],
+  [
+   "head/head-invertedtriangular",
+   0.45
+  ],
+  [
+   "head/head-diamond",
+   0.35
+  ],
+  [
+   "head/head-fat-decr",
+   0.3
+  ],
+  [
+   "chin/chin-height-incr",
+   0.22
+  ],
+  [
+   "chin/chin-prominent-incr",
+   0.28
+  ],
+  [
+   "chin/chin-prognathism-incr",
+   0.21
+  ],
+  [
+   "head/head-rectangular",
+   0.65
+  ],
+  [
+   "LR:ears/{}-ear-lobe-incr",
+   0.5
+  ]
+ ],
+ "mm": {
+  "eyeW": 38.26963126612528,
+  "gap": 30.85804785375844,
+  "eyeH": 11.79368796965673,
+  "pupils": 62.19495838290944,
+  "tilt": 1.5687778508532653,
+  "bridge": 17.9447595080521,
+  "brow": 4.975684313129847,
+  "tip": 22.00178301677181,
+  "noseH": 59.33775147254801,
+  "noseW": 37.99838488558652,
+  "nasolab": 101.1204977758527,
+  "mouthW": 54.03555433786513,
+  "faceW": 151.92223621368407,
+  "jawW": 121.01353577136994,
+  "faceH": 131.66373056539578,
+  "lipH": 20.331737930176132,
+  "chin": 51.99424116267164,
+  "chinF": 7.034428118078296
+ },
+ "films": [
+  "M23"
+ ],
+ "chosen": "owner, Dec 25 2026",
+ "picture": "reels/_rich_looks/3d_m23_all_faces.jpg",
+ "lock": "c03f8da41b465abb"
+}

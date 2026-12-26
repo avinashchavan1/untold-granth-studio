@@ -215,6 +215,8 @@ def crown(s, style='low'):
         if style == 'sun': return 0.034 + (0.062 + 0.03 * front) * abs(math.cos(t * 8)) ** 2.2   # rays
         if style == 'sun3': c_ = math.cos(t * 9); return 0.036 + (0.030 if c_ < 0 else 0.066 + 0.044 * front) * abs(c_) ** 1.15   # long and short rays in turn, the tallest in front
         if style == 'mukut': return 0.046 + 0.009 * pet + 0.034 * math.exp(-(a / 0.20) ** 2)
+        if style == 'steps': c_ = abs(math.cos(t * 6)); return 0.034 + (0.016 if c_ > .45 else 0) + (0.018 if c_ > .78 else 0) + (0.020 * front if c_ > .78 else 0)   # stepped battlements
+        if style == 'leaf': return 0.028 + 0.078 * math.exp(-(a / 0.34) ** 2) + 0.030 * math.exp(-((a - 1.35) / 0.22) ** 2)   # one tall leaf in front, a small one over each ear
         return 0.036 + 0.026 * pet * (1 - 0.35 * a / math.pi) + 0.052 * front
     def cr(t, h, off=0): i = t / math.tau * n % n; k = int(i); r = R[k] * (1 - i + k) + R[(k + 1) % n] * (i - k) + 0.005 + off + 0.16 * h; return Vector((math.sin(t) * r, cy - math.cos(t) * r, zb + h - tilt(t)))
     m = 14; V = [cr(i / 320 * math.tau, H(i / 320 * math.tau) * k / m, 0.0016 * math.sin(k / m * math.pi * 3) * (k < m - 1)) for i in range(320) for k in range(m + 1)]; F = [[i * (m + 1) + k, ((i + 1) % 320) * (m + 1) + k, ((i + 1) % 320) * (m + 1) + k + 1, i * (m + 1) + k + 1] for i in range(320) for k in range(m)]

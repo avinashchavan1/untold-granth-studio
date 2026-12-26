@@ -1,0 +1,268 @@
+{
+ "name": "Crowd brahmin",
+ "kind": "crowd",
+ "build": "people_real.py vipra15",
+ "sheet": {
+  "m": {
+   "gender": 1.0,
+   "age": 0.68,
+   "muscle": 0.37617206520254437,
+   "weight": 0.5491982713897146,
+   "proportions": 0.8955950815624163,
+   "height": 0.5913886889733908,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.0,
+    "caucasian": 0.8737247489804466,
+    "african": 0.12627525101955342
+   }
+  },
+  "g": {
+   "faceW": [
+    138.7,
+    1.0
+   ],
+   "jawW": [
+    104.7,
+    1.25
+   ],
+   "faceH": [
+    126.0,
+    1.0
+   ],
+   "noseW": [
+    34.7,
+    0.5
+   ],
+   "noseH": [
+    50.7,
+    0.5
+   ],
+   "tip": [
+    17.1,
+    0.5
+   ],
+   "eyeW": [
+    35.6,
+    0.5
+   ],
+   "gap": [
+    30.7,
+    0.5
+   ],
+   "eyeH": [
+    12.6,
+    0.4
+   ],
+   "tilt": [
+    -1.3,
+    0.75
+   ],
+   "mouthW": [
+    57.4,
+    0.5
+   ],
+   "chin": [
+    41.6,
+    0.75
+   ],
+   "bridge": [
+    12.1,
+    0.5
+   ]
+  },
+  "b": {
+   "head/head-invertedtriangular": 0.5326701638861886,
+   "LR:cheek/{}-cheek-bones-incr": 0.3843997050113147,
+   "nose/nose-hump-incr": 0.6083445581472591,
+   "LR:ears/{}-ear-scale-incr": 0.3707621559809945
+  },
+  "tone": "#8f6646",
+  "iris": [
+   [
+    0.01,
+    0.0036,
+    0.0015
+   ],
+   [
+    0.06,
+    0.019,
+    0.005
+   ],
+   [
+    0.15,
+    0.052,
+    0.013
+   ]
+  ],
+  "brow": {
+   "arch": 0.6852127840731799,
+   "tilt": 0.001795155288803538,
+   "wide": 1.4145157350645579,
+   "n": 1451
+  },
+  "stache": {
+   "n": 1030,
+   "thick": 1.116687243163156,
+   "reach": 0.01520719950381251,
+   "lift": 0.009843607911559651,
+   "curl": 0,
+   "groove": 0.7285467049033981
+  },
+  "beard": {
+   "n": 50000,
+   "lo": 0.003,
+   "hi": 0.007,
+   "k": 1.0
+  },
+  "hc": [
+   1.0,
+   0.06,
+   0.24
+  ],
+  "head": "sideknot",
+  "wave": 1.005258220628827,
+  "yaw": 8.297281021601115,
+  "cloth": [
+   "#f2ead8",
+   "#c9a86a",
+   "#e87a1c"
+  ],
+  "age": 1.0,
+  "look": {
+   "eyeSquint": 0.233589024935282,
+   "mouthSmile": 0.3732120972094629,
+   "browDown": 0.11373575561449667
+  }
+ },
+ "face": [
+  [
+   "LR:eyes/{}-eye-scale-incr",
+   0.99
+  ],
+  [
+   "LR:eyes/{}-eye-trans-out",
+   0.33
+  ],
+  [
+   "LR:eyes/{}-eye-push1-out",
+   0.63
+  ],
+  [
+   "LR:eyes/{}-eye-push2-out",
+   0.63
+  ],
+  [
+   "LR:eyes/{}-eye-height1-incr",
+   0.16
+  ],
+  [
+   "LR:eyes/{}-eye-height2-incr",
+   0.46
+  ],
+  [
+   "LR:eyes/{}-eye-height3-incr",
+   0.5
+  ],
+  [
+   "LR:eyes/{}-eye-corner1-down",
+   0.26
+  ],
+  [
+   "LR:eyes/{}-eye-corner2-up",
+   0.93
+  ],
+  [
+   "nose/nose-point-down",
+   0.41
+  ],
+  [
+   "nose/nose-scale-vert-decr",
+   0.42
+  ],
+  [
+   "nose/nose-trans-up",
+   0.58
+  ],
+  [
+   "nose/nose-septumangle-incr",
+   0.18
+  ],
+  [
+   "nose/nose-base-up",
+   0.39
+  ],
+  [
+   "eyebrows/eyebrows-trans-forward",
+   0.15
+  ],
+  [
+   "mouth/mouth-trans-down",
+   0.36
+  ],
+  [
+   "mouth/mouth-trans-forward",
+   0.23
+  ],
+  [
+   "head/head-scale-horiz-decr",
+   0.17
+  ],
+  [
+   "head/head-fat-decr",
+   0.3
+  ],
+  [
+   "chin/chin-height-incr",
+   0.2
+  ],
+  [
+   "chin/chin-prominent-incr",
+   0.36
+  ],
+  [
+   "chin/chin-prognathism-incr",
+   0.27
+  ],
+  [
+   "head/head-invertedtriangular",
+   0.53
+  ],
+  [
+   "LR:cheek/{}-cheek-bones-incr",
+   0.38
+  ],
+  [
+   "nose/nose-hump-incr",
+   0.61
+  ],
+  [
+   "LR:ears/{}-ear-scale-incr",
+   0.37
+  ]
+ ],
+ "mm": {
+  "eyeW": 34.578775635915875,
+  "gap": 32.71096181813984,
+  "eyeH": 12.56700257343823,
+  "pupils": 62.114465924578944,
+  "tilt": -1.2092312447751281,
+  "bridge": 12.269374994910635,
+  "brow": 4.9929948648801314,
+  "tip": 17.109903212565143,
+  "noseH": 52.00954664521714,
+  "noseW": 34.69983858081596,
+  "nasolab": 101.15984693829256,
+  "mouthW": 54.931323433962824,
+  "faceW": 140.26278467323513,
+  "jawW": 110.20796373822398,
+  "faceH": 120.74405387757929,
+  "lipH": 24.18077475672544,
+  "chin": 44.55373247563671,
+  "chinF": 7.043832695165548
+ },
+ "films": [
+  "M23"
+ ]
+}

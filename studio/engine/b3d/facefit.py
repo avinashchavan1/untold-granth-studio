@@ -33,6 +33,7 @@ def solve(goal={}, macro={}, base={}, lam=.5, show=True):
     for _ in range(400):   # least squares with every shape between 0 and its cap, as little of each as possible
         r = res(w); J = np.array([(res(w + e) - r) / 1e-4 for e in E_]).T; H = J.T @ J + np.eye(len(T)) * (lam + 1e-3); g = J.T @ r + lam * w; free = ~(((w <= 0) & (g > 0)) | ((w >= ub) & (g < 0))); st = np.zeros_like(w); st[free] = -np.linalg.solve(H[np.ix_(free, free)], g[free]); nw = np.clip(w + .5 * st, 0, ub); done = abs(nw - w).max() < 1e-5; w = nw
         if done: break
+    solve.last = {k: float(v) for k, v in M_(w).items()}
     if show: a, b = M_(w * 0), M_(w); print('%-9s %8s %8s %8s' % ('', 'plain', 'goal', 'solved')); [print('%-9s %8.1f %8.1f %8.1f' % (k, a[k], G[k][0], b[k])) for k in ks]
     out = {t: round(float(v), 2) for t, v in zip(T, w) if v > .03}; [out.__setitem__(t, round(min(1.0, out.get(t, 0) + v), 2)) for t, v in base.items()]; return list(out.items())
 if __name__ == '__main__': clear(); print('FACE =', solve(*[json.loads(a) for a in A_[:3]]))

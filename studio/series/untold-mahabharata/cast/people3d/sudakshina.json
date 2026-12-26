@@ -1,0 +1,280 @@
+{
+ "name": "Sudakshina",
+ "kind": "person",
+ "build": "people_real.py sudakshina",
+ "sheet": {
+  "m": {
+   "gender": 1.0,
+   "age": 0.46,
+   "muscle": 0.7,
+   "weight": 0.5,
+   "proportions": 0.88,
+   "height": 0.66,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.0,
+    "caucasian": 1.0,
+    "african": 0.0
+   }
+  },
+  "g": {
+   "faceW": [
+    133,
+    1
+   ],
+   "jawW": [
+    108,
+    1
+   ],
+   "faceH": [
+    112,
+    0.6
+   ],
+   "noseH": [
+    48.5,
+    0.6
+   ],
+   "noseW": [
+    33,
+    0.5
+   ],
+   "tip": [
+    16,
+    0.6
+   ],
+   "nasolab": [
+    110,
+    4
+   ],
+   "eyeW": [
+    36.5,
+    0.4
+   ],
+   "gap": [
+    29.5,
+    0.4
+   ],
+   "eyeH": [
+    10.8,
+    0.3
+   ],
+   "tilt": [
+    -0.5,
+    0.7
+   ],
+   "mouthW": [
+    57,
+    0.6
+   ],
+   "chin": [
+    54,
+    1
+   ]
+  },
+  "b": {
+   "head/head-rectangular": 0.25,
+   "chin/chin-cleft-incr": 0.7,
+   "nose/nose-point-up": 0.35,
+   "LR:cheek/{}-cheek-bones-incr": 0.35
+  },
+  "tone": "#9c7050",
+  "iris": [
+   [
+    0.012,
+    0.009,
+    0.004
+   ],
+   [
+    0.085,
+    0.07,
+    0.025
+   ],
+   [
+    0.21,
+    0.18,
+    0.07
+   ]
+  ],
+  "brow": {
+   "arch": 0.4,
+   "tilt": 0.001,
+   "wide": 0.85,
+   "n": 900
+  },
+  "stache": null,
+  "beard": null,
+  "hc": [
+   0.86,
+   0.34,
+   0.28
+  ],
+  "head": "turban",
+  "turban": "#e8dcc0",
+  "cloth": [
+   "#2c5c9c",
+   "#e8dcc0",
+   "#c0392b"
+  ],
+  "age": 0.1,
+  "look": {
+   "mouthSmile": 0.3
+  }
+ },
+ "face": [
+  [
+   "LR:eyes/{}-eye-scale-incr",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-trans-out",
+   0.19
+  ],
+  [
+   "LR:eyes/{}-eye-push1-out",
+   0.74
+  ],
+  [
+   "LR:eyes/{}-eye-push2-out",
+   0.75
+  ],
+  [
+   "LR:eyes/{}-eye-height2-incr",
+   0.08
+  ],
+  [
+   "LR:eyes/{}-eye-height3-incr",
+   0.16
+  ],
+  [
+   "LR:eyes/{}-eye-corner1-down",
+   0.19
+  ],
+  [
+   "LR:eyes/{}-eye-corner2-up",
+   0.67
+  ],
+  [
+   "nose/nose-hump-incr",
+   0.75
+  ],
+  [
+   "nose/nose-greek-incr",
+   0.04
+  ],
+  [
+   "nose/nose-width3-decr",
+   0.14
+  ],
+  [
+   "nose/nose-nostrils-width-decr",
+   0.13
+  ],
+  [
+   "nose/nose-point-down",
+   0.17
+  ],
+  [
+   "nose/nose-scale-depth-incr",
+   0.24
+  ],
+  [
+   "nose/nose-scale-vert-decr",
+   0.63
+  ],
+  [
+   "nose/nose-trans-forward",
+   0.27
+  ],
+  [
+   "nose/nose-trans-down",
+   0.76
+  ],
+  [
+   "nose/nose-septumangle-incr",
+   0.18
+  ],
+  [
+   "nose/nose-base-up",
+   0.53
+  ],
+  [
+   "eyebrows/eyebrows-trans-forward",
+   0.4
+  ],
+  [
+   "mouth/mouth-trans-up",
+   1.0
+  ],
+  [
+   "mouth/mouth-trans-forward",
+   0.13
+  ],
+  [
+   "head/head-scale-horiz-decr",
+   0.3
+  ],
+  [
+   "head/head-diamond",
+   0.35
+  ],
+  [
+   "head/head-fat-decr",
+   0.3
+  ],
+  [
+   "chin/chin-height-decr",
+   0.17
+  ],
+  [
+   "chin/chin-prominent-incr",
+   0.37
+  ],
+  [
+   "chin/chin-prognathism-incr",
+   0.28
+  ],
+  [
+   "head/head-rectangular",
+   0.25
+  ],
+  [
+   "chin/chin-cleft-incr",
+   0.7
+  ],
+  [
+   "nose/nose-point-up",
+   0.35
+  ],
+  [
+   "LR:cheek/{}-cheek-bones-incr",
+   0.35
+  ]
+ ],
+ "mm": {
+  "eyeW": 36.476296240733475,
+  "gap": 30.525535779103635,
+  "eyeH": 10.798230991385708,
+  "pupils": 61.229535366206356,
+  "tilt": -0.4601070552832291,
+  "bridge": 15.436252865360075,
+  "brow": 4.981506939010558,
+  "tip": 16.00854405384777,
+  "noseH": 47.28133345593483,
+  "noseW": 33.003445171078546,
+  "nasolab": 110.08681013719217,
+  "mouthW": 56.223669018745426,
+  "faceW": 141.68393214702607,
+  "jawW": 113.7986551117897,
+  "faceH": 113.27829291655371,
+  "lipH": 15.53895452699794,
+  "chin": 50.45800493362094,
+  "chinF": 7.04575165033566
+ },
+ "films": [
+  "M23"
+ ],
+ "chosen": "owner, Dec 25 2026",
+ "picture": "reels/_rich_looks/3d_m23_all_faces.jpg",
+ "lock": "316de5883f854039"
+}
