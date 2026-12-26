@@ -160,7 +160,10 @@
   "chin": 44.56984996795654,
   "chinF": 7.5309425592422485
  },
- "films": [],
- "chosen": "draft: \"Good\", Dec 23 2026",
- "picture": "reels/_rich_looks/3d_krishna_real_face.jpg"
+ "films": [
+  "M24"
+ ],
+ "chosen": "approved by the owner, Dec 26 2026 (for M24)",
+ "picture": "reels/_rich_looks/3d_krishna_real_face.jpg",
+ "lock": "2a6961df8d6de959"
 }

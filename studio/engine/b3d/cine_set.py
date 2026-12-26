@@ -2,7 +2,7 @@
 cine_set.py <module with SHOTS, e.g. m22t> <out_root> [shot,shot | all] [height 1280] [samples 20]     PART=k/N as in speak.queue3; AT=.5,1.2 renders chosen moments small"""
 import sys, os, time; ARGS = sys.argv[1:]; sys.argv = sys.argv[:1]
 from claim import claim
-from sets3 import *; import sets3, importlib; from cine3 import cam_at
+from sets3 import *; from sets4 import *; import sets3, importlib; from cine3 import cam_at
 def golden(k=1.0):   # noon with a touch of gold (true colours, blue sky): the sun stands high over the river, behind the people, and glitters on the water
     for o in [o for o in bpy.data.objects if o.type == 'LIGHT']: bpy.data.objects.remove(o)
     s = light('SUN', (9, 15, 15.5), 4.6 * k, 1, '#fff0d6', (0, 0, 0)); s.data.angle = .012; f = light('SUN', (-7, -9, 9), 1.5 * k, 1, '#fff2e0', (0, 0, 0)); f.data.angle = .5; f.visible_glossy = False; g = light('SUN', (4, 30, 8.5), 2.2 * k, 1, '#ffe6b8', (0, 0, 0)); g.data.angle = .03; g.visible_diffuse = False   # a low sun that only the water sees: glitter
@@ -17,7 +17,7 @@ if __name__ == '__main__':
         if cur != c['set']:
             clear(); P.O.clear(); P.FL.clear(); [bpy.data.materials.remove(m) for m in list(bpy.data.materials)]; ev = globals()[c['set']](); cur = c['set']; X_ = None
             if c.get('gold', 1) and cur == 'ghat': golden()
-            k = camera((0, -5, 1), (0, 0, 1), 50); k.data.dof.use_dof = True; k.data.clip_end = 2000; k.data.clip_start = .05; s = bpy.context.scene; s.render.engine = 'CYCLES'; y = s.cycles; y.device = device(); y.samples = spl; y.use_adaptive_sampling = False; y.use_denoising = True; y.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; y.denoising_prefilter = 'FAST'; y.max_bounces = 4; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.seed = 3; s.render.use_persistent_data = True; s.render.film_transparent = False; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = H * 9 // 16, H, 100; s.render.image_settings.file_format = 'PNG'
+            k = camera((0, -5, 1), (0, 0, 1), 50); k.data.dof.use_dof = True; k.data.clip_end = 2000; k.data.clip_start = .05; s = bpy.context.scene; s.render.engine = 'CYCLES'; y = s.cycles; y.device = device(); y.samples = spl; y.use_adaptive_sampling = False; y.use_denoising = True; y.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; y.denoising_prefilter = 'FAST'; y.denoising_use_gpu = y.device == 'GPU'; y.max_bounces = 4; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.seed = 3; s.render.use_persistent_data = True; s.render.film_transparent = False; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = H * 9 // 16, H, 100; s.render.image_settings.file_format = 'PNG'
         if hasattr(M, 'props_of'): X_ = M.props_of(sets3, c, X_)   # things that belong to one shot only
         for o in bpy.data.objects:   # 'hide': [(name, x, y)] = things of the place the camera brushes past (they would show BEHIND the person, who is his own layer)
             if any(o.name.startswith(n) for n, x, y in c.get('hide', ())) or o.get('hid'):
