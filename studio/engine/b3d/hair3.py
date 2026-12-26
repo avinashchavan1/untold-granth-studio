@@ -34,10 +34,13 @@ def beardmask(s):
             if zl - .0022 < p.z < zu + .0008: return 0.0
             if p.z >= zu: d = .55 * ss((ns - .006 - p.z) / .004) * (1 - .5 * math.exp(-(x / .003) ** 2))
             elif x > .007 and p.z > zl - .010: d *= .35
+        elif getattr(s, 'beardjoin', 0) and mc + .002 <= x and p.y < ym + .030 and p.z > mz - .012:   # the moustache runs down into the beard round the corner of the mouth (without it: a straight vertical edge of bare skin there, bright as paint in side light, M24)
+            q_ = ss(1 - (x - mc - .002) / .017); d = max(d, s.beardjoin * q_ * ss((ns - .006 - .55 * (x - mc) - p.z) / .005))
         return d
     return f
-def beard3(s, m, n=26000, lo=.0016, hi=.0046, k=1.0, seed=8, lift=1.0):
+def beard3(s, m, n=26000, lo=.0016, hi=.0046, k=1.0, seed=8, lift=1.0, join=0):
     """3-day beard: density from the mask, each hair lies down along the skin; the shadow under it uses the same mask"""
+    s.beardjoin = join
     rg = np.random.default_rng(seed); f = beardmask(s); st = s.b.data.attributes['stub'].data
     for i, p in enumerate(s.co): st[i].value = .62 * k * f(p) if s.isb[i] and p.z > s.j('l-eye').z - .20 else 0
     ez = s.j('l-eye').z; fs = [q for q in s.b.data.polygons if all(s.isb[i] for i in q.vertices) and ez - .20 < mid_(s, q).z < ez and mid_(s, q).y < .03]; T = []
