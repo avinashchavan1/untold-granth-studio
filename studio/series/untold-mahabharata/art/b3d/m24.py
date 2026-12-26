@@ -26,7 +26,7 @@ def shots():
     F.shots() if not getattr(F, 'SHOTS', None) else None; import acting
     acting.G.update(raised=((.46, -.46, -.62), (.10, -.46, 1), (.02, -.12, 1), (-.45, -.9, .05), 66), abhaya=((.40, -.10, -.91), (.16, -.62, .77), (.05, -.12, 1), (0, -1, .10), 7), mirth2=((.45, -.16, -.87), (-.82, -.56, .10), (-1, -.14, .05), (0, 1, .1), 14), mirth=((.46, -.10, -.88), (-.80, -.60, -.04), (-1, -.14, .02), (0, 1, .1), 14), heart=((.44, -.30, -.85), (-.90, -.52, .30), (-1, -.16, .10), (0, 1, .1), 12), fling=((.10, -.95, -.20), (-.08, -1, .34), (-.05, -1, .12), (-.6, -.5, -.6), 40),
         point=((.20, -.90, -.46), (-.06, -1, .06), (-.04, -1, .02), (-.75, -.1, -.65), 70), scoff=((.40, -.40, -.86), (.22, -1, .16), (.24, -1, .02), (.10, -.1, 1), 10), calm=((.30, -.06, -1), (.02, -.42, -1), (0, -.35, -1), (-1, .1, 0), 20))
-    M = motions(); wind = ((0, (-.08, .06)), (2.5, (.05, .10)), (6, (-.06, .06))); W = lambda who, **k: dict(who=who, wind=wind, gust=.25, wide=.03, curl=20, **k); K = lambda **k: W('krishna', **k); B = lambda **k: W('shishupala', lit=180, **k)
+    M = motions(); wind = ((0, (-.08, .06)), (2.5, (.05, .10)), (6, (-.06, .06))); W = lambda who, **k: dict(who=who, wind=wind, gust=.25, wide=.03, curl=20, **k); K = lambda **k: W('krishna', **k); B = lambda **k: W('shishupala', lit=180, **{**dict(light=dict(rim=.2)), **k})   # little light from behind: more of it lay on his cheeks as white stripes, hard as face paint (tested Dec 26 2026)
     cam = lambda loc, at, lens, focus=None, **k: dict(loc=loc, at=at, lens=lens, flow=1, **({'focus': focus} if focus else {}), **k); f = (0, 1.42, 1.65); g = (0, -2.82, 1.68); low = [(0, 'calm')]
     S = [
     # 1 the claim: a strip of the sari on his finger, and it comes loose
@@ -58,7 +58,7 @@ def shots():
         who=[K(route=M['k9'], mood=[(0, 'resolve', .9)], look=[(0, (.05, -2.9, 1.68))], arms={'R': [(0, 'raised'), (1.15, 'raised'), (1.80, 'fling')], 'L': low}, finger=((0, 1),), disc=dict(loose=THROW), blinks=(), seed=19)]),
     # 9b golden light on his face
     dict(id='09b', at=L_[9] + 2.3, set='sabha', stop=2.6, near=0, light='close', cam=cam([(0, (-.24, -.95, 1.60)), (1.3, (-.18, -1.15, 1.62))], [(0, (0, -2.9, 1.62)), (1.3, (0, -2.9, 1.63))], [(0, 39), (1.3, 39)], g),
-        who=[B(route=M['s9'], floor=0, mood=[(0, 'pride', .5), (.15, 'surprise', .9)], look=[(0, (0, 1.5, 1.66)), (.6, (-.1, .4, 1.8))], arms={}, flood=((0, 0), (.25, .4), (1.2, 3.0)), blinks=(), seed=21)]),
+        who=[B(route=M['s9'], floor=0, mood=[(0, 'pride', .5), (.15, 'surprise', .9)], look=[(0, (0, 1.5, 1.66)), (.6, (-.1, .4, 1.8))], arms={}, light=dict(rim=.12), flood=((0, 0), (.25, .2), (1.2, 1.5)), blinks=(), seed=21)]),
     # 9c his crown on the carpet
     dict(id='09c', each=1, at=L_[9] + 3.5, set='sabha', extra='crown', stop=4.0, cam=cam([(0, (.62, -.98, 1.25)), (1.7, (.55, -1.10, 1.16))], [(0, (.08, -2.25, .20)), (1.7, (.09, -2.25, .13))], [(0, 38), (1.7, 40)], (*CROWN, .12)), who=[]),
     # 10 light like the sun rises

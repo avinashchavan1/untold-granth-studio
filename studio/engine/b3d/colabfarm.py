@@ -4,7 +4,7 @@ python3 colabfarm.py <film module> <out folder> <work folder> --machines 4 [--ho
 Every machine draws small pieces of about 40 pictures; whatever is not HERE is still to be done, so a machine that is lost costs only its last minutes. Pictures come over every minute or two, checked by size.
 Machines are switched off when nothing is left, when this program ends for any reason, and by a watchdog of its own (--watch) if this program itself dies."""
 import sys, os, json, time, subprocess, threading, glob, re, argparse, importlib
-A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('out'); A.add_argument('work'); A.add_argument('--machines', type=int, default=4); A.add_argument('--hours', type=float, default=5); A.add_argument('--gpus', default='T4,L4,G4'); A.add_argument('--watch', type=int); A.add_argument('--lanes', type=int, default=3); A.add_argument('--dry', action='store_true'); A.add_argument('--who')
+A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('out'); A.add_argument('work'); A.add_argument('--machines', type=int, default=4); A.add_argument('--hours', type=float, default=5); A.add_argument('--gpus', default='T4,L4,G4'); A.add_argument('--watch', type=int); A.add_argument('--lanes', type=int, default=3); A.add_argument('--dry', action='store_true'); A.add_argument('--who'); A.add_argument('--plan'); A.add_argument('--first', default=''); A.add_argument('--adopt', action='store_true')
 a = A.parse_args(); W = os.path.abspath(os.path.expanduser(a.work)); OUT = os.path.abspath(os.path.expanduser(a.out)); BEAT = W + '/beat'; names = ['m%d' % (k + 1) for k in range(a.machines)]; os.makedirs(OUT, exist_ok=True)
 def colab(*q, t=60):
     try: return subprocess.run(['colab', *q], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=t)
@@ -28,9 +28,10 @@ def need():   # every picture of the film that is not here yet: {folder: [number
         for q in c['who']: N['%s_%s' % (c['id'], q['who'])] = list(range(c['n']))
         N[c['id'] + '_set'] = [i for i in range(c['n']) if not (i % c.get('every', 1) and i != c['n'] - 1 and not any(x <= i / M.FPS <= y for x, y in c.get('dense', ())))]
     return {d: [i for i in L if not os.path.exists('%s/%s/%04d.png' % (OUT, d, i))] for d, L in N.items() if not a.who or d.split('_')[1] in a.who.split(',')}   # --who krishna,set = only these
-PIECE = 40; given = {}   # piece -> (machine, time)
+RUN = time.strftime('%H%M'); PIECE = 40; given = {}   # piece -> (machine, time)
 def pieces(kind):   # the pieces still to do for 'set' or a person
-    return [((d, k * PIECE, k * PIECE + PIECE - 1), n) for d, L in need().items() if d.split('_')[1] == kind for k in sorted({i // PIECE for i in L}) for n in [sum(i // PIECE == k for i in L)]]
+    f = [(x.split(':') + ['0'])[:2] for x in a.first.split(',') if x]   # --first 07_shishupala:200,09b_shishupala = these pictures (from number 200 on) before all others
+    return sorted([((d, k * PIECE, k * PIECE + PIECE - 1), n) for d, L in need().items() if d.split('_')[1] == kind for k in sorted({i // PIECE for i in L}) for n in [sum(i // PIECE == k for i in L)]], key=lambda p: not any(p[0][0] == d and p[0][2] >= int(i) for d, i in f))
 def take(kind, m):
     with lock:
         P = [(p, n) for p, n in pieces(kind) if p not in given]
@@ -65,7 +66,10 @@ print('NODE ' + json.dumps(dict(ready=os.path.exists('ready'), lanes={l: [os.pat
 ART = '/content/repo/studio/series/untold-mahabharata/art/b3d' if not os.environ.get('ART') else os.environ['ART']
 def ask(n, Q):
     f = '%s/node_%s.py' % (W, n); open(f, 'w').write('QUERY = %r\n' % json.dumps(Q) + NODE); o = colab('exec', '-s', n, '-f', f, t=75).stdout; g = re.findall(r'^NODE (\{.*\})\s*$', o, re.M); return json.loads(g[-1]) if g else None
-def plan(k):   # who sits in which lane of machine k: the places and the person with less to draw go first
+def plan(k):   # --plan S0:shishupala,L0:krishna,Ls:set = the lanes of machine 1 said outright
+    if a.plan and k == 0: return dict(x.split(':') for x in a.plan.split(','))
+    return share(k)
+def share(k):   # who sits in which lane of machine k: the places and the person with less to draw go first
     who = sorted({q['who'] for c in M.SHOTS for q in c['who'] if pieces(q['who'])}, key=lambda w: sum(n for _, n in pieces(w))); L = []
     P = {w: sum(n for _, n in pieces(w)) for w in who}; tot = sum(P.values()) or 1; lanes = a.machines * a.lanes; S = []
     for w in who: S += [w] * (max(1, round(lanes * P[w] / tot)) if P[w] else 0)
@@ -79,10 +83,11 @@ def job(p, who):
 def machine(k):
     n = names[k]; gp = a.gpus.split(','); g = k   # the machines ask for different kinds at the same time
     while not stopall.is_set() and left() and time.time() < END:
-        G = gp[g % len(gp)]; g += 1; r = colab('new', '-s', n, '--gpu', G, *(['--high-mem'] if G == 'T4' else []), t=330); s = colab('status', '-s', n, t=40).stdout
-        if 'Hardware' not in s: ST[n]['why'] = (r.stdout + r.stderr).strip().split('\n')[-1][:140]; say(n, G, 'not free:', ST[n]['why']); time.sleep(20 + 10 * k); continue
-        ST[n]['got'] = G; t0 = time.time(); say(n, 'GOT', G)
-        try: work(k, n)
+        had = a.adopt and g == k and 'Hardware' in colab('status', '-s', n, t=40).stdout   # --adopt: a machine that an earlier leader left running (stop that leader with kill -9, the watchdog too: then it cannot switch the machine off)
+        G = gp[g % len(gp)]; g += 1; r = subprocess.CompletedProcess(0, 0, '', '') if had else colab('new', '-s', n, '--gpu', G, *(['--high-mem'] if G == 'T4' else []), t=330); s = colab('status', '-s', n, t=40).stdout
+        if 'Hardware' not in s: ST[n]['why'] = (r.stdout + r.stderr).strip().split('\n')[-1][:140]; say(n, G, 'not free:', ST[n]['why']); stopall.wait(900 if 'precondition' in ST[n]['why'] else 20 + 10 * k); continue   # refused outright (one GPU per account at a time, Dec 26 2026): ask again only every quarter of an hour
+        ST[n]['got'] = G; t0 = time.time(); say(n, 'ADOPTED' if had else 'GOT', G)
+        try: work(k, n, had)
         except Exception as e: say(n, 'error', repr(e)[:200])
         off(n); ST[n]['got'] = None; say(n, 'off after %.0f min' % ((time.time() - t0) / 60))
         with lock: [given.pop(p) for p in [p for p, v in given.items() if v[0] == n]]
@@ -91,13 +96,15 @@ def up(n, src, dst):
         if 'Uploaded' in colab('upload', '-s', n, src, dst, t=240).stdout: return
         time.sleep(3)
     raise RuntimeError('upload failed ' + dst)
-def work(k, n):
+def work(k, n, had=False):
     from concurrent.futures import ThreadPoolExecutor
     F = [(f, '/content/' + os.path.basename(f)) for f in sorted(glob.glob(W + '/parts/*')) + [W + '/code.tar', W + '/setup.sh']] + [(f, '/content/extra_' + os.path.basename(f)) for f in glob.glob(W + '/extra/*')]
-    with ThreadPoolExecutor(6) as E: list(E.map(lambda x: up(n, *x), F))
-    say(n, 'kit uploaded'); lanes = plan(k); jobs = {l: {} for l in lanes}; mine = {}; ack = pack = None; c = 0; bad = 0; last = time.time(); idle = 0
+    if not had:
+        with ThreadPoolExecutor(6) as E: list(E.map(lambda x: up(n, *x), F))
+        say(n, 'kit uploaded')
+    lanes = plan(k); jobs = {l: {} for l in lanes}; mine = {}; ack = pack = None; c = 0; bad = 0; last = time.time(); idle = 0
     while not stopall.is_set() and time.time() < END:
-        c += 1; pack = '%s%d' % (n, c); r = ask(n, dict(lanes=lanes, jobs=jobs, ack=ack, pack=pack, mod=a.mod, art=ART))
+        c += 1; pack = '%s%s_%d' % (n, RUN, c); r = ask(n, dict(lanes=lanes, jobs=jobs, ack=ack, pack=pack, mod=a.mod, art=ART))
         if r is None:
             bad += 1; say(n, 'no answer', bad)
             if bad >= 6: return
@@ -116,7 +123,7 @@ def work(k, n):
             on, q = r['lanes'][l]; busy += q
             if on and q < 2 and r['ready']:
                 p = take(who, n)
-                if p: nm = '%s_%03d' % (who, len(jobs[l])); jobs[l][nm] = job(p, who); mine[p] = 1; busy += 1
+                if p: nm = '%s_%s%03d' % (who, RUN, len(jobs[l])); jobs[l][nm] = job(p, who); mine[p] = 1; busy += 1
         idle = idle + 1 if r['ready'] and not busy and not r['size'] else 0
         if idle >= 3: say(n, 'nothing left for this machine'); return
         if r['ready'] and time.time() - last > 1500: say(n, '25 minutes without a picture'); return
