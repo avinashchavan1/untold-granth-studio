@@ -151,7 +151,7 @@ def props_at(S3, c, p, t):
             if s_ >= 1: W = T @ T0.inverted() @ M.Translation(a + d * end + off) @ up
             f_ = c.get('fat', 1); set_(A, W @ M.Diagonal((f_, 1, f_, 1))); [setattr(o, 'hide_render', s_ <= 0) for o in A]   # fat: thicker arrows for a far camera, or they are hairlines on a phone
 _hit = 53.62 - .55 + 1.35   # shot 12b: when the five arrows strike
-SOUND = dict(voice=[(A_ + l[1], l[4], 0) for l in LINES], music=(REEL + '/audio/score.mp3', 0, 0), bed=[], hush=[(53.30, 53.52, .25)],
+SOUND = dict(voice=[(A_ + (l[1].replace('s11.', 's11y.') if os.environ.get('PLATFORM') == 'youtube' else l[1]), l[4], 0) for l in LINES], music=(REEL + '/audio/score.mp3', 0, 0), bed=[], hush=[(53.30, 53.52, .25)],
     fx=[('bowdraw', 51.85, -13, 0, 1.6), ('bowshot', 50.2 + RELEASE - .04, -5, 0, 1.4), ('arrowsfly', 53.70, -10, 0, 1.2), ('arrowhit', _hit - .03, -5, 0, 1.6), ('discfall', 55.80, -6, 0, 2.4)])
 import importlib.util
 if importlib.util.find_spec('bpy'):
