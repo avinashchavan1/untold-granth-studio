@@ -61,16 +61,16 @@ if Q['ack'] and os.path.exists('pack_%s.list' % Q['ack']): sent |= set(open('pac
 F = [f for f in glob.glob('f/*/0*.png') if re.search(r'/0\d{3}\.png$', f) and f not in sent][:120]; size = 0
 if F and Q['pack']: open('pack_%s.list' % Q['pack'], 'w').write('\n'.join(F)); subprocess.run('tar cf pack_%s.tar -T pack_%s.list' % (Q['pack'], Q['pack']), shell=True); size = os.path.getsize('pack_%s.tar' % Q['pack'])
 bad = {os.path.basename(o): open(o).read()[-300:] for o in glob.glob('L*/*.out') if 'Traceback' in open(o).read()}
-print('NODE ' + json.dumps(dict(cpu=os.cpu_count(), ready=os.path.exists('ready'), lanes={l: [os.path.isdir(l), len(glob.glob(l + '/*.job'))] for l in Q['lanes']}, n=len(F), size=size, bad=bad, setup=open('setup.log').read()[-160:] if os.path.exists('setup.log') and not os.path.exists('ready') else '')))
+print('NODE ' + json.dumps(dict(cpu=os.cpu_count(), vram=int((re.findall(r'\d+', subprocess.run('nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits', shell=True, capture_output=True, text=True).stdout) or [0])[0]), ready=os.path.exists('ready'), lanes={l: [os.path.isdir(l), len(glob.glob(l + '/*.job'))] for l in Q['lanes']}, n=len(F), size=size, bad=bad, setup=open('setup.log').read()[-160:] if os.path.exists('setup.log') and not os.path.exists('ready') else '')))
 '''
 ART = '/content/repo/studio/series/untold-mahabharata/art/b3d' if not os.environ.get('ART') else os.environ['ART']
 def ask(n, Q):
     f = '%s/node_%s.py' % (W, n); open(f, 'w').write('QUERY = %r\n' % json.dumps(Q) + NODE); o = colab('exec', '-s', n, '-f', f, t=75).stdout; g = re.findall(r'^NODE (\{.*\})\s*$', o, re.M); return json.loads(g[-1]) if g else None
-def auto(cpu):   # --auto: as many lanes as the machine has processor cores for. Drawing one picture is ~18 s of processor (body, hair, cloth) and only ~2 s of graphics card (measured on a T4, Dec 26 2026): cores decide the speed, not the card
+def auto(cpu, vram=0):   # --auto: as many lanes as the machine has processor cores and card memory for (measured on a T4, Dec 26 2026: a picture = ~5 s posing on ~1 core, then ~7 s drawing with the grain cleaned on the card; ~3 GB of card memory a lane)
     W_ = {q['who']: sum(n for _, n in pieces(q['who'])) for c in M.SHOTS for q in c['who']}; W_ = {w: n for w, n in W_.items() if n and (not a.who or w in a.who.split(','))}; tot = sum(W_.values()) or 1; L = {}
-    sets = min(2 if cpu >= 24 else 1, len(pieces('set'))); n = max(2, round((cpu - 2 * sets) / 3.5)); who = sorted(W_, key=lambda w: W_[w])
+    sets = min(2 if cpu >= 24 else 1, len(pieces('set'))); n = max(2, round((cpu - sets) / 1.8)); n = min(n, max(2, int((vram - 1500) / 3300))) if vram else n; who = sorted(W_, key=lambda w: W_[w])
     S = [w for w in who for _ in range(max(1, round(n * W_[w] / tot)))]; S = (S + who[-1:] * n)[:max(n, len(who))] if who else []
-    return {**{'L%d' % j: w for j, w in enumerate(S)}, **{'Ls%d' % j: 'set' for j in range(sets)}}
+    return {**{'L%d_%s' % (j, w): w for j, w in enumerate(S)}, **{'Ls%d' % j: 'set' for j in range(sets)}}   # the person is part of the name: a lane keeps its person for life
 def plan(k):   # --plan S0:shishupala,L0:krishna,Ls:set = the lanes of machine 1 said outright
     if a.plan and k == 0: return dict(x.split(':') for x in a.plan.split(','))
     return share(k)
@@ -110,9 +110,9 @@ def work(k, n, had=False):
     if a.auto:
         r = None
         while r is None and not stopall.is_set(): r = ask(n, dict(lanes={}, jobs={}, ack=None, pack='', mod=a.mod, art=ART))
-        lanes = auto(r['cpu']); say(n, r['cpu'], 'cores, lanes', lanes)
+        lanes = auto(r['cpu'], r['vram']); say(n, r['cpu'], 'cores, lanes', lanes)
     else: lanes = plan(k)
-    jobs = {l: {} for l in lanes}; mine = {}; ack = pack = None; c = 0; bad = 0; last = time.time(); idle = 0
+    room = len(lanes); jobs = {l: {} for l in lanes}; mine = {}; ack = pack = None; c = 0; bad = 0; last = time.time(); idle = 0
     while not stopall.is_set() and time.time() < END:
         c += 1; pack = '%s%s_%d' % (n, RUN, c); r = ask(n, dict(lanes=lanes, jobs=jobs, ack=ack, pack=pack, mod=a.mod, art=ART))
         if r is None:
@@ -128,6 +128,10 @@ def work(k, n, had=False):
             if b not in ST[n]['bad']: ST[n]['bad'][b] = tx; say(n, 'FAULT', b, tx[-160:].replace('\n', ' '))
         if len(ST[n]['bad']) > 6: say(n, 'too many faults, stopping this machine'); stopall.set(); return
         if r['setup'] and c % 4 == 0: say(n, 'setting up:', r['setup'].strip().split('\n')[-1][:90])
+        if a.auto and r['ready']:   # a lane whose person (or place) has nothing left gives its room to whoever still has the most to do
+            free = {w: sum(x for p, x in pieces(w) if p not in given) for w in {q['who'] for c in M.SHOTS for q in c['who']} if not a.who or w in a.who.split(',')}; most = max(free, key=free.get)
+            work_ = [l for l, w in lanes.items() if not r['lanes'].get(l, [0, 0])[0] or r['lanes'][l][1] or (free.get(w) if w != 'set' else any(p not in given for p, _ in pieces('set')))]
+            if len(work_) < room and free[most]: l = 'L%s_%s' % (RUN + str(c), most); lanes[l] = most; jobs[l] = {}; say(n, 'new lane', l); r['lanes'][l] = [False, 0]
         busy = 0
         for l, who in lanes.items():
             on, q = r['lanes'][l]; busy += q
