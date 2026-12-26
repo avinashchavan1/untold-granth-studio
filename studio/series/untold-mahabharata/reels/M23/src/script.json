@@ -256,16 +256,18 @@
   "en": "What did you grow up hearing: the fish's eye, or something else? 👇"
  },
  "thumbnail": {
-  "frame": "1.0s",
+  "frame": "18",
   "hook": "Did Arjuna hit a fish's eye?",
   "stamp": "No fish at all",
-  "line": "The Mahabharata",
-  "badge": "Adi 1.176.34",
+  "line": "Just a golden target.",
+  "badge": "Mahabharata · Adi 1.176.34",
   "zoom": 1.0,
   "focus": [
    540,
    960
-  ]
+  ],
+  "art_shift": 265,
+  "art_feather": 170
  },
  "score": {
   "engine": "library",
