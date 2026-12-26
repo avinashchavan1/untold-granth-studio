@@ -19,7 +19,7 @@ def halo(name, col, strength, inner=.10, soft=2.2):   # a soft round light: a ca
 def face_camera(o, at, size): c = bpy.context.scene.camera; o.matrix_world = Matrix.Translation(Vector(at)) @ c.matrix_world.to_3x3().normalized().to_4x4() @ Matrix.Scale(max(size, 1e-4), 4)
 class Strip:
     """a strip of sari silk. pose(base, tip, r, wound, far, t): it lies in `wound` (0-1) of its turns round the finger from base to tip (radius r); the rest runs away to `far`, or, when far is None, both ends hang and blow"""
-    def __init__(S, silk, gold, turns=2.6, width=.017, n=260):
+    def __init__(S, silk, gold, turns=2.4, width=.024, n=260):
         S.n, S.w, S.turns = n, width, turns; q = 7; S.q = q; S.o = _new('strip', np.zeros((n * q, 3)), [[i * q + j, i * q + j + 1, (i + 1) * q + j + 1, (i + 1) * q + j] for i in range(n - 1) for j in range(q - 1)], silk); S.o.data.materials.append(gold)
         for k, p in enumerate(S.o.data.polygons): p.material_index = 1 if k % (q - 1) in (0, q - 2) else 0
         m = S.o.modifiers.new('thick', 'SOLIDIFY'); m.thickness = .0012; m.offset = 0
