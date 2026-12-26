@@ -164,7 +164,7 @@ class Actor:
         def swing(b, a, c, to): A.turnm(b, np.array(Vector(c - a).rotation_difference(Vector(to - a)).to_matrix())); up_()
         for q, S_ in ((1, 'L'), (-1, 'R')):
             H, E, W = p('upperarm01.' + S_), p('lowerarm01.' + S_), p('wrist.' + S_); hd = un(np.array(pb['wrist.' + S_].tail) - W); n0 = np.array(pb['wrist.' + S_].matrix.to_3x3() @ s._pn[S_]); T_ = W + (C0 + x * q * gap - W) * w; a_, b_ = np.linalg.norm(E - H), np.linalg.norm(W - E); v = T_ - H; l = min(np.linalg.norm(v), .995 * (a_ + b_)); v = un(v); po = E - H; po = un(po - v * po.dot(v)); ca = (a_ * a_ + l * l - b_ * b_) / (2 * a_ * l); ca = max(-1, min(1, ca)); K = H + v * a_ * ca + po * a_ * math.sqrt(1 - ca * ca)
-            swing('upperarm01.' + S_, H, E, K); swing('lowerarm01.' + S_, p('lowerarm01.' + S_), p('wrist.' + S_), H + v * l); s.aim('wrist.' + S_, tuple(un(hd * (1 - w) + (d - x * q * .105) * w))); palm(s, S_, tuple(un(n0 * (1 - w) - x * q * w)))
+            swing('upperarm01.' + S_, H, E, K); swing('lowerarm01.' + S_, p('lowerarm01.' + S_), p('wrist.' + S_), H + v * l); s.aim('wrist.' + S_, tuple(un(hd * (1 - w) + (d - x * q * .105) * w))); palm(s, S_, tuple(un(n0 * (1 - w) - x * q * w))); up_(); W2 = p('wrist.' + S_); h2 = p('finger3-1.' + S_) - W2; to2 = un(d - x * q * .035) * np.linalg.norm(h2); swing('wrist.' + S_, W2, W2 + h2, W2 + h2 * (1 - w) + to2 * w)   # the line from the wrist to the knuckles is what the eye sees: turning the palm had tipped it, and the hands crossed (Yudhishthira, Dec 27 2026)
             sg = 1 if side.dot(p('finger5-1.' + S_) - p('finger2-1.' + S_)) > 0 else -1
             for f in range(1, 6):   # fingers straight and side by side, the thumb along the first finger
                 for j in (1, 2, 3):

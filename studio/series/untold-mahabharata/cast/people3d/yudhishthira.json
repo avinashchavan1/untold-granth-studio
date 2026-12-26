@@ -132,7 +132,8 @@
    "eyeBlink": 0.12,
    "browInnerUp": 0.05,
    "mouthSmile": 0.05
-  }
+  },
+  "evencloth": 1
  },
  "film": "M25",
  "face": [
