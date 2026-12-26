@@ -136,7 +136,7 @@ def guest(x, y, z, img, flip=False):   # a far-away guest: a cut-out picture of 
     H_ = 2.2; z -= foot * H_; w = H_ * W0 / H0 / 2; o = A('guest', [(x - w, y, z), (x + w, y, z), (x + w, y, z + H_), (x - w, y, z + H_)], [[0, 1, 2, 3]], m, False); u = o.data.uv_layers.new(name='UVMap'); X = (1, 0, 0, 1) if flip else (0, 1, 1, 0); [setattr(o.data.uv_layers[0].uv[k], 'vector', (X[k], (0, 0, 1, 1)[k])) for k in range(4)]; return o
 SEATS = (['raja07', 'raja12', 'shalya', 'raja19', 'raja05', 'shakuni', 'duryodhana', 'raja02', 'jayadratha', 'raja15', 'raja09', 'virata', 'raja20', 'kalinga', 'raja21', 'raja10'], ['vipra%02d' % i for i in (1, 6, 4, 13, 14, 9, 25, 16, 5, 22, 15, 29, 10, 27, 28)] + ['tapasvi'],
          ['raja%02d' % i for i in (1, 3, 4, 6, 8, 11, 13, 14, 16, 17, 18, 22, 23, 24)] + ['bhagadatta', 'sudakshina'], ['vipra%02d' % i for i in (2, 3, 7, 8, 11, 12, 17, 18, 19, 20, 21, 23, 24, 26)] + ['batu', 'arcaka'])   # M23
-AWAY = ('kalinga', 'arcaka')   # not in the arena until the owner decides about their faces (Dec 26 2026); their places stay empty, everybody else keeps his own
+AWAY = ()   # people left out of the arena while the owner decides about their faces; their places stay empty, everybody else keeps his own
 DEV = (0, 7.0, 6.1); TARGET = (0, 9.0, 7.42)   # the hole in the device and the golden target beyond it, both on one line from the archer's bow (0, 0, 1.45) (M23)
 def rangabhumi():
     """Draupadi's swayamvara ground (Adi 1.176.15-24): level open ground with a wall round it, white pavilions like Himalaya peaks with golden lattice, flowers, seated kings; the device hangs high in the air with a small hole, the golden target beyond it"""
@@ -150,7 +150,7 @@ def rangabhumi():
         for i in range(-4, 5):
             P.pillar(i * 2.2, Y + 2.6, m, .20)
             P.box('pier', (i * 2.2 - .36, Y + 2.46, 4.8), (i * 2.2 + .36, Y + 2.74, 6.05), st2)   # covers the joint between two arches
-            if i < 4: P.arch('arc', (i * 2.2 + 1.1, Y + 2.6, 0), V3((1, 0, 0)), .82, 4.0, .85, 6.1, st, g, .22, .30); drape(i * 2.2 + .25, i * 2.2 + 1.95, Y + 4.4, 1.35, 5.6, (red, blue, saf, gr)[(i + turn) % 4], 9, .06, g)
+            if i < 4: P.arch('arc', (i * 2.2 + 1.1, Y + 2.6, 0), V3((1, 0, 0)), .82, 4.0, .85, 6.1, st, g, .22, .27); drape(i * 2.2 + .25, i * 2.2 + 1.95, Y + 4.4, 1.35, 5.6, (red, blue, saf, gr)[(i + turn) % 4], 9, .06, g)
         P.box('roof', (-9.7, Y + 2.2, 6.0), (9.7, Y + 5, 6.35), st2); P.box('roofg', (-9.7, Y + 2.16, 6.08), (9.7, Y + 2.2, 6.16), g); [tower((i * 4.4, Y + 3.8, 6.3), .95, 3.4 if i else 4.8, st, g, saf, 0, i) for i in (-2, -1, 0, 1, 2)]
         P.garland((-8.8, Y + 2.3, 5.6), (0, Y + 2.3, 5.6), .7, 150, [mat('mg1', '#f09a1c', .7), mat('mg2', '#f6e6c8', .7)]); P.garland((0, Y + 2.3, 5.6), (8.8, Y + 2.3, 5.6), .7, 150, [mat('mg1', '#f09a1c', .7), mat('mg3', '#c8242c', .7)])
         side = SEATS[turn]   # the guests stand on the steps: kings on two sides, brahmins on the other two; nobody is there twice

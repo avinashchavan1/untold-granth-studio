@@ -6,13 +6,14 @@ from props3 import *
 import castlib
 def person(w):
     d_ = castlib.get(w); q, F = d_['sheet'], d_['face']; hd = q['head']; crowned = hd in ('sun3', 'mukut', 'low', 'steps', 'leaf'); king = crowned or hd in ('turban', 'band'); strong = q['m']['muscle'] > .8; calm_legs = [('legs/l-lowerleg-muscle-decr', .6), ('legs/r-lowerleg-muscle-decr', .6), ('legs/l-upperleg-muscle-decr', .3), ('legs/r-upperleg-muscle-decr', .3)]; armed = w == 'dhrishtadyumna'
-    extra = [('torso/torso-vshape-incr', .55), ('LR:arms/{}-upperarm-shoulder-muscle-incr', .5), ('stomach/stomach-tone-incr', .5)] if strong else [('stomach/stomach-pregnant-incr', .25)] if q['m']['weight'] > .7 else []
+    B_ = q.get('build')   # his own build (owner, Dec 26 2026: Arjuna looked like a bodybuilder): how strong the V shape, the shoulders, the stomach and the muscle lines are
+    extra = [(k, v) for k, v in (('torso/torso-vshape-incr', B_['v']), ('LR:arms/{}-upperarm-shoulder-muscle-incr', B_['shoulder']), ('stomach/stomach-tone-incr', B_['stomach'])) if v] if B_ else [('torso/torso-vshape-incr', .55), ('LR:arms/{}-upperarm-shoulder-muscle-incr', .5), ('stomach/stomach-tone-incr', .5)] if strong else [('stomach/stomach-pregnant-incr', .25)] if q['m']['weight'] > .7 else []
     extra = extra + calm_legs if q['m']['muscle'] > .5 else extra
     s = Body(q['m'], F + extra, tone=q['tone'], keep=.8, brow='eyebrow006', stubble=0.0, **(dict(hair='long01') if crowned else {})); s.browfit = {k: q['brow'][k] for k in ('arch', 'tilt', 'wide')}; s.crownz = .053; s.fuller = 1.08; bald = hd in ('tuft', 'fringe')
     if armed: s.zsolid = True; s.engrave = {'plate': (.86, .0020), 'yoke': (.70, .0015)}; s.padstep = .0014
     if bald: s.hl = (.30,) * 8 if hd == 'tuft' else (.30, .30, .30, .10, .020, .010, -.040, -.075); s.hln = 1500 if hd == 'tuft' else 9000
     if strong: slim(s, .0025)
-    e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); (muscles(s, 1.5) if strong and not armed else None); seat(s); fold(s, **(dict(hang=.0018, down=.0020) if q['age'] > 1.1 else {})); fit(s); aperture(s); facemm(s)
+    e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); ((muscles(s, B_['lines']) if B_['lines'] else None) if B_ else muscles(s, 1.5) if strong and not armed else None); seat(s); fold(s, **(dict(hang=.0018, down=.0020) if q['age'] > 1.1 else {})); fit(s); aperture(s); facemm(s)
     s.facecfg = dict(brow=dict(n=q['brow']['n']), stache=q['stache'], beard=q['beard'], hair=dict(wave=q.get('wave', 1.8), long=.85, wisps=12) if crowned else None, haircol=q['hc'], beardcol=q['hc'], iris=dict(zip(('dark', 'mid', 'warm'), q['iris'])), look=q['look'])
     tuck(s) if crowned else None; skin(s, tone=q['tone'], red=.07, oil=.22, lipc=(.76, .49, .48)); detail(s, age=q['age'], shade=.35 + .3 * min(1, q['age'])); deepen(s); eyes(s); kit(s, **(dict(hair='#e8e2d6') if q['hc'] == (.03, .05, .30) else {})); (kajal(s) if king or w.startswith('arjuna') else None); wet(s); jewels(s); d, b, u = q.get('cloth', ('#f2ead8', '#c9a86a', '#f4ecdc'))
     if not os.environ.get('HEAD'):

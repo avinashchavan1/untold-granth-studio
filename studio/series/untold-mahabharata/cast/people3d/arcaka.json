@@ -14,70 +14,69 @@
    "firmness": 0.5,
    "race": {
     "asian": 0.0,
-    "caucasian": 0.55,
-    "african": 0.45
+    "caucasian": 0.9,
+    "african": 0.1
    }
   },
   "g": {
    "faceW": [
-    139,
-    1
+    131.9,
+    0.6
    ],
    "jawW": [
-    107,
-    1
+    96.0,
+    0.6
    ],
    "faceH": [
-    115,
-    0.7
+    129.2,
+    0.42
    ],
    "noseW": [
-    43.5,
-    0.5
-   ],
-   "noseH": [
-    49,
-    0.6
-   ],
-   "tip": [
-    21,
-    0.8
-   ],
-   "eyeW": [
-    39.5,
-    0.4
-   ],
-   "gap": [
-    29,
-    0.4
-   ],
-   "eyeH": [
-    13.8,
+    35.1,
     0.3
    ],
+   "noseH": [
+    46.1,
+    0.36
+   ],
+   "tip": [
+    22.6,
+    0.48
+   ],
+   "bridge": [
+    12.9,
+    0.48
+   ],
+   "eyeW": [
+    40.1,
+    0.24
+   ],
+   "gap": [
+    30.3,
+    0.24
+   ],
+   "eyeH": [
+    12.8,
+    0.18
+   ],
    "tilt": [
-    -0.5,
-    0.7
+    -0.1,
+    0.42
    ],
    "mouthW": [
-    56,
-    0.6
-   ],
-   "lipH": [
-    17,
-    1
+    55.3,
+    0.36
    ],
    "chin": [
-    45,
-    0.8
+    45.3,
+    0.48
    ]
   },
   "b": {
    "head/head-triangular": 0.35,
-   "LR:cheek/{}-cheek-volume-incr": 0.3,
-   "mouth/mouth-lowerlip-volume-incr": 0.5
+   "LR:cheek/{}-cheek-volume-incr": 0.3
   },
-  "tone": "#4c3020",
+  "tone": "#7e5638",
   "iris": [
    [
     0.01,
@@ -133,11 +132,11 @@
   ],
   [
    "LR:eyes/{}-eye-trans-in",
-   0.4
+   0.25
   ],
   [
    "LR:eyes/{}-eye-trans-out",
-   0.47
+   0.5
   ],
   [
    "LR:eyes/{}-eye-push1-out",
@@ -149,39 +148,35 @@
   ],
   [
    "LR:eyes/{}-eye-height1-incr",
-   0.31
+   0.24
   ],
   [
    "LR:eyes/{}-eye-height2-incr",
-   0.72
+   0.56
   ],
   [
    "LR:eyes/{}-eye-height3-incr",
-   0.68
+   0.54
   ],
   [
    "LR:eyes/{}-eye-corner1-down",
-   0.22
+   0.19
   ],
   [
    "LR:eyes/{}-eye-corner2-up",
-   0.76
-  ],
-  [
-   "nose/nose-hump-incr",
-   0.09
+   0.66
   ],
   [
    "nose/nose-width3-incr",
-   0.33
+   0.11
   ],
   [
    "nose/nose-nostrils-width-incr",
-   0.35
+   0.12
   ],
   [
    "nose/nose-point-down",
-   0.51
+   0.63
   ],
   [
    "nose/nose-point-up",
@@ -189,43 +184,39 @@
   ],
   [
    "nose/nose-scale-depth-incr",
-   0.77
+   0.27
   ],
   [
    "nose/nose-scale-vert-decr",
-   0.22
+   0.89
   ],
   [
-   "nose/nose-trans-forward",
-   0.2
-  ],
-  [
-   "nose/nose-trans-down",
-   0.09
+   "nose/nose-trans-up",
+   0.79
   ],
   [
    "nose/nose-volume-incr",
-   0.49
+   0.58
   ],
   [
    "nose/nose-septumangle-incr",
-   0.12
+   0.25
   ],
   [
    "nose/nose-base-up",
-   0.16
+   0.71
   ],
   [
    "eyebrows/eyebrows-trans-forward",
-   0.51
+   0.28
   ],
   [
-   "mouth/mouth-scale-horiz-decr",
-   0.19
+   "mouth/mouth-trans-down",
+   0.67
   ],
   [
-   "mouth/mouth-trans-up",
-   0.08
+   "head/head-scale-horiz-decr",
+   0.21
   ],
   [
    "head/head-fat-decr",
@@ -233,15 +224,15 @@
   ],
   [
    "chin/chin-height-incr",
-   0.08
+   0.57
   ],
   [
    "chin/chin-prominent-incr",
-   0.25
+   0.17
   ],
   [
    "chin/chin-prognathism-incr",
-   0.19
+   0.13
   ],
   [
    "head/head-triangular",
@@ -250,36 +241,32 @@
   [
    "LR:cheek/{}-cheek-volume-incr",
    0.3
-  ],
-  [
-   "mouth/mouth-lowerlip-volume-incr",
-   0.5
   ]
  ],
  "mm": {
-  "eyeW": 36.36286834440272,
-  "gap": 29.924807884671182,
-  "eyeH": 13.789263144873303,
-  "pupils": 60.20402685522277,
-  "tilt": -0.5025343247362987,
-  "bridge": 15.483157542834675,
-  "brow": 4.976582099059897,
-  "tip": 20.960427625538358,
-  "noseH": 49.58690643873524,
-  "noseW": 43.49565812210983,
-  "nasolab": 100.94629028856941,
-  "mouthW": 56.00409370809981,
-  "faceW": 139.68981802463531,
-  "jawW": 112.31653435945512,
-  "faceH": 114.2169666607299,
-  "lipH": 18.608628080470226,
-  "chin": 46.02143214152443,
-  "chinF": 7.030143449653593
+  "eyeW": 34.7783203560044,
+  "gap": 29.80756920571949,
+  "eyeH": 12.79697072238514,
+  "pupils": 58.98156694395223,
+  "tilt": -0.10243542051157765,
+  "bridge": 12.912197378935758,
+  "brow": 4.98723803988068,
+  "tip": 22.582972404709153,
+  "noseH": 47.69351186795984,
+  "noseW": 35.09947546981059,
+  "nasolab": 100.94117813689599,
+  "mouthW": 54.82978381194617,
+  "faceW": 133.1688554846671,
+  "jawW": 107.7484318855355,
+  "faceH": 127.02998992869675,
+  "lipH": 31.205418620713544,
+  "chin": 48.131059440023364,
+  "chinF": 7.0208873312141975
  },
  "films": [
   "M23"
  ],
- "chosen": "owner, Dec 25 2026",
+ "chosen": "owner approved the new face, Dec 26 2026 (must read as Indian)",
  "picture": "reels/_rich_looks/3d_m23_all_faces.jpg",
- "lock": "c66fc01859897ed3"
+ "lock": "7371c1c082d880b8"
 }

@@ -6,9 +6,9 @@
   "m": {
    "gender": 1.0,
    "age": 0.47,
-   "muscle": 0.95,
-   "weight": 0.47,
-   "proportions": 0.95,
+   "muscle": 0.7,
+   "weight": 0.4,
+   "proportions": 0.85,
    "height": 0.64,
    "cupsize": 0.5,
    "firmness": 0.5,
@@ -133,7 +133,13 @@
    -0.075
   ],
   "dens": 22,
-  "knot": 0.034
+  "knot": 0.034,
+  "build": {
+   "v": 0.15,
+   "shoulder": 0,
+   "stomach": 0.15,
+   "lines": 0.35
+  }
  },
  "face": [
   [
@@ -142,11 +148,11 @@
   ],
   [
    "LR:eyes/{}-eye-trans-in",
-   0.4
+   0.12
   ],
   [
    "LR:eyes/{}-eye-trans-out",
-   0.45
+   0.27
   ],
   [
    "LR:eyes/{}-eye-push1-out",
@@ -178,7 +184,7 @@
   ],
   [
    "nose/nose-hump-incr",
-   0.14
+   0.13
   ],
   [
    "nose/nose-greek-incr",
@@ -186,11 +192,11 @@
   ],
   [
    "nose/nose-width3-decr",
-   0.29
+   0.3
   ],
   [
    "nose/nose-nostrils-width-decr",
-   0.28
+   0.29
   ],
   [
    "nose/nose-point-down",
@@ -210,7 +216,7 @@
   ],
   [
    "nose/nose-trans-down",
-   0.13
+   0.12
   ],
   [
    "nose/nose-volume-incr",
@@ -230,15 +236,15 @@
   ],
   [
    "mouth/mouth-scale-horiz-decr",
-   0.95
+   0.96
   ],
   [
    "mouth/mouth-trans-up",
-   0.12
+   0.11
   ],
   [
    "head/head-scale-horiz-decr",
-   0.3
+   0.28
   ],
   [
    "head/head-invertedtriangular",
@@ -254,11 +260,11 @@
   ],
   [
    "chin/chin-height-decr",
-   0.25
+   0.24
   ],
   [
    "chin/chin-prominent-incr",
-   0.24
+   0.23
   ],
   [
    "chin/chin-prognathism-incr",
@@ -274,29 +280,28 @@
   ]
  ],
  "mm": {
-  "eyeW": 37.25458366801534,
-  "gap": 29.895065180031807,
-  "eyeH": 12.595079767360858,
-  "pupils": 60.42542370775107,
-  "tilt": 6.587166367296736,
-  "bridge": 17.140211030873303,
-  "brow": 3.9775640759256135,
-  "tip": 20.498454843446183,
-  "noseH": 54.32921714208487,
-  "noseW": 31.804677117844015,
-  "nasolab": 101.10145611890078,
-  "mouthW": 47.02833533508759,
-  "faceW": 151.37239778013688,
-  "jawW": 113.65913655316258,
-  "faceH": 117.23950320321705,
-  "lipH": 18.64163643812344,
-  "chin": 44.26864962300874,
-  "chinF": 7.028768223859771
+  "eyeW": 37.19637939789157,
+  "gap": 30.217203894754793,
+  "eyeH": 12.598216021170629,
+  "pupils": 60.829832512729624,
+  "tilt": 6.589457968272697,
+  "bridge": 17.118595890288532,
+  "brow": 3.971933469295493,
+  "tip": 20.499448874749362,
+  "noseH": 54.29316451060299,
+  "noseW": 31.801732398005644,
+  "nasolab": 101.1019061413652,
+  "mouthW": 47.04035150444701,
+  "faceW": 151.73763824701823,
+  "jawW": 113.93989713024729,
+  "faceH": 117.29361189946826,
+  "lipH": 18.78125702337229,
+  "chin": 44.21919036549298,
+  "chinF": 7.028483896898365
  },
  "films": [
   "M23"
  ],
- "chosen": "owner, Dec 26 2026 (replaces the Dec 25 face, which did not read as Indian)",
- "picture": "reels/_rich_looks/3d_arjuna_dec26.jpg",
- "lock": "26fa938261333fd7"
+ "chosen": "owner, Dec 26 2026: new face; the same day a leaner, natural body instead of a bodybuilder",
+ "picture": "reels/_rich_looks/3d_arjuna_dec26.jpg"
 }

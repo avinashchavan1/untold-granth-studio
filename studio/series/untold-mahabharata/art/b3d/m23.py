@@ -1,6 +1,7 @@
 """M23: Arjuna never shot a fish's eye (Dec 26 2026). 69.7 s, 14 shots, one slow camera move each (SHOTPLAN.md in the reel's folder). Place: sets3.rangabhumi; the archer stands at (0, 0), the device and the golden target lie on his line toward +y.
 People: arjuna = in armour (what everybody believes), arjunav = the same man dressed as a brahmin, vipra = the old brahmin who doubts, dhrishtadyumna = Draupadi's brother. `at` = seconds in the film. RATE=10 = the rough moving preview."""
 import os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); REEL = os.path.join(HERE, '../../reels/M23'); A_ = REEL + '/audio/proc/'; FPS = int(os.environ.get('RATE') or (60 if os.environ.get('FPS60') else 30)); TOTAL = 69.7
+CALM = True   # joining: the shine on hair is held still between pictures (engine/b3d/calm3.py)
 PEOPLE = {'arjunav': os.environ.get('ARJUNA', 'arjuna'), 'vipra': 'vipra', 'dhrishtadyumna': 'dhrishtadyumna'}   # name in the film -> person of the 3D cast library (people_real.person); 'arjuna' in armour has his own builder
 import json
 def _lines():
@@ -55,7 +56,7 @@ def shots():
     dict(id='12', at=50.2, dense=((RELEASE - .02, 9),), set='rangabhumi', extra='volley', stop=5.6, cam=cam([(0, (2.50, 1.62, 1.30)), (3.4, (2.14, 1.44, 1.36))], [(0, (0, .29, 1.72)), (3.4, (0, .29, 1.84))], [(0, 23), (3.4, 23)], (0, 0, 1.6)),
         who=[W('arjunav', route=M['a12'], lit=90, follow=1.0, head=[(0, (-4, 0, 6))], mood=[(0, 'resolve', .7)], look=[(0, HOLE)], arms={}, bow=dict(aim=HOLE, up=((-.5, 0), (1.5, 1)), pull=((1.75, 0), (3.05, 1)), loose=RELEASE), side_=((-.5, 0), (1.7, -9)), blinks=(.5,), seed=15)]),
     # 12b beside the device, slower than life: five arrows go through the hole and strike, the target falls (owner's preview, Dec 26 2026: from the archer's place all this was too small to see)
-    dict(id='12b', at=53.62, each=1, set='rangabhumi', extra='volley', rel=-.55, fly=1.35, grav=3.8, fat=2.6, stop=5.6, cam=cam([(0, (-3.55, 4.35, 5.65)), (2.2, (-3.40, 4.30, 5.50))], [(0, (-.23, 7.67, 6.24)), (.85, (-.23, 7.67, 6.24)), (2.2, (-.36, 7.79, 5.62))], [(0, 27), (2.2, 27)], (0, 8, 6.7)), who=[]),
+    dict(id='12b', at=53.62, each=1, set='rangabhumi', extra='volley', rel=-.55, fly=1.35, grav=3.8, fat=2.6, stop=2.0, cam=cam([(0, (-3.55, 4.35, 5.65)), (2.2, (-3.48, 4.33, 5.58))], [(0, (-.23, 7.67, 6.20)), (.5, (-.23, 7.67, 6.20)), (2.2, (-.30, 7.73, 5.92))], [(0, 27), (2.2, 27)], (0, 8, 6.7)), who=[]),
     # 13 the golden disc on the ground, five arrows in it
     dict(id='13', at=55.83, set='rangabhumi', extra='fallen', stop=5.6, cam=cam([(0, (.34, -2.05, .86)), (5.5, (.16, -1.80, .92))], [(0, (.27, .6, .80)), (5.5, (.27, .6, .84))], [(0, 23.5), (5.5, 23.5)], (0, 0, .3)),
         who=[W('arjunav', route=M['a13'], wide=.03, curl=22, mood=[(0, 'calm'), (2.5, 'smile', .25)], look=[(0, (0, 0, .3)), (2.6, (0, 0, .3)), (4.2, (-.5, -3, 1.5))], arms={'L': [(0, 'hangbow')]}, bow=dict(aim=HOLE, up=((0, 0),), pull=((0, 0),), arrows=0), blinks=(1.4, 3.6), seed=17)]),

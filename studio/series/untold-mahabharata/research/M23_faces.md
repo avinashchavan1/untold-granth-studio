@@ -13,10 +13,10 @@ Rule: every person on screen has a face of his own (3D cast library: `cast/peopl
 | Shalya | king of Madra, came with his son (1.177.13) | Punjab: tall, long broad face, greying beard |
 | Bhagadatta | came to the contest (1.177.12); lids covered with wrinkles, a band tied to keep his eyes open (v, 7.28.39) | far east: wide cheekbones, thin white beard |
 | Sudakshina | prince of Kamboja (1.177.15) | north-west: lighter skin, brown hair, light eyes |
-| King of Kalinga | named by his country (1.177.12) | east coast: very dark, broad nose, short dense beard |
+| King of Kalinga | named by his country (1.177.12) | east coast: broad strong face, brown skin, short dense beard (redrawn Dec 26 2026: the owner wants every face to read as Indian) |
 | Jayadratha | of Sindhu (1.177.19) | Indus country: long narrow face, long chin |
 | Virata | came with two sons (1.177.8) | stout old man, big nose, white beard |
-| Student, ascetic, temple priest | brahmins sat among the guests | eighteen and shaven; gaunt with a long beard; southern, hair knotted at the side |
+| Student, ascetic, temple priest | brahmins sat among the guests | eighteen and shaven; gaunt with a long beard; southern, brown skin, round eyes, moustache, hair knotted at the side (priest redrawn Dec 26 2026) |
 
 Headgear: knotted turbans on nearly all men in the reliefs of the 1st-2nd century BCE, crowns with jewels for kings at Ajanta.
 Seen online for type only (age, hair, headgear; no actor's face or show costume copied): picture searches for the swayamvara in the TV versions, for old brahmins of Varanasi and Kerala, for young men from different parts of India.

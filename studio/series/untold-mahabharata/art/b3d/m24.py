@@ -1,6 +1,7 @@
 """M24: Draupadi never tied a sari on Krishna's finger (Dec 26 2026). ~77 s, 15 shots, one slow camera move each (SHOTPLAN.md in the reel's folder). Place: sets4.sabha; Shri Krishna stands at KP looking toward -y, Shishupala at SP looking toward +y.
 No blood and no body on the ground: the discus flies, golden light, his crown on the carpet, then the light rises (Sabha 2.42.21-23). `at` = seconds in the film. RATE=10 = the rough moving preview."""
 import os, sys, json; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); REEL = os.path.join(HERE, '../../reels/M24'); A_ = REEL + '/audio/proc/'; FPS = int(os.environ.get('RATE') or (60 if os.environ.get('FPS60') else 30))
+CALM = True   # joining: the shine on hair is held still between pictures (engine/b3d/calm3.py)
 PEOPLE = {'shishupala': 'shishupala'}   # Shri Krishna has his own builder (krishna_real.py)
 T_ = json.load(open(REEL + '/src/timeline.json')); TOTAL = T_['total']; LINES = [(c['voice'], os.path.basename(c['audio']), 0, c['speech'], c['aStart'], c['hi'], c['en']) for c in T_['shots']]
 L_ = {c['id']: c['start'] for c in T_['shots']}   # when each line of the script begins
