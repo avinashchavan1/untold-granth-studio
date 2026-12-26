@@ -4,7 +4,7 @@ import os
 from real import *
 from look3 import *
 from props3 import *
-import castlib; WHO = castlib.get('arjuna'); FACE, Q = WHO['face'], WHO['sheet']   # the face the owner chose on Dec 25 2026 (3D cast library): the same in armour and in the brahmin's disguise (people_real.py arjuna)
+import castlib; WHO = castlib.get(os.environ.get('ARJUNA', 'arjuna')); FACE, Q = WHO['face'], WHO['sheet']   # the face the owner chose on Dec 25 2026 (3D cast library): the same in armour and in the brahmin's disguise (people_real.py arjuna)
 def arjuna_real():
     s = Body(Q['m'], FACE + [('torso/torso-vshape-incr', .55), ('LR:arms/{}-upperarm-shoulder-muscle-incr', .5)], tone='#8a5a3c', keep=.75, hair='long01', brow='eyebrow006', stubble=.20)
     s.browfit = {k: Q['brow'][k] for k in ('arch', 'tilt', 'wide')}; s.crownz = .053; s.zsolid = True; s.engrave = {'plate': (.86, .0020), 'yoke': (.70, .0015)}; s.padstep = .0014; s.fuller = 1.10; slim(s, .0025); e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); seat(s); fold(s); fit(s); aperture(s); facemm(s)

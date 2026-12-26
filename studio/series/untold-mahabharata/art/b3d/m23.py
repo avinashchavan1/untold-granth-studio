@@ -1,7 +1,7 @@
 """M23: Arjuna never shot a fish's eye (Dec 26 2026). 69.7 s, 14 shots, one slow camera move each (SHOTPLAN.md in the reel's folder). Place: sets3.rangabhumi; the archer stands at (0, 0), the device and the golden target lie on his line toward +y.
 People: arjuna = in armour (what everybody believes), arjunav = the same man dressed as a brahmin, vipra = the old brahmin who doubts, dhrishtadyumna = Draupadi's brother. `at` = seconds in the film. RATE=10 = the rough moving preview."""
 import os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); REEL = os.path.join(HERE, '../../reels/M23'); A_ = REEL + '/audio/proc/'; FPS = int(os.environ.get('RATE') or (60 if os.environ.get('FPS60') else 30)); TOTAL = 69.7
-PEOPLE = {'arjunav': 'arjuna', 'vipra': 'vipra', 'dhrishtadyumna': 'dhrishtadyumna'}   # name in the film -> person of the 3D cast library (people_real.person); 'arjuna' in armour has his own builder
+PEOPLE = {'arjunav': os.environ.get('ARJUNA', 'arjuna'), 'vipra': 'vipra', 'dhrishtadyumna': 'dhrishtadyumna'}   # name in the film -> person of the 3D cast library (people_real.person); 'arjuna' in armour has his own builder
 import json
 def _lines():
     T = json.load(open(REEL + '/src/timeline.json'))['shots']; return [(c['voice'], os.path.basename(c['audio']), 0, c['speech'], c['aStart'], c['hi'], c['en']) for c in T]
@@ -52,8 +52,10 @@ def shots():
     dict(id='11', at=47.23, set='rangabhumi', light='close', stop=2.0, near=0, cam=cam([(0, (-.50, -2.25, 1.55)), (3.0, (-.34, -2.02, 1.58))], [(0, (0, 0, 1.56)), (3.0, (0, 0, 1.59))], [(0, 44), (3.0, 44)], (0, -.08, 1.7)),
         who=[W('arjunav', route=M['a11'], wide=.03, curl=22, mood=[(0, 'resolve', .4), (1.0, 'knowing', .5), (2.2, 'resolve', .6)], look=[(0, (-.45, -3, 1.66)), (1.1, (-.45, -3, 1.66)), (2.6, (2.6, -4.5, 3.6))], arms={}, blinks=(.6, 1.75), seed=13)]),
     # 12 strung, drawn, five arrows, the target falls
-    dict(id='12', at=50.2, set='rangabhumi', extra='volley', stop=8, cam=cam([(0, (2.15, -3.25, .95)), (5.6, (2.40, -3.60, 1.02))], [(0, (.30, 1.2, 2.50)), (5.6, (.28, 1.2, 2.62))], [(0, 20.5), (5.6, 20.5)], (0, 0, 1.5)),
-        who=[W('arjunav', route=M['a12'], mood=[(0, 'resolve', .7), (3.6, 'pride', .4)], look=[(0, HOLE)], arms={}, bow=dict(aim=HOLE, up=((-.5, 0), (1.5, 1)), pull=((1.75, 0), (3.05, 1)), loose=RELEASE), side_=((-.5, 0), (1.7, -9)), blinks=(.5, 4.2), seed=15)]),
+    dict(id='12', at=50.2, set='rangabhumi', extra='volley', stop=5.6, cam=cam([(0, (1.95, -2.75, 1.05)), (3.4, (1.85, -2.60, 1.08))], [(0, (.40, .55, 2.12)), (3.4, (.40, .55, 2.20))], [(0, 21.5), (3.4, 21.5)], (0, 0, 1.6)),
+        who=[W('arjunav', route=M['a12'], mood=[(0, 'resolve', .7)], look=[(0, HOLE)], arms={}, bow=dict(aim=HOLE, up=((-.5, 0), (1.5, 1)), pull=((1.75, 0), (3.05, 1)), loose=RELEASE), side_=((-.5, 0), (1.7, -9)), blinks=(.5,), seed=15)]),
+    # 12b beside the device, slower than life: five arrows go through the hole and strike, the target falls (owner's preview, Dec 26 2026: from the archer's place all this was too small to see)
+    dict(id='12b', at=53.62, set='rangabhumi', extra='volley', rel=-.12, fly=.95, grav=4.2, stop=5.6, cam=cam([(0, (-3.55, 4.35, 5.65)), (2.2, (-3.40, 4.30, 5.50))], [(0, (-.32, 7.75, 6.55)), (.95, (-.32, 7.75, 6.55)), (2.2, (-.32, 7.75, 6.05))], [(0, 20.5), (2.2, 20.5)], (0, 8, 6.7)), who=[]),
     # 13 the golden disc on the ground, five arrows in it
     dict(id='13', at=55.83, set='rangabhumi', extra='fallen', stop=5.6, cam=cam([(0, (.34, -2.05, .86)), (5.5, (.16, -1.80, .92))], [(0, (.27, .6, .80)), (5.5, (.27, .6, .84))], [(0, 23.5), (5.5, 23.5)], (0, 0, .3)),
         who=[W('arjunav', route=M['a13'], wide=.03, curl=22, mood=[(0, 'calm'), (2.5, 'smile', .25)], look=[(0, (0, 0, .3)), (2.6, (0, 0, .3)), (4.2, (-.5, -3, 1.5))], arms={'L': [(0, 'hangbow')]}, bow=dict(aim=HOLE, up=((0, 0),), pull=((0, 0),), arrows=0), blinks=(1.4, 3.6), seed=17)]),
@@ -135,16 +137,16 @@ def props_at(S3, c, p, t):
         k = sm(.55, 1.35); a = sm(.75, 1.75); set_(X['fish'], M.Translation((0, 0, 2.12)) @ M.Rotation(m.radians(70 + 200 * k), 4, 'Z') @ M.Scale(max(.001, 1 - k), 4)); set_(X['disc'], M.Translation((0, 0, 2.12)) @ M.Rotation(m.radians(-120 * (1 - a) + 10 * m.sin(t)), 4, 'Z') @ M.Rotation(m.pi / 2, 4, 'X') @ M.Scale(max(.001, a) * 1.15, 4))
         for j, A in enumerate(X['bow'].arrows): h = sm(2.2 + .25 * j, 2.95 + .25 * j); set_(A, M.Translation(((j - 2) * .21, -.15, -1.3 + 1.72 * h)) @ M.Rotation(m.pi / 2, 4, 'X') @ M.Rotation(.3 * j, 4, 'Y'))
     if e == 'volley':
-        import bow3; V = S3.Vector; a = V((0, .62, 1.80)); hole = V(HOLE); goal = V(GOAL); d = (goal - a).normalized(); L = (goal - a).length; up = d.to_track_quat('Y', 'Z').to_matrix().to_4x4(); hit = RELEASE + FLY; fall = max(0, t - hit - .10)
-        z = -.5 * 9.0 * fall * fall; y = .55 * fall; ground = .36 - goal.z
-        if z < ground: b = m.sqrt(2 * -ground / 9.0); u = t - hit - .10 - b; z = ground + max(0, .42 * m.sin(min(m.pi, u * 7))) * m.exp(-u * 2.5); y = .55 * b
+        import bow3; V = S3.Vector; a = V((0, .62, 1.80)); hole = V(HOLE); goal = V(GOAL); d = (goal - a).normalized(); L = (goal - a).length; up = d.to_track_quat('Y', 'Z').to_matrix().to_4x4(); rel, fly, gr = c.get('rel', RELEASE), c.get('fly', FLY), c.get('grav', 9.0); hit = rel + fly; fall = max(0, t - hit - .10)
+        z = -.5 * gr * fall * fall; y = .55 * fall; ground = .36 - goal.z
+        if z < ground: b = m.sqrt(2 * -ground / gr); u = t - hit - .10 - b; z = ground + max(0, .42 * m.sin(min(m.pi, u * 7))) * m.exp(-u * 2.5); y = .55 * b
         T = M.Translation((goal.x, goal.y + y, goal.z + z)) @ M.Rotation(-min(fall * 1.3, 1.1), 4, 'X') @ M.Rotation(m.pi / 2, 4, 'X')
         for o in S3.bpy.data.objects:
             if o.name.split('.')[0] == 'target': o.matrix_world = T
             if o.name.split('.')[0] == 'cord' and abs(o.matrix_world.translation.y - goal.y) < .1 or o.get('tcord'): o['tcord'] = 1; o.hide_render = fall > 0
         T0 = M.Translation(goal) @ M.Rotation(m.pi / 2, 4, 'X')
         for j, A in enumerate(X['bow'].arrows):
-            s_ = (t - RELEASE - .022 * j) / FLY; off = V(((j - 2) * .045, 0, (.03, -.03, .05, -.04, .02)[j])); end = L - bow3.SHAFT + .06; W = M.Translation(a + d * (end * min(1, max(0, s_))) + off * min(1, max(0, s_))) @ up
+            s_ = (t - rel - .022 * j * fly / FLY) / fly; off = V(((j - 2) * .045, 0, (.03, -.03, .05, -.04, .02)[j])); end = L - bow3.SHAFT + .06; W = M.Translation(a + d * (end * min(1, max(0, s_))) + off * min(1, max(0, s_))) @ up
             if s_ >= 1: W = T @ T0.inverted() @ M.Translation(a + d * end + off) @ up
             set_(A, W); [setattr(o, 'hide_render', s_ <= 0) for o in A]
 SOUND = dict(voice=[], music=[], bed=[], hush=[], fx=[])   # the preview uses the reel's own mix; the film's sound comes after the pictures

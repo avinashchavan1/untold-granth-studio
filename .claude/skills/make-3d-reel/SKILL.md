@@ -48,6 +48,8 @@ After every film: each new fault goes into the table below the same day, with th
 | `steady.py` moved armour and cloth by more than ~30-40 px: they bent | caught before the owner saw it | above 30 px render the shot again, do not correct the pictures |
 | The title that comes back in the last second lay over his crown and forehead | caught in the every-frame check | see the words over EVERY shot's picture, the last second too |
 | M23: six guests of the crowd made from only two faces (Arjuna's and the old brahmin's), recoloured | the owner angry, all guests built again (Dec 25) | gate 7: `castlib.py check` + the line-up |
+| M23: Arjuna did not read as Indian (owner, Dec 26 2026): darkest skin of the leads, .28 African share in the base head, extra lip volume, thin moustache, bare temples; he looked acceptable in the studio still, darker in film light | a new face, 22 guests again, the preview again | leads: skin about Karna's (#80-#8a), African share .03-.20, no lip volume, hair over the temples; look at every face INSIDE a film shot beside Karna before the owner sees it. `faces.py` now has these limits |
+| M23: the big moment (five arrows, the falling target) was shown from the archer's place: a few pixels, over in a blink | one more shot | for the payoff of a story ask: how big is it on a phone, how many seconds is it seen? Give it a close shot of its own, slower than life |
 
 ## 1. Start (a fresh machine)
 ```

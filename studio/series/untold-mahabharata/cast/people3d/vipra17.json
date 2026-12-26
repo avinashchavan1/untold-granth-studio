@@ -14,41 +14,41 @@
    "firmness": 0.5,
    "race": {
     "asian": 0.0,
-    "caucasian": 0.5969933176133306,
-    "african": 0.4030066823866693
+    "caucasian": 0.87,
+    "african": 0.13
    }
   },
   "g": {
    "faceW": [
-    140.9,
+    139.8,
     1.0
    ],
    "jawW": [
-    101.6,
+    102.1,
     1.25
    ],
    "faceH": [
-    122.7,
+    124.6,
     1.0
    ],
    "noseW": [
-    38.9,
+    39.8,
     0.5
    ],
    "noseH": [
-    56.8,
+    55.0,
     0.5
    ],
    "tip": [
-    21.2,
+    21.3,
     0.5
    ],
    "eyeW": [
-    38.0,
+    39.5,
     0.5
    ],
    "gap": [
-    30.7,
+    30.6,
     0.5
    ],
    "eyeH": [
@@ -56,15 +56,15 @@
     0.4
    ],
    "tilt": [
-    -1.2,
+    -3.1,
     0.75
    ],
    "mouthW": [
-    47.5,
+    46.1,
     0.5
    ],
    "chin": [
-    55.7,
+    55.9,
     0.75
    ],
    "bridge": [
@@ -74,11 +74,10 @@
   },
   "b": {
    "head/head-square": 0.3274586459804902,
-   "mouth/mouth-upperlip-volume-incr": 0.4061596702325858,
    "LR:cheek/{}-cheek-volume-incr": 0.38679598525351017,
    "nose/nose-point-down": 0.7201231526549795
   },
-  "tone": "#3f2719",
+  "tone": "#a0765a",
   "iris": [
    [
     0.01,
@@ -143,7 +142,7 @@
   ],
   [
    "LR:eyes/{}-eye-trans-in",
-   0.15
+   0.2
   ],
   [
    "LR:eyes/{}-eye-trans-out",
@@ -158,48 +157,48 @@
    0.75
   ],
   [
-   "LR:eyes/{}-eye-height1-incr",
-   0.19
-  ],
-  [
    "LR:eyes/{}-eye-height2-incr",
-   0.51
+   0.24
   ],
   [
    "LR:eyes/{}-eye-height3-incr",
-   0.53
+   1.0
   ],
   [
    "LR:eyes/{}-eye-corner1-down",
-   0.26
+   1.0
   ],
   [
    "LR:eyes/{}-eye-corner2-up",
-   0.9
+   1.0
   ],
   [
    "nose/nose-hump-incr",
-   0.17
+   0.11
+  ],
+  [
+   "nose/nose-greek-incr",
+   0.16
   ],
   [
    "nose/nose-width3-incr",
-   0.12
+   0.27
   ],
   [
    "nose/nose-nostrils-width-incr",
-   0.13
+   0.28
   ],
   [
    "nose/nose-point-up",
-   0.12
+   0.05
   ],
   [
    "nose/nose-scale-depth-incr",
-   0.6
+   0.4
   ],
   [
    "nose/nose-scale-vert-incr",
-   0.31
+   0.06
   ],
   [
    "nose/nose-trans-forward",
@@ -207,19 +206,15 @@
   ],
   [
    "nose/nose-trans-down",
-   0.16
+   0.1
   ],
   [
    "nose/nose-volume-incr",
-   0.26
+   0.05
   ],
   [
    "nose/nose-septumangle-decr",
-   0.17
-  ],
-  [
-   "nose/nose-base-down",
-   0.18
+   0.06
   ],
   [
    "eyebrows/eyebrows-trans-forward",
@@ -227,11 +222,11 @@
   ],
   [
    "mouth/mouth-scale-horiz-decr",
-   0.82
+   0.96
   ],
   [
    "mouth/mouth-trans-up",
-   0.11
+   0.21
   ],
   [
    "head/head-scale-horiz-decr",
@@ -251,23 +246,19 @@
   ],
   [
    "chin/chin-height-incr",
-   0.36
+   0.4
   ],
   [
    "chin/chin-prominent-incr",
-   0.3
+   0.23
   ],
   [
    "chin/chin-prognathism-incr",
-   0.23
+   0.17
   ],
   [
    "head/head-square",
    0.33
-  ],
-  [
-   "mouth/mouth-upperlip-volume-incr",
-   0.41
   ],
   [
    "LR:cheek/{}-cheek-volume-incr",
@@ -279,24 +270,24 @@
   ]
  ],
  "mm": {
-  "eyeW": 35.786335231527794,
-  "gap": 31.500809166798618,
-  "eyeH": 12.885842750943084,
-  "pupils": 61.66471402300704,
-  "tilt": -1.1978979438695205,
-  "bridge": 16.793845585633903,
-  "brow": 4.973712072493186,
-  "tip": 21.1917474735331,
-  "noseH": 56.01382975536035,
-  "noseW": 38.898383767125374,
-  "nasolab": 100.91266828856085,
-  "mouthW": 47.51253346664996,
-  "faceW": 140.3528703546524,
-  "jawW": 113.50426215351106,
-  "faceH": 125.83302278253882,
-  "lipH": 15.886521268282195,
-  "chin": 53.93267175889628,
-  "chinF": 7.036414268219005
+  "eyeW": 35.85201314548511,
+  "gap": 31.284971120611704,
+  "eyeH": 12.879483089799123,
+  "pupils": 61.36585063643225,
+  "tilt": -2.817782159231975,
+  "bridge": 16.786031947928876,
+  "brow": 4.973682379237232,
+  "tip": 21.298378373854973,
+  "noseH": 54.52973891159559,
+  "noseW": 39.79646295665553,
+  "nasolab": 100.96344572431472,
+  "mouthW": 46.11461220492111,
+  "faceW": 139.97762931346892,
+  "jawW": 112.94454473674776,
+  "faceH": 126.48769232268523,
+  "lipH": 17.125325114823454,
+  "chin": 54.83262829626619,
+  "chinF": 7.028131226184854
  },
  "films": [
   "M23"

@@ -14,7 +14,7 @@ def person(w):
     if strong: slim(s, .0025)
     e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); (muscles(s, 1.5) if strong and not armed else None); seat(s); fold(s, **(dict(hang=.0018, down=.0020) if q['age'] > 1.1 else {})); fit(s); aperture(s); facemm(s)
     s.facecfg = dict(brow=dict(n=q['brow']['n']), stache=q['stache'], beard=q['beard'], hair=dict(wave=q.get('wave', 1.8), long=.85, wisps=12) if crowned else None, haircol=q['hc'], beardcol=q['hc'], iris=dict(zip(('dark', 'mid', 'warm'), q['iris'])), look=q['look'])
-    tuck(s) if crowned else None; skin(s, tone=q['tone'], red=.07, oil=.22, lipc=(.76, .49, .48)); detail(s, age=q['age'], shade=.35 + .3 * min(1, q['age'])); deepen(s); eyes(s); kit(s, **(dict(hair='#e8e2d6') if q['hc'] == (.03, .05, .30) else {})); (kajal(s) if king or w == 'arjuna' else None); wet(s); jewels(s); d, b, u = q.get('cloth', ('#f2ead8', '#c9a86a', '#f4ecdc'))
+    tuck(s) if crowned else None; skin(s, tone=q['tone'], red=.07, oil=.22, lipc=(.76, .49, .48)); detail(s, age=q['age'], shade=.35 + .3 * min(1, q['age'])); deepen(s); eyes(s); kit(s, **(dict(hair='#e8e2d6') if q['hc'] == (.03, .05, .30) else {})); (kajal(s) if king or w.startswith('arjuna') else None); wet(s); jewels(s); d, b, u = q.get('cloth', ('#f2ead8', '#c9a86a', '#f4ecdc'))
     if not os.environ.get('HEAD'):
         if armed: kavacha(s, '#7a1c0c', None, 'scroll'); under(s)
         dhoti(s, d, b, .12, king); waist(s, u, belt=king, tails=False); s.zw = {} if king else {'fan': 0, 'tail': 0}
@@ -23,16 +23,16 @@ def person(w):
     elif not king:
         seed = rudraksha()
         if w != 'arcaka': garland(s, 'mala', .09, .0074, seed, .085, 1.8)
-        if w in ('arjuna', 'tapasvi'): garland(s, 'mala2', .19, .0080, seed, .10, 1.8)
+        if w.startswith('arjuna') or w == 'tapasvi': garland(s, 'mala2', .19, .0080, seed, .10, 1.8)
     if crowned: crown(s, hd); locks(s); temple(s)
     if hd in ('turban',): turban3(s, q['turban'], knot=-1 if w in ('shakuni', 'virata') else 1)
     if hd == 'band': turban3(s, '#c9a24a', band=True); elder3(s, r=.018, long=0, hl=(.080, .082, .076, .046, .010, .010, -.04, -.075), at=(0, .035, .2))
-    if hd == 'knot': elder3(s, r=.030, long=0, dens=16, fine=.0011, hl=(.054, .057, .057, .040, .010, .006, -.040, -.075))
+    if hd == 'knot': elder3(s, r=q.get('knot', .030), long=0, dens=q.get('dens', 16), fine=.0011, hl=q.get('hl', (.054, .057, .057, .040, .010, .006, -.040, -.075)))
     if hd == 'sideknot': elder3(s, r=.032, long=0, dens=12, fine=.0012, hl=(.070, .070, .060, .036, .006, .004, -.040, -.075), at=(.045, -.055, .15))
     if hd == 'sage': elder3(s, r=.040, long=.24, dens=8, fine=.0022, hl=(.066, .070, .066, .044, .008, .006, -.04, -.075))
     if hd == 'tuft': elder3(s, r=.012, long=0, dens=10, fine=.0012, hl=(.30, .30, .30, .30, .30, .30, .062, .045), at=(0, .050, -.6))
     if king: earrings(s, 'drop' if w in ('dhrishtadyumna', 'shalya', 'virata', 'sudakshina') else 'sun')
-    if w in ('arjuna', 'vipra', 'tapasvi'): tripundra3(s)
+    if w.startswith('arjuna') or w in ('vipra', 'tapasvi'): tripundra3(s)
     elif w == 'arcaka': urdhva3(s)
     elif crowned: tilak_real(s, r=.0050)
     (moustache_real(s) if q['stache'] else None); brows(s); s.eyebrows.hide_render = True; return finish(s, 1.0)
