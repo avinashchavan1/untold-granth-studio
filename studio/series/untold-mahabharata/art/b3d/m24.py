@@ -6,7 +6,15 @@ T_ = json.load(open(REEL + '/src/timeline.json')); TOTAL = T_['total']; LINES = 
 L_ = {c['id']: c['start'] for c in T_['shots']}   # when each line of the script begins
 LIGHT = dict(gold=dict(k=.55, key=1.10, rim=1.7, cards=.36, fill=1.05), close=dict(k=.62, key=1.20, rim=1.5, cards=.40, fill=1.10))
 from m22f import voice as _v; import m22f as F
-def voice(SP, q): F.LINES, F.A_ = LINES, A_; return _v(SP, q)
+class _Laugh:   # Shishupala's line opens with a real laugh that has no letters: the jaw goes with its beats until his first word
+    def __init__(h, L): h.L = L
+    def __getattr__(h, n): return getattr(h.L, n)
+    def __call__(h, t):
+        import math; o = h.L(t); k = max(0, min(1, t / .12)) * max(0, min(1, (1.02 - t) / .15)); b = .5 + .5 * math.sin(2 * math.pi * 4.6 * t)
+        if k > 0: o['jawOpen'] = max(o.get('jawOpen', 0), k * (.30 + .30 * b)); o['viseme_aa'] = max(o.get('viseme_aa', 0), k * (.35 + .30 * b))
+        return o
+def voice(SP, q):
+    F.LINES, F.A_ = LINES, A_; (L, ev), off = _v(SP, q); return (_Laugh(L) if q[0] == 7 else L, ev), off
 KP, SP = (0, 1.5), (0, -2.9); CROWN = (.10, -2.25)   # where the two men stand; where the crown comes to rest
 UNTIE, WIND, THROW = 4.8, (5.2, 7.9), 1.70   # shot 01: the strip comes loose; shot 02: it winds round the finger; shot 09: the discus leaves
 def motions():
@@ -21,7 +29,7 @@ def shots():
     cam = lambda loc, at, lens, focus=None, **k: dict(loc=loc, at=at, lens=lens, flow=1, **({'focus': focus} if focus else {}), **k); f = (0, 1.42, 1.65); g = (0, -2.82, 1.68); low = [(0, 'calm')]
     S = [
     # 1 the claim: a strip of the sari on his finger, and it comes loose
-    dict(id='01', at=0.0, set='sabha', stop=2.8, cam=cam([(0, (.10, -1.75, 1.42)), (8.8, (.02, -1.30, 1.50))], [(0, (-.15, 1.5, 1.55)), (8.8, (-.13, 1.5, 1.57))], [(0, 47), (8.8, 47)], f),
+    dict(id='01', at=0.0, set='sabha', stop=2.8, cam=cam([(0, (.10, -1.75, 1.42)), (8.8, (.02, -1.30, 1.50))], [(0, (-.19, 1.5, 1.56)), (8.8, (-.15, 1.5, 1.58))], [(0, 52), (8.8, 51)], f),
         who=[K(route=M['k1'], mood=[(0, 'calm'), (5.0, 'knowing', .4), (7.0, 'smile', .3)], look=[(0, (-.45, 1.0, 1.85)), (3.0, (-.45, .9, 1.85)), (4.3, (.02, -1.5, 1.6)), (8.8, (.02, -1.5, 1.6))], arms={'R': [(0, 'raised')], 'L': low}, finger=((0, 1),), strip='untie', blinks=(1.6, 4.2, 7.2), seed=3)]),
     # 2 what everybody has heard: the discus on the finger, then the strip is wound round it
     dict(id='02', at=L_[2], set='sabha', light='close', near=0, stop=2.0, cam=cam([(0, (-.86, -.16, 1.60)), (8.4, (-.62, -.04, 1.63))], [(0, (-.29, 1.12, 1.62)), (8.4, (-.25, 1.12, 1.61))], [(0, 42), (8.4, 43)], (-.36, 1.12, 1.6)),
@@ -43,7 +51,7 @@ def shots():
         who=[K(route=M['k6'], floor=0, lips=(5, L_[6]), mood=[(0, 'resolve', .6), (1.4, 'resolve', .9)], look=[(0, (.05, -2.9, 1.68))], arms={'R': low, 'L': low}, head=[(0, (0, 0, 0)), (1.2, (0, 0, 0)), (1.9, (3, 0, 0)), (2.8, (0, 0, 0))], blinks=(.9,), seed=15)]),
     # 7 Shishupala laughs and mocks
     dict(id='07', at=L_[7], set='sabha', stop=2.6, near=0, cam=cam([(0, (.66, -.72, 1.52)), (8.5, (.40, -.98, 1.56))], [(0, (0, -2.9, 1.57)), (8.5, (0, -2.9, 1.61))], [(0, 37), (8.5, 37)], g),
-        who=[B(route=M['s7'], lips=(7, L_[7]), mood=[(0, 'pride', .6), (.8, 'laugh', .95), (3.3, 'laugh', .6), (4.3, 'knowing', .8), (6.2, 'pride', .7)], look=[(0, (0, 1.5, 1.65)), (1.0, (.6, 1.5, 2.2)), (3.2, (0, 1.5, 1.66))], arms={'R': [(0, 'cap'), (3.0, 'cap'), (4.4, 'scoff'), (5.6, 'scoff'), (7.2, 'cap')], 'L': [(0, 'cap'), (5.2, 'cap'), (6.6, 'scoff')]}, head=[(0, (0, 0, 0)), (1.2, (-5, 3, 0)), (3.4, (0, 0, 0)), (6.8, (-3, -2, 0))], blinks=(.6, 3.3, 5.9), seed=17)]),
+        who=[B(route=M['s7'], lips=(7, L_[7]), mood=[(0, 'pride', .6), (.8, 'laugh', .95), (3.6, 'laugh', .9), (4.6, 'knowing', .8), (6.2, 'pride', .7)], look=[(0, (0, 1.5, 1.65)), (1.0, (.6, 1.5, 2.2)), (3.2, (0, 1.5, 1.66))], arms={'R': [(0, 'cap'), (3.0, 'cap'), (4.4, 'scoff'), (5.6, 'scoff'), (7.2, 'cap')], 'L': [(0, 'cap'), (5.2, 'cap'), (6.6, 'scoff')]}, head=[(0, (0, 0, 0)), (1.2, (-5, 3, 0)), (3.4, (0, 0, 0)), (6.8, (-3, -2, 0))], blinks=(.6, 3.3, 5.9), seed=17)]),
     # 9 the discus goes
     dict(id='09', at=L_[9], set='sabha', stop=2.8, cam=cam([(0, (.42, -1.45, 1.30)), (2.3, (.34, -1.30, 1.32))], [(0, (-.14, 1.5, 1.60)), (2.3, (-.14, 1.5, 1.61))], [(0, 38), (2.3, 38)], f),
         who=[K(route=M['k9'], mood=[(0, 'resolve', .9)], look=[(0, (.05, -2.9, 1.68))], arms={'R': [(0, 'raised'), (1.15, 'raised'), (1.80, 'fling')], 'L': low}, finger=((0, 1),), disc=dict(loose=THROW), blinks=(), seed=19)]),
@@ -91,7 +99,7 @@ def moment(s, who, c, q, t):
         p0 = getattr(s, 'last_', tip) if u > 0 else tip; at = p0 + up * .012 + V((.10, -1, .02)) * (7.5 * u) if u > 0 else p0 + up * .012; sz = 1 if 'gone' not in k else max(.001, 1 - sm(k['gone'] - .4, k['gone']))
         T = X.Translation(at) @ X.Rotation(math.radians(48 * (1 - min(1, u * 3))), 4, 'X') @ X.Rotation(-11 * t, 4, 'Z') @ X.Scale(sz, 4); [setattr(o, 'matrix_world', T) for o in s.disc]; U.face_camera(s.dglow, at + (at - bpy.context.scene.camera.location).normalized() * .17, .24 * sz)
     m = q.get('strip'); s.strip.show(bool(m))
-    if m == 'untie': e = max(0, t - UNTIE); s.strip.pose(mid.lerp(tip, .25), mid.lerp(tip, .75), .0100, 1.0, None, t, off=(-.10 * e - .30 * e * e, -.10 * e, .10 * e + .05 * e * e), wind=(-.45 - 1.2 * min(1, e), -.25, -1), tail=.30)
+    if m == 'untie': e = max(0, t - UNTIE); s.strip.pose(mid.lerp(tip, .25), mid.lerp(tip, .75), .0100, 1.0, None, t, off=(-.10 * e - .30 * e * e, -.10 * e, .10 * e + .05 * e * e), wind=(-.45 - 1.2 * min(1, e), -.25, -1), tail=.40, k=1.7)
     if m == 'wind':
         w = sm(*WIND); s.strip.show(t > WIND[0] - .6); a = sm(WIND[0] - .6, WIND[0]); far = tip + V((-.75 - .8 * (1 - a), -.25, .10)); b = sm(WIND[1] - .1, WIND[1] + .7); s.strip.pose(mid.lerp(tip, .10), mid.lerp(tip, .60), .0100, w, far if b <= 0 else None, t, wind=(-1, -.2, .10 - .45 * b), tail=.20)
     o = q.get('orb'); l = bpy.data.objects.get('orblight'); hide([s.orb, s.orb2], bool(o))

@@ -24,9 +24,9 @@ class Strip:
         for k, p in enumerate(S.o.data.polygons): p.material_index = 1 if k % (q - 1) in (0, q - 2) else 0
         m = S.o.modifiers.new('thick', 'SOLIDIFY'); m.thickness = .0012; m.offset = 0
     def show(S, on): S.o.hide_render = not on
-    def pose(S, base, tip, r, wound, far=None, t=0.0, off=(0, 0, 0), wind=(1, .2, -.35), tail=.20):
+    def pose(S, base, tip, r, wound, far=None, t=0.0, off=(0, 0, 0), wind=(1, .2, -.35), tail=.20, k=1.0):
         b, e = Vector(base), Vector(tip); ax = (e - b).normalized(); x = ax.cross(Vector((0, 1, 0))).normalized(); y = ax.cross(x); mid = b.lerp(e, .5); n = S.n; C = np.zeros((n, 3)); W = np.zeros((n, 3)); T0 = S.turns * math.tau; off = Vector(off); wd = Vector(wind).normalized(); hel = lambda a: mid + (x * math.cos(a) + y * math.sin(a)) * (r + .0012 * a / math.tau) + ax * (S.w * .30 * (a / T0 - .5))
-        A = .16; B_ = .52   # first tail, the turns, second tail
+        K_ = k; A = .16; B_ = .52   # first tail, the turns, second tail
         for i in range(n):
             u = i / (n - 1)
             if u < A:
@@ -38,5 +38,5 @@ class Strip:
                     p0 = hel(am); k = (u - A - (B_ - A) * wound) / (1 - A - (B_ - A) * wound); f = Vector(far); d = f - p0; p = p0 + d * k + Vector((0, 0, -.10 * d.length * 4 * k * (1 - k) * .5)) + ax * .012 * math.sin(9 * k - 6 * t) * min(1, k * 4); wdt = (ax + y * .35 * math.sin(4 * k - 3 * t) * min(1, k * 3))
             else:
                 k = (u - B_) / (1 - B_); p0 = hel(T0); d = (wd + Vector((0, 0, -.35))).normalized(); p = p0 + d * tail * 1.5 * k + Vector((0, 0, -.05 * k * k)) + ax.cross(d).normalized() * .030 * k * math.sin(6.5 * k - 5.6 * t) + ax * .014 * k * math.sin(4 * k - 4.1 * t + 1); wdt = ax.lerp((ax + y * .5 * math.sin(5 * k - 4 * t)).normalized(), min(1, k * 2))
-            C[i] = p + off; wdt = Vector(wdt).normalized(); g = 1.0 if A <= u < B_ else 1 + min(1.6, 2.2 * (abs(u - (A if u < A else B_)) / .16)) if far is None or u < A else 1 + 1.8 * min(1, abs(u - B_) * 3); W[i] = np.array(wdt) * S.w * .5 * g
+            C[i] = p + off; wdt = Vector(wdt).normalized(); g = 1.0 if A <= u < B_ else 1 + min(1.6, 2.2 * (abs(u - (A if u < A else B_)) / .16)) if far is None or u < A else 1 + 1.8 * min(1, abs(u - B_) * 3); W[i] = np.array(wdt) * S.w * .5 * (g if A <= u < B_ else 1 + (g - 1) * K_ * 1.3)
         j = np.linspace(-1, 1, S.q); X = C[:, None] + W[:, None] * j[None, :, None]; S.o.data.vertices.foreach_set('co', X.ravel()); S.o.data.update(); S.o.matrix_world = Matrix.Identity(4)
