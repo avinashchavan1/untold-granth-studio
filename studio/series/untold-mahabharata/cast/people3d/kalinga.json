@@ -272,6 +272,7 @@
  "films": [
   "M23"
  ],
- "chosen": "new face asked for by the owner, Dec 26 2026 (must read as Indian)",
- "picture": "reels/_rich_looks/3d_m23_all_faces.jpg"
+ "chosen": "owner approved the new face, Dec 26 2026 (must read as Indian)",
+ "picture": "reels/_rich_looks/3d_m23_all_faces.jpg",
+ "lock": "4376f248338080a9"
 }
