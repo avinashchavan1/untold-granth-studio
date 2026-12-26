@@ -6,7 +6,16 @@
    "voice": "narrator",
    "en": "In the Mahabharata, Draupadi never tied her sari on Shri Krishna's finger. What happened that day was even stranger.",
    "hi": "महाभारत में, द्रौपदी ने श्रीकृष्ण की उँगली पर, साड़ी बाँधी ही नहीं! उस दिन हुआ, कुछ और भी अनोखा।",
-   "card": "No sari on his finger",
+   "card": [
+    [
+     "NO SARI ON",
+     null
+    ],
+    [
+     "HIS FINGER",
+     "#f6c244"
+    ]
+   ],
    "units": [
     "[dramatically] महाभारत में, द्रौपदी ने श्रीकृष्ण की उँगली पर, साड़ी बाँधी ही नहीं!",
     "[intense] उस दिन हुआ, कुछ और भी अनोखा।"

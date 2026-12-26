@@ -96,7 +96,16 @@
     "[intense] उस दिन हुआ, कुछ और भी अनोखा।"
    ],
    "en": "In the Mahabharata, Draupadi never tied her sari on Shri Krishna's finger. What happened that day was even stranger.",
-   "card": "No sari on his finger"
+   "card": [
+    [
+     "NO SARI ON",
+     null
+    ],
+    [
+     "HIS FINGER",
+     "#f6c244"
+    ]
+   ]
   },
   {
    "unit_gap": 0.08,
