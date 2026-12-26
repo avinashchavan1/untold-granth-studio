@@ -80,6 +80,13 @@ After every film: each new fault goes into the table below the same day, with th
 | M25: feet, head or an elbow left the picture at the END of a push-in, in eight of 17 shots; found on the preview | those shots drawn again as preview | work out where crown, feet and elbows fall at the first and last moment before any drawing (`cam_at` + 0.5 + right/forward x lens/13.5: stay between .05 and .95) |
 | M25: Shri Krishna's eyes far to the side with yellowish whites: the gaze point stood too far beside him | one shot again | the thing looked at lies within ~20 degrees of the head's own direction; warm light on a face near white, never orange; `eyes.py` |
 | M25: glowing golden arrows came out white (light strength 9) | two shots again | a glow that must keep its colour: strength 2-3 |
+| M25: Bhishma lay a hand's width ABOVE the cloth in the last shots | found on the preview | measure the lowest point of the body and of the thing under it, in numbers, before looking |
+| M25: two light cards in the same place blotted each other out, and the meteor was a flat disc | one shot again | glow cards one behind the other (.06 m), a trail of many small fading ones; test on the real sky |
+| M26: the edge of the sari curled up under her arm: silk near the elbow was tied to the ARM bones | found on the preview | `sari3.bodyonly(s)` after `drape3` (ties it to the body, lays it against her side, smooths the border); test with the arms UP and down |
+| M26: a hand passed through her chest on its way down | found on the preview | give a gesture a way-point in front of the body (`away`) and look at 8 moments between two poses |
+| M26: a golden glow over a wall was milky and greenish at its edge | caught on a test picture | `sudarshana.halo(..., add=True)`: the light is ADDED to what lies behind |
+| M26: "body like iron": brown skin made metallic turned black | found on the preview | metal shows only its own colour: brighten the colour together with the metal (`s.ironmix`) |
+| M26: a flag stood behind his crown, a pole grew out of her head | found when people and places were put together | look at every shot WITH its place at the first and last moment; `hide=[(name, x, y)]` |
 | Colab: changed shots were never sent back, because the machine's `sent` list still held their names; and a cleanup command that names the program in its own text stops itself | caught before anything was lost | after deleting pictures on the machine, take their names out of `/content/sent`; stop workers by process number |
 
 ## 1. Start (a fresh machine)
