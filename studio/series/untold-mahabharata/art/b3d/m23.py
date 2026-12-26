@@ -55,7 +55,7 @@ def shots():
     dict(id='12', at=50.2, dense=((RELEASE - .02, 9),), set='rangabhumi', extra='volley', stop=5.6, cam=cam([(0, (2.50, 1.62, 1.30)), (3.4, (2.14, 1.44, 1.36))], [(0, (0, .29, 1.72)), (3.4, (0, .29, 1.84))], [(0, 23), (3.4, 23)], (0, 0, 1.6)),
         who=[W('arjunav', route=M['a12'], lit=90, follow=1.0, head=[(0, (-4, 0, 6))], mood=[(0, 'resolve', .7)], look=[(0, HOLE)], arms={}, bow=dict(aim=HOLE, up=((-.5, 0), (1.5, 1)), pull=((1.75, 0), (3.05, 1)), loose=RELEASE), side_=((-.5, 0), (1.7, -9)), blinks=(.5,), seed=15)]),
     # 12b beside the device, slower than life: five arrows go through the hole and strike, the target falls (owner's preview, Dec 26 2026: from the archer's place all this was too small to see)
-    dict(id='12b', at=53.62, each=1, set='rangabhumi', extra='volley', rel=-.12, fly=.95, grav=4.2, stop=5.6, cam=cam([(0, (-3.55, 4.35, 5.65)), (2.2, (-3.40, 4.30, 5.50))], [(0, (-.32, 7.75, 6.55)), (.95, (-.32, 7.75, 6.55)), (2.2, (-.32, 7.75, 6.05))], [(0, 20.5), (2.2, 20.5)], (0, 8, 6.7)), who=[]),
+    dict(id='12b', at=53.62, each=1, set='rangabhumi', extra='volley', rel=-.55, fly=1.35, grav=3.8, fat=2.6, stop=5.6, cam=cam([(0, (-3.55, 4.35, 5.65)), (2.2, (-3.40, 4.30, 5.50))], [(0, (-.23, 7.67, 6.24)), (.85, (-.23, 7.67, 6.24)), (2.2, (-.36, 7.79, 5.62))], [(0, 27), (2.2, 27)], (0, 8, 6.7)), who=[]),
     # 13 the golden disc on the ground, five arrows in it
     dict(id='13', at=55.83, set='rangabhumi', extra='fallen', stop=5.6, cam=cam([(0, (.34, -2.05, .86)), (5.5, (.16, -1.80, .92))], [(0, (.27, .6, .80)), (5.5, (.27, .6, .84))], [(0, 23.5), (5.5, 23.5)], (0, 0, .3)),
         who=[W('arjunav', route=M['a13'], wide=.03, curl=22, mood=[(0, 'calm'), (2.5, 'smile', .25)], look=[(0, (0, 0, .3)), (2.6, (0, 0, .3)), (4.2, (-.5, -3, 1.5))], arms={'L': [(0, 'hangbow')]}, bow=dict(aim=HOLE, up=((0, 0),), pull=((0, 0),), arrows=0), blinks=(1.4, 3.6), seed=17)]),
@@ -148,8 +148,8 @@ def props_at(S3, c, p, t):
         for j, A in enumerate(X['bow'].arrows):
             s_ = (t - rel - .022 * j * fly / FLY) / fly; off = V(((j - 2) * .045, 0, (.03, -.03, .05, -.04, .02)[j])); end = L - bow3.SHAFT + .06; W = M.Translation(a + d * (end * min(1, max(0, s_))) + off * min(1, max(0, s_))) @ up
             if s_ >= 1: W = T @ T0.inverted() @ M.Translation(a + d * end + off) @ up
-            set_(A, W); [setattr(o, 'hide_render', s_ <= 0) for o in A]
-_hit = 53.62 - .12 + .95   # shot 12b: when the five arrows strike
+            f_ = c.get('fat', 1); set_(A, W @ M.Diagonal((f_, 1, f_, 1))); [setattr(o, 'hide_render', s_ <= 0) for o in A]   # fat: thicker arrows for a far camera, or they are hairlines on a phone
+_hit = 53.62 - .55 + 1.35   # shot 12b: when the five arrows strike
 SOUND = dict(voice=[(A_ + l[1], l[4], 0) for l in LINES], music=(REEL + '/audio/score.mp3', 0, 0), bed=[], hush=[(53.30, 53.52, .25)],
     fx=[('bowdraw', 51.85, -13, 0, 1.6), ('bowshot', 50.2 + RELEASE - .04, -5, 0, 1.4), ('arrowsfly', 53.70, -10, 0, 1.2), ('arrowhit', _hit - .03, -5, 0, 1.6), ('discfall', 55.80, -6, 0, 2.4)])
 import importlib.util
