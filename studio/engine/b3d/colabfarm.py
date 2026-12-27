@@ -5,7 +5,8 @@ python3 colabfarm.py <film module> <out folder> <work folder> --machines 4 [--ho
 Every machine draws small pieces of about 40 pictures; whatever is not HERE is still to be done, so a machine that is lost costs only its last minutes. Pictures come over every minute or two, checked by size.
 Machines are switched off when nothing is left, when this program ends for any reason, and by a watchdog of its own (--watch) if this program itself dies."""
 import sys, os, json, time, subprocess, threading, glob, re, argparse, importlib
-A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('out'); A.add_argument('work'); A.add_argument('--machines', type=int, default=4); A.add_argument('--hours', type=float, default=5); A.add_argument('--gpus', default='T4,L4,G4'); A.add_argument('--watch', type=int); A.add_argument('--lanes', type=int, default=3); A.add_argument('--dry', action='store_true'); A.add_argument('--who'); A.add_argument('--plan'); A.add_argument('--first', default=''); A.add_argument('--adopt', action='store_true'); A.add_argument('--auto', action='store_true'); A.add_argument('--step', type=int, default=1)
+if not os.environ.get('RATE'): os.environ['RATE'] = '60'   # the machines draw 60 a second: count the same way here (forgotten once, Dec 27 2026)
+A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('out'); A.add_argument('work'); A.add_argument('--machines', type=int, default=4); A.add_argument('--hours', type=float, default=5); A.add_argument('--gpus', default='T4,L4,G4'); A.add_argument('--watch', type=int); A.add_argument('--lanes', type=int, default=3); A.add_argument('--dry', action='store_true'); A.add_argument('--who'); A.add_argument('--plan'); A.add_argument('--first', default=''); A.add_argument('--adopt', action='store_true'); A.add_argument('--auto', action='store_true'); A.add_argument('--empty', action='store_true'); A.add_argument('--step', type=int, default=1)
 a = A.parse_args(); W = os.path.abspath(os.path.expanduser(a.work)); OUT = os.path.abspath(os.path.expanduser(a.out)); BEAT = W + '/beat'; names = ['m%d' % (k + 1) for k in range(a.machines)]; os.makedirs(OUT, exist_ok=True)
 def colab(*q, t=60):
     try: return subprocess.run(['colab', *q], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=t)
@@ -90,7 +91,7 @@ def job(p, who):
 def machine(k):
     n = names[k]; gp = a.gpus.split(','); g = k   # the machines ask for different kinds at the same time
     while not stopall.is_set() and left() and time.time() < END:
-        had = a.adopt and g == k and 'Hardware' in colab('status', '-s', n, t=40).stdout   # --adopt: a machine that an earlier leader left running (stop that leader with kill -9, the watchdog too: then it cannot switch the machine off)
+        had = (a.adopt or a.empty) and g == k and 'Hardware' in colab('status', '-s', n, t=40).stdout   # --adopt: a machine that an earlier leader left running (stop that leader with kill -9, the watchdog too: then it cannot switch the machine off)
         G = gp[g % len(gp)]; g += 1; r = subprocess.CompletedProcess(0, 0, '', '') if had else colab('new', '-s', n, '--gpu', G, *(['--high-mem'] if G != 'L4' else []), t=330); s = colab('status', '-s', n, t=40).stdout
         if 'Hardware' not in s: ST[n]['why'] = (r.stdout + r.stderr).strip().split('\n')[-1][:140]; say(n, G, 'not free:', ST[n]['why']); stopall.wait(900 if 'precondition' in ST[n]['why'] else 20 + 10 * k); continue   # refused outright (one GPU per account at a time, Dec 26 2026): ask again only every quarter of an hour
         ST[n]['got'] = G; t0 = time.time(); say(n, 'ADOPTED' if had else 'GOT', G)
@@ -106,7 +107,8 @@ def up(n, src, dst):
 def work(k, n, had=False):
     from concurrent.futures import ThreadPoolExecutor
     F = [(f, '/content/' + os.path.basename(f)) for f in sorted(glob.glob(W + '/parts/*')) + [W + '/code.tar', W + '/setup.sh']] + [(f, '/content/extra_' + os.path.basename(f)) for f in glob.glob(W + '/extra/*')]
-    if not had:
+    if not had or a.empty:   # --empty: the machine is ours already but has nothing on it yet
+        a.empty = False
         with ThreadPoolExecutor(6) as E: list(E.map(lambda x: up(n, *x), F))
         for tr in range(6):   # a piece can arrive full of zeros and still be called "Uploaded" (Dec 27 2026: tar stopped there without a word, every lane died): compare every piece
             import hashlib; want = {d: hashlib.md5(open(f, 'rb').read()).hexdigest() for f, d in F}; q = W + '/md5_%s.py' % n; open(q, 'w').write("import hashlib, os\nprint('MD5 ' + repr({d: hashlib.md5(open(d, 'rb').read()).hexdigest() if os.path.exists(d) else '' for d in %r}))" % (list(want),)); m = re.search(r'MD5 (\{.*\})', colab('exec', '-s', n, '-f', q, '--timeout', '100', t=150).stdout); got = eval(m.group(1), {}) if m else {}
