@@ -1,6 +1,7 @@
 """Skin that came out too orange in a coloured light (M25, Dec 27 2026): a soft colour table for joined shots, nothing rendered again.
 python3 skinlut.py make out.cube [target strength .66] [keep .50]          python3 skinlut.py apply table.cube <folder of joined shots> <new folder> [shots]
 Only skin tones move (hue 8-31 degrees) and only as far as their colour is stronger than the approved faces (Karna, Krishna: .55-.64); gold, red cloth, sky and words stay.
+cine_reel.py writes its shots without a colour label (bt601 numbers); the new files are proper bt709 with the label, so a phone shows what we checked.
 Measure first: a cheek and a shoulder, strength = 1 - min / max of R, G, B."""
 import sys, os, subprocess, numpy as np
 def ss(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
@@ -19,4 +20,4 @@ if __name__ == '__main__':
         for f in sorted(os.listdir(src)):
             sh = f[:-4]
             if not f.endswith('.mp4') or 'tmp' in f or (only and sh not in only) or os.path.exists(dst + '/' + f): continue
-            t = dst + '/.' + f; subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-i', src + '/' + f, '-vf', 'lut3d=file=%s:interp=tetrahedral,format=yuv420p' % cube, '-an', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '10', '-movflags', '+faststart', t]); os.replace(t, dst + '/' + f); print('skin', sh, flush=True)
+            t = dst + '/.' + f; subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-i', src + '/' + f, '-vf', 'scale=in_color_matrix=bt601:in_range=tv:flags=accurate_rnd+full_chroma_int,format=gbrp,lut3d=file=%s:interp=tetrahedral,scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p' % cube, '-an', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '10', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', t]); os.replace(t, dst + '/' + f); print('skin', sh, flush=True)
