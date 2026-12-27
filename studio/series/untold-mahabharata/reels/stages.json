@@ -20,10 +20,10 @@
  "M19": "rendered",
  "M20": "review",
  "M21": "review",
- "M22": "review",
- "M22R": "review",
+ "M22": "approved",
+ "M22R": "approved",
  "M23": "approved",
- "M24": "rendered",
- "M25": "rendered",
+ "M24": "approved",
+ "M25": "review",
  "M26": "rendered"
 }
