@@ -348,7 +348,7 @@
   }
  },
  "thumbnail": {
-  "frame": "10",
+  "art_shift": 165, "art_feather": 120, "frame": "768",
   "hook": "Did the arrows kill Bhishma?",
   "stamp": "Not the arrows",
   "line": "He chose the day.",
