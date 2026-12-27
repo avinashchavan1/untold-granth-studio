@@ -2,7 +2,6 @@
  "name": "Mata Gandhari",
  "kind": "person",
  "build": "gandhari_real.py",
- "film": "M26",
  "sheet": {
   "m": {
    "gender": 0.04,
@@ -267,5 +266,8 @@
   "lipH": 17.159240307195432,
   "chin": 42.31627185187176,
   "chinF": 6.034443207405388
- }
+ },
+ "films": [
+  "M26"
+ ]
 }
