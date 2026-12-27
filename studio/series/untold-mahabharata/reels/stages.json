@@ -24,6 +24,6 @@
  "M22R": "approved",
  "M23": "approved",
  "M24": "approved",
- "M25": "review",
- "M26": "rendered"
+ "M25": "approved",
+ "M26": "review"
 }
