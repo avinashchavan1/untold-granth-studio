@@ -343,7 +343,7 @@
   }
  },
  "thumbnail": {
-  "frame": "10",
+  "frame": "720",
   "hook": "Did Gandhari's gaze make him iron?",
   "stamp": "Not Duryodhana",
   "line": "It struck someone else.",
@@ -352,7 +352,9 @@
   "focus": [
    540,
    960
-  ]
+  ],
+  "art_shift": 500,
+  "art_feather": 160
  },
  "caption": "Mata Gandhari's gaze did not make Duryodhana's body hard as a thunderbolt. In the Critical Edition of the Mahabharata there is no scene where she opens her blindfold for him. In the war he keeps asking for her blessing, and she only says: where there is dharma, there is victory.\n\nHer gaze does fall on someone, after the war. Yudhishthira comes trembling, palms joined: I killed your sons, curse me. She says nothing. As he bends to her feet, she sees the tips of his fingers from under the cloth, and his beautiful nails are spoiled. Arjuna quietly goes behind Shri Krishna. Then her anger is gone, and she comforts them like a mother.\n\nMany homes tell the other story too, with love for her. This is what the old text says."
 }
