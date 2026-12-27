@@ -87,9 +87,19 @@ def cloudbed(im, c, t, T, front):
         if X1 <= X0 or Y1 <= Y0: continue
         A_[:, 2] -= (X0, Y0); B = lambda p_: cv2.warpAffine(p_, A_, (X1 - X0, Y1 - Y0), flags=cv2.INTER_LINEAR); m = B(m)[..., None] * al; im[Y0:Y1, X0:X1] = im[Y0:Y1, X0:X1] * (1 - m) + B(col) * m
     return im
+@functools.lru_cache(None)
+def _order(cid):   # who is farther from the camera is laid first, whatever the list says (M25 shot 8: three men behind the bed were laid over Bhishma); people about equally far (0.3 m) keep the order of the list; over=1 on a person: always last
+    c = next(x for x in M.SHOTS if x['id'] == cid); t = c['dur'] / 2; W = list(range(len(c['who'])))
+    try: l, at = [np.array(v, float) for v in cam_at(c, t)[:2]]; f = (at - l) / np.linalg.norm(at - l); D = [float((np.r_[np.array(q['route'].at(t)[0], float)[:2], 1.0] - l) @ f) for q in c['who']]
+    except Exception: return tuple(W)
+    for _ in W:
+        for k in range(len(W) - 1):
+            if D[W[k + 1]] - D[W[k]] > .3: W[k], W[k + 1] = W[k + 1], W[k]
+    return tuple(sorted(W, key=lambda k: bool(c['who'][k].get('over'))))
+def order(c): return [c['who'][k] for k in _order(c['id'])] if len(c['who']) > 1 else c['who']
 def frame(c, i, t, T, suf=''):
     bg = place_at('%s/%s_set%s' % (a.root, c['id'], suf), i); bg = np.full((640, 360, 3), .5, 'f') if bg is None else bg; L = []
-    for q in c['who']:
+    for q in order(c):
         f = near('%s/%s_%s%s' % (a.root, c['id'], q['who'], suf), i)
         if not f: continue
         prep = dust if q['who'] == 'brahmana' else specks; k = None if suf or not getattr(M, 'CALM', False) else calm3.calm(os.path.dirname(f), i, prep); L.append((q, (lambda p: shine(p) if q.get('orb') else p)(tidy(calm3.as16(k) if k is not None else prep(cv2.imread(f, -1))))))   # CALM = True in the film's module: the shine on hair no longer flickers (calm3.py)

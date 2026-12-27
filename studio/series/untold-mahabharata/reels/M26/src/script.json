@@ -1,0 +1,360 @@
+{
+ "reel": "M26",
+ "title": "Gandhari's Gaze Did Not Make Duryodhana Iron",
+ "series": "untold-mahabharata",
+ "fps": 30,
+ "palette": "royal",
+ "look": "3d",
+ "idea": "mbh-gandhari-gaze-nails",
+ "status": "REALISTIC 3D film (make-3d-reel). Script Dec 27 2026.",
+ "source": "Mahabharata Critical Edition, Stri Parva 11.13-11.17, Adi Parva 1.103, Vana Parva 3.240, GRETIL e-text",
+ "source_card": {
+  "title": [
+   "THE",
+   "MAHABHARATA"
+  ],
+  "sub": "STRI PARVA 15",
+  "edition": "CRITICAL EDITION"
+ },
+ "hook_broad": "Mata Gandhari (everyone knows her blindfold) and the belief everyone holds: her gaze turned Duryodhana's body to vajra",
+ "hook_shape": "turn + stake (STYLE_GUIDE 3a rule 5)",
+ "claims": [
+  {
+   "claim": "No scene in the Critical Edition where Gandhari uncovers her eyes for Duryodhana or hardens his body",
+   "ref": "Mahabharata (CE) all 18 books searched",
+   "quote_sa": "",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  },
+  {
+   "claim": "She tied a cloth over her eyes because her husband could not see",
+   "ref": "Mahabharata (CE) 1.103.12-13",
+   "quote_sa": "",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  },
+  {
+   "claim": "Through the eighteen days he asked her to bless him with victory; she said only: where dharma is, there is victory",
+   "ref": "Mahabharata (CE) 11.13.8-9, 11.17.5-6",
+   "quote_sa": "यतो धर्मस्ततो जयः",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  },
+  {
+   "claim": "Yudhishthira came trembling, palms joined: I am the cruel killer of your sons, curse me",
+   "ref": "Mahabharata (CE) 11.15.2-3",
+   "quote_sa": "पुत्रहन्ता नृशंसोऽहं तव देवि युधिष्ठिरः । शापार्हः पृथिवीनाशे हेतुभूतः शपस्व माम्",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  },
+  {
+   "claim": "She said nothing; as he bent to fall at her feet she saw the tips of his digits from inside the cloth, and his beautiful nails became deformed",
+   "ref": "Mahabharata (CE) 11.15.5-7",
+   "quote_sa": "अङ्गुल्यग्राणि ददृशे देवी पट्टान्तरेण सा । ततः स कुनखीभूतो दर्शनीयनखो नृपः",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  },
+  {
+   "claim": "Seeing it, Arjuna went behind Shri Krishna",
+   "ref": "Mahabharata (CE) 11.15.7",
+   "quote_sa": "तं दृष्ट्वा चार्जुनोऽगच्छद्वासुदेवस्य पृष्ठतः",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  },
+  {
+   "claim": "Her anger gone, she comforted them like a mother",
+   "ref": "Mahabharata (CE) 11.15.8",
+   "quote_sa": "गान्धारी विगतक्रोधा सान्त्वयामास मातृवत्",
+   "verified": true,
+   "sources": [
+    "GRETIL e-text, read Dec 27 2026"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "माता गांधारी की नज़र ने, दुर्योधन को वज्र नहीं बनाया था! उस नज़र का असर, किसी और पर हुआ।",
+   "units": [
+    "[dramatically] माता गांधारी की नज़र ने, दुर्योधन को वज्र नहीं बनाया था!",
+    "[intense] उस नज़र का असर, किसी और पर हुआ।"
+   ],
+   "en": "Mata Gandhari's gaze did not make Duryodhana iron. Her gaze struck someone else.",
+   "reveal": true,
+   "min": 3.0,
+   "card": [
+    [
+     "GANDHARI'S GAZE DID NOT",
+     "#ffffff"
+    ],
+    [
+     "MAKE HIM IRON",
+     "#f6c244"
+    ]
+   ]
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "सब मानते हैं, युद्ध में उन्होंने एक बार पट्टी खोली, और बेटे का शरीर वज्र हो गया।",
+   "units": [
+    "[storytelling] सब मानते हैं, युद्ध में उन्होंने एक बार पट्टी खोली, और बेटे का शरीर वज्र हो गया।"
+   ],
+   "en": "Everyone believes that she opened her blindfold once in the war, and her son's body became hard as a thunderbolt.",
+   "cite": "the popular story"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर मूल महाभारत में, ये दृश्य कहीं नहीं मिलता।",
+   "units": [
+    "[engaged] पर मूल महाभारत में, ये दृश्य कहीं नहीं मिलता।"
+   ],
+   "en": "But in the old text of the Mahabharata, this scene is nowhere.",
+   "cite": "Mahabharata (CE) 18 books searched"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 4,
+   "voice": "narrator",
+   "hi": "उनके पति देख नहीं सकते थे। इसलिए माता गांधारी ने, अपनी आँखों पर पट्टी बाँध ली थी।",
+   "units": [
+    "[storytelling] उनके पति देख नहीं सकते थे। इसलिए माता गांधारी ने, अपनी आँखों पर पट्टी बाँध ली थी।"
+   ],
+   "en": "Her husband could not see. So Mata Gandhari tied a cloth over her own eyes.",
+   "cite": "Mahabharata (CE) 1.103.12-13"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "युद्ध में, दुर्योधन उनसे जीत का आशीर्वाद माँगता रहा। वो हर बार, बस यही कहतीं।",
+   "units": [
+    "[curious] युद्ध में, दुर्योधन उनसे जीत का आशीर्वाद माँगता रहा। वो हर बार, बस यही कहतीं।"
+   ],
+   "en": "In the war, Duryodhana kept asking her to bless him with victory. Each time she said only this.",
+   "cite": "Mahabharata (CE) 11.13.8-9"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 6,
+   "voice": "gandhari",
+   "hi": "जहाँ धर्म है, जीत वहीं है।",
+   "units": [
+    "[serious] जहाँ धर्म है, जीत वहीं है।"
+   ],
+   "en": "Where there is dharma, there is victory.",
+   "cite": "Mahabharata (CE) 11.13.9"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 7,
+   "voice": "narrator",
+   "hi": "और युद्ध में, उनके सौ बेटे मारे गए। तब युधिष्ठिर, काँपते हुए, उनके सामने आए।",
+   "units": [
+    "[serious] और युद्ध में, उनके सौ बेटे मारे गए। तब युधिष्ठिर, काँपते हुए, उनके सामने आए।"
+   ],
+   "en": "And in the war, her hundred sons were killed. Then Yudhishthira came before her, trembling.",
+   "cite": "Mahabharata (CE) 11.15.2"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 8,
+   "voice": "yudhishthira",
+   "hi": "माता, आपके पुत्रों को मारने वाला, मैं ही हूँ। मुझे शाप दीजिए।",
+   "units": [
+    "[serious] माता, आपके पुत्रों को मारने वाला, मैं ही हूँ। मुझे शाप दीजिए।"
+   ],
+   "en": "Mother, I am the one who killed your sons. Curse me.",
+   "cite": "Mahabharata (CE) 11.15.3"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 9,
+   "voice": "narrator",
+   "hi": "माता गांधारी चुप रहीं। युधिष्ठिर पैरों में झुके, और पट्टी के नीचे से, माता की नज़र, बस उँगलियों के सिरों पर पड़ी।",
+   "units": [
+    "[curious] माता गांधारी चुप रहीं। युधिष्ठिर पैरों में झुके, और पट्टी के नीचे से, माता की नज़र, बस उँगलियों के सिरों पर पड़ी।"
+   ],
+   "en": "Mata Gandhari said nothing. Yudhishthira bent to her feet, and from under the cloth, her gaze fell only on the tips of his fingers.",
+   "cite": "Mahabharata (CE) 11.15.5-6"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 10,
+   "voice": "narrator",
+   "hi": "उसी पल, युधिष्ठिर के सुंदर नाख़ून बिगड़ गए!",
+   "units": [
+    "[dramatically] उसी पल, युधिष्ठिर के सुंदर नाख़ून बिगड़ गए!"
+   ],
+   "en": "In that very moment, Yudhishthira's beautiful nails were spoiled!",
+   "cite": "Mahabharata (CE) 11.15.7",
+   "reveal": true,
+   "quote": {
+    "source": "THE MAHABHARATA",
+    "ref": "STRI PARVA 11.15.7",
+    "lines": [
+     "ततः स कुनखीभूतो",
+     "दर्शनीयनखो नृपः॥"
+    ],
+    "translit": "tataḥ sa kunakhībhūto darśanīyanakho nṛpaḥ",
+    "en": "“Then the king with beautiful nails had spoiled nails.”",
+    "band": "ततः स कुनखीभूतो दर्शनीयनखो नृपः"
+   }
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 11,
+   "voice": "narrator",
+   "hi": "ये देखकर अर्जुन, श्रीकृष्ण के पीछे चले गए।",
+   "units": [
+    "[excited] ये देखकर अर्जुन, श्रीकृष्ण के पीछे चले गए।"
+   ],
+   "en": "Seeing this, Arjuna went behind Shri Krishna.",
+   "cite": "Mahabharata (CE) 11.15.7"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 12,
+   "voice": "narrator",
+   "hi": "फिर माता का क्रोध शांत हुआ। और उन्होंने पांडवों को, माँ की तरह दिलासा दिया।",
+   "units": [
+    "[warmly] फिर माता का क्रोध शांत हुआ। और उन्होंने पांडवों को, माँ की तरह दिलासा दिया।"
+   ],
+   "en": "Then her anger went away. And she comforted the Pandavas, like a mother.",
+   "cite": "Mahabharata (CE) 11.15.8"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 13,
+   "voice": "narrator",
+   "hi": "क्या आप उन्हें माफ़ कर पाते? कमेंट में बताइए। ऐसे सच के लिए, फ़ॉलो करें।",
+   "units": [
+    "[curious] क्या आप उन्हें माफ़ कर पाते? कमेंट में बताइए।",
+    "[warmly] ऐसे सच के लिए, फ़ॉलो करें।"
+   ],
+   "en": "Could you have forgiven them? Tell us in the comments.",
+   "cta": true,
+   "hi_youtube": "क्या आप उन्हें माफ़ कर पाते? कमेंट में बताइए। ऐसे सच के लिए, सब्सक्राइब करें।"
+  }
+ ],
+ "engage": {
+  "prompt": "debate",
+  "hi": "क्या आप उन्हें माफ़ कर पाते? कमेंट में बताइए।",
+  "en": "Could you have forgiven them? 👇"
+ },
+ "comment_prompt": "Could you have forgiven the Pandavas? 👇",
+ "avoid": [
+  "never say Duryodhana had no vajra body: Vana 3.240.6-7 (the Danavas say his upper body was made of vajra, given by Lord Shiva, his lower body of flowers, by the Devi). Say only that it did not come from Gandhari's gaze.",
+  "nails: spoiled (kunakhi), never burnt",
+  "digits: the text does not say fingers or toes; fingers = as most translators read it"
+ ],
+ "verify_note": "All 18 books of the CE searched for Gandhari near eye-opening, nakedness and body-hardening words, Dec 27 2026.",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Mahabharata",
+  "#Gandhari",
+  "#Yudhishthira",
+  "#Krishna",
+  "#Shorts"
+ ],
+ "youtube_title": "Gandhari's Gaze Did NOT Make Duryodhana Iron | Mahabharata",
+ "score": {
+  "engine": "library",
+  "style": "devotional_glow",
+  "cues": [
+   {
+    "shot": 1,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 4,
+    "style": "royal_court"
+   },
+   {
+    "shot": 7,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 9,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 10,
+    "style": "heroic_strings"
+   },
+   {
+    "shot": 12,
+    "style": "devotional_glow"
+   }
+  ],
+  "file": "audio/score.mp3",
+  "gain": 2.3,
+  "duck": 0.6,
+  "take": "0-18 s epic_pulse/epic_pulse_01 · 18-35 s royal_court/a18_alt · 35-46 s tender_sorrow/tender_sorrow_01 · 46-56 s night_mystery/night_mystery_02 · 56-63 s heroic_strings/a23_main · 63-75 s devotional_glow/devotional_glow_01",
+  "previous": {
+   "engine": "library",
+   "style": "royal_court",
+   "file": "audio/score.mp3",
+   "gain": 2.3,
+   "duck": 0.6
+  }
+ },
+ "thumbnail": {
+  "frame": "720",
+  "hook": "Did Gandhari's gaze make him iron?",
+  "stamp": "Not Duryodhana",
+  "line": "It struck someone else.",
+  "badge": "Mahabharata · Stri 11.15",
+  "zoom": 1.0,
+  "focus": [
+   540,
+   960
+  ],
+  "art_shift": 500,
+  "art_feather": 160
+ },
+ "caption": "Mata Gandhari's gaze did not make Duryodhana's body hard as a thunderbolt. In the Critical Edition of the Mahabharata there is no scene where she opens her blindfold for him. In the war he keeps asking for her blessing, and she only says: where there is dharma, there is victory.\n\nHer gaze does fall on someone, after the war. Yudhishthira comes trembling, palms joined: I killed your sons, curse me. She says nothing. As he bends to her feet, she sees the tips of his fingers from under the cloth, and his beautiful nails are spoiled. Arjuna quietly goes behind Shri Krishna. Then her anger is gone, and she comforts them like a mother.\n\nMany homes tell the other story too, with love for her. This is what the old text says."
+}
