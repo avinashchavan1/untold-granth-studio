@@ -143,14 +143,46 @@ def hairmat(col=0.97, red=0.18, ro=0.3, salt=0.0):   # salt = share of white str
     if salt: r = N('ShaderNodeHairInfo'); g = math_(N, L, 'GREATER_THAN', r.outputs['Random'], salt); L(math_(N, L, 'MULTIPLY_ADD', g, col - .03, .03), h.inputs['Melanin'])
     return m
 def curves(name, P, rad, m):   # P: list of (k,3) arrays -> true hair curves. The same bundle in a new pose keeps its object (lights stay linked, nothing piles up in memory)
-    A = np.concatenate(P).astype('f'); old = bpy.data.objects.get(name)
-    if old and len(old.data.points) == len(A) and len(old.data.curves) == len(P): old.data.points.foreach_set('position', A.ravel()); old.data.update_tag(); old.hide_render = False; return old
+    A, E = (P[0].astype('f'), P[1]) if isinstance(P, tuple) else (np.concatenate(P).astype('f'), [len(p) for p in P]); old = bpy.data.objects.get(name)
+    if old and len(old.data.points) == len(A) and len(old.data.curves) == len(E): old.data.points.foreach_set('position', A.ravel()); old.data.update_tag(); old.hide_render = False; return old
     if old: od = old.data; bpy.data.objects.remove(old); od.users or bpy.data.hair_curves.remove(od)
-    c = bpy.data.hair_curves.new(name); c.add_curves([len(p) for p in P]); c.points.foreach_set('position', A.ravel()); R = np.concatenate([rad * np.clip(1.15 - np.linspace(0, 1, len(p)) ** 3, .15, 1) for p in P]).astype('f'); (c.attributes.get('radius') or c.attributes.new('radius', 'FLOAT', 'POINT')).data.foreach_set('value', R); c.materials.append(m); o = bpy.data.objects.new(name, c); bpy.context.collection.objects.link(o); return o
+    c = bpy.data.hair_curves.new(name); c.add_curves([int(k) for k in E]); c.points.foreach_set('position', A.ravel()); R = np.concatenate([rad * np.clip(1.15 - np.linspace(0, 1, k) ** 3, .15, 1) for k in E]).astype('f'); (c.attributes.get('radius') or c.attributes.new('radius', 'FLOAT', 'POINT')).data.foreach_set('value', R); c.materials.append(m); o = bpy.data.objects.new(name, c); bpy.context.collection.objects.link(o); return o
 def smooth(P, n):   # resample a path with a smooth curve
     k = len(P); t = np.linspace(0, k - 1, n); i = np.clip(t.astype(int), 0, k - 2); f = (t - i)[:, None]; Q = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]]); a, b, c, d = Q[i], Q[i + 1], Q[i + 2], Q[i + 3]; return 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f ** 2 + (3 * b - a - 3 * c + d) * f ** 3)
 SPLIT = dict(locks=(110, 0.0125, 0.000055, 40, .0035), rtemple=(1, .0008, .000048, 9, .0004), rbrow=(1, .0001, .000048, 9, .0004), rstache=(1, .0002, .000046, 11, .0007), beard=(6, .002, .00005, 14, .001))   # strands per guide, bundle radius, hair radius, points, own waviness
-def hairs(s, m, only=None):   # every ribbon of the drawn hair becomes a bundle of real strands, following the pose of this frame
+def _draws(s, name, G, n, np_, rg):   # the random numbers of a bundle of hair are the same in every picture (one seed): drawn once, strand by strand in the old order, then kept
+    D = s.__dict__.setdefault('_hairdraws', {}); K = (name, G, n, np_, str(rg.bit_generator.state['state']))
+    if K not in D:
+        A = np.empty((G * n, 7))
+        for x in A: x[0] = rg.random() * math.tau; x[1] = math.sqrt(rg.random()); x[2:4] = rg.random(2) * math.tau; x[4] = rg.uniform(4, 11); x[5] = 3 if rg.random() < .06 else 1; x[6] = max(4, int(np_ * rg.uniform(.72, 1)))
+        D[K] = (A.reshape(G, n, 7), rg.bit_generator.state)
+    A, st = D[K]; rg.bit_generator.state = st; return A
+def _smooth(P, n):   # smooth() for many paths of one length at once: (paths, points, 3)
+    k = P.shape[1]; t = np.linspace(0, k - 1, n); i = np.clip(t.astype(int), 0, k - 2); f = (t - i)[:, None]; Q = np.concatenate([2 * P[:, :1] - P[:, 1:2], P, 2 * P[:, -1:] - P[:, -2:-1]], 1); a, b, c, d = Q[:, i], Q[:, i + 1], Q[:, i + 2], Q[:, i + 3]; return 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f ** 2 + (3 * b - a - 3 * c + d) * f ** 3)
+def hairs(s, m, only=None):   # every ribbon of the drawn hair becomes a bundle of real strands, following the pose of this frame. Dec 27 2026: all strands at once (it took more than half of the time of a picture, strand by strand; hairs_slow() is the old way, same strands)
+    dg = bpy.context.evaluated_depsgraph_get(); rg = np.random.default_rng(3)
+    for o in s.parts:
+        b = o.name.split('.')[0]
+        if b not in SPLIT or o.name not in LENS: continue
+        ln = np.array(LENS[o.name][0]); ev = o.evaluated_get(dg); me = ev.to_mesh(); V = np.empty(len(me.vertices) * 3, 'f'); me.vertices.foreach_get('co', V); V = V.reshape(-1, 3); ev.to_mesh_clear(); mw = np.array(o.matrix_world); V = V @ mw[:3, :3].T + mw[:3, 3]; n, sp, rad, np_, wv = SPLIT[b]
+        if len(V) != ln.sum() * 5: print('ring mismatch', o.name, len(V), ln.sum() * 5); continue
+        G = len(ln); R = V.reshape(-1, 5, 3).mean(1); q = np.concatenate([[0], np.cumsum(ln)[:-1]]); C = np.empty((G, np_, 3))
+        for k in np.unique(ln): g_ = np.nonzero(ln == k)[0]; C[g_] = _smooth(R[q[g_][:, None] + np.arange(k)], np_)
+        T = np.gradient(C, axis=1); T /= np.linalg.norm(T, axis=2)[..., None] + 1e-9; U = np.cross(T, (0.3, 0.2, 0.93)); U /= np.linalg.norm(U, axis=2)[..., None] + 1e-9; W_ = np.cross(T, U); t = np.linspace(0, 1, np_); D = _draws(s, o.name, G, n, np_, rg)
+        a, r0, f1, f2, fr, g3, e = (D[..., x][..., None] for x in range(7)); r = sp * r0 * ((0.75 + 0.5 * np.sin(math.pi * np.clip(t * .8 + .2, 0, 1))) * (1 - 0.55 * t ** 2)); g = t * g3; on = np.arange(np_) < e
+        X = C[:, None] + U[:, None] * (r * np.cos(a) + wv * g * np.sin(fr * t + f1))[..., None] + W_[:, None] * (r * np.sin(a) + wv * g * np.sin(fr * .8 * t + f2))[..., None]
+        if b == 'locks' and getattr(s, 'hidehair', None):   # where a lock goes under the collar
+            for h in range(G):
+                cut = s.hidehair(C[h])
+                if cut is None: continue
+                y = cut[0] < e[h, :, 0]; c_ = max(1, cut[0])
+                if not y.any(): continue
+                Y = X[h][y]
+                if cut[1] is None: Y[:, c_:] = Y[:, c_ - 1:c_] + np.arange(1, np_ - c_ + 1)[:, None] * np.array([0, 0, -2e-6])
+                else: b0 = max(1, c_ - 12); w_ = np.clip((np.arange(np_) - b0) / (c_ + 3 - b0), 0, 1); w_ = (w_ * w_ * (3 - 2 * w_))[:, None]; Y = Y * (1 - w_) + (cut[1] + (Y[:, c_ - 1:c_] - C[h, c_ - 1]) * .6 + np.arange(np_)[:, None] * np.array([0, 0, -2e-6])) * w_   # combed into the collar
+                X[h][y] = Y
+        curves('h_' + o.name, (X[on], e.astype(int).ravel()), rad, m); o.hide_render = True
+def hairs_slow(s, m, only=None):   # every ribbon of the drawn hair becomes a bundle of real strands, following the pose of this frame
     dg = bpy.context.evaluated_depsgraph_get(); rg = np.random.default_rng(3)
     for o in s.parts:
         b = o.name.split('.')[0]
