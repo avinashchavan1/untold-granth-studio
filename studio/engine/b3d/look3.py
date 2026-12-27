@@ -122,7 +122,24 @@ def king(s, head=(3, 1.5, -9), yaw=8, left='belt'):
     for q, S_ in ((1, 'L'), (-1, 'R')): s.aim('upperleg01.' + S_, f(q, (-.03, -.02 - .05 * (q > 0), -1))); s.aim('lowerleg01.' + S_, f(q, (.02, .05 + .10 * (q > 0), -1))); s.aim('foot.' + S_, f(q, (.25, -1, -.45)))
     for q, S_, (u, l, w, p, c) in ((1, 'L', ((.50, .16, -1), (-.66, -.60, -.42), (-.86, -.42, -.36), (-.1, 1, -.1), 24) if left == 'belt' else ((.30, .08, -1), (.02, -.42, -1), (.0, -.3, -1), (-1, .1, 0), 20)), (-1, 'R', ((.29, .12, -1), (.03, -.46, -1), (-.02, -.30, -1), (-1, .15, 0), 24))): s.aim('upperarm01.' + S_, f(q, u)); s.aim('lowerarm01.' + S_, f(q, l)); s.aim('wrist.' + S_, f(q, w)); palm(s, S_, f(q, p)); curl(s, S_, c)
     s.turn('neck02', head[0] * .3, 0, head[2] * .4); s.turn('head', head[0] * .7, head[1], head[2] * .6)
-def armhair(s, m, n=3600, seed=6):   # fine dark hair on the forearms and a little on the upper arms, on the skin as it is posed now
+def armhair(s, m, n=3600, seed=6):   # fine dark hair on the forearms and a little on the upper arms, on the skin as it is posed now. The spots and the random numbers are the same in every picture: worked out once (Dec 27 2026; armhair_slow = the old way, same hairs)
+    PB, RB = s.rig.pose.bones, s.rig.data.bones; K = s.__dict__.setdefault('_armdraws', {})
+    if (n, seed) not in K:
+        rg = np.random.default_rng(seed); W = lambda i, k: sum(w for g, w in s.W[i].items() if s.bones.get(g, '').startswith(k)); F = []; A = []
+        for q in s.b.data.polygons:
+            v = q.vertices[:]
+            if not all(s.isb[i] for i in v): continue
+            k = min(W(i, ('lowerarm',)) for i in v) + .28 * min(W(i, ('upperarm02',)) for i in v)
+            if k > .2: F.append(v); A.append(q.area * k)
+        A = np.array(A); I = np.zeros((n, 4), int); B = np.zeros((n, 4)); Z = np.zeros((n, 3)); Ln = np.zeros(n); R_ = []
+        for h, i in enumerate(rg.choice(len(F), n, p=A / A.sum())): v = F[i]; I[h, :len(v)] = v; B[h, :len(v)] = rg.dirichlet([1] * len(v)); Z[h] = rg.normal(0, .22, 3); Ln[h] = rg.uniform(.004, .013); R_.append(s.co[v[0]].x > 0)
+        U, I_ = np.unique(I, return_inverse=True); I_ = I_.reshape(I.shape); names = []; G = [(u, s.bones.get(g, ''), w) for u, i in enumerate(U) for g, w in s.W[i].items() if s.bones.get(g, '') in PB]; names = sorted({b for _, b, _ in G}); at = {b: k for k, b in enumerate(names)}
+        K[n, seed] = (I_, B, Z, Ln, np.array(R_), np.array([tuple(s.co[i]) for i in U]), np.array([g[0] for g in G]), np.array([at[g[1]] for g in G]), np.array([g[2] for g in G]), names)
+    I, B, Z, Ln, left, co, gu, gb, gw, names = K[n, seed]; bpy.context.view_layer.update(); M = np.array([s.rig.matrix_world @ PB[b].matrix @ RB[b].matrix_local.inverted() for b in names]); V = np.zeros_like(co); t = np.zeros(len(co)); np.add.at(V, gu, (np.einsum('nij,nj->ni', M[gb][:, :3, :3], co[gu]) + M[gb][:, :3, 3]) * gw[:, None]); np.add.at(t, gu, gw); V = np.where(t[:, None] > 0, V / np.where(t > 0, t, 1)[:, None], co)
+    ax = {S_: np.array(((s.rig.matrix_world @ PB['wrist.' + S_].head) - (s.rig.matrix_world @ PB['lowerarm01.' + S_].head)).normalized()) for S_ in 'LR'}; one = lambda v: v / np.linalg.norm(v, axis=1)[:, None]
+    P = V[I]; c = (P * B[..., None]).sum(1); nn = one(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])); a = np.where(left[:, None], ax['L'], ax['R']); d = a + np.cross(nn, a) * .55 + Z; d = one(d - nn * (d * nn).sum(1)[:, None]); j = (np.arange(5) / 4)[None, :, None]; l = Ln[:, None, None]
+    return curves('armhair', ((c[:, None] + d[:, None] * l * j + nn[:, None] * l * (.30 * j - .22 * j ** 2)).reshape(-1, 3), np.full(n, 5)), .000026, m)
+def armhair_slow(s, m, n=3600, seed=6):   # fine dark hair on the forearms and a little on the upper arms, on the skin as it is posed now
     rg = np.random.default_rng(seed); W = lambda i, k: sum(w for g, w in s.W[i].items() if s.bones.get(g, '').startswith(k)); PB, RB = s.rig.pose.bones, s.rig.data.bones; bpy.context.view_layer.update(); M = {}; F = []; A = []; C_ = {}
     def at(i):
         if i not in C_:

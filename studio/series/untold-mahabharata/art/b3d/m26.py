@@ -6,7 +6,7 @@ CALM = True; ART = HERE
 PEOPLE = {'yudhishthira': 'yudhishthira', 'duryodhana': 'duryodhana'}   # Mata Gandhari, Shri Krishna and Arjuna have their own builders
 T_ = json.load(open(REEL + '/src/timeline.json')); TOTAL = T_['total']; LINES = [(c['voice'], os.path.basename(c['audio']), 0, c['speech'], c['aStart'], c['hi'], c['en']) for c in T_['shots']]
 L_ = {c['id']: c['start'] for c in T_['shots']}
-from m25 import LIGHT as _L; LIGHT = dict(_L, lamp=dict(k=.42, key=1.10, rim=1.9, cards=.30, fill=1.2, back='#ffc890', front='#ffe2c0'), lclose=dict(k=.48, key=1.20, rim=1.7, cards=.34, fill=1.2, back='#ffc890', front='#ffe6cc'))
+from m25 import LIGHT as _L; LIGHT = dict(_L, morning=_L['dawn'], lamp=dict(k=.42, key=1.10, rim=1.9, cards=.30, fill=1.2, back='#ffc890', front='#ffe2c0'), lclose=dict(k=.48, key=1.20, rim=1.7, cards=.34, fill=1.2, back='#ffc890', front='#ffe6cc'))
 from m22f import voice as _v; import m22f as F
 def voice(SP, q): F.LINES, F.A_ = LINES, A_; return _v(SP, q)
 GC, DC = (0, .50), (0, -.50)   # in the chamber: she looks toward -y, her son toward her
