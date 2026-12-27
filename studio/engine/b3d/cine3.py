@@ -169,6 +169,36 @@ class Actor:
             for f in range(1, 6):   # fingers straight and side by side, the thumb along the first finger
                 for j in (1, 2, 3):
                     b = 'finger%d-%d.%s' % (f, j, S_); c = un(np.array(pb[b].tail) - np.array(pb[b].head)); fan = {1: -.42 if j == 1 else -.16, 2: -.05, 3: 0, 4: .05, 5: .10}[f]; to = un(d + side * fan * sg - x * q * (.085 if f > 1 else .02)); s.aim(b, tuple(un(c * (1 - w) + to * w)))
+        A.nailsout(w)
+    def nailsout(A, w=1):   # joined palms: finger beside finger, and every finger rolls until its nail looks away from the palm (Yudhishthira's nails, M26, Dec 27 2026)
+        s = A.s; pb = s.rig.pose.bones; db = s.rig.data.bones; g = getattr(s, 'gi', {}).get('fingernails'); bpy.context.view_layer.update()
+        if g is None or w <= 0: return
+        if not hasattr(s, '_nail'):
+            s._nail = {}; T = s.rig.matrix_world.inverted().to_3x3() @ s.b.matrix_world.to_3x3(); gn = {q.index: q.name for q in s.b.vertex_groups}
+            for v in s.b.data.vertices:
+                k = {gn.get(q.group): q.weight for q in v.groups}
+                if k.get('fingernails', 0) > .5: b = max(((a, n) for n, a in k.items() if n and n.startswith('finger') and n[6:7].isdigit()), default=(0, None))[1]; s._nail.setdefault(b, []).append(np.array(T @ v.normal))
+            s._nail = {b: np.array(db[b].matrix_local.to_3x3().inverted() @ Vector(np.mean(N, 0))) for b, N in s._nail.items() if b}
+        x = np.array(pb['upperarm01.L'].head) - np.array(pb['upperarm01.R'].head); x[2] = 0; x /= np.linalg.norm(x); s._roll = {}
+        P = lambda f, j, S_: np.array(pb['finger%d-%d.%s' % (f, j, S_)].head if j < 4 else pb['finger%d-3.%s' % (f, S_)].tail); gap = lambda f, j: float((P(f, j, 'L') - P(f, j, 'R')) @ x); G = lambda: {f: [round(gap(f, j) * 1000, 1) for j in (1, 2, 3, 4)] for f in (2, 3, 4, 5)}; s._gap = [G()]
+        for q, S_ in ((1, 'L'), (-1, 'R')):   # the palms stood like a V, closed at the thumb and open at the little finger: turned about the length of the hand until they are parallel
+            ax = P(3, 1, S_) - np.array(pb['wrist.' + S_].head); ax /= np.linalg.norm(ax); k = P(5, 1, S_) - P(2, 1, S_); k -= ax * (k @ ax); k2 = k - x * (k @ x) * w; k2 -= ax * (k2 @ ax); r = math.atan2(ax @ np.cross(k, k2), k @ k2); A.turnm('wrist.' + S_, np.array(Matrix.Rotation(r, 3, Vector(ax)))); s._gap += [round(math.degrees(r), 1)]
+        bpy.context.view_layer.update(); s._gap += [G()]
+        for f, R_ in ((2, (0, .0215, .0195, .0165)), (3, (0, .0185, .0165, .0125)), (4, (0, .0165, .0155, .0125)), (5, (0, .0145, .0135, .0115))):   # the two first fingers went through each other, the left one covered the right one's nail and the flesh glowed where they met: at every joint a finger's thickness between the pair
+            moved = False
+            for j in (1, 2, 3):
+                e = (R_[j] - gap(f, j + 1)) / 2 * w
+                if abs(e) < .0004 or (e < 0 and not moved): continue
+                moved = True   # the joints after it turn back, so that the pair stays parallel
+                for q, S_ in ((1, 'L'), (-1, 'R')): h0, t0 = P(f, j, S_), P(f, j + 1, S_); A.turnm('finger%d-%d.%s' % (f, j, S_), np.array(Vector(t0 - h0).rotation_difference(Vector(t0 + x * q * e - h0)).to_matrix()))
+                bpy.context.view_layer.update()
+        s._gap += [G()]
+        for q, S_ in ((1, 'L'), (-1, 'R')):
+            for f in range(2, 6):
+                b = 'finger%d-3.%s' % (f, S_)
+                if b not in s._nail: continue
+                ax = np.array(pb[b].tail) - np.array(pb[b].head); ax /= np.linalg.norm(ax); n = np.array(pb[b].matrix.to_3x3() @ Vector(s._nail[b])); n -= ax * (n @ ax); o = x * q; o = o - ax * (o @ ax); r = math.atan2(ax @ np.cross(n, o), n @ o) * w; s._roll[b] = round(math.degrees(r))
+                for j in (1, 2, 3): c = pb['finger%d-%d.%s' % (f, j, S_)]; A.turnm(c.name, np.array(Matrix.Rotation(r / 3, 3, Vector(np.array(c.tail) - np.array(c.head)))))
     def arms(A, R, t, v):   # swinging opposite to the legs: {'L': gesture tuple, 'R': ...} for perform3(arms=)
         go = min(1, v / .9); o = {}
         for q, S_ in ((1, 'L'), (-1, 'R')):
