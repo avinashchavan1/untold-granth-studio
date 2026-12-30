@@ -146,6 +146,7 @@ class Life:
         return a
 def perform3(s, t, look, lips=None, life=None, yaw=((0, 8),), head=((0, (2.5, 1.5, -16)),), lean=((0, 0),), face={}, left='belt', arms=None, shake=((0, 0),), body=None):
     """one moment of a realistic figure. Tracks as in acting.perform; `head` and `yaw` in degrees; `look` = the world point he looks at"""
+    away_ = [] if os.environ.get('SLOWPOSE') else [o for o in list(bpy.context.view_layer.objects) if o and o is not s.rig and not o.hide_viewport and o.type in ('MESH', 'CURVES')]; [setattr(o, 'hide_viewport', True) for o in away_]   # while the bones turn only the skeleton is worked out (0.6 ms instead of 40 a step, Dec 27 2026)
     from acting import track; L_ = life or Life(); y = track(yaw, t); h = track(head, t); sk = track(shake, t); wv = sk * (.5 + .5 * math.sin(math.tau * 3.7 * t)) ** 1.4   # `shake` 0-1: the shoulders and chest of a laugh
     n = L_.head(t); br = L_.breath(t); king(s, yaw=y, left=left, head=(h[0] + n[0], h[1] + n[1], h[2] + n[2] - y)); s.turn('spine03', track(lean, t), 0, 0); s.turn('spine01', .35 * br - 1.1 * wv, 0, 0)
     if body: body(s, t)   # walking legs (cine3.Actor)
@@ -164,7 +165,7 @@ def perform3(s, t, look, lips=None, life=None, yaw=((0, 8),), head=((0, (2.5, 1.
         e = .20 * float(np.interp(t + .08, np.arange(len(L_.slow)) * .01, L_.slow)) - .07
         for k in ('browInnerUp', 'browOuterUp', 'browOuterUpLeft', 'browOuterUpRight'):
             if k in F: F[k] = max(0, F[k] + e)
-    expr(s, **F); dx, dz = L_.eyes(t); P = Vector(look); side_ = Vector((P.y, -P.x, 0)).normalized(); gaze(s, P + side_ * dx + Vector((0, 0, dz)), tell=False); stick(s); skinmove(s) if getattr(s, 'ridehair', None) else None; hairs(s, s.hm); armhair(s, s.hm); setattr(s.hair, 'hide_render', True) if getattr(s, 'hair', None) else None; dress(s)
+    [setattr(o, 'hide_viewport', False) for o in away_]; expr(s, **F); dx, dz = L_.eyes(t); P = Vector(look); side_ = Vector((P.y, -P.x, 0)).normalized(); gaze(s, P + side_ * dx + Vector((0, 0, dz)), tell=False); stick(s); skinmove(s) if getattr(s, 'ridehair', None) else None; hairs(s, s.hm); armhair(s, s.hm); setattr(s.hair, 'hide_render', True) if getattr(s, 'hair', None) else None; dress(s)
 def dress(s): [x.data.materials.__setitem__(0, s.fm) for x in bpy.data.objects if x.name.split('.')[0] in ('h_rstache', 'h_rbrow', 'stub')]
 def light3(s):   # posing needs only the skeleton and the hair guides; everything else is worked out once, at render time
     for o in [x for x in bpy.data.objects if x.type == 'MESH']:
