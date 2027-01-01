@@ -352,7 +352,7 @@
  ],
  "score": {
   "engine": "library",
-  "style": "night_mystery",
+  "style": "devotional_glow",
   "cues": [
    {
     "shot": 1,
@@ -381,7 +381,15 @@
   ],
   "file": "audio/score.mp3",
   "gain": 2.3,
-  "duck": 0.6
+  "duck": 0.6,
+  "take": "0-13 s epic_pulse/epic_pulse_01 · 13-30 s night_mystery/night_mystery_02 · 30-37 s heroic_strings/a23_alt · 37-60 s tender_sorrow/tender_sorrow_01 · 60-64 s night_mystery/night_mystery_02 · 64-78 s devotional_glow/devotional_glow_01",
+  "previous": {
+   "engine": "library",
+   "style": "night_mystery",
+   "file": "audio/score.mp3",
+   "gain": 2.3,
+   "duck": 0.6
+  }
  },
  "thumbnail": {
   "hook": "Was Ashwatthama cursed forever?",
