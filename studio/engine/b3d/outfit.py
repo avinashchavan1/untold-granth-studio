@@ -16,15 +16,15 @@ def tuck(s):   # hair goes behind the ears and off the cheeks
         if c.z < ez: c.x *= 1 - 0.12 * k
     s.eyebrows.hide_render = True; import bmesh; bm = bmesh.new(); bm.from_mesh(s.hair.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < ez + 0.005], context='VERTS'); bm.to_mesh(s.hair.data); bm.free()   # only the hair on the head; the length is our own locks
     q = s.hair.modifiers.new('sub', 'SUBSURF'); q.levels = q.render_levels = 1
-def locks(s, n=190, wave=1.0, long=0.0):   # long wavy locks: they start under the crown, lie on the head, fall behind the ears to the shoulders; neighbours wave together
+def locks(s, n=190, wave=1.0, long=0.0, sink=0):   # long wavy locks: they start under the crown, lie on the head, fall behind the ears to the shoulders; neighbours wave together
     m = kit(s)['hairm']; zb = s.zb; random.seed(7); P = []; sh = s.j('l-shoulder').z; ez = s.j('l-eye').z
     for i in range(n):
-        t = math.radians(84 + 192 * random.random()); lay = random.random(); ph = 2.6 * math.sin(t * 5) + random.random() * 0.9; ln = 0.10 + long + 0.07 * random.random(); path = []; d = Vector((math.sin(t), -math.cos(t), 0)); z0 = zb + 0.008; z1 = sh - ln; last = None; N_ = 26
+        t = math.radians(84 + 192 * random.random()); lay = random.random(); ph = 2.6 * math.sin(t * 5) + random.random() * 0.9; ln = 0.10 + long + 0.07 * random.random(); path = []; d = Vector((math.sin(t), -math.cos(t), 0)); z0 = zb + 0.008 + (.014 * random.random() if sink else 0); z1 = sh - ln; last = None; N_ = 26
         for k in range(N_):
             a = k / (N_ - 1); z = z0 + (z1 - z0) * a; p, _ = s.cast(Vector((0, -0.045, z)) + d * 0.4, -d, dist=0.39); r0 = (p - Vector((0, -0.045, z))).length if p else 0.08; g = min(1, max(0, a * 2.2 - 0.25))
             if z < sh + 0.11: r0 = min(r0, last + 0.004) if last else r0
-            r = max(r0, (last or r0) - 0.0015); last = r; rr = r + 0.004 + 0.013 * lay * min(1, a * 5) + 0.018 * math.sin(a * 2.6) + 0.0085 * wave * math.sin(a * 17 + ph) * g; tt = t + 0.085 * wave * math.sin(a * 17 + ph + 1.3) * g; p = Vector((math.sin(tt) * rr, -0.045 - math.cos(tt) * rr, z)); p.y = max(p.y, -0.052 + 0.075 * min(1, a * 3.5))
-            if z < sh + 0.09: h, _ = s.cast((p.x, 0.6, z), (0, -1, 0)); p.y = max(p.y, h.y + 0.006 + 0.014 * lay) if h else p.y
+            r = max(r0, (last or r0) - 0.0015); last = r; rr = r + 0.004 + 0.013 * lay * min(1, a * 5) + 0.018 * math.sin(a * 2.6) + 0.0085 * wave * math.sin(a * 17 + ph) * g - sink * max(0, 1 - a * 4) ** 2; tt = t + 0.085 * wave * math.sin(a * 17 + ph + 1.3) * g; p = Vector((math.sin(tt) * rr, -0.045 - math.cos(tt) * rr, z)); p.y = max(p.y, -0.052 + 0.075 * min(1, a * 3.5))
+            if z < sh + 0.09: h, _ = s.cast((p.x, 0.6, z), (0, -1, 0)); p.y = max(p.y, h.y + 0.006 + 0.014 * lay + .5 * sink) if h else p.y   # sink: over the beads too, not under them
             path.append(p)
         P.append(path)
     o = s.strands('locks', P, 0.0042, m); return hang(s, o, sh, ez - 0.05)

@@ -1,6 +1,6 @@
 # M27: Ashwatthama's curse was not forever (3D film, 15 shots, ~76 s, one slow camera move each)
 
-PLAN ONLY (Jan 1 2027): script approved by the owner; next his face, for the owner's OK. Nothing built or rendered. Times are estimates at M25/M26's pace (0.43 s a word); the real ones come from the voices.
+PLAN (Jan 1 2027): script and face approved by the owner; next voices and a rough moving preview. No film picture made yet. Times are estimates at M25/M26's pace (0.43 s a word); the real ones come from the voices.
 Restraint: no blood, no sores, no killing, no wound. The camp attack is a shadow and five lamps.
 
 | Shot | Line | About | Who | Where | What happens | The movement lands on | New or reused |
