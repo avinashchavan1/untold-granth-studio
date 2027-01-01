@@ -14,7 +14,7 @@ else:
 from m25 import LIGHT as _L; LIGHT = dict(_L, morning=_L['dawn'], river=_L['dawn'])
 from m22f import voice as _v; import m22f as F
 def voice(SP, q): F.LINES, F.A_ = LINES, A_; return _v(SP, q)
-AR, YR, HAND = (0, .46), (0, -.50), (.04, -.03, 1.17)   # shot 09 on the river bank: he looks toward -y, Yudhishthira toward him; HAND = where the gem goes from one to the other
+AR, YR, HAND = (0, .46), (0, -.58), (.087, -.105, 1.288)   # shot 09 on the river bank: he looks toward -y, Yudhishthira toward him; HAND = where the gem goes from one to the other
 def motions():
     from mocap3 import Motion; wait = lambda a, amp=.5: [dict(clip='137_41', a=a, at=-1.5, rate=.8, hold=True, amp=amp)]; talk = lambda a, rate=.45: [dict(clip='18_08', a=a, at=-1.5, rate=rate, hold=True, amp=.7)]; m = lambda p, h, takes, **q: Motion(takes, anchor=(1.5, *p, h), T=(-2, 12), **q)
     walk = lambda a, at, p, h, rate: Motion([dict(clip='142_13', a=a, at=at, rate=rate)], anchor=(0, *p, h), T=(-1.5, 8), track=.07)
@@ -30,40 +30,40 @@ def fit(c, was):   # planned seconds -> real seconds, for everything that is wri
     return c
 def shots():
     F.shots() if not getattr(F, 'SHOTS', None) else None; import acting
-    acting.G.update(calm=((.30, -.06, -1), (.02, -.42, -1), (0, -.35, -1), (-1, .1, 0), 20), rest=((.24, -.08, -1), (-.10, -.52, -.90), (-.05, -.40, -1), (-1, .1, -.1), 15), raised=((.46, -.46, -.62), (.10, -.46, 1), (.02, -.12, 1), (-.45, -.9, .05), 66), earth=((.44, -.40, -.80), (.10, -1, -.16), (.08, -1, -.10), (0, -.15, -1), 8), reed=((.34, -.42, -.84), (-.16, -.90, .46), (-.10, -.70, .70), (-.80, -.10, .30), 58),
-        gem=((.58, -.66, .30), (-.66, .10, .76), (-.72, .30, .50), (-.20, .96, -.10), 30), give=((.24, -.66, -.72), (-.14, -1, .10), (-.06, -1, .06), (0, .1, 1), 12), take=((.28, -.58, -.78), (-.16, -1, .04), (-.06, -1, .04), (0, .1, 1), 14), wrap=((.34, -.32, -.90), (-.94, -.46, .22), (-1, -.16, .08), (0, 1, .1), 30), low=((.20, -.06, -1), (.02, -.28, -1), (0, -.24, -1), (-1, .1, 0), 22))
+    acting.G.update(calm=((.30, -.06, -1), (.02, -.42, -1), (0, -.35, -1), (-1, .1, 0), 20), rest=((.24, -.08, -1), (-.10, -.52, -.90), (-.05, -.40, -1), (-1, .1, -.1), 15), raised=((.38, -.40, -.84), (.06, -.56, 1), (.02, -.12, 1), (-.45, -.9, .05), 66), earth=((.34, -.38, -.86), (.04, -1, .06), (.08, -1, -.10), (0, -.15, -1), 8), reed=((.34, -.34, -.88), (-.10, -1, .12), (-.10, -.70, .70), (-.80, -.10, .30), 58),
+        gem=((.43, -.85, .31), (-.68, .34, .64), (-.79, -.52, .28), (-.80, .57, -.10), 22), give=((.20, -.52, -.84), (-.14, -1, .16), (-.06, -1, -.20), (0, .25, -1), 34), take=((.26, -.58, -.78), (-.60, -.82, .04), (-.34, -.94, .0), (0, .1, 1), 14), wrap=((.34, -.32, -.90), (-.94, -.46, .22), (-1, -.16, .08), (0, 1, .1), 30), low=((.20, -.06, -1), (.02, -.28, -1), (0, -.24, -1), (-1, .1, 0), 22))
     M = motions(); wind = ((0, (-.08, .06)), (2.5, (.05, .10)), (6, (-.06, .06))); calm = [(0, 'calm')]; low = [(0, 'low')]; W = lambda who, **k: dict(who=who, wind=wind, gust=.22, wide=.03, curl=20, **k); cam = lambda loc, at, lens, focus=None: dict(loc=loc, at=at, lens=lens, flow=1, **({'focus': focus} if focus else {})); As = lambda **k: W('ashwatthama', **k)
-    f = (0, -.08, 1.62); b3, b4, b10 = sub(3, 1), sub(4, 1), sub(10, 1)
+    f = (0, -.10, 1.85); b3, b4, b10 = sub(3, 1), sub(4, 1), sub(10, 1)
     S = [
     # 1 the claim: his face, no gem, alone on the empty plain
-    (4.0, dict(id='01', at=0.0, set='kuru_dusk', light='dclose', near=0, stop=2.4, cam=cam([(0, (-.50, -2.00, 1.50)), (4, (-.34, -1.62, 1.56))], [(0, (0, 0, 1.53)), (4, (0, 0, 1.57))], [(0, 41), (4, 41)], f),
-        who=[As(route=M['a1'], floor=0, mood=[(0, 'sad', .5), (2.4, 'resolve', .5)], look=[(0, (.5, -2.2, 1.05)), (1.6, (.5, -2.2, 1.05)), (2.7, (-.36, -1.75, 1.56)), (4, (-.34, -1.62, 1.56))], head=[(0, (4, 0, 0)), (1.6, (4, 0, 0)), (2.9, (0, 0, 0))], arms={'R': low, 'L': low}, blinks=(1.5, 3.5), seed=3)])),
+    (4.0, dict(id='01', at=0.0, set='kuru_dusk', light='dclose', near=0, stop=2.4, cam=cam([(0, (-.50, -2.00, 1.62)), (4, (-.34, -1.62, 1.68))], [(0, (0, 0, 1.67)), (4, (0, 0, 1.72))], [(0, 37), (4, 37)], f),
+        who=[As(route=M['a1'], floor=0, mood=[(0, 'sad', .5), (2.4, 'resolve', .5)], look=[(0, (.5, -2.2, 1.05)), (1.6, (.5, -2.2, 1.05)), (2.7, (-.36, -1.75, 1.67)), (4, (-.34, -1.62, 1.68))], head=[(0, (4, 0, 0)), (1.6, (4, 0, 0)), (2.9, (0, 0, 0))], arms={'R': low, 'L': low}, blinks=(1.5, 3.5), seed=3)])),
     # 1b the stake: the curse had a number; one finger goes up
-    (3.0, dict(id='01b', at=sub(1, 1), set='kuru_morning', light='close', near=0, stop=2.4, cam=cam([(0, (.52, -1.98, 1.54)), (3, (.40, -1.74, 1.57))], [(0, (-.10, 0, 1.54)), (3, (-.10, 0, 1.56))], [(0, 38), (3, 38)], (0, -.08, 1.65)),
+    (3.0, dict(id='01b', at=sub(1, 1), set='kuru_morning', light='close', near=0, stop=2.4, cam=cam([(0, (.34, -2.04, 1.50)), (3, (.24, -1.84, 1.52))], [(0, (-.13, 0, 1.49)), (3, (-.13, 0, 1.51))], [(0, 34), (3, 34)], (0, -.08, 1.65)),
         who=[W('krishna', route=M['k1'], floor=0, mood=[(0, 'calm'), (1.4, 'resolve', .5)], look=[(0, (.5, -2.6, 1.55))], arms={'R': [(0, 'calm'), (.2, 'calm'), (1.9, 'raised')], 'L': calm}, finger=((.6, 0), (1.9, 1)), blinks=(.9,), seed=5)])),
     # 2 what people believe: a lone walker in the night mist, far away, from behind
     (5.0, dict(id='02', at=L_[2], set='kuru_night', light='night', extra='veil', stop=4.5, ev=.15, hide=[('cloth_', 0, 0), ('clothb', 0, 0)], cam=cam([(0, (-1.10, -5.4, 1.42)), (5, (-.95, -4.7, 1.46))], [(0, (0, 1.0, 1.05)), (5, (0, 3.0, 1.12))], [(0, 33), (5, 33)]),
         who=[As(route=M['a2'], lit=0, tuck=1, mood=[(0, 'calm')], look=[(0, (0, 14, .9))], head=[(0, (6, 0, 0))], arms={}, blinks=(), seed=7)])),
     # 3 who he is: he turns to the lamp, the gem shines
-    (3.0, dict(id='03', at=L_[3], set='kuru_night', light='night', extra='lamp', near=0, stop=2.4, ev=.10, cam=cam([(0, (-.62, -1.95, 1.48)), (3, (-.46, -1.66, 1.53))], [(0, (0, 0, 1.50)), (3, (0, 0, 1.56))], [(0, 41), (3, 41)], f),
-        who=[As(route=M['a3'], floor=0, gem=((0, .8), (1.2, .9), (2.2, 2.4)), mood=[(0, 'resolve', .6), (2, 'pride', .5)], look=[(0, (1.5, -2.2, 1.35)), (.7, (1.5, -2.2, 1.35)), (2.0, (-.9, -2.0, 1.50))], arms={'R': low, 'L': low}, blinks=(.8,), seed=9)])),
+    (3.0, dict(id='03', at=L_[3], set='kuru_night', light='night', extra='lamp', near=0, stop=2.4, ev=.10, cam=cam([(0, (-.62, -1.95, 1.60)), (3, (-.46, -1.66, 1.66))], [(0, (0, 0, 1.66)), (3, (0, 0, 1.71))], [(0, 37), (3, 37)], f),
+        who=[As(route=M['a3'], floor=0, gem=((0, .8), (1.2, .9), (2.2, 2.4)), mood=[(0, 'resolve', .6), (2, 'pride', .5)], look=[(0, (1.5, -2.2, 1.35)), (.7, (1.5, -2.2, 1.35)), (2.0, (-.9, -2.0, 1.64))], arms={'R': low, 'L': low}, blinks=(.8,), seed=9)])),
     # 3b the sleeping camp: his shadow falls over the tents, five lamps go out one by one
     (8.0, dict(id='03b', each=1, at=b3, set='kuru_night', extra='camp', stop=5.0, ev=.12, cam=cam([(0, (-.9, -3.4, 1.55)), (8, (-.5, -2.5, 1.60))], [(0, (0, 6.5, 1.35)), (8, (0, 6.5, 1.40))], [(0, 30), (8, 30)], (0, 5.6, 1.0)), who=[])),
     # 4 a blade of reed in his left hand; it burns with light, the light leaves his hand
-    (4.0, dict(id='04', at=L_[4], set='kuru_river', light='close', stop=2.6, cam=cam([(0, (.62, -2.35, 1.34)), (4, (.50, -2.05, 1.38))], [(0, (.08, 0, 1.40)), (4, (.10, 0, 1.42))], [(0, 35), (4, 35)], (.1, -.3, 1.4)),
-        who=[As(route=M['a4'], gem=((0, .8),), reed=(1.0, 3.0), orb=1, mood=[(0, 'anger', .5), (1.8, 'rage', .45), (3.2, 'anger', .6)], look=[(0, (.30, -.75, 1.35)), (2.4, (.30, -.75, 1.42)), (3.6, (1.8, -2.4, 1.7))], arms={'L': [(0, 'reed')], 'R': low}, life=.2, blinks=(1.2,), seed=11)])),
+    (4.0, dict(id='04', at=L_[4], set='kuru_river', light='close', stop=2.6, cam=cam([(0, (.62, -2.35, 1.44)), (4, (.50, -2.10, 1.48))], [(0, (.08, 0, 1.52)), (4, (.10, 0, 1.54))], [(0, 32), (4, 32)], (.1, -.3, 1.4)),
+        who=[As(route=M['a4'], gem=((0, .8),), reed=(1.0, 3.0), orb=1, mood=[(0, 'anger', .5), (1.8, 'rage', .45), (3.2, 'anger', .6)], look=[(0, (.26, -.62, 1.62)), (2.4, (.26, -.62, 1.78)), (3.6, (1.8, -2.4, 1.7))], arms={'L': [(0, 'reed')], 'R': low}, life=.2, blinks=(1.2,), seed=11)])),
     # 5 Shri Krishna speaks the curse; his hand opens over the earth
-    (5.0, dict(id='05', at=b4, set='kuru_morning', light='close', near=0, stop=2.2, cam=cam([(0, (-.50, -1.95, 1.54)), (5, (-.34, -1.66, 1.58))], [(0, (0, 0, 1.47)), (5, (0, 0, 1.50))], [(0, 37), (5, 37)], (0, -.08, 1.65)),
+    (5.0, dict(id='05', at=b4, set='kuru_morning', light='close', near=0, stop=2.2, cam=cam([(0, (-.50, -2.05, 1.50)), (5, (-.36, -1.84, 1.52))], [(0, (-.05, 0, 1.38)), (5, (-.06, 0, 1.39))], [(0, 33), (5, 33)], (0, -.08, 1.65)),
         who=[W('krishna', route=M['k5'], floor=0, lips=(4, b4), mood=[(0, 'calm'), (1.4, 'resolve', .7)], look=[(0, (.3, -3, 1.6))], arms={'R': [(0, 'calm'), (2.1, 'calm'), (3.8, 'earth')], 'L': calm}, head=[(0, (0, 0, 0)), (2.0, (0, 0, 0)), (2.8, (3, 0, 0)), (4.2, (0, 0, 0))], blinks=(1.0, 4.3), seed=13)])),
     # 6 he understands the number; his eyes fall
-    (3.0, dict(id='06', at=L_[6], set='kuru_river', light='close', near=0, stop=2.2, cam=cam([(0, (.44, -1.62, 1.56)), (3, (.34, -1.44, 1.57))], [(0, (0, 0, 1.56)), (3, (0, 0, 1.56))], [(0, 42), (3, 42)], f),
-        who=[As(route=M['a6'], floor=0, gem=((0, .8),), mood=[(0, 'surprise', .45), (1.5, 'sad', .8)], look=[(0, (.1, -3, 1.65)), (1.3, (.1, -3, 1.65)), (2.5, (.25, -1.7, .95))], head=[(0, (0, 0, 0)), (1.3, (0, 0, 0)), (2.6, (5, 0, 0))], arms={'R': low, 'L': low}, blinks=(1.35,), seed=15)])),
+    (3.0, dict(id='06', at=L_[6], set='kuru_river', light='close', near=0, stop=2.2, cam=cam([(0, (.44, -1.66, 1.68)), (3, (.34, -1.48, 1.70))], [(0, (0, 0, 1.71)), (3, (0, 0, 1.71))], [(0, 35), (3, 35)], f),
+        who=[As(route=M['a6'], floor=0, gem=((0, .8),), mood=[(0, 'surprise', .45), (1.5, 'sad', .8)], look=[(0, (.1, -3, 1.80)), (1.3, (.1, -3, 1.80)), (2.5, (.25, -1.7, .95))], head=[(0, (0, 0, 0)), (1.3, (0, 0, 0)), (2.6, (5, 0, 0))], arms={'R': low, 'L': low}, blinks=(1.35,), seed=15)])),
     # 7 the life he will have: he looks back, nobody is there; he draws the shawl round himself
-    (6.0, dict(id='07', at=L_[7], set='kuru_dusk', stop=3.4, cam=cam([(0, (-.95, -3.20, 1.40)), (6, (-.70, -2.60, 1.44))], [(0, (0, 0, 1.22)), (6, (0, 0, 1.34))], [(0, 33), (6, 33)], (0, -.1, 1.5)),
+    (6.0, dict(id='07', at=L_[7], set='kuru_dusk', stop=3.4, cam=cam([(0, (-.95, -3.20, 1.46)), (6, (-.70, -2.65, 1.52))], [(0, (0, 0, 1.36)), (6, (0, 0, 1.45))], [(0, 39), (6, 39)], (0, -.1, 1.5)),
         who=[As(route=M['a7'], neck=70, mood=[(0, 'sad', .6), (3.4, 'sad', .9)], look=[(0, (.3, -3.5, 1.4)), (.6, (.3, -3.5, 1.4)), (2.2, (3.4, .5, 1.5)), (3.1, (3.4, .5, 1.5)), (4.6, (.1, -2.2, .9))], arms={'R': [(0, 'low'), (3.4, 'low'), (5.0, 'wrap')], 'L': low}, head=[(0, (0, 0, 0)), (3.4, (0, 0, 0)), (5.0, (7, 0, 0))], blinks=(1.4, 3.3, 5.2), seed=17)])),
     # 8 the gem he was born with; he speaks, his fingers go to it
-    (11.0, dict(id='08', at=L_[8], set='kuru_river', light='close', near=0, stop=2.2, cam=cam([(0, (-.60, -2.00, 1.50)), (4.5, (-.46, -1.74, 1.54)), (11, (-.28, -1.50, 1.56))], [(0, (-.02, 0, 1.53)), (11, (-.05, 0, 1.56))], [(0, 40), (11, 40)], f),
-        who=[As(route=M['a8'], floor=0, lips=(8, L_[8]), gem=((0, .5), (1.2, .5), (2.8, 2.6), (8, 1.6)), mood=[(0, 'calm'), (4.2, 'pride', .7), (8.5, 'pride', .9)], look=[(0, (.5, -3, 1.5)), (3.5, (.5, -3, 1.5)), (4.6, (-.35, -2.6, 1.62))], arms={'R': [(0, 'low'), (4.6, 'low'), (6.7, 'gem'), (8.4, 'gem'), (10.3, 'low')], 'L': low}, head=[(0, (0, 0, 0)), (4.5, (0, 0, 0)), (6.0, (-3, 0, 0))], life=.2, blinks=(1.6, 4.3, 7.4, 9.9), seed=19)])),
+    (11.0, dict(id='08', at=L_[8], set='kuru_river', light='close', near=0, stop=2.2, cam=cam([(0, (-.60, -2.10, 1.62)), (4.5, (-.46, -1.92, 1.66)), (11, (-.28, -1.68, 1.68))], [(0, (-.02, 0, 1.66)), (11, (-.08, 0, 1.72))], [(0, 36), (11, 36)], f),
+        who=[As(route=M['a8'], floor=0, lips=(8, L_[8]), gem=((0, .5), (1.2, .5), (2.8, 2.6), (8, 1.6)), mood=[(0, 'calm'), (4.2, 'pride', .7), (8.5, 'pride', .9)], look=[(0, (.5, -3, 1.5)), (3.5, (.5, -3, 1.5)), (4.6, (-.35, -2.6, 1.74))], arms={'R': [(0, 'low'), (4.6, 'low'), (6.7, 'gem'), (8.4, 'gem'), (10.3, 'low')], 'L': low}, head=[(0, (0, 0, 0)), (4.5, (0, 0, 0)), (6.0, (-3, 0, 0))], life=.2, touch=(5.6, 7.0, 8.4, 9.3), blinks=(1.6, 4.3, 7.4, 9.9), seed=19)])),
     # 9 he gives the gem
     (3.0, dict(id='09', at=L_[10], set='kuru_river', stop=3.2, cam=cam([(0, (-3.55, -.20, 1.48)), (3, (-3.20, -.12, 1.46))], [(0, (0, -.02, 1.27)), (3, (0, -.02, 1.26))], [(0, 30), (3, 30)], (0, 0, 1.3)),
         who=[As(route=M['a9'], lit=0, gem='hand', pass_=(1.5, 2.1), mood=[(0, 'sad', .8)], look=[(0, (0, -.05, 1.15))], head=[(0, (4, 0, 0))], arms={'R': [(0, 'give'), (2.1, 'give'), (3.0, 'low')], 'L': low}, life=.12, blinks=(1.0,), seed=21), W('yudhishthira', route=M['y9'], lit=180, pass_=(1.5, 2.1), mood=[(0, 'calm'), (1.8, 'respect', .7)], look=[(0, (0, .05, 1.15))], head=[(0, (3, 0, 0))], arms={'R': [(0, 'take')], 'L': calm}, life=.12, blinks=(.7, 2.4), seed=22)])),
@@ -75,8 +75,8 @@ def shots():
     # 12 seven lights, the seven great sages of a future age; the seventh wakes on his name
     (7.0, dict(id='12', each=1, at=L_[12], set='kuru_night', extra='seven', stop=8.0, ev=.10, cam=cam([(0, (0, -6.0, 1.50)), (7, (0, -5.2, 1.60))], [(0, (0, 20, 6.2)), (7, (0, 20, 8.0))], [(0, 25), (7, 25)], (0, 20, 8)), who=[])),
     # 13 the question goes to us; loops into the hook
-    (7.0, dict(id='13', at=L_[13], set='kuru_dusk', light='dclose', near=0, stop=2.4, cam=cam([(0, (-.30, -1.52, 1.57)), (7, (-.50, -2.00, 1.50))], [(0, (0, 0, 1.57)), (7, (0, 0, 1.53))], [(0, 41), (7, 41)], f),
-        who=[As(route=M['a1'], floor=0, mood=[(0, 'sad', .6), (1.6, 'knowing', .4), (5.2, 'sad', .5)], look=[(0, (.5, -2.2, 1.1)), (.5, (.5, -2.2, 1.1)), (1.6, (-.34, -1.6, 1.56)), (5.2, (-.45, -1.9, 1.52)), (6.9, (.5, -2.2, 1.05))], head=[(0, (4, 0, 0)), (.5, (4, 0, 0)), (1.8, (0, 0, 0)), (5.2, (0, 0, 0)), (6.9, (4, 0, 0))], arms={'R': low, 'L': low}, blinks=(1.1, 3.4, 5.4), seed=25)]))]
+    (7.0, dict(id='13', at=L_[13], set='kuru_dusk', light='dclose', near=0, stop=2.4, cam=cam([(0, (-.30, -1.55, 1.68)), (7, (-.50, -2.00, 1.62))], [(0, (0, 0, 1.72)), (7, (0, 0, 1.67))], [(0, 37), (7, 37)], f),
+        who=[As(route=M['a1'], floor=0, mood=[(0, 'sad', .6), (1.6, 'knowing', .4), (5.2, 'sad', .5)], look=[(0, (.5, -2.2, 1.1)), (.5, (.5, -2.2, 1.1)), (1.6, (-.34, -1.6, 1.68)), (5.2, (-.45, -1.9, 1.63)), (6.9, (.5, -2.2, 1.05))], head=[(0, (4, 0, 0)), (.5, (4, 0, 0)), (1.8, (0, 0, 0)), (5.2, (0, 0, 0)), (6.9, (4, 0, 0))], arms={'R': low, 'L': low}, blinks=(1.1, 3.4, 5.4), seed=25)]))]
     for (w, a), b in zip(S, S[1:] + [None]): a.setdefault('light', a['set'].split('_')[1]); a['dur'] = round((b[1]['at'] if b else TOTAL) - a['at'], 3); fit(a, w)
     return [a for _, a in S]
 # ---- people
@@ -101,10 +101,28 @@ def _reed(m, L=.46, n=22):   # a blade of reed: folded along its middle, thin to
     o = _new('reed', V, [[3 * i + j, 3 * i + j + 1, 3 * i + j + 4, 3 * i + j + 3] for i in range(n - 1) for j in (0, 1)], m); d = o.modifiers.new('thick', 'SOLIDIFY'); d.thickness = .0008; return o
 def _palm(s, S_, up=.016):   # the middle of an open hand, a little above the skin (the actor's own space)
     from mathutils import Vector; pb = s.rig.pose.bones; w, f = pb['wrist.' + S_].head.copy(), pb['finger3-1.' + S_].head.copy(); return w.lerp(f, .78) + (pb['wrist.' + S_].matrix.to_3x3() @ s._pn[S_]).normalized() * (.018 + up)
+def _reach(s, S_, tip, T, w):   # the last centimetres of a gesture: shoulder and elbow bring `tip` (a place on the hand) exactly to T; the hand keeps its own direction. w 0..1
+    from mathutils import Vector as V, Matrix as X; import bpy; pb = s.rig.pose.bones; up = bpy.context.view_layer.update; up(); p = lambda n, e='head': getattr(pb[n + '.' + S_], e).copy()
+    def swing(n, a, b): b_ = pb[n + '.' + S_]; h = b_.head.copy(); b_.matrix = X.Translation(h) @ a.rotation_difference(b).to_matrix().to_4x4() @ X.Translation(-h) @ b_.matrix; up()
+    for _ in range(3):
+        H, E, W, d = p('upperarm01'), p('lowerarm01'), p('wrist'), (p('wrist', 'tail') - p('wrist')).normalized(); v = W + (V(T) - tip()) * w - H; a, b = (E - H).length, (W - E).length; l = min(v.length, .995 * (a + b)); v.normalize(); o = (E - H) - v * (E - H).dot(v); ca = max(-1, min(1, (a * a + l * l - b * b) / (2 * a * l))); K = H + v * a * ca + o.normalized() * a * math.sqrt(1 - ca * ca)
+        swing('upperarm01', E - H, K - H); swing('lowerarm01', p('wrist') - p('lowerarm01'), H + v * l - p('lowerarm01')); swing('wrist', p('wrist', 'tail') - p('wrist'), d)
+        if w < 1: break
+    return (V(T) - tip()).length
+def _tips(s, S_, up=0.0): from mathutils import Vector; pb = s.rig.pose.bones; return sum((pb['finger%d-3.%s' % (i, S_)].tail for i in (2, 3)), Vector()) / 2 + Vector((0, 0, up))
+def _gemat(s):   # where the stone on his forehead is now
+    import numpy as np; from mathutils import Vector as V
+    if not hasattr(s, 'gem0'): o = s.gemobj[0]; a = np.array([v.co[:] for v in o.data.vertices]).mean(0); s.gem0 = o.matrix_world @ V(a)
+    return s.rig.pose.bones['head'].matrix @ s.rig.data.bones['head'].matrix_local.inverted() @ s.gem0
 def moment(s, who, c, q, t):
     import bpy, real, sudarshana as U; from acting import track; from mathutils import Vector as V, Matrix as X; from m24 import _together, _finger; from cine3 import frame_of; sm = lambda a, b: (lambda x: x * x * (3 - 2 * x))(max(0, min(1, (t - a) / (b - a)))); k = c.get('k', 1)
     if not getattr(s, 'knotted', 0): real.tophair(s, True)   # Ashwatthama has his own hair there
     real.stick(s); [_together(s, S_, .35 if q.get('finger') and S_ == 'R' else 1) for S_ in 'RL']; q.get('finger') and _finger(s, track(q['finger'], t)); bpy.context.view_layer.update()
+    if q.get('touch'):   # his fingertips rest at the edge of the stone and do not cover it
+        a, b, e, f_ = [x * k for x in q['touch']]; w = sm(a, b) * (1 - sm(e, f_)); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), _gemat(s) + V((-.016, -.012, -.010)), w)
+    if q.get('pass_') and who == 'ashwatthama':   # he lowers the stone into the open palm, then draws his hand back
+        a, b = [x * k for x in q['pass_']]; H = V(frame_of(q, q['route'], t)[3](HAND)); w = 1 - sm(b, b + .6); u = 1 - sm(a - .9 * k, a); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), H + V((0, .03 * u, .022 + .075 * u + .05 * sm(a, b))), w)
+    if q.get('touch') or q.get('pass_'): import look3; look3.armhair(s, s.hm)
     g = q.get('gem')
     if who == 'ashwatthama':
         [setattr(o, 'hide_render', not g or g == 'hand') for o in s.gemobj]
@@ -117,9 +135,8 @@ def moment(s, who, c, q, t):
                 a, b = sm(r[0] * k, (r[0] + .9) * k), max(0, t - r[1] * k); p = (h + z * .05).lerp(tip, a) + V((1.5, -1.9, .55)) * (.35 * b + 1.5 * b * b); z_ = a * (1 + .05 * math.sin(7 * t)); U.face_camera(s.orb, p, .17 * z_ + .001); U.face_camera(s.orb2, p + V((0, .02, 0)), .36 * z_ + .001); l.location = p; l.data.energy = 7 * a * max(0, 1 - 1.2 * b)
         elif l: l.data.energy = 0
     if hasattr(s, 'stone'):   # from hand to hand: both figures know the same place HAND in the world, so the stone never jumps when it changes picture
-        P = q.get('pass_'); a, b = [x * k for x in P] if P else (0, 0); m = (a + b) / 2; mine = bool(P) and (t <= m if who == 'ashwatthama' else t > m); s.stone.hide_render = s.stoneglow.hide_render = not mine
-        if mine:
-            H = V(frame_of(q, q['route'], t)[3](HAND)); w = sm(a, m) if who == 'ashwatthama' else 1 - sm(m, b); p = _palm(s, 'R').lerp(H, w); s.stone.matrix_world = X.Translation(p) @ X.Rotation(math.pi / 2, 4, 'X'); U.face_camera(s.stoneglow, p, .060)
+        P = q.get('pass_'); a, b = [x * k for x in P] if P else (0, 0); mine = bool(P) and (t <= a if who == 'ashwatthama' else t > a); s.stone.hide_render = s.stoneglow.hide_render = not mine
+        if mine: p = _tips(s, 'R', -.014) if who == 'ashwatthama' else _palm(s, 'R', .0); s.stone.matrix_world = X.Translation(p) @ X.Rotation(math.pi / 2, 4, 'X'); U.face_camera(s.stoneglow, p, .060)
 # ---- things of one shot only
 class _P(list):
     def __init__(p, X): super().__init__(X['all']); p.X = X
