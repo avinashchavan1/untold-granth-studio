@@ -46,7 +46,7 @@ Q = json.loads(sys.argv[1] if len(sys.argv) > 9 else QUERY); os.chdir('/content'
 ENV = 'export B3D_HOME=/content/b3 GPU=1 RATE=60 PYTHONUNBUFFERED=1 PYTHONPATH=/content/repo/studio/engine/b3d:' + Q['art'] + '; cd /content/repo/studio; '
 def bg(cmd, log): subprocess.Popen('nohup bash -c "%s" > %s 2>&1 &' % (cmd.replace('"', '\\"').replace('$', '\\$'), log), shell=True, start_new_session=True)
 if not os.path.exists('go'):
-    open('go', 'w').write('1'); bg('cd /content; cat k.a? > kit.tar && cat m.a? > kit2.tar && rm -f k.a? m.a?; bash setup.sh; mkdir -p b3; tar xf kit2.tar -C b3; cp extra_* b3/; cd b3; for f in extra_*; do mv $f ${f#extra_}; done; touch /content/ready', 'setup.log')
+    open('go', 'w').write('1'); bg('cd /content; cat k.a? > kit.tar && cat m.a? > kit2.tar && rm -f k.a? m.a?; bash setup.sh; mkdir -p b3; tar xf kit2.tar -C b3; cp extra_* b3/; cd b3; for f in extra_*; do [ -e $f ] && mv $f ${f#extra_}; done; touch /content/ready', 'setup.log')
 if os.path.exists('ready'):
     for l, who in Q['lanes'].items():
         if os.path.exists(l): continue
