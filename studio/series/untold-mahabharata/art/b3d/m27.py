@@ -31,7 +31,7 @@ def fit(c, was):   # planned seconds -> real seconds, for everything that is wri
 def shots():
     F.shots() if not getattr(F, 'SHOTS', None) else None; import acting
     acting.G.update(calm=((.30, -.06, -1), (.02, -.42, -1), (0, -.35, -1), (-1, .1, 0), 20), rest=((.24, -.08, -1), (-.10, -.52, -.90), (-.05, -.40, -1), (-1, .1, -.1), 15), raised=((.38, -.40, -.84), (.06, -.56, 1), (.02, -.12, 1), (-.45, -.9, .05), 66), earth=((.34, -.38, -.86), (.04, -1, .06), (.08, -1, -.10), (0, -.15, -1), 8), reed=((.34, -.34, -.88), (-.10, -1, .12), (-.10, -.70, .70), (-.80, -.10, .30), 58),
-        gem=((.43, -.85, .31), (-.68, .34, .64), (-.79, -.52, .28), (-.80, .57, -.10), 22), give=((.20, -.52, -.84), (-.14, -1, .16), (-.06, -1, -.20), (0, .25, -1), 34), take=((.26, -.58, -.78), (-.60, -.82, .04), (-.34, -.94, .0), (0, .1, 1), 14), wrap=((.34, -.32, -.90), (-.94, -.46, .22), (-1, -.16, .08), (0, 1, .1), 30), low=((.20, -.06, -1), (.02, -.28, -1), (0, -.24, -1), (-1, .1, 0), 22))
+        gem=((.43, -.85, .31), (-.68, .34, .64), (-.71, -.63, -.16), (-.92, .34, -.10), 14), give=((.20, -.52, -.84), (-.14, -1, .16), (-.06, -1, -.20), (0, .25, -1), 34), take=((.26, -.58, -.78), (-.60, -.82, .04), (-.34, -.94, .0), (0, .1, 1), 14), wrap=((.34, -.32, -.90), (-.94, -.46, .22), (-1, -.16, .08), (0, 1, .1), 30), low=((.20, -.06, -1), (.02, -.28, -1), (0, -.24, -1), (-1, .1, 0), 22))
     M = motions(); wind = ((0, (-.08, .06)), (2.5, (.05, .10)), (6, (-.06, .06))); calm = [(0, 'calm')]; low = [(0, 'low')]; W = lambda who, **k: dict(who=who, wind=wind, gust=.22, wide=.03, curl=20, **k); cam = lambda loc, at, lens, focus=None: dict(loc=loc, at=at, lens=lens, flow=1, **({'focus': focus} if focus else {})); As = lambda **k: W('ashwatthama', **k)
     f = (0, -.10, 1.85); b3, b4, b10 = sub(3, 1), sub(4, 1), sub(10, 1)
     S = [
@@ -109,6 +109,12 @@ def _reach(s, S_, tip, T, w):   # the last centimetres of a gesture: shoulder an
         swing('upperarm01', E - H, K - H); swing('lowerarm01', p('wrist') - p('lowerarm01'), H + v * l - p('lowerarm01')); swing('wrist', p('wrist', 'tail') - p('wrist'), d)
         if w < 1: break
     return (V(T) - tip()).length
+def _two(s, S_, w):   # first and middle finger straight, the others folded under the thumb: two fingertips at the stone, the face stays free
+    import bpy; pb = s.rig.pose.bones
+    for f, c in ((2, 5), (3, 8), (4, 62), (5, 66)):
+        for j in (1, 2, 3): b = pb['finger%d-%d.%s' % (f, j, S_)]; b.rotation_mode = 'XYZ'; x = b.rotation_euler.copy(); b.rotation_euler = (x[0] * (1 - w) + math.radians(c * (.8 + .12 * f)) * w, x[1] * (1 - w), x[2] * (1 - w))
+    bpy.context.view_layer.update(); T_ = pb['finger4-2.' + S_].head + (pb['wrist.' + S_].matrix.to_3x3() @ s._pn[S_]).normalized() * .014
+    for n in ('finger1-2.', 'finger1-3.'): h = pb[n + S_]; d = (h.tail - h.head).normalized(); s.aim(n + S_, tuple(d * (1 - w) + (T_ - h.head).normalized() * w))
 def _tips(s, S_, up=0.0): from mathutils import Vector; pb = s.rig.pose.bones; return sum((pb['finger%d-3.%s' % (i, S_)].tail for i in (2, 3)), Vector()) / 2 + Vector((0, 0, up))
 def _gemat(s):   # where the stone on his forehead is now
     import numpy as np; from mathutils import Vector as V
@@ -119,7 +125,7 @@ def moment(s, who, c, q, t):
     if not getattr(s, 'knotted', 0): real.tophair(s, True)   # Ashwatthama has his own hair there
     real.stick(s); [_together(s, S_, .35 if q.get('finger') and S_ == 'R' else 1) for S_ in 'RL']; q.get('finger') and _finger(s, track(q['finger'], t)); bpy.context.view_layer.update()
     if q.get('touch'):   # his fingertips rest at the edge of the stone and do not cover it
-        a, b, e, f_ = [x * k for x in q['touch']]; w = sm(a, b) * (1 - sm(e, f_)); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), _gemat(s) + V((-.016, -.012, -.010)), w)
+        a, b, e, f_ = [x * k for x in q['touch']]; w = sm(a, b) * (1 - sm(e, f_)); w > 0 and _two(s, 'R', w); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), _gemat(s) + V((-.016, -.012, -.010)), w)
     if q.get('pass_') and who == 'ashwatthama':   # he lowers the stone into the open palm, then draws his hand back
         a, b = [x * k for x in q['pass_']]; H = V(frame_of(q, q['route'], t)[3](HAND)); w = 1 - sm(b, b + .6); u = 1 - sm(a - .9 * k, a); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), H + V((0, .03 * u, .022 + .075 * u + .05 * sm(a, b))), w)
     if q.get('touch') or q.get('pass_'): import look3; look3.armhair(s, s.hm)
@@ -127,7 +133,7 @@ def moment(s, who, c, q, t):
     if who == 'ashwatthama':
         [setattr(o, 'hide_render', not g or g == 'hand') for o in s.gemobj]
         if g and g != 'hand': e = track(tuple((a * k, b) for a, b in g), t); s.mani.inputs['To Min'].default_value = .55 * e; s.mani.inputs['To Max'].default_value = .55 * .12 * e
-        for o_, f_ in ((s.orb, 2.6), (s.orb2, .45)): next(n for n in o_.data.materials[0].node_tree.nodes if n.type == 'EMISSION').inputs[1].default_value = f_   # 7 burned out to a white star
+        for o_, f_ in ((s.orb, 3.6), (s.orb2, 1.35)): next(n for n in o_.data.materials[0].node_tree.nodes if n.type == 'EMISSION').inputs[1].default_value = f_   # 7 burned out to a white star
         if g and g != 'hand' and e > .85: s.stoneglow.hide_render = False; U.face_camera(s.stoneglow, _gemat(s) + V((0, -.014, 0)), .030 + .022 * min(1, (e - .85) / 1.6)); next(n for n in s.stoneglow.data.materials[0].node_tree.nodes if n.type == 'EMISSION').inputs[1].default_value = 1.3
         r = q.get('reed'); s.reedo.hide_render = not r; on = bool(q.get('orb')) and t > r[0] * k; [setattr(o, 'hide_render', not on) for o in (s.orb, s.orb2)]; l = bpy.data.objects.get('orblight')
         if r:   # it stands in the left fist; light runs up the blade, gathers at its tip and leaves
