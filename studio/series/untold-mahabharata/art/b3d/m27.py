@@ -139,7 +139,9 @@ def moment(s, who, c, q, t):
         [setattr(o, 'hide_render', not g or g == 'hand') for o in s.gemobj]
         if g and g != 'hand': e = track(tuple((a * k, b) for a, b in g), t); s.mani.inputs['To Min'].default_value = .10 + .30 * max(0, e - .5); s.mani.inputs['To Max'].default_value = .34 * e; gm_ = s.gemobj[0].data.materials[0].node_tree.nodes['Principled BSDF']; gm_.inputs['Base Color'].default_value = (.10, .30, .80, 1); gm_.inputs['Roughness'].default_value = .04; gm_.inputs['Subsurface Weight'].default_value = .15   # a deep blue stone, brighter toward its rim: lit flat it looked like a sticker
         for o_, f_ in ((s.orb, 3.6), (s.orb2, 1.35)): next(n for n in o_.data.materials[0].node_tree.nodes if n.type == 'EMISSION').inputs[1].default_value = f_   # 7 burned out to a white star
-        if g and g != 'hand' and e > .4: s.stoneglow.hide_render = False; U.face_camera(s.stoneglow, _gemat(s) + V((0, -.014, 0)), .017 + .035 * max(0, min(1, (e - .8) / 1.6))); next(n for n in s.stoneglow.data.materials[0].node_tree.nodes if n.type == 'EMISSION').inputs[1].default_value = 1.3
+        if not hasattr(s, 'gemglow'): s.gemglow = U.halo('gemglow', '#5f9cff', 1.0, .0, 2.8, add=True)   # light ADDED to the skin: the covering kind hid the stone and fogged his forehead
+        s.gemglow.hide_render = not g or g == 'hand' or e < .4
+        if not s.gemglow.hide_render: u_ = max(0, min(1, (e - .8) / 1.6)); U.face_camera(s.gemglow, _gemat(s) + V((0, -.012, 0)), .017 + .021 * u_); [setattr(n.inputs[1], 'default_value', .45 + .45 * u_) for n in s.gemglow.data.materials[0].node_tree.nodes if n.type == 'MATH' and n.operation == 'MULTIPLY' and not n.inputs[1].is_linked]
         r = q.get('reed'); s.reedo.hide_render = not r; on = bool(q.get('orb')) and t > r[0] * k; [setattr(o, 'hide_render', not on) for o in (s.orb, s.orb2)]; l = bpy.data.objects.get('orblight')
         if r:   # it stands in the left fist; light runs up the blade, gathers at its tip and leaves
             pb = s.rig.pose.bones; nL = (pb['wrist.L'].matrix.to_3x3() @ s._pn['L']).normalized(); T_ = (pb['finger2-2.L'].head + pb['finger3-2.L'].head) / 2 + nL * .016
@@ -150,7 +152,7 @@ def moment(s, who, c, q, t):
                 a, b = sm(r[0] * k, (r[0] + .9) * k), max(0, t - r[1] * k); p = (h + z * .05).lerp(tip, a) + V((1.5, -1.9, .55)) * (.35 * b + 1.5 * b * b); z_ = a * (1 + .05 * math.sin(7 * t)); U.face_camera(s.orb, p, .17 * z_ + .001); U.face_camera(s.orb2, p + V((0, .02, 0)), .36 * z_ + .001); l.location = p; l.data.energy = 7 * a * max(0, 1 - 1.2 * b)
         elif l: l.data.energy = 0
     if hasattr(s, 'stone'):   # from hand to hand: both figures know the same place HAND in the world, so the stone never jumps when it changes picture
-        P = q.get('pass_'); a, b = [x * k for x in P] if P else (0, 0); mine = bool(P) and (t <= a if who == 'ashwatthama' else t > a); s.stone.hide_render = not mine; s.stoneglow.hide_render = not mine and not (g and g != 'hand' and who == 'ashwatthama' and track(tuple((x * k, y) for x, y in g), t) > .4)
+        P = q.get('pass_'); a, b = [x * k for x in P] if P else (0, 0); mine = bool(P) and (t <= a if who == 'ashwatthama' else t > a); s.stone.hide_render = s.stoneglow.hide_render = not mine
         if mine: p = _tips(s, 'R', -.014) if who == 'ashwatthama' else _palm(s, 'R', .0); s.stone.matrix_world = X.Translation(p) @ X.Rotation(math.pi / 2, 4, 'X'); U.face_camera(s.stoneglow, p, .060)
 # ---- things of one shot only
 class _P(list):
