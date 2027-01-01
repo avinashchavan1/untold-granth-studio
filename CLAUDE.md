@@ -18,6 +18,7 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
    (`make-reel`, unchanged, the default). Realistic 3D reels = their own system: skill **make-3d-reel** (`.claude/skills/make-3d-reel/SKILL.md`), engine `studio/engine/b3d`, one-step
    setup `studio/engine/b3d/restore.sh` (kit in the private masters repo, `3d/kit.tar`: never delete it). Everything 3D is saved after every step: code in git, kit + voices + sounds in the masters repo.
    **Both styles stay (owner, Dec 25 2026: "have 2D and 3d styles both"):** never replace or remove one with the other. M22R (Karna) is the first approved 3D film.
+   **Where 3D work runs (owner, Jan 1 2027: "strictly do everything in colab and claude cloud"):** pictures, tests and joining on Google Colab, everything else in a Claude cloud session; never render on the owner's Mac.
    **Reuse the 3D models (owner, Dec 25 2026: "i dont want to keep creating them again"):** people, places, props, movement and sounds come from the model library in the make-3d-reel skill; make a new one only when it is not there, and add it.
 
 ## Non-negotiable rules (the owner's, learned the hard way)

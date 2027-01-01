@@ -5,16 +5,21 @@ ss = lambda t: (lambda x: x * x * (3 - 2 * x))(min(1.0, max(0.0, t)))
 SPLIT.update(locks=(72, .0066, .000074, 44, .0013), mane=(76, .0054, .000074, 44, .0012), wisp=(12, .0016, .000056, 40, .0014), rstache=(1, .0001, .000056, 14, .0007), rbrow=(1, .0001, .000050, 10, .0003))
 def fine_(s): return getattr(s, 'fine', None) or (aperture(s), s.fine)[1]
 def side(s, q, y, z): h = fine_(s).ray_cast(Vector((q * .3, y, z)), Vector((-q, 0, 0)), .3); return abs(h[0].x) if h[0] is not None and h[0].x * q > 0 else None
-def mane(s, n=130, wisps=9, seed=31, wave=1.0, long=1.0):   # long = 1 to the shoulders, 0 = to the end of the jaw
+def even(L, n=9):   # loose hair, no crown: no kink where it leaves the ear (all kinks at one height made a hard line across the hair)
+    X = np.array([p.x for p in L]); pad = np.pad(X, n // 2, 'edge'); k = np.hanning(n + 2)[1:-1]; k /= k.sum(); Y = np.convolve(pad, k, 'valid'); q = 1 if X.mean() > 0 else -1; Y = q * (np.abs(Y) - .007 * np.exp(-((np.arange(len(X)) / len(X) - .38) / .16) ** 2))
+    return [Vector((float(x), p.y, p.z)) for x, p in zip(Y, L)]
+def mane(s, n=130, wisps=9, seed=31, wave=1.0, long=1.0, sink=0, back=0):   # back = metres behind the usual place: the hair falls behind the ears, off the face
+      # sink = no crown hides the start of the hair: it comes out from under the hair on top   # long = 1 to the shoulders, 0 = to the end of the jaw
     """guides start under the crown at the temples, pass over the top of the ear, then hang behind the earring"""
     wv = 1 + .62 * (wave - 1); rg = np.random.default_rng(seed); m = kit(s)['hairm']; zb, ez, sh = s.zb, s.j('l-eye').z, s.j('l-shoulder').z; ear = [p for p in s.group('ears') if p.x > 0]; et, eb = max(p.z for p in ear), min(p.z for p in ear); ey = min(p.y for p in ear); P = []; W_ = []
     for q in (-1, 1):
         for i in range(n // 2):
-            y0 = ey + .012 - .050 * rg.beta(1.25, 1.7); yE = rg.uniform(ey + .040, ey + .075); lay = rg.random(); z0 = zb + .010; z1 = long * (sh - rg.uniform(.00, .11)) + (1 - long) * (eb - rg.uniform(.004, .040)); ph = 2.4 * math.sin(y0 * 160) + rg.uniform(0, 1.1); last = None; L_ = []; dn = rg.uniform(.35, .62)
+            y0 = ey + back + .012 - .050 * rg.beta(1.25, 1.7); yE = rg.uniform(ey + .040, ey + .075); lay = rg.random(); z0 = zb + .010; z1 = long * (sh - rg.uniform(.00, .11)) + (1 - long) * (eb - rg.uniform(.004, .040)); ph = 2.4 * math.sin(y0 * 160) + rg.uniform(0, 1.1); last = None; L_ = []; dn = rg.uniform(.35, .62)
             for k in range(30):
                 a = k / 29; z = z0 + (z1 - z0) * a; g = ss((z0 - z) / (z0 - (et * (1 - dn) + eb * dn))); y = y0 + (yE - y0) * g ** 1.25; x = side(s, q, y, z) or 0
                 if last is not None: x = min(max(x, last - .0022), last + (.004 if z > eb else .0004))
-                last = x; w = ss(a * 2.6 - .35); xx = x + .0025 + .016 * lay * min(1, a * 5) + .0105 * math.sin(math.pi * min(1, a * 1.25)) + .0088 * wave * w * math.sin(a * 15 * wv + ph); yy = y + .0110 * wave * w * math.sin(a * 15 * wv + ph + 1.4); h = fine_(s).ray_cast(Vector((q * xx, .6, z)), Vector((0, -1, 0)), 1.0) if z < sh + .10 else (None,); yy = max(yy, h[0].y + .005 + .012 * lay) if h[0] is not None else yy; L_.append(Vector((q * xx, yy, z)))
+                last = x; w = ss(a * 2.6 - .35); xx = x + .0025 + .016 * lay * min(1, a * 5) + .0105 * math.sin(math.pi * min(1, a * 1.25)) + .0088 * wave * w * math.sin(a * 15 * wv + ph) - sink * (1 - ss(a * 7)); yy = y + .0110 * wave * w * math.sin(a * 15 * wv + ph + 1.4); h = fine_(s).ray_cast(Vector((q * xx, .6, z)), Vector((0, -1, 0)), 1.0) if z < sh + .10 else (None,); yy = max(yy, h[0].y + .005 + .012 * lay) if h[0] is not None else yy; L_.append(Vector((q * xx, yy, z)))
+            if back: L_ = even(L_)
             P.append(L_)
         for i in range(wisps):
             y0 = rg.uniform(ey - .040, ey - .012); ln = rg.uniform(.07, .15); ph = rg.uniform(0, 6); last = None; L_ = []; cu = rg.uniform(.004, .009)

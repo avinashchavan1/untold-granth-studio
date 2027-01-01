@@ -12,6 +12,10 @@ def urdhva3(s):   # Vaishnava: a white U from the bridge of the nose, a red line
     mark(s, [([(-.0072, .056), (-.0068, .044), (-.0056, .032), (0, .025), (.0056, .032), (.0068, .044), (.0072, .056)], .0024)], '#f4ecdc', name='tilw'); mark(s, [([(0, .033), (0, .043), (0, .054)], .0026)], '#c01420', name='tilr')
 def tripundra3(s):   # three lines of ash across the forehead, a red dot
     mark(s, [([(-.030, z - .0015), (-.015, z + .0004), (0, z + .0010), (.015, z + .0004), (.030, z - .0015)], .0042) for z in (.030, .038, .046)], '#e9e4da', k=.80, x0=.040, name='tilash'); mark(s, [([(0, .0385), (0, .0386)], .0062)], '#b01218', name='tilr')
+def mani3(s, up=.054, r=.0072, tall=1.25, glow=.9, col='#cfe4ff'):   # the jewel Ashwatthama was born with: no gold setting, half sunk where the forehead meets the hair, a soft light from inside. up = metres above the eye
+    m = mat('mani', col, .05); nt = m.node_tree; p = nt.nodes['Principled BSDF']; p.inputs['Coat Weight'].default_value = 1; p.inputs['Subsurface Weight'].default_value = .6; p.inputs['Subsurface Radius'].default_value = (.004, .005, .006); w = nt.nodes.new('ShaderNodeLayerWeight'); w.inputs[0].default_value = .45; k = nt.nodes.new('ShaderNodeMapRange'); k.inputs['From Min'].default_value = 0; k.inputs['From Max'].default_value = .8; k.inputs['To Min'].default_value = glow; k.inputs['To Max'].default_value = glow * .12
+    nt.links.new(w.outputs['Facing'], k.inputs[0]); nt.links.new(k.outputs[0], p.inputs['Emission Strength']); p.inputs['Emission Color'].default_value = (*srgb('#3f8cff'), 1); s.mani = k
+    h, n = s.cast(Vector((0, -.6, s.j('l-eye').z + up)), Vector((0, 1, 0)), dist=1.0); s.balls('mani', [h - n * r * .22], r, m, 'head', sc=(1, .62, tall), seg=40); return h
 def petalmat():
     m = wear.cloth('petal', .55); p = m.node_tree.nodes['Principled BSDF']; p.inputs['Subsurface Weight'].default_value = .35; p.inputs['Subsurface Scale'].default_value = .002; p.inputs['Sheen Weight'].default_value = .25; p.inputs['Roughness'].default_value = .55; return m
 def bloom(kind, c, nr, R, rg):   # one flower: petals in rings, opening from a tight heart -> points, faces, colours
@@ -101,13 +105,13 @@ def gandiva3(s, back=.080, bone='spine01', bow=True):
             for k in range(9): b_ = k / 8; hgt = .0165 * math.sin(math.pi * min(.96, .10 + b_ * .82)) ** .7; z = -.010 - .088 * b_; Fv += [e + d * z + o * .002, e + d * (z + .010) + o * (hgt * .55), e + d * (z + .020) + o * hgt]; cc = tuple(x + (y_ - x) * (.15 if int(b_ * 5) % 2 else .80) for x, y_ in zip(w0, w1)); Fc += [cc, cc, cc]
             Ff += [[k0 + 3 * k + e_, k0 + 3 * k + e_ + 1, k0 + 3 * k + e_ + 4, k0 + 3 * k + e_ + 3] for k in range(8) for e_ in (0, 1)]
     s.strands('arrow', A, .0026, mat('shaft', '#c79a58', .45), bone); s.add('fletch', Fv, Ff, petalmat(), bone, solid=0, cols=Fc)
-def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.075), n=2300, seed=3, dens=4, fine=.0016, at=(0, .006, .72), only=False):
+def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.075), n=2300, seed=3, dens=4, fine=.0016, at=(0, .006, .72), only=False, soft=.004):   # soft = how slowly the hair thins out toward the forehead (m)
     """an old sage: thin white hair combed back from a high, receding hairline into a small knot; a beard that is short beside the ears, long at the chin, and falls to a soft point on the chest"""
     from hair3 import beardmask, mid_, fine_, mouth
     g = kit(s); m = g['hairm']; s.hl, s.hln = (s.hl, s.hln) if only and hasattr(s, "hl") else (hl, 9000); ez = g['eye'].z; C = Vector((0, -.045, ez + .03)); HL = lambda t: np.interp(t, (0, 25, 50, 66, 78, 95, 115, 180), hl); rg = np.random.default_rng(seed); S_ = s.group('scalp'); top = max(p.z for p in S_); K = Vector((at[0], at[1], top + r * at[2])); P = []; stray = 0; s.eyebrows.hide_render = True
     for p in [] if only else S_ * dens:
         p = p + Vector(rg.uniform(-.011, .011, 3)); t = abs(math.degrees(math.atan2(p.x, -(p.y + .045))))
-        if p.z < ez + HL(t) + rg.exponential(.004): continue
+        if p.z < ez + HL(t) + rg.exponential(soft): continue
         a = (p - C).normalized(); b = (K - C).normalized(); hh = rg.uniform(.0006, .0046); L = []
         for k in range(12): d = a.lerp(b, (k / 11) ** 1.1).normalized(); h, _ = s.cast(C + d * .5, -d, .0005 + hh * min(1, k / 3)); L.append(h if h else C + d * .12)
         if max((q - C).length for q in L) < .150: P.append(L)   # from low on the neck the ray can meet the shoulder first: such a hair would stretch across the air
