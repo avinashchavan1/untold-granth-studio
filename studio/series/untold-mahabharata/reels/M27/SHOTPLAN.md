@@ -1,6 +1,6 @@
 # M27: Ashwatthama's curse was not forever (3D film, 15 shots, ~76 s, one slow camera move each)
 
-PLAN ONLY (Jan 1 2027): the script waits for the owner's OK, then his face. Nothing built or rendered. Times are estimates at M25/M26's pace (0.43 s a word); the real ones come from the voices.
+PLAN ONLY (Jan 1 2027): script approved by the owner; next his face, for the owner's OK. Nothing built or rendered. Times are estimates at M25/M26's pace (0.43 s a word); the real ones come from the voices.
 Restraint: no blood, no sores, no killing, no wound. The camp attack is a shadow and five lamps.
 
 | Shot | Line | About | Who | Where | What happens | The movement lands on | New or reused |
@@ -25,5 +25,5 @@ Shots 04 and 05 share line 4: the cut is on "तब श्रीकृष्ण 
 
 **New to build:** (1) Ashwatthama: face (the owner's OK first), body, ONE dress for the whole film (rough kusha-grass cloth 10.13.14, dark shawl), with and without the gem; (2) the gem as a prop; (3) the river's edge (the ghat's water beside the plain); (4) small: reed, lamps that go out, a shadow on tents, footprints.
 **Reused:** Shri Krishna, Yudhishthira (both locked), the plain at dusk, night, dawn and morning, tents, lamps, mist, light balls, recorded walk, turn and standing.
-**Left out on purpose:** Vyasa, Mata Draupadi, Arjuna and Bhima are not shown (no second new face). Vyasa's part (he asked for the gem) is in the caption.
+**Left out on purpose:** Vyasa, Mata Draupadi, Arjuna and Bhima are not shown (no second new face). Vyasa's part (he asked for the gem) is spoken in line 10 and told in the caption.
 **Watch (gate):** hands in 04, 08 and 09; the gem must not flicker (`calm3.py` covers gold and hair, not a stone: test it); the gem is there in 03, 04, 06, 08, 09 and gone in 01, 02, 07, 10, 13.
