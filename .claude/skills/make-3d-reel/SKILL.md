@@ -108,6 +108,11 @@ After every film: each new fault goes into the table below the same day, with th
 | M27: fingers that should touch the gem on his forehead were 12 cm beside it; the hand-over had two arms crossing by 20 cm | found in the numbers, nothing drawn | a gesture that must TOUCH something: direction from the real arm lengths, then `_reach` in `m27.py` brings the finger tips exactly there (1 mm) |
 | M27, Colab: with an empty `extra/` folder the renaming loop of `colabfarm.py` became `mv extra_* *` and pushed the whole kit into `sfx/`: every worker died with "No module named ... mpfb" although the setup had said the add-on was fine | 10 minutes | fixed (`[ -e $f ] &&`); jobs that come back as `.out` with no picture = read the lane's log at once |
 | M27: the Colab login waited inside one running program; the cloud machine restarted and the owner's code was useless | the owner logged in twice | `colab_login.py link`, then `colab_login.py code <file>`: the login is kept on disk between the two steps |
+| M27 (08): `acting.palm` gives the forearm a part of a big twist, so the hand pointed elsewhere than written and the wrist broke like a goose neck; the hand also covered an eye | seen on the 5-a-second test | `_hand` in `m27.py` sets arm, forearm, hand and palm outright; a hand that goes to the face is filmed from the OTHER side |
+| M27 (09): after the hand-over his arm dropped straight through the other man's hand | seen on the 5-a-second test | a hand first draws BACK, then goes down; look at every picture after a touch |
+| M27: mist and dust made of round `halo` cards: hard grey balls cut off at the ground; five sheets of mist behind each other turned into dark blocks | seen on the first places | `_bank` in `m27.py` (soft sheets, clear at the ground), `transparent_max_bounces = 40` |
+| M27: five lamps in the story, three in the picture | seen on the first places | count what the line counts, at the first and last moment of the shot |
+| M27: a fix was sent to a running Colab machine by deleting its `.job` files: five of six workers died on the missing file | 5 minutes | overwrite a waiting job with `pass`, never delete it |
 
 ## 1. Start (a fresh machine)
 ```
