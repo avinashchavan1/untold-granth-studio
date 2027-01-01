@@ -71,4 +71,19 @@ def kuru_dusk(turn=None): plain((1.0, .50, .26), .85); sky('belfast_sunset_pures
 def kuru_night(): plain((.20, .28, .50), .6, 34, True); sky('kloofendal_48d_partly_cloudy_puresky', 200, .07, .10, (.32, .50, 1.5)); _sun((8, 9, 10), 1.5, '#9ab8ff'); return .55
 def kuru_dawn(flowers=True): plain((1.0, .74, .48), .80, 9 if flowers else 0.0, flowers); sky('citrus_orchard_puresky', 90, .62, .95, (1.16, .97, .90)); _sun((13, 11, 5.0), 5.2, '#ffc88a'); _sun((-9, -9, 9), 1.0, '#e6e2ff', .5); return .42
 def kuru_morning(): return kuru_dawn(False)   # the same dawn without Bhishma's cloth, flowers and lamps
+def kuru_river():   # M27: the same morning, the river (Bhagirathi, Sauptika 10.13) a few steps behind whoever stands at the centre: its bed is pressed into the plain, whatever stood there is taken away
+    ev = kuru_dawn(False); Y0, Y1 = 2.6, 44
+    for o in list(bpy.data.objects):
+        if o.type != 'MESH' or o.name.split('.')[0] in ('earth', 'mist'): continue
+        b = sum((o.matrix_world @ V3(v) for v in o.bound_box), V3((0, 0, 0))) / 8
+        if Y0 - .5 < b[1] < Y1 + 1: bpy.data.objects.remove(o)
+    e = next(o for o in bpy.data.objects if o.name.split('.')[0] == 'earth'); sm = lambda x: (lambda u: u * u * (3 - 2 * u))(max(0, min(1, x)))
+    for v in e.data.vertices: x, y, z = v.co; d = sm((y - Y0) / 1.8) * (1 - sm((y - Y1 + 6) / 6)); v.co.z = z * (1 - d) - .75 * d
+    e.data.update(); w = mat('water', '#2c5f63', .04); p = w.node_tree.nodes['Principled BSDF']; p.inputs['IOR'].default_value = 1.33; N, L = w.node_tree.nodes.new, w.node_tree.links.new; geo = N('ShaderNodeNewGeometry'); b = None
+    for sc, d in ((.55, .08), (2.6, .025), (9, .006)):
+        n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = sc; n.inputs['Detail'].default_value = 3; mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (.55, 1.5, 1); L(geo.outputs['Position'], mp.inputs[0]); L(mp.outputs[0], n.inputs['Vector']); q = N('ShaderNodeBump'); q.inputs['Distance'].default_value = d; L(n.outputs[0], q.inputs['Height']); L(b.outputs[0], q.inputs['Normal']) if b else None; b = q
+    L(b.outputs[0], p.inputs['Normal']); A('water', [(-300, Y0, -.30), (300, Y0, -.30), (300, Y1, -.30), (-300, Y1, -.30)], [[0, 1, 2, 3]], w, False); R = random.Random(27); rm = [mat('reedm%d' % i, c, .8) for i, c in enumerate(('#7d8a3a', '#a29a50'))]
+    for i in range(260):   # reeds along the edge, in clumps, none right behind the middle where faces are
+        cx = R.choice((-5.2, -3.6, -2.5, 2.4, 3.7, 5.6, 7.5, -7.4)) + R.gauss(0, .35); y = Y0 + .75 + R.gauss(0, .22); h = R.uniform(.5, 1.25); a = R.uniform(0, math.tau); k = R.uniform(.08, .30) * h; A('reeds', [(cx - .006, y, -.4), (cx + .006, y, -.4), (cx + .5 * k * math.cos(a) + .005, y + .5 * k * math.sin(a), .55 * h - .2), (cx + .5 * k * math.cos(a) - .005, y + .5 * k * math.sin(a), .55 * h - .2), (cx + k * math.cos(a), y + k * math.sin(a), h - .2)], [[0, 1, 2, 3], [3, 2, 4]], rm[i % 2], False)
+    return ev
 def kuru_day(): plain((1.0, .90, .76), .8); sky('kloofendal_48d_partly_cloudy_puresky', 200, 1.0, 1.0); _sun((-7, -9, 13), 4.0, '#fff0d8'); return .42
