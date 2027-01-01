@@ -148,12 +148,25 @@ def _flat(S3, name, col, strength=0.0):   # a material whose strength is the cle
     b = N('ShaderNodeEmission') if strength else N('ShaderNodeBsdfDiffuse'); b.inputs[0].default_value = (*S3.srgb(col)[:3], 1)
     if strength: b.inputs[1].default_value = strength
     L(b.outputs[0], x.inputs[2]); L(x.outputs[0], N('ShaderNodeOutputMaterial').inputs[0]); return m
+def _bank(S3, name, col, y, h):   # a low bank of mist across the plain: uneven, clear at the earth and at the top, so nothing shows where it meets the ground. o.color = (how thick 0..1, drift, -, -)
+    import math; m = S3.bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new
+    def ma(op, *v):
+        n = N('ShaderNodeMath'); n.operation = op; n.use_clamp = op == 'MULTIPLY'
+        for i, x in enumerate(v): L(x, n.inputs[i]) if hasattr(x, 'links') else setattr(n.inputs[i], 'default_value', x)
+        return n.outputs[0]
+    def ramp(x, a, b, c=0, d=1): n = N('ShaderNodeMapRange'); n.interpolation_type = 'SMOOTHSTEP'; L(x, n.inputs[0]); [setattr(n.inputs[k], 'default_value', v) for k, v in (('From Min', a), ('From Max', b), ('To Min', c), ('To Max', d))]; return n.outputs[0]
+    g = N('ShaderNodeNewGeometry'); s = N('ShaderNodeSeparateXYZ'); L(g.outputs['Position'], s.inputs[0]); i = N('ShaderNodeObjectInfo'); q = N('ShaderNodeSeparateColor'); L(i.outputs['Color'], q.inputs[0]); v = N('ShaderNodeCombineXYZ'); L(ma('ADD', ma('DIVIDE', s.outputs[0], 3.2), ma('MULTIPLY_ADD', q.outputs[1], 9.0, y)), v.inputs[0]); L(ma('DIVIDE', s.outputs[2], 1.5), v.inputs[1]); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1.0; n.inputs['Detail'].default_value = 2; L(v.outputs[0], n.inputs['Vector'])
+    a = ma('MULTIPLY', ma('MULTIPLY', ramp(s.outputs[2], .0, .55), ramp(s.outputs[2], .35, h, 1, 0)), ma('MULTIPLY', ramp(n.outputs[0], .25, .75, .25, 1), q.outputs[0])); x = N('ShaderNodeMixShader'); L(a, x.inputs[0]); L(N('ShaderNodeBsdfTransparent').outputs[0], x.inputs[1]); b = N('ShaderNodeEmission'); b.inputs[0].default_value = (*S3.srgb(col)[:3], 1); b.inputs[1].default_value = .30 if col == '#8fa0c8' else .8; L(b.outputs[0], x.inputs[2]); L(x.outputs[0], N('ShaderNodeOutputMaterial').inputs[0])
+    o = S3.A(name, [(-60, y, 0), (60, y, 0), (60, y, h), (-60, y, h)], [[0, 1, 2, 3]], m, False); o.visible_shadow = False; return o
+AWAY = {'01': ((6.2, 13),), '13': ((6.2, 13),), '01b': ((-5.4, 9.5),), '05': ((-5.4, 9.5),)}   # banners whose pole or cloth would hang cut off at the edge of the picture
 def props_of(S3, c, old):
     import sudarshana as U, sets5; bpy = S3.bpy; [bpy.data.objects.remove(o) for o in old] if old else None; n = set(bpy.data.objects); X = {}; e = c.get('extra')
+    for o in bpy.data.objects:
+        if o.name.split('.')[0] in ('pole', 'flag'): a = o.matrix_world @ o.data.vertices[0].co; o.hide_render = any(math.hypot(a.x - x, a.y - y) < .3 for x, y in AWAY.get(c['id'], ()))
     if c['set'] == 'kuru_night':   # Bhishma's cloth, flowers and lamps are not of this story
         for o in bpy.data.objects:
-            if o.name.split('.')[0] in ('cloth_', 'clothb', 'flower', 'petal'): o.hide_render = True
-    if e == 'veil': X['veil'] = [U.halo('veil%d' % i, '#b9c6e6' if c['set'] == 'kuru_night' else '#fff0dc', .55 if c['set'] == 'kuru_night' else .9, .0, 1.5) for i in range(7)]
+            if o.name.split('.')[0] in ('cloth_', 'clothb', 'flower', 'petal', 'lamp', 'flame') or o.type == 'LIGHT' and o.data.type == 'POINT': o.hide_render = True
+    if e == 'veil': X['veil'] = [_bank(S3, 'veil%d' % i, '#8fa0c8' if c['set'] == 'kuru_night' else '#fff0dc', y, 2.1 + .35 * i) for i, y in enumerate((5.0, 6.6, 8.6, 11.5, 15.5))]
     if e == 'lamp': X['l'] = S3.light('POINT', (-1.3, -1.2, 1.25), 26, .1, '#ffb070')
     if e == 'camp':
         g = S3.gold_(); cols = [S3.mat('tentc%d' % i, x, .75) for i, x in enumerate(('#e6dcc6', '#c9782a', '#8e2030'))]; [sets5.tent(x, y, r, h, cols[i], g) for i, (x, y, r, h) in enumerate(TENTS)]; X['lamps'] = []
@@ -177,7 +190,7 @@ def props_at(S3, c, p, t):
     import sudarshana as U; X = p.X; e = c.get('extra'); V = S3.Vector; k = c.get('k', 1); sm = lambda a, b: (lambda x: x * x * (3 - 2 * x))(max(0, min(1, (t - a * k) / ((b - a) * k)))); sin = math.sin
     if e == 'veil':   # low banks of mist between him and us drift together behind him
         far = c['id'] == '02'
-        for i, o in enumerate(X['veil']): sd = (-1) ** i; u = sm(0, 5 if far else 3); U.face_camera(o, V((sd * (3.4 - (2.1 + .2 * i) * u), 5.2 + .9 * i, .55 + .10 * i)), 1.5 + .22 * i)
+        for i, o in enumerate(X['veil']): o.color = ((.16 + (.30 if far else .34) * sm(0, 5 if far else 3)) * (1 if i else .7), (.5 + .035 * t * (-1) ** i + .17 * i) % 1, 0, 1)
     if e == 'camp':
         for (fm, l, h), (x, y), t0 in zip(X['lamps'], LAMPS, OUT):
             u = (1 - sm(t0, t0 + .30)) * (1 + .05 * sin(9 * t + 5 * x)); fm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 14 * u; l.data.energy = 16 * u; U.face_camera(h, V((x, y - .05, 1.0)), .42 * u + .001)

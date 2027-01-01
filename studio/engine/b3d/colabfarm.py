@@ -88,7 +88,7 @@ def left(): return sum(len(L) for L in need().values())
 def job(p, who):
     d, x, y = p; sh = d.split('_')[0]
     if who == 'set': return "PICK='%d <= i <= %d and i %% %d == 0' /content/v/bin/python engine/b3d/cine_set.py %s /content/f %s 1280 20\n" % (x, y, a.step, a.mod, sh)
-    return "import sys\nos.environ['FRAMES'] = '%d-%d'; os.environ['PART'] = '0/%d'\nC.shoot(M, who, s, A, '/content/f', '%s', 720, 1280, 5)\n" % (x, y, a.step, sh)
+    return "import sys, importlib\nsys.modules.pop('%s', None); M = importlib.import_module('%s')\n" % (a.mod, a.mod) + "os.environ['FRAMES'] = '%d-%d'; os.environ['PART'] = '0/%d'\nC.shoot(M, who, s, A, '/content/f', '%s', 720, 1280, 5)\n" % (x, y, a.step, sh)
 def machine(k):
     n = names[k]; gp = a.gpus.split(','); g = k   # the machines ask for different kinds at the same time
     while not stopall.is_set() and left() and time.time() < END:
