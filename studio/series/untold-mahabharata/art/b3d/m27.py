@@ -31,7 +31,7 @@ def fit(c, was):   # planned seconds -> real seconds, for everything that is wri
 def shots():
     F.shots() if not getattr(F, 'SHOTS', None) else None; import acting
     acting.G.update(calm=((.30, -.06, -1), (.02, -.42, -1), (0, -.35, -1), (-1, .1, 0), 20), rest=((.24, -.08, -1), (-.10, -.52, -.90), (-.05, -.40, -1), (-1, .1, -.1), 15), raised=((.38, -.40, -.84), (.06, -.56, 1), (.02, -.12, 1), (-.45, -.9, .05), 66), earth=((.34, -.38, -.86), (.04, -1, .06), (.08, -1, -.10), (0, -.15, -1), 8), reed=((.34, -.34, -.88), (-.10, -1, .12), (-.10, -.70, .70), (-.80, -.10, .30), 58),
-        gem=((.43, -.85, .31), (-.68, .34, .64), (-.71, -.63, -.16), (-.92, .34, -.10), 14), give=((.20, -.52, -.84), (-.14, -1, .16), (-.06, -1, -.20), (0, .25, -1), 34), take=((.26, -.58, -.78), (-.60, -.82, .04), (-.34, -.94, .0), (0, .1, 1), 14), wrap=((.34, -.32, -.90), (-.94, -.46, .22), (-1, -.16, .08), (0, 1, .1), 30), low=((.20, -.06, -1), (.02, -.28, -1), (0, -.24, -1), (-1, .1, 0), 22))
+        gem=((.17, -.98, .07), (-.53, .14, .84), (-.55, .60, .58), (-.10, .80, -.60), 14), give=((.20, -.52, -.84), (-.14, -1, .16), (-.06, -1, -.20), (0, .25, -1), 34), take=((.26, -.58, -.78), (-.60, -.82, .04), (-.34, -.94, .0), (0, .1, 1), 14), wrap=((.34, -.32, -.90), (-.94, -.46, .22), (-1, -.16, .08), (0, 1, .1), 30), low=((.20, -.06, -1), (.02, -.28, -1), (0, -.24, -1), (-1, .1, 0), 22))
     M = motions(); wind = ((0, (-.08, .06)), (2.5, (.05, .10)), (6, (-.06, .06))); calm = [(0, 'calm')]; low = [(0, 'low')]; W = lambda who, **k: dict(who=who, wind=wind, gust=.22, wide=.03, curl=20, **k); cam = lambda loc, at, lens, focus=None: dict(loc=loc, at=at, lens=lens, flow=1, **({'focus': focus} if focus else {})); As = lambda **k: W('ashwatthama', **k)
     f = (0, -.10, 1.85); b3, b4, b10 = sub(3, 1), sub(4, 1), sub(10, 1)
     S = [
@@ -62,8 +62,8 @@ def shots():
     (6.0, dict(id='07', at=L_[7], set='kuru_dusk', stop=3.4, cam=cam([(0, (-.95, -3.20, 1.46)), (6, (-.70, -2.65, 1.52))], [(0, (0, 0, 1.36)), (6, (0, 0, 1.45))], [(0, 39), (6, 39)], (0, -.1, 1.5)),
         who=[As(route=M['a7'], neck=70, mood=[(0, 'sad', .6), (3.4, 'sad', .9)], look=[(0, (.3, -3.5, 1.4)), (.6, (.3, -3.5, 1.4)), (2.2, (3.4, .5, 1.5)), (3.1, (3.4, .5, 1.5)), (4.6, (.1, -2.2, .9))], arms={'R': [(0, 'low'), (3.4, 'low'), (5.0, 'wrap')], 'L': low}, head=[(0, (0, 0, 0)), (3.4, (0, 0, 0)), (5.0, (7, 0, 0))], blinks=(1.4, 3.3, 5.2), seed=17)])),
     # 8 the gem he was born with; he speaks, his fingers go to it
-    (11.0, dict(id='08', at=L_[8], set='kuru_river', light='close', near=0, stop=2.2, cam=cam([(0, (-.60, -2.10, 1.62)), (4.5, (-.46, -1.92, 1.66)), (11, (-.28, -1.68, 1.68))], [(0, (-.02, 0, 1.66)), (11, (-.08, 0, 1.72))], [(0, 36), (11, 36)], f),
-        who=[As(route=M['a8'], floor=0, lips=(8, L_[8]), gem=((0, .5), (1.2, .5), (2.8, 2.6), (8, 1.6)), mood=[(0, 'calm'), (4.2, 'pride', .7), (8.5, 'pride', .9)], look=[(0, (.5, -3, 1.5)), (3.5, (.5, -3, 1.5)), (4.6, (-.35, -2.6, 1.74))], arms={'R': [(0, 'low'), (4.6, 'low'), (6.7, 'gem'), (8.4, 'gem'), (10.3, 'low')], 'L': low}, head=[(0, (0, 0, 0)), (4.5, (0, 0, 0)), (6.0, (-3, 0, 0))], life=.2, touch=(5.6, 7.0, 8.4, 9.3), blinks=(1.6, 4.3, 7.4, 9.9), seed=19)])),
+    (11.0, dict(id='08', at=L_[8], set='kuru_river', light='close', near=0, stop=2.2, cam=cam([(0, (.60, -2.10, 1.62)), (4.5, (.50, -1.92, 1.66)), (11, (.38, -1.68, 1.68))], [(0, (-.02, 0, 1.66)), (11, (-.06, 0, 1.72))], [(0, 36), (11, 36)], f),
+        who=[As(route=M['a8'], floor=0, lips=(8, L_[8]), gem=((0, .5), (1.2, .5), (2.8, 2.6), (8, 1.6)), mood=[(0, 'calm'), (4.2, 'pride', .7), (8.5, 'pride', .9)], look=[(0, (-.5, -3, 1.5)), (3.5, (-.5, -3, 1.5)), (4.6, (.45, -2.6, 1.74))], arms={'R': [(0, 'low'), (4.6, 'low'), (6.7, 'gem'), (8.4, 'gem'), (10.3, 'low')], 'L': low}, head=[(0, (0, 0, 0)), (4.5, (0, 0, 0)), (6.0, (-3, 0, 0))], life=.2, touch=(5.6, 7.0, 8.4, 9.3), blinks=(1.6, 4.3, 7.4, 9.9), seed=19)])),
     # 9 he gives the gem
     (3.0, dict(id='09', at=L_[10], set='kuru_river', stop=3.2, cam=cam([(0, (-3.55, -.20, 1.48)), (3, (-3.20, -.12, 1.46))], [(0, (0, -.02, 1.27)), (3, (0, -.02, 1.26))], [(0, 30), (3, 30)], (0, 0, 1.3)),
         who=[As(route=M['a9'], lit=0, gem='hand', pass_=(1.5, 2.1), mood=[(0, 'sad', .8)], look=[(0, (0, -.05, 1.15))], head=[(0, (4, 0, 0))], arms={'R': [(0, 'give'), (3.5, 'give')], 'L': low}, life=.12, blinks=(1.0,), seed=21), W('yudhishthira', route=M['y9'], lit=180, pass_=(1.5, 2.1), mood=[(0, 'calm'), (1.8, 'respect', .7)], look=[(0, (0, .05, 1.15))], head=[(0, (3, 0, 0))], arms={'R': [(0, 'take')], 'L': calm}, life=.12, blinks=(.7, 2.4), seed=22)])),
@@ -115,6 +115,10 @@ def _two(s, S_, w):   # first and middle finger straight, the others folded unde
         for j in (1, 2, 3): b = pb['finger%d-%d.%s' % (f, j, S_)]; b.rotation_mode = 'XYZ'; x = b.rotation_euler.copy(); b.rotation_euler = (x[0] * (1 - w) + math.radians(c * (.8 + .12 * f)) * w, x[1] * (1 - w), x[2] * (1 - w))
     bpy.context.view_layer.update(); T_ = pb['finger4-2.' + S_].head + (pb['wrist.' + S_].matrix.to_3x3() @ s._pn[S_]).normalized() * .014
     for n in ('finger1-2.', 'finger1-3.'): h = pb[n + S_]; d = (h.tail - h.head).normalized(); s.aim(n + S_, tuple(d * (1 - w) + (T_ - h.head).normalized() * w))
+def _hand(s, S_, u, l, h, n, w):   # arm, forearm, hand and palm set outright (his own space): acting.palm lets the forearm take part of the twist, and then the hand points elsewhere (M27: a goose neck at the wrist)
+    import bpy; from mathutils import Vector as V, Matrix as X; pb = s.rig.pose.bones
+    for b, d in (('upperarm01.', u), ('lowerarm01.', l), ('wrist.', h)): x = pb[b + S_]; c = (x.tail - x.head).normalized(); s.aim(b + S_, tuple(c * (1 - w) + V(d).normalized() * w)); bpy.context.view_layer.update()
+    x = pb['wrist.' + S_]; ax = (x.tail - x.head).normalized(); a, b = [(v - ax * v.dot(ax)).normalized() for v in ((x.matrix.to_3x3() @ s._pn[S_]).normalized(), V(n).normalized())]; g = math.atan2(ax.dot(a.cross(b)), a.dot(b)) * w; o = x.head.copy(); x.matrix = X.Translation(o) @ X.Rotation(g, 4, ax) @ X.Translation(-o) @ x.matrix; bpy.context.view_layer.update()
 def _tips(s, S_, up=0.0): from mathutils import Vector; pb = s.rig.pose.bones; return sum((pb['finger%d-3.%s' % (i, S_)].tail for i in (2, 3)), Vector()) / 2 + Vector((0, 0, up))
 def _gemat(s):   # where the stone on his forehead is now
     import numpy as np; from mathutils import Vector as V
@@ -125,7 +129,7 @@ def moment(s, who, c, q, t):
     if not getattr(s, 'knotted', 0): real.tophair(s, True)   # Ashwatthama has his own hair there
     real.stick(s); [_together(s, S_, .35 if q.get('finger') and S_ == 'R' else 1) for S_ in 'RL']; q.get('finger') and _finger(s, track(q['finger'], t)); bpy.context.view_layer.update()
     if q.get('touch'):   # his fingertips rest at the edge of the stone and do not cover it
-        a, b, e, f_ = [x * k for x in q['touch']]; w = sm(a, b) * (1 - sm(e, f_)); w > 0 and _two(s, 'R', w); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), _gemat(s) + V((-.016, -.012, -.010)), w)
+        a, b, e, f_ = [x * k for x in q['touch']]; w = sm(a, b) * (1 - sm(e, f_)); w > 0 and _two(s, 'R', w); w > 0 and _hand(s, 'R', (-.05, -.29, .02), (.155, .04, .245), (.55, .60, .58), (.10, .80, -.60), w); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), _gemat(s) + V((-.016, -.012, -.010)), w)
     if q.get('pass_') and who == 'ashwatthama':   # he lowers the stone into the open palm, then draws his hand back
         a, b = [x * k for x in q['pass_']]; H = V(frame_of(q, q['route'], t)[3](HAND)); w = 1.0; z_ = sm(b - .15 * k, b + .55 * k);   # first back, then down: the hand once fell straight through the other one
         u = 1 - sm(a - .9 * k, a); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), H + V((0, .03 * u + .26 * z_, .022 + .075 * u + .05 * sm(a, b))), w)
@@ -159,17 +163,17 @@ def _flat(S3, name, col, strength=0.0):   # a material whose strength is the cle
     b = N('ShaderNodeEmission') if strength else N('ShaderNodeBsdfDiffuse'); b.inputs[0].default_value = (*S3.srgb(col)[:3], 1)
     if strength: b.inputs[1].default_value = strength
     L(b.outputs[0], x.inputs[2]); L(x.outputs[0], N('ShaderNodeOutputMaterial').inputs[0]); return m
-def _bank(S3, name, col, y, h):   # a low bank of mist across the plain: uneven, clear at the earth and at the top, so nothing shows where it meets the ground. o.color = (how thick 0..1, drift, -, -)
+def _bank(S3, name, col, y, h, lo=.55, wide=3.2):   # a low bank of mist across the plain: uneven, clear at the earth and at the top, so nothing shows where it meets the ground. o.color = (how thick 0..1, drift, -, -)
     import math; m = S3.bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new
     def ma(op, *v):
         n = N('ShaderNodeMath'); n.operation = op; n.use_clamp = op == 'MULTIPLY'
         for i, x in enumerate(v): L(x, n.inputs[i]) if hasattr(x, 'links') else setattr(n.inputs[i], 'default_value', x)
         return n.outputs[0]
     def ramp(x, a, b, c=0, d=1): n = N('ShaderNodeMapRange'); n.interpolation_type = 'SMOOTHSTEP'; L(x, n.inputs[0]); [setattr(n.inputs[k], 'default_value', v) for k, v in (('From Min', a), ('From Max', b), ('To Min', c), ('To Max', d))]; return n.outputs[0]
-    g = N('ShaderNodeNewGeometry'); s = N('ShaderNodeSeparateXYZ'); L(g.outputs['Position'], s.inputs[0]); i = N('ShaderNodeObjectInfo'); q = N('ShaderNodeSeparateColor'); L(i.outputs['Color'], q.inputs[0]); v = N('ShaderNodeCombineXYZ'); L(ma('ADD', ma('DIVIDE', s.outputs[0], 3.2), ma('MULTIPLY_ADD', q.outputs[1], 9.0, y)), v.inputs[0]); L(ma('DIVIDE', s.outputs[2], 1.5), v.inputs[1]); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1.0; n.inputs['Detail'].default_value = 2; L(v.outputs[0], n.inputs['Vector'])
-    a = ma('MULTIPLY', ma('MULTIPLY', ramp(s.outputs[2], .0, .55), ramp(s.outputs[2], .35, h, 1, 0)), ma('MULTIPLY', ramp(n.outputs[0], .25, .75, .25, 1), q.outputs[0])); x = N('ShaderNodeMixShader'); L(a, x.inputs[0]); L(N('ShaderNodeBsdfTransparent').outputs[0], x.inputs[1]); b = N('ShaderNodeEmission'); b.inputs[0].default_value = (*S3.srgb(col)[:3], 1); b.inputs[1].default_value = .30 if col == '#8fa0c8' else .8; L(b.outputs[0], x.inputs[2]); L(x.outputs[0], N('ShaderNodeOutputMaterial').inputs[0])
+    g = N('ShaderNodeNewGeometry'); s = N('ShaderNodeSeparateXYZ'); L(g.outputs['Position'], s.inputs[0]); i = N('ShaderNodeObjectInfo'); q = N('ShaderNodeSeparateColor'); L(i.outputs['Color'], q.inputs[0]); v = N('ShaderNodeCombineXYZ'); L(ma('ADD', ma('DIVIDE', s.outputs[0], wide), ma('MULTIPLY_ADD', q.outputs[1], 9.0, y)), v.inputs[0]); L(ma('DIVIDE', s.outputs[2], wide * .47), v.inputs[1]); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1.0; n.inputs['Detail'].default_value = 2; L(v.outputs[0], n.inputs['Vector'])
+    a = ma('MULTIPLY', ma('MULTIPLY', ramp(s.outputs[2], .0, lo), ramp(s.outputs[2], lo * .64, h, 1, 0)), ma('MULTIPLY', ramp(n.outputs[0], .25, .75, .25, 1), q.outputs[0])); x = N('ShaderNodeMixShader'); L(a, x.inputs[0]); L(N('ShaderNodeBsdfTransparent').outputs[0], x.inputs[1]); b = N('ShaderNodeEmission'); b.inputs[0].default_value = (*S3.srgb(col)[:3], 1); b.inputs[1].default_value = .30 if col == '#8fa0c8' else .8; L(b.outputs[0], x.inputs[2]); L(x.outputs[0], N('ShaderNodeOutputMaterial').inputs[0])
     o = S3.A(name, [(-60, y, 0), (60, y, 0), (60, y, h), (-60, y, h)], [[0, 1, 2, 3]], m, False); o.visible_shadow = False; return o
-AWAY = {'03': ((6.2, 13),), '01': ((6.2, 13),), '13': ((6.2, 13),), '01b': ((-5.4, 9.5),), '05': ((-5.4, 9.5),)}   # banners whose pole or cloth would hang cut off at the edge of the picture
+AWAY = {'03': ((6.2, 13),), '07': ((6.2, 13),), '10': ((-5.4, 9.5),), '12': ((-5.4, 9.5),), '01': ((6.2, 13),), '13': ((6.2, 13),), '01b': ((-5.4, 9.5),), '05': ((-5.4, 9.5),)}   # banners whose pole or cloth would hang cut off at the edge of the picture
 def props_of(S3, c, old):
     import sudarshana as U, sets5; bpy = S3.bpy; [bpy.data.objects.remove(o) for o in old] if old else None; n = set(bpy.data.objects); X = {}; e = c.get('extra')
     for o in bpy.data.objects:
@@ -190,12 +194,14 @@ def props_of(S3, c, old):
             o = S3.P.lathe('ghost', (0, 0, 0), [(-math.cos(i / 12 * math.pi), math.sin(i / 12 * math.pi)) for i in range(13)], m, 24); o.scale = (a, b, h); o.visible_camera = False; o.visible_glossy = False; X['g'].append((o, d))
         X['moon'] = S3.light('POINT', (-3.1, -9.0, 1.97), 1500, .1, '#a8c2ff'); X['moon'].data.shadow_soft_size = .05
     if e == 'prints':
-        m = _flat(S3, 'print', '#4a3018'); X['p'] = []
+        m = _flat(S3, 'print', '#5d4029'); X['p'] = []
         for x, y, sd in STEPS:
             V = [(0, 0, 0)]; K = 40
             for i in range(K): a = i / K * math.tau; v = math.sin(a) * .135; w = .046 * (1 - .28 * math.exp(-((v + .025) / .05) ** 2)) * (.86 if v < 0 else 1.06); V.append((w * math.cos(a) + sd * .010 * (v / .135) ** 2, v, 0))
-            o = S3.A('print', V, [[0, i + 1, (i + 1) % K + 1] for i in range(K)], m, False); o.location = (x, y, .004); o.rotation_euler = (0, 0, -sd * .10); o.visible_shadow = False; X['p'].append(o)
-        X['dust'] = [U.halo('dust%d' % i, '#e9c79a', .75, .0, 1.7) for i in range(6)]
+            F = [[0, i + 1, (i + 1) % K + 1] for i in range(K)]
+            for j, (tx, ty, tr) in enumerate(((.030, .168, .0165), (.006, .176, .0115), (-.014, .170, .0105), (-.031, .158, .0095), (-.045, .142, .0085))): q0 = len(V); V += [(-sd * tx, ty, 0)] + [(-sd * tx + tr * math.cos(i / 14 * math.tau), ty + 1.2 * tr * math.sin(i / 14 * math.tau), 0) for i in range(14)]; F += [[q0, q0 + 1 + i, q0 + 1 + (i + 1) % 14] for i in range(14)]   # five toes, the big one inside
+            o = S3.A('print', V, F, m, False); o.location = (x, y, .004); o.rotation_euler = (0, 0, -sd * .10); o.visible_shadow = False; X['p'].append(o)
+        X['dust'] = [_bank(S3, 'dust%d' % i, '#f0d8b4', -.3 + .62 * i, .30 + .05 * i, .10, .9) for i in range(7)]
     if e == 'seven': X['s'] = [(U.halo('sage%d' % i, '#fff2cc' if i < 6 else '#ffe09a', 6, .0, 3.0, rays=.6, add=True), U.halo('sageglow%d' % i, '#ffc468', .6, .0, 2.4, add=True)) for i in range(7)]
     X['all'] = [o for o in bpy.data.objects if o not in n]; return _P(X)
 def props_at(S3, c, p, t):
@@ -209,8 +215,8 @@ def props_at(S3, c, p, t):
         y = .6; x = -3.1 + .600 * (-4.9 + 5.2 * sm(.3, 4.4) + 3.1)   # on the line from the low light to the tent's wall (y 6.9): 1.67 times his size there, head and shoulders on the wall, the rest on the earth; from the left edge to the middle
         for o, d in X['g']: o.location = (x + d[0], y + d[1], d[2])
     if e == 'prints':   # the wind comes from the left and lays dust over the prints, the nearest first, the last one at the end
-        for i, o in enumerate(X['p']): a = .9 + 2.5 * i / len(X['p']); o.color = (.62 * (1 - sm(a, a + .55)), 0, 0, 1)
-        for i, o in enumerate(X['dust']): u = (t / k * .55 + i * .37) % 1.6 / 1.6; U.face_camera(o, V((-2.6 + 5.2 * u, -.2 + .75 * i, .10 + .03 * i)), .55 * sin(math.pi * u) * sm(.4, 1.4) + .001)
+        for i, o in enumerate(X['p']): a = .9 + 2.5 * i / len(X['p']); o.color = (.50 * (1 - sm(a, a + .55)), 0, 0, 1)
+        for i, o in enumerate(X['dust']): o.color = (.34 * sm(.5, 1.5) * (1 - .5 * sm(3.2, 4)), (.1 + .23 * i - .075 * t) % 1, 0, 1)
     if e == 'seven':
         for i, ((a, b), (x, z)) in enumerate(zip(X['s'], STARS)): g = (sm(.25 + .5 * i, 1.0 + .5 * i) * .8 if i < 6 else .14 * sm(1.5, 2.5) + 1.25 * sm(WAKE, WAKE + .9)) * (1 + .05 * sin(3 * t + 2 * i)); U.face_camera(a, V((x, 20, z)), .42 * g + .001); U.face_camera(b, V((x, 20.1, z)), 1.05 * g + .001)
 SOUND = dict(voice=[(A_ + (l[1].replace('s13.', 's13y.') if os.environ.get('PLATFORM') == 'youtube' else l[1]), l[4], 0) for l in LINES], music=(REEL + '/audio/score.mp3', 0, 0), bed=[], hush=[(L_[12] + 4.5, L_[12] + 4.9, .30)],
