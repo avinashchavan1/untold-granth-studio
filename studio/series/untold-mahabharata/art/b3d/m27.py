@@ -37,7 +37,7 @@ def shots():
     S = [
     # 1 the claim: his face, no gem, alone on the empty plain
     (4.0, dict(id='01', at=0.0, set='kuru_dusk', light='dclose', near=0, stop=2.4, cam=cam([(0, (-.50, -2.00, 1.62)), (4, (-.34, -1.62, 1.68))], [(0, (0, 0, 1.67)), (4, (0, 0, 1.72))], [(0, 37), (4, 37)], f),
-        who=[As(route=M['a1'], floor=0, mood=[(0, 'sad', .5), (2.4, 'resolve', .5)], look=[(0, (.5, -2.2, 1.05)), (1.6, (.5, -2.2, 1.05)), (2.7, (-.36, -1.75, 1.67)), (4, (-.34, -1.62, 1.68))], head=[(0, (4, 0, 0)), (1.6, (4, 0, 0)), (2.9, (0, 0, 0))], arms={'R': low, 'L': low}, blinks=(1.5, 3.5), seed=3)])),
+        who=[As(route=M['a1'], floor=0, mood=[(0, 'sad', .5), (2.4, 'resolve', .5)], look=[(0, (.5, -2.2, 1.05)), (1.6, (.5, -2.2, 1.05)), (2.7, (-.36, -1.75, 1.67)), (4, (-.34, -1.62, 1.68))], head=[(0, (4, 0, 0)), (1.6, (4, 0, 0)), (2.9, (0, 0, 0))], arms={'R': low, 'L': low}, blinks=(1.5,), seed=3)])),
     # 1b the stake: the curse had a number; one finger goes up
     (3.0, dict(id='01b', at=sub(1, 1), set='kuru_morning', light='close', near=0, stop=2.4, cam=cam([(0, (.34, -2.04, 1.50)), (3, (.24, -1.84, 1.52))], [(0, (-.13, 0, 1.49)), (3, (-.13, 0, 1.51))], [(0, 34), (3, 34)], (0, -.08, 1.65)),
         who=[W('krishna', route=M['k1'], floor=0, mood=[(0, 'calm'), (1.4, 'resolve', .5)], look=[(0, (.5, -2.6, 1.55))], arms={'R': [(0, 'calm'), (.2, 'calm'), (1.9, 'raised')], 'L': calm}, finger=((.6, 0), (1.9, 1)), blinks=(.9,), seed=5)])),
@@ -66,7 +66,7 @@ def shots():
         who=[As(route=M['a8'], floor=0, lips=(8, L_[8]), gem=((0, .5), (1.2, .5), (2.8, 2.6), (8, 1.6)), mood=[(0, 'calm'), (4.2, 'pride', .7), (8.5, 'pride', .9)], look=[(0, (.5, -3, 1.5)), (3.5, (.5, -3, 1.5)), (4.6, (-.35, -2.6, 1.74))], arms={'R': [(0, 'low'), (4.6, 'low'), (6.7, 'gem'), (8.4, 'gem'), (10.3, 'low')], 'L': low}, head=[(0, (0, 0, 0)), (4.5, (0, 0, 0)), (6.0, (-3, 0, 0))], life=.2, touch=(5.6, 7.0, 8.4, 9.3), blinks=(1.6, 4.3, 7.4, 9.9), seed=19)])),
     # 9 he gives the gem
     (3.0, dict(id='09', at=L_[10], set='kuru_river', stop=3.2, cam=cam([(0, (-3.55, -.20, 1.48)), (3, (-3.20, -.12, 1.46))], [(0, (0, -.02, 1.27)), (3, (0, -.02, 1.26))], [(0, 30), (3, 30)], (0, 0, 1.3)),
-        who=[As(route=M['a9'], lit=0, gem='hand', pass_=(1.5, 2.1), mood=[(0, 'sad', .8)], look=[(0, (0, -.05, 1.15))], head=[(0, (4, 0, 0))], arms={'R': [(0, 'give'), (2.1, 'give'), (3.0, 'low')], 'L': low}, life=.12, blinks=(1.0,), seed=21), W('yudhishthira', route=M['y9'], lit=180, pass_=(1.5, 2.1), mood=[(0, 'calm'), (1.8, 'respect', .7)], look=[(0, (0, .05, 1.15))], head=[(0, (3, 0, 0))], arms={'R': [(0, 'take')], 'L': calm}, life=.12, blinks=(.7, 2.4), seed=22)])),
+        who=[As(route=M['a9'], lit=0, gem='hand', pass_=(1.5, 2.1), mood=[(0, 'sad', .8)], look=[(0, (0, -.05, 1.15))], head=[(0, (4, 0, 0))], arms={'R': [(0, 'give'), (3.5, 'give')], 'L': low}, life=.12, blinks=(1.0,), seed=21), W('yudhishthira', route=M['y9'], lit=180, pass_=(1.5, 2.1), mood=[(0, 'calm'), (1.8, 'respect', .7)], look=[(0, (0, .05, 1.15))], head=[(0, (3, 0, 0))], arms={'R': [(0, 'take')], 'L': calm}, life=.12, blinks=(.7, 2.4), seed=22)])),
     # 10 he goes, head low, into the mist
     (3.0, dict(id='10', at=b10, set='kuru_morning', extra='veil', stop=4.5, cam=cam([(0, (.95, -4.6, 1.45)), (3, (.85, -4.2, 1.46))], [(0, (.05, 1.0, 1.05)), (3, (.05, 2.0, 1.08))], [(0, 33), (3, 33)]),
         who=[As(route=M['a10'], lit=0, tuck=1, mood=[(0, 'sad', .7)], look=[(0, (0, 12, .6))], head=[(0, (9, 0, 0))], arms={}, blinks=(), seed=23)])),
@@ -127,7 +127,8 @@ def moment(s, who, c, q, t):
     if q.get('touch'):   # his fingertips rest at the edge of the stone and do not cover it
         a, b, e, f_ = [x * k for x in q['touch']]; w = sm(a, b) * (1 - sm(e, f_)); w > 0 and _two(s, 'R', w); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), _gemat(s) + V((-.016, -.012, -.010)), w)
     if q.get('pass_') and who == 'ashwatthama':   # he lowers the stone into the open palm, then draws his hand back
-        a, b = [x * k for x in q['pass_']]; H = V(frame_of(q, q['route'], t)[3](HAND)); w = 1 - sm(b, b + .6); u = 1 - sm(a - .9 * k, a); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), H + V((0, .03 * u, .022 + .075 * u + .05 * sm(a, b))), w)
+        a, b = [x * k for x in q['pass_']]; H = V(frame_of(q, q['route'], t)[3](HAND)); w = 1.0; z_ = sm(b - .15 * k, b + .55 * k);   # first back, then down: the hand once fell straight through the other one
+        u = 1 - sm(a - .9 * k, a); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), H + V((0, .03 * u + .26 * z_, .022 + .075 * u + .05 * sm(a, b))), w)
     if q.get('touch') or q.get('pass_'): import look3; look3.armhair(s, s.hm)
     g = q.get('gem')
     if who == 'ashwatthama':
