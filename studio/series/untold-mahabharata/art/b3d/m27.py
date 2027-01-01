@@ -11,7 +11,7 @@ else:
     T_ = json.load(open(_f)); TOTAL = T_['total']; LINES = [(c['voice'], os.path.basename(c['audio']), 0, c['speech'], c['aStart'], c['hi'], c['en']) for c in T_['shots']]; L_ = {c['id']: c['start'] for c in T_['shots']}; C_ = {c['id']: c for c in T_['shots']}
     def sub(i, k):   # where the second sentence of a line begins; a line kept as one sentence is cut where the plan cuts it
         s = C_[i].get('sent') or [0]; a = PLAN[i]; b = PLAN.get(i + 1, 76); return round(C_[i]['vStart'] + s[k] - .08 if len(s) > k else L_[i] + C_[i]['dur'] * (SPLIT[i, k] - a) / (b - a), 3)
-from m25 import LIGHT as _L; LIGHT = dict(_L, morning=_L['dawn'], river=_L['dawn'])
+from m25 import LIGHT as _L; LIGHT = dict(_L, dusk=dict(_L['dusk'], back='#ffcfa6', front='#fff0dc'), dclose=dict(_L['dclose'], back='#ffd2ac', front='#fff3e6'), night=dict(_L['night'], front='#fff4e4'), morning=_L['dawn'], river=_L['dawn'], moon=dict(k=.20, key=.50, rim=1.5, cards=.12, fill=2.0, face=.5, back='#a9c0ff', front='#aebfee'))
 from m22f import voice as _v; import m22f as F
 def voice(SP, q): F.LINES, F.A_ = LINES, A_; return _v(SP, q)
 AR, YR, HAND = (0, .46), (0, -.58), (.087, -.105, 1.288)   # shot 09 on the river bank: he looks toward -y, Yudhishthira toward him; HAND = where the gem goes from one to the other
@@ -42,7 +42,7 @@ def shots():
     (3.0, dict(id='01b', at=sub(1, 1), set='kuru_morning', light='close', near=0, stop=2.4, cam=cam([(0, (.34, -2.04, 1.50)), (3, (.24, -1.84, 1.52))], [(0, (-.13, 0, 1.49)), (3, (-.13, 0, 1.51))], [(0, 34), (3, 34)], (0, -.08, 1.65)),
         who=[W('krishna', route=M['k1'], floor=0, mood=[(0, 'calm'), (1.4, 'resolve', .5)], look=[(0, (.5, -2.6, 1.55))], arms={'R': [(0, 'calm'), (.2, 'calm'), (1.9, 'raised')], 'L': calm}, finger=((.6, 0), (1.9, 1)), blinks=(.9,), seed=5)])),
     # 2 what people believe: a lone walker in the night mist, far away, from behind
-    (5.0, dict(id='02', at=L_[2], set='kuru_night', light='night', extra='veil', stop=4.5, ev=.15, hide=[('cloth_', 0, 0), ('clothb', 0, 0)], cam=cam([(0, (-1.10, -5.4, 1.42)), (5, (-.95, -4.7, 1.46))], [(0, (0, 1.0, 1.05)), (5, (0, 3.0, 1.12))], [(0, 33), (5, 33)]),
+    (5.0, dict(id='02', at=L_[2], set='kuru_night', light='moon', extra='veil', stop=4.5, ev=.15, hide=[('cloth_', 0, 0), ('clothb', 0, 0)], cam=cam([(0, (-1.10, -5.4, 1.42)), (5, (-.95, -4.7, 1.46))], [(0, (0, 1.0, 1.05)), (5, (0, 3.0, 1.12))], [(0, 33), (5, 33)]),
         who=[As(route=M['a2'], lit=0, tuck=1, mood=[(0, 'calm')], look=[(0, (0, 14, .9))], head=[(0, (6, 0, 0))], arms={}, blinks=(), seed=7)])),
     # 3 who he is: he turns to the lamp, the gem shines
     (3.0, dict(id='03', at=L_[3], set='kuru_night', light='night', extra='lamp', near=0, stop=2.4, ev=.10, cam=cam([(0, (-.62, -1.95, 1.60)), (3, (-.46, -1.66, 1.66))], [(0, (0, 0, 1.66)), (3, (0, 0, 1.71))], [(0, 37), (3, 37)], f),
@@ -51,7 +51,7 @@ def shots():
     (8.0, dict(id='03b', each=1, at=b3, set='kuru_night', extra='camp', stop=5.0, ev=.12, cam=cam([(0, (-.9, -3.4, 1.55)), (8, (-.5, -2.5, 1.60))], [(0, (0, 6.5, 1.35)), (8, (0, 6.5, 1.40))], [(0, 30), (8, 30)], (0, 5.6, 1.0)), who=[])),
     # 4 a blade of reed in his left hand; it burns with light, the light leaves his hand
     (4.0, dict(id='04', at=L_[4], set='kuru_river', light='close', stop=2.6, cam=cam([(0, (.62, -2.35, 1.44)), (4, (.50, -2.10, 1.48))], [(0, (.08, 0, 1.52)), (4, (.10, 0, 1.54))], [(0, 32), (4, 32)], (.1, -.3, 1.4)),
-        who=[As(route=M['a4'], gem=((0, .8),), reed=(1.0, 3.0), orb=1, mood=[(0, 'anger', .5), (1.8, 'rage', .45), (3.2, 'anger', .6)], look=[(0, (.26, -.62, 1.62)), (2.4, (.26, -.62, 1.78)), (3.6, (1.8, -2.4, 1.7))], arms={'L': [(0, 'reed')], 'R': low}, life=.2, blinks=(1.2,), seed=11)])),
+        who=[As(route=M['a4'], gem=((0, .8),), reed=(1.0, 3.0), orb=1, mood=[(0, 'anger', .5), (1.8, 'rage', .45), (3.2, 'anger', .6)], look=[(0, (.50, -.62, 1.74)), (1.0, (.50, -.62, 1.74)), (2.4, (.52, -.62, 1.92)), (3.6, (1.8, -2.4, 1.7))], arms={'L': [(0, 'reed')], 'R': low}, life=.2, blinks=(1.2,), seed=11)])),
     # 5 Shri Krishna speaks the curse; his hand opens over the earth
     (5.0, dict(id='05', at=b4, set='kuru_morning', light='close', near=0, stop=2.2, cam=cam([(0, (-.50, -2.05, 1.50)), (5, (-.36, -1.84, 1.52))], [(0, (-.05, 0, 1.38)), (5, (-.06, 0, 1.39))], [(0, 33), (5, 33)], (0, -.08, 1.65)),
         who=[W('krishna', route=M['k5'], floor=0, lips=(4, b4), mood=[(0, 'calm'), (1.4, 'resolve', .7)], look=[(0, (.3, -3, 1.6))], arms={'R': [(0, 'calm'), (2.1, 'calm'), (3.8, 'earth')], 'L': calm}, head=[(0, (0, 0, 0)), (2.0, (0, 0, 0)), (2.8, (3, 0, 0)), (4.2, (0, 0, 0))], blinks=(1.0, 4.3), seed=13)])),
@@ -127,20 +127,24 @@ def moment(s, who, c, q, t):
     if who == 'ashwatthama':
         [setattr(o, 'hide_render', not g or g == 'hand') for o in s.gemobj]
         if g and g != 'hand': e = track(tuple((a * k, b) for a, b in g), t); s.mani.inputs['To Min'].default_value = .55 * e; s.mani.inputs['To Max'].default_value = .55 * .12 * e
+        for o_, f_ in ((s.orb, 2.6), (s.orb2, .45)): next(n for n in o_.data.materials[0].node_tree.nodes if n.type == 'EMISSION').inputs[1].default_value = f_   # 7 burned out to a white star
+        if g and g != 'hand' and e > .85: s.stoneglow.hide_render = False; U.face_camera(s.stoneglow, _gemat(s) + V((0, -.014, 0)), .030 + .022 * min(1, (e - .85) / 1.6)); next(n for n in s.stoneglow.data.materials[0].node_tree.nodes if n.type == 'EMISSION').inputs[1].default_value = 1.3
         r = q.get('reed'); s.reedo.hide_render = not r; on = bool(q.get('orb')) and t > r[0] * k; [setattr(o, 'hide_render', not on) for o in (s.orb, s.orb2)]; l = bpy.data.objects.get('orblight')
         if r:   # it stands in the left fist; light runs up the blade, gathers at its tip and leaves
-            pb = s.rig.pose.bones; h = _palm(s, 'L', .004); ac = (pb['finger2-1.L'].head - pb['finger5-1.L'].head).normalized(); z = (ac + V((0, -.10, .9)) * .8).normalized(); x = z.orthogonal().normalized(); R_ = X((x, z.cross(x), z)).transposed().to_4x4(); R_.translation = h - z * .07; s.reedo.matrix_world = R_; tip = R_ @ V((.05, 0, .46))
+            pb = s.rig.pose.bones; nL = (pb['wrist.L'].matrix.to_3x3() @ s._pn['L']).normalized(); T_ = (pb['finger2-2.L'].head + pb['finger3-2.L'].head) / 2 + nL * .016
+            for b_ in ('finger1-2.L', 'finger1-3.L'): s.aim(b_, tuple((T_ - pb[b_].head).normalized()))   # the thumb closes over the fingers instead of standing up
+            bpy.context.view_layer.update(); h = _palm(s, 'L', .004); ac = (pb['finger2-1.L'].head - pb['finger5-1.L'].head).normalized(); z = (ac + V((0, -.10, .9)) * .8).normalized(); x = z.orthogonal().normalized(); R_ = X((x, z.cross(x), z)).transposed().to_4x4(); R_.translation = h - z * .07; s.reedo.matrix_world = R_; tip = R_ @ V((.05, 0, .46))
             if on:
                 if not l: from look3 import light; l = light('POINT', (0, -1, 1), 0, .1, '#ffd890'); l.name = 'orblight'; l.data.shadow_soft_size = .10
                 a, b = sm(r[0] * k, (r[0] + .9) * k), max(0, t - r[1] * k); p = (h + z * .05).lerp(tip, a) + V((1.5, -1.9, .55)) * (.35 * b + 1.5 * b * b); z_ = a * (1 + .05 * math.sin(7 * t)); U.face_camera(s.orb, p, .17 * z_ + .001); U.face_camera(s.orb2, p + V((0, .02, 0)), .36 * z_ + .001); l.location = p; l.data.energy = 7 * a * max(0, 1 - 1.2 * b)
         elif l: l.data.energy = 0
     if hasattr(s, 'stone'):   # from hand to hand: both figures know the same place HAND in the world, so the stone never jumps when it changes picture
-        P = q.get('pass_'); a, b = [x * k for x in P] if P else (0, 0); mine = bool(P) and (t <= a if who == 'ashwatthama' else t > a); s.stone.hide_render = s.stoneglow.hide_render = not mine
+        P = q.get('pass_'); a, b = [x * k for x in P] if P else (0, 0); mine = bool(P) and (t <= a if who == 'ashwatthama' else t > a); s.stone.hide_render = not mine; s.stoneglow.hide_render = not mine and not (g and g != 'hand' and who == 'ashwatthama' and track(tuple((x * k, y) for x, y in g), t) > .85)
         if mine: p = _tips(s, 'R', -.014) if who == 'ashwatthama' else _palm(s, 'R', .0); s.stone.matrix_world = X.Translation(p) @ X.Rotation(math.pi / 2, 4, 'X'); U.face_camera(s.stoneglow, p, .060)
 # ---- things of one shot only
 class _P(list):
     def __init__(p, X): super().__init__(X['all']); p.X = X
-TENTS = ((-2.9, 7.2, 1.5, 2.7), (.2, 8.6, 1.8, 3.2), (3.2, 7.4, 1.5, 2.8)); LAMPS = ((-2.3, 4.7), (-1.15, 5.3), (.05, 4.9), (1.25, 5.4), (2.35, 4.8)); OUT = (4.9, 5.5, 6.05, 6.6, 7.15)   # planned seconds at which a lamp dies
+TENTS = ((-3.3, 7.4, 1.5, 2.7), (.0, 8.8, 2.0, 4.0), (3.4, 7.6, 1.5, 2.8)); LAMPS = ((-1.52, 4.9), (-.82, 5.25), (-.10, 4.95), (.62, 5.3), (1.30, 4.9)); OUT = (4.9, 5.5, 6.05, 6.6, 7.15)   # planned seconds at which a lamp dies
 STARS = ((-3.4, 6.6), (-2.3, 8.4), (-1.05, 9.5), (.25, 9.9), (1.55, 9.4), (2.7, 8.2), (3.5, 6.4)); WAKE = 5.0
 STEPS = [(.11 * (-1) ** i + .03 * math.sin(i * 1.7), -.55 + .52 * i, (-1) ** i) for i in range(9)]
 def _flat(S3, name, col, strength=0.0):   # a material whose strength is the clearness (alpha) of the object's own colour
@@ -158,7 +162,7 @@ def _bank(S3, name, col, y, h):   # a low bank of mist across the plain: uneven,
     g = N('ShaderNodeNewGeometry'); s = N('ShaderNodeSeparateXYZ'); L(g.outputs['Position'], s.inputs[0]); i = N('ShaderNodeObjectInfo'); q = N('ShaderNodeSeparateColor'); L(i.outputs['Color'], q.inputs[0]); v = N('ShaderNodeCombineXYZ'); L(ma('ADD', ma('DIVIDE', s.outputs[0], 3.2), ma('MULTIPLY_ADD', q.outputs[1], 9.0, y)), v.inputs[0]); L(ma('DIVIDE', s.outputs[2], 1.5), v.inputs[1]); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1.0; n.inputs['Detail'].default_value = 2; L(v.outputs[0], n.inputs['Vector'])
     a = ma('MULTIPLY', ma('MULTIPLY', ramp(s.outputs[2], .0, .55), ramp(s.outputs[2], .35, h, 1, 0)), ma('MULTIPLY', ramp(n.outputs[0], .25, .75, .25, 1), q.outputs[0])); x = N('ShaderNodeMixShader'); L(a, x.inputs[0]); L(N('ShaderNodeBsdfTransparent').outputs[0], x.inputs[1]); b = N('ShaderNodeEmission'); b.inputs[0].default_value = (*S3.srgb(col)[:3], 1); b.inputs[1].default_value = .30 if col == '#8fa0c8' else .8; L(b.outputs[0], x.inputs[2]); L(x.outputs[0], N('ShaderNodeOutputMaterial').inputs[0])
     o = S3.A(name, [(-60, y, 0), (60, y, 0), (60, y, h), (-60, y, h)], [[0, 1, 2, 3]], m, False); o.visible_shadow = False; return o
-AWAY = {'01': ((6.2, 13),), '13': ((6.2, 13),), '01b': ((-5.4, 9.5),), '05': ((-5.4, 9.5),)}   # banners whose pole or cloth would hang cut off at the edge of the picture
+AWAY = {'03': ((6.2, 13),), '01': ((6.2, 13),), '13': ((6.2, 13),), '01b': ((-5.4, 9.5),), '05': ((-5.4, 9.5),)}   # banners whose pole or cloth would hang cut off at the edge of the picture
 def props_of(S3, c, old):
     import sudarshana as U, sets5; bpy = S3.bpy; [bpy.data.objects.remove(o) for o in old] if old else None; n = set(bpy.data.objects); X = {}; e = c.get('extra')
     for o in bpy.data.objects:
@@ -166,6 +170,7 @@ def props_of(S3, c, old):
     if c['set'] == 'kuru_night':   # Bhishma's cloth, flowers and lamps are not of this story
         for o in bpy.data.objects:
             if o.name.split('.')[0] in ('cloth_', 'clothb', 'flower', 'petal', 'lamp', 'flame') or o.type == 'LIGHT' and o.data.type == 'POINT': o.hide_render = True
+    S3.bpy.context.scene.cycles.transparent_max_bounces = 40   # mist behind mist behind tents: with 8 the far plain turned into dark blocks
     if e == 'veil': X['veil'] = [_bank(S3, 'veil%d' % i, '#8fa0c8' if c['set'] == 'kuru_night' else '#fff0dc', y, 2.1 + .35 * i) for i, y in enumerate((5.0, 6.6, 8.6, 11.5, 15.5))]
     if e == 'lamp': X['l'] = S3.light('POINT', (-1.3, -1.2, 1.25), 26, .1, '#ffb070')
     if e == 'camp':
@@ -174,9 +179,9 @@ def props_of(S3, c, old):
             fm = S3.glow('campfire%d' % i, '#ffb648', 14); h = set(bpy.data.objects); S3.P.standing(x, y, dict(gold=g, fire=fm), .85); l = S3.light('POINT', (x, y, 1.05), 16, .1, '#ffb070'); l.data.shadow_soft_size = .06; X['lamps'].append((fm, l, U.halo('lampglow%d' % i, '#ffb050', .9, .0, 2.6, add=True)))
         # his shadow: a man of plain forms the camera does not see, close to a low moon-blue light
         m = S3.mat('ghost', '#101010', .9); X['g'] = []
-        for (a, b, h), d in (((.11, .12, .15), (0, 0, 1.66)), ((.15, .14, .22), (0, .05, 1.52)), ((.25, .14, .32), (0, 0, 1.24)), ((.20, .14, .50), (0, 0, .70)), ((.07, .08, .36), (.30, 0, 1.10)), ((.07, .08, .36), (-.30, 0, 1.10)), ((.24, .16, .36), (0, 0, .36))):
+        for (a, b, h), d in (((.088, .10, .13), (0, 0, 1.66)), ((.045, .05, .05), (0, .05, 1.81)), ((.055, .06, .12), (0, 0, 1.52)), ((.235, .12, .075), (0, 0, 1.435)), ((.20, .13, .27), (0, 0, 1.22)), ((.165, .13, .22), (0, 0, .95)), ((.20, .14, .52), (0, 0, .58)), ((.055, .07, .20), (.235, 0, 1.26)), ((.055, .07, .20), (-.235, 0, 1.26)), ((.045, .06, .20), (.275, 0, .98)), ((.045, .06, .20), (-.275, 0, .98))):
             o = S3.P.lathe('ghost', (0, 0, 0), [(-math.cos(i / 12 * math.pi), math.sin(i / 12 * math.pi)) for i in range(13)], m, 24); o.scale = (a, b, h); o.visible_camera = False; o.visible_glossy = False; X['g'].append((o, d))
-        X['moon'] = S3.light('POINT', (-3.1, -6.4, 1.15), 900, .1, '#a8c2ff'); X['moon'].data.shadow_soft_size = .05
+        X['moon'] = S3.light('POINT', (-3.1, -9.0, 1.97), 1500, .1, '#a8c2ff'); X['moon'].data.shadow_soft_size = .05
     if e == 'prints':
         m = _flat(S3, 'print', '#4a3018'); X['p'] = []
         for x, y, sd in STEPS:
@@ -194,7 +199,7 @@ def props_at(S3, c, p, t):
     if e == 'camp':
         for (fm, l, h), (x, y), t0 in zip(X['lamps'], LAMPS, OUT):
             u = (1 - sm(t0, t0 + .30)) * (1 + .05 * sin(9 * t + 5 * x)); fm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 14 * u; l.data.energy = 16 * u; U.face_camera(h, V((x, y - .05, 1.0)), .42 * u + .001)
-        y = 1.0; x = -3.1 + .544 * (-4.9 + 5.3 * sm(.3, 4.4) + 3.1)   # on the line from the low light to the tents (y 7.2): his shadow is 1.8 times his size there and walks from the left tent to the middle one
+        y = .6; x = -3.1 + .600 * (-4.9 + 5.2 * sm(.3, 4.4) + 3.1)   # on the line from the low light to the tent's wall (y 6.9): 1.67 times his size there, head and shoulders on the wall, the rest on the earth; from the left edge to the middle
         for o, d in X['g']: o.location = (x + d[0], y + d[1], d[2])
     if e == 'prints':   # the wind comes from the left and lays dust over the prints, the nearest first, the last one at the end
         for i, o in enumerate(X['p']): a = .9 + 2.5 * i / len(X['p']); o.color = (.62 * (1 - sm(a, a + .55)), 0, 0, 1)
