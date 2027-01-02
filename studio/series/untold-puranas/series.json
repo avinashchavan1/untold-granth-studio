@@ -103,7 +103,13 @@
    "rig": "drawFourArmed(c,'shiva',…,{items:['trishula','rosary'],haloCol:'#cfe6ff'}) + shivaMarks(c,f,s)",
    "desc": "ash-blue skin, tiger-skin (ochre) wrap, jata with crescent and Ganga, tripundra + third eye, rudraksha, serpent, trident with damaru, pale halo",
    "approved_by": "user",
-   "date": "Dec 5 2026"
+   "date": "Dec 5 2026",
+   "b3d": {
+    "build": "devas_real.py shiva: deep blue skin, darker throat, open calm eyes, one head of hair into the jata, rudraksha at the hairline, real cobra round the neck (cobra3.py)",
+    "still": "reels/_rich_looks/3d_shiva_face.jpg",
+    "approved_by": "user",
+    "date": "Jan 2 2027"
+   }
   },
   "vishnu": {
    "look": "vishnu_a",
@@ -140,7 +146,13 @@
    "desc": "Mata Parvati: fair skin, red sari with gold border, gold crown",
    "approved_by": "user",
    "date": "2026-12-17",
-   "reel": "P02"
+   "reel": "P02",
+   "b3d": {
+    "build": "devas_real.py parvati: soft oval face, large eyes with kajal, red sari, green blouse, gold crown, nose ring",
+    "still": "reels/_rich_looks/3d_parvati_face.jpg",
+    "approved_by": "user",
+    "date": "Jan 2 2027"
+   }
   },
   "kartikeya": {
    "b3d": {
