@@ -113,6 +113,11 @@ After every film: each new fault goes into the table below the same day, with th
 | M27: mist and dust made of round `halo` cards: hard grey balls cut off at the ground; five sheets of mist behind each other turned into dark blocks | seen on the first places | `_bank` in `m27.py` (soft sheets, clear at the ground), `transparent_max_bounces = 40` |
 | M27: five lamps in the story, three in the picture | seen on the first places | count what the line counts, at the first and last moment of the shot |
 | M27: a fix was sent to a running Colab machine by deleting its `.job` files: five of six workers died on the missing file | 5 minutes | overwrite a waiting job with `pass`, never delete it |
+| M27: the preview's pictures (every 12th) were kept for the full film, but one figure's arm stood differently in them: a jump every fifth of a second in two shots | found before joining, 44 pictures again | compare every kept picture with the middle of its two neighbours, and with ordinary pictures (`keptcheck.py <folder> 01_who ...`), before trusting "nothing is drawn twice" |
+| M27: the package for a NEW Colab machine was older than the last fix sent to the old one | caught before drawing | run `colab_pack.sh` again before every new machine and compare the film file inside with git's |
+| M27: the cloud session slept while nobody spoke, the leader died, the machine switched itself off | a night | stay in the turn until the render is done; pictures already here are never lost |
+| M27: joining ran in the background of a Colab machine: "idle", switched off after half an hour, 2 shots lost | 40 minutes | `colab_join.py`: the joining runs in the foreground of plain 8-core machines, pictures come from the masters repo in a minute |
+| M27: uploading and joining while the GPU machine draws: the leader got no answers, all three crawled | 20 minutes | one thing at a time on one machine |
 
 ## 1. Start (a fresh machine)
 ```
