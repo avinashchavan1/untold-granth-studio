@@ -27,7 +27,7 @@ def crowd(n_kings, n_vipras, P, apart=2.0, seed=5):
     return out
 if __name__ == '__main__':
     ASK = sys.argv[1:]; sys.argv = sys.argv[:1]; import time; T0 = time.time(); from facefit import *; import facefit, castlib as C
-    def settle(sheet): clear(); o = solve(sheet['g'], sheet['m'], sheet.get('b', {}), show=False); return o, facefit.solve.last
+    def settle(sheet): clear(); o = solve(sheet['g'], sheet['m'], sheet.get('b', {}), show=False, cap=dict(sheet.get('cap', {}))); return o, facefit.solve.last
     if ASK[0] == 'solve':
         for w in ASK[1:]:
             d = json.load(open(C.find(w, SERIES)))

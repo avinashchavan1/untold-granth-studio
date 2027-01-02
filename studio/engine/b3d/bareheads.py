@@ -3,7 +3,7 @@ Only what is left can look alike: LOOK at the line. python3 bareheads.py <series
 import sys, os, json, subprocess, tempfile; A = sys.argv[:]; sys.argv = sys.argv[:1]; HERE = os.path.dirname(os.path.abspath(__file__))
 def one(series, w, like, out, h=560, spl=16):   # one head; somebody with a builder of his own has no sheet: then the newcomer's skin settings, his own face
     os.environ['HEAD'] = '1'; import castlib as C, people_real as P; o = C.get(w, series); base = C.get(like, series)['sheet']; own = o['sheet'] or {}
-    q = dict(base, **{k: v for k, v in own.items() if k in ('m', 'tone', 'brow', 'iris', 'look', 'age')})
+    q = dict(base, **{k: v for k, v in own.items() if k in ('m', 'tone', 'brow', 'iris', 'look', 'age', 'tex', 'seed')})
     if not own: q.update(m=dict(gender=1.0, age=.52, muscle=.78, weight=.53, proportions=.9, height=.62, cupsize=.5, firmness=.5, race=dict(asian=0.0, caucasian=.80, african=.20)), tone='#815d44', brow=dict(arch=.3, tilt=.003, wide=1.1, n=1200))
     q.update(head='tuft', stache=None, beard=None); [q.pop(k, None) for k in ('gem', 'half', 'longbeard', 'ash')]; F = o['face']; C.get = lambda *a, **k: dict(sheet=C.tup(q), face=F); P.picture('x', 'face', out, h, spl)
 if __name__ == '__main__':
