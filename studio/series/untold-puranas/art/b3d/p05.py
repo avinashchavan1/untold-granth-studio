@@ -12,10 +12,10 @@ def voice(SP, q): assert LINES[q[0]][0] != 'narrator', 'lips on a line of the na
 class Bent:
     """a straight recorded walk laid round a circle: the same steps, every foot and the body turned with the path. R0 = the straight walk (it goes along its own heading); c = middle, r = radius, a0 = angle on the circle at time 0 (degrees, 0 = +x, 90 = +y), way = 1 anticlockwise, -1 clockwise"""
     def __init__(B, R0, c, r, a0, way=1):
-        import numpy as np; B.R0, B.c, B.r, B.a0, B.way = R0, np.array(c, 'd'), r, math.radians(a0), way; p, h, _ = R0.place(0); B.p0 = np.array(p[:2]); a = math.radians(h); B.f = np.array((math.sin(a), -math.cos(a))); B.l = np.array((math.cos(a), math.sin(a))); B.h0 = h
+        import numpy as np; from mocap3 import smooth; B.R0, B.c, B.r, B.a0, B.way = R0, np.array(c, 'd'), r, math.radians(a0), way; T = np.arange(-1.4, 8.9, .02); P = np.array([R0.place(t)[0][:2] for t in T], 'd'); P = np.stack([np.polyval(np.polyfit(T, P[:, k], 4), T) for k in (0, 1)], -1); d = np.gradient(P, axis=0); B.Q = P; B.h = np.unwrap(np.arctan2(d[:, 0], -d[:, 1])); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; B.s = s - np.interp(0, T, s)   # the recorded path itself (people never walk quite straight), its direction, the way gone
     def __getattr__(B, n): return getattr(B.__dict__['R0'], n)
-    def _m(B, p):   # point of the straight world -> (point, how far everything is turned there)
-        import numpy as np; d = np.array(p[:2]) - B.p0; s, l = float(d @ B.f), float(d @ B.l); a = B.a0 + B.way * s / B.r; rr = B.r + B.way * l; q = np.array(p, 'd').copy(); q[:2] = B.c + rr * np.array((math.cos(a), math.sin(a))); t = a + (math.pi if B.way > 0 else 0); return q, math.degrees(t) - B.h0
+    def _m(B, p):   # point of the recorded world -> (point, how far everything is turned there)
+        import numpy as np; p = np.array(p, 'd'); D = ((B.Q - p[:2]) ** 2).sum(1); i = int(D.argmin()); i = max(1, min(len(D) - 2, i)); f = np.array((math.sin(B.h[i]), -math.cos(B.h[i]))); g = p[:2] - B.Q[i]; s = B.s[i] + float(g @ f); l = float(g @ np.array((math.cos(B.h[i]), math.sin(B.h[i])))); a = B.a0 + B.way * s / B.r; rr = B.r + B.way * l; q = p.copy(); q[:2] = B.c + rr * np.array((math.cos(a), math.sin(a))); t = a + (math.pi if B.way > 0 else 0); return q, math.degrees(t - B.h[i])
     def place(B, t, soft=0): import numpy as np; p, h, v = B.R0.place(t); q, d = B._m(p); return q, h + d, v
     def at(B, t): p, h, v = B.place(t); return p[:2], h, v
     def foot(B, S_, t): p, h, u, e, l = B.R0.foot(S_, t); q, d = B._m(p); return q, h + d, u, e, l
@@ -24,10 +24,10 @@ def motions():
     from mocap3 import Motion
     wait = lambda a, amp=.45: [dict(clip='137_41', a=a, at=-1.5, rate=.8, hold=True, amp=amp)]; talk = lambda a, rate=.45: [dict(clip='18_08', a=a, at=-1.5, rate=rate, hold=True, amp=.6)]
     m = lambda w, p, h, takes, **q: Motion(takes, anchor=(1.0, *p, h), T=(-2, 12), leg=LEG[w], **q); walk = lambda w, p, h, rate, a=11.9, **q: Motion([dict(clip='142_13', a=a, at=-.6, rate=rate)], anchor=(0, *p, h), T=(-1.5, 9), track=.07, leg=LEG[w], **q)
-    k9 = Motion([dict(clip='142_13', a=11.9, at=-.6, rate=.80), dict(clip='137_41', a=4.0, at=1.75, rate=.8, hold=True, amp=.35)], anchor=(3.0, 0, 0, 0), T=(-1.5, 9), track=.07, leg=LEG['kartikeya'], fade=.9)
-    return dict(k1=walk('kartikeya', (0, 0), 0, .78), p1=m('parvati', (.74, 2.5), -8, wait(2.4, .4)), g2=m('ganesha', (-.40, 0), -42, wait(4.0)), k2=m('kartikeya', (.42, .04), 38, wait(2.4, .4)), s2=m('shiva', (0, 0), 0, wait(4.0, .35)), s3=m('shiva', (0, 0), -6, wait(5.6, .35)), k4=walk('kartikeya', (.05, -.3), 180, .92),
-        s5=m('shiva', (-.44, .55), 6, wait(4.0, .35)), p5=m('parvati', (.40, .50), -6, wait(2.4, .4)), g5=Bent(walk('ganesha', (0, 0), 0, .95), (0, .42), 1.12, 4, -1), g6=m('ganesha', (0, 0), 4, wait(4.0)), s7=m('shiva', (-.33, 0), 10, wait(2.4, .35)), p7=m('parvati', (.33, -.06), -14, wait(4.0, .4)), g7=m('ganesha', (0, 0), 0, wait(2.4)), g8=m('ganesha', (0, 0), -6, wait(5.6)), k9=k9, k10=m('kartikeya', (0, 0), 4, wait(4.0, .35)),
-        k11=walk('kartikeya', (.34, .9), 180, .78), p11=m('parvati', (-.13, -.95), 176, wait(2.4, .35)), s12=walk('shiva', (0, .2), 180, .70), p12=m('parvati', (-.33, 0), 84, wait(4.0, .35)), k12=m('kartikeya', (.33, 0), -84, wait(2.4, .35)), g13=m('ganesha', (-.40, 0), -4, wait(4.0)), k13=m('kartikeya', (.42, .04), 2, wait(5.6, .4)))
+    k9 = Motion([dict(clip='16_33', a=.1, at=-1.0, rate=.74, stride=.9), dict(clip='137_41', a=2.0, at=2.2, rate=.8, hold=True, amp=.35)], anchor=(2.4, 0, 0, 0), T=(-2, 9), track=.07, over=-.02, leg=LEG['kartikeya'])   # the recorded slow walk that really stops: both feet together
+    return dict(k1=walk('kartikeya', (0, 0), 0, .78), p1=m('parvati', (1.02, 2.6), -14, wait(2.4, .4)), g2=m('ganesha', (-.40, 0), -42, wait(4.0)), k2=m('kartikeya', (.42, .04), 38, wait(2.4, .4)), s2=m('shiva', (0, 0), 0, wait(4.0, .35)), s3=m('shiva', (0, 0), -6, wait(5.6, .35)), k4=walk('kartikeya', (.05, -.3), 180, .92),
+        s5=m('shiva', (-.44, .55), 6, wait(4.0, .35)), p5=m('parvati', (.40, .50), -6, wait(2.4, .4)), g5=Bent(Motion([dict(clip='142_13', a=11.9, at=-.6, rate=.90, stride=.82)], anchor=(0, 0, 0, 0), T=(-1.5, 9), track=.07, leg=LEG['ganesha']), (0, .42), 1.12, 4, -1), g6=m('ganesha', (0, 0), 4, wait(4.0)), s7=m('shiva', (-.33, 0), 10, wait(2.4, .35)), p7=m('parvati', (.33, -.06), -14, wait(4.0, .4)), g7=m('ganesha', (0, 0), 0, wait(2.4)), g8=m('ganesha', (0, 0), -6, wait(5.6)), k9=k9, k10=m('kartikeya', (0, 0), 4, wait(4.0, .35)),
+        k11=walk('kartikeya', (.34, .9), 180, .78), p11=m('parvati', (-.13, -.95), 176, wait(2.4, .35)), s12=walk('shiva', (0, .2), 180, .70), p12=m('parvati', (-.33, 0), 84, wait(4.0, .35)), k12=m('kartikeya', (.33, 0), -84, wait(2.4, .35)), g13=m('ganesha', (-.40, 0), -4, wait(4.0)), k13=m('kartikeya', (.42, .04), 2, wait(2.4, .4)))
 def fit(c, was):   # planned seconds -> real seconds
     k = c['dur'] / was; T = lambda L: type(L)((x[0] * k, *x[1:]) for x in L); c['cam'] = {n: T(v) if n in ('loc', 'at', 'lens') else v for n, v in c['cam'].items()}; c['k'] = k
     for q in c['who']:
@@ -56,15 +56,15 @@ def shots():
     (3.7, dict(id='02b', at=sub(2), set='kailasa_day', stop=3.6, cam=cam([(0, (-.55, -4.7, 1.05)), (3.7, (-.45, -4.2, 1.30))], [(0, (-.10, 0, 1.52)), (3.7, (-.10, 0, 1.62))], [(0, 38), (3.7, 38)], (0, -.1, 1.8)),
         who=[S(route=M['s2'], staff='stand', mood=[(0, 'calm'), (2, 'smile', .35)], look=[(0, (.8, -4, 1.2)), (1.2, (.8, -4, 1.2)), (2.4, (-.2, -4.4, 1.55))], arms={'R': [(0, 'staff')], 'L': c_}, life=.15, blinks=(1.5,), seed=6)])),
     # 3 he speaks the condition
-    (5.5, dict(id='03', at=L_[3], set='kailasa_day', near=0, stop=2.4, cam=cam([(0, (-.62, -3.20, 1.80)), (5.5, (-.50, -2.90, 1.84))], [(0, (-.10, 0, 1.80)), (5.5, (-.10, 0, 1.83))], [(0, 35), (5.5, 35)], (0, -.14, 1.93)),
+    (5.5, dict(id='03', at=L_[3], set='kailasa_day', near=0, stop=2.4, cam=cam([(0, (-.62, -3.20, 1.80)), (5.5, (-.50, -2.90, 1.84))], [(0, (-.08, 0, 1.80)), (5.5, (-.02, 0, 1.83))], [(0, 35), (5.5, 35)], (0, -.14, 1.93)),
         who=[S(route=M['s3'], floor=0, staff='stand', lips=(2, L_[3]), mood=[(0, 'calm'), (2.4, 'resolve', .35), (4.3, 'smile', .35)], look=[(0, (.5, -3, 1.55)), (1.9, (.5, -3, 1.55)), (2.8, (-.7, -3, 1.55)), (4.4, (-.45, -2.4, 1.86))], arms={'R': [(0, 'staff')], 'L': [(0, 'calm'), (.5, 'calm'), (1.9, 'teach'), (4.2, 'teach'), (5.5, 'calm')]}, life=.15, blinks=(1.7, 3.6), seed=7)])),
     # 4 Kartikeya ji sets off at once
-    (3.2, dict(id='04', at=L_[4], set='kailasa_day', stop=4.5, cam=cam([(0, (-.95, -4.1, 1.50)), (3.2, (-.85, -3.6, 1.56))], [(0, (.02, .2, 1.20)), (3.2, (.05, 2.2, 1.24))], [(0, 36), (3.2, 36)]),
+    (3.2, dict(id='04', hide=[('se', .45, 3.0), ('tsk', .45, 2.97)], at=L_[4], set='kailasa_day', stop=4.5, cam=cam([(0, (-.95, -4.1, 1.50)), (3.2, (-.85, -3.6, 1.56))], [(0, (.02, .2, 1.20)), (3.2, (.05, 2.2, 1.24))], [(0, 36), (3.2, 36)]),
         who=[K(route=M['k4'], lit=0, tuck=1, staff='carry', wind=gale, gust=.5, mood=[(0, 'resolve')], look=[(0, (0, 14, 1.9))], arms={'R': [(0, 'carry')]}, blinks=(), seed=8)])),
     # 5 Ganesh ji goes round his parents
     (6.2, dict(id='05', at=L_[5], set='kailasa_day', stop=4.5, cam=cam([(0, (.55, -6.1, 1.50)), (6.2, (-.35, -5.7, 1.50))], [(0, (.34, .3, 1.16)), (2, (.20, .3, 1.16)), (4.2, (-.10, .3, 1.17)), (6.2, (-.42, .3, 1.18))], [(0, 31), (6.2, 32)], (0, -.3, 1.3)),
         who=[S(route=M['s5'], mood=[(0, 'calm'), (1.5, 'smile', .7)], look=[(0, (1.2, -1.6, 1.3)), (1, (1.2, -1.6, 1.3)), (3, (0, -2.4, 1.2)), (6.2, (-1.6, -1.2, 1.25))], arms={'R': lo, 'L': lo}, blinks=(1.2, 3.9), seed=9), P(route=M['p5'], mood=[(0, 'smile', .5), (2.4, 'smile', .9)], look=[(0, (1.3, -1.4, 1.2)), (1, (1.2, -1.6, 1.2)), (3, (0, -2.4, 1.15)), (6.2, (-1.7, -1.2, 1.2))], arms={'R': [(0, 'heart')], 'L': [(0, 'lotus')]}, life=.2, blinks=(2.2, 4.9), seed=10),
-            G(route=M['g5'], mood=[(0, 'devotion'), (.1, 'respect')], look=[(0, (0, .4, 1.6))], neck=34, arms={}, namaste=(-1, -.5), blinks=(1.6, 4.2), seed=11)])),
+            G(route=M['g5'], mood=[(0, 'devotion'), (.1, 'respect')], look=[(0, (0, .4, 1.6))], neck=34, lean=((0, 7),), arms={}, namaste=(-1, -.5), blinks=(1.6, 4.2), seed=11)])),
     # 6 his clever answer
     (5.4, dict(id='06', at=L_[6], set='kailasa_day', near=0, stop=2.6, cam=cam([(0, (.52, -3.05, 1.22)), (5.4, (.38, -2.65, 1.24))], [(0, (.02, 0, 1.13)), (5.4, (.02, 0, 1.15))], [(0, 33), (5.4, 33)], (0, -.18, 1.25)),
         who=[G(route=M['g6'], floor=0, lips=(5, L_[6]), mood=[(0, 'calm'), (2.0, 'smile'), (4.2, 'knowing')], look=[(0, (.45, -3, 1.75)), (2.6, (.45, -3, 1.75)), (3.3, (-.5, -3, 1.55)), (4.4, (.40, -2.7, 1.3))], head=[(0, (0, 0, 0)), (2.8, (0, 3, 0)), (4.2, (0, -4, 0))], arms={'R': [(0, 'belly'), (.3, 'belly'), (1.3, 'raised'), (2.9, 'raised'), (4.0, 'open_')], 'L': [(0, 'belly'), (2.9, 'belly'), (4.0, 'open_')]}, finger=((.5, 0), (1.3, 1), (2.9, 1), (3.6, 0)), blinks=(.9, 2.9, 4.9), seed=12)])),
@@ -84,9 +84,9 @@ def shots():
         who=[K(route=M['k9'], wind=gale, gust=.4, mood=[(0, 'smile', .5), (1.5, 'calm'), (2.1, 'surprise', .45), (3.3, 'sad', .7)], look=[(0, (.3, -4, 1.5))], arms={S_: [(0, 'cap'), (1.3, 'cap'), (2.4, 'calm')] for S_ in 'RL'}, blinks=(1.5, 2.9), seed=18)])),
     # 10 he speaks
     (4.8, dict(id='10', at=L_[10], set='kailasa_eve', near=0, stop=2.2, cam=cam([(0, (-.56, -2.30, 1.64)), (4.8, (-.40, -1.95, 1.67))], [(0, (0, 0, 1.64)), (4.8, (0, 0, 1.68))], [(0, 35), (4.8, 35)], (0, -.12, 1.68)),
-        who=[K(route=M['k10'], floor=0, lips=(9, L_[10]), mood=[(0, 'sad', .8), (1.9, 'resolve', .7), (4.0, 'sad', .6)], look=[(0, (.4, -2.6, 1.35)), (.7, (.5, -3, 1.72)), (1.9, (.5, -3, 1.72)), (2.9, (1.9, -2.6, 1.6)), (4.8, (2.2, -2.4, 1.45))], arms={'R': [(0, 'heart'), (1.8, 'heart'), (3.0, 'low')], 'L': lo}, life=.15, blinks=(.9, 2.6, 4.2), seed=19)])),
+        who=[K(route=M['k10'], floor=0, lips=(9, L_[10]), mood=[(0, 'sad', .8), (1.9, 'resolve', .7), (4.0, 'sad', .6)], look=[(0, (.5, -3, 1.60)), (2.0, (.5, -3, 1.62)), (3.4, (2.0, -2.6, 1.55))], arms={'R': [(0, 'heart'), (1.8, 'heart'), (3.0, 'low')], 'L': lo}, life=.15, blinks=(.9, 2.6, 4.2), seed=19)])),
     # 11 he goes; his mother's hand stays in the air
-    (4.8, dict(id='11', at=L_[11], set='kailasa_eve', stop=3.6, cam=cam([(0, (.50, -4.55, 1.55)), (4.8, (.42, -4.15, 1.58))], [(0, (-.02, 1.0, 1.28)), (4.8, (-.12, 3.0, 1.24))], [(0, 38), (4.8, 38)], (.2, .2, 1.3)),
+    (4.8, dict(id='11', hide=[('se', .45, 3.0), ('tsk', .45, 2.97)], at=L_[11], set='kailasa_eve', stop=3.6, cam=cam([(0, (.50, -4.55, 1.55)), (4.8, (.42, -4.15, 1.58))], [(0, (-.02, 1.0, 1.28)), (4.8, (-.12, 3.0, 1.24))], [(0, 38), (4.8, 38)], (.2, .2, 1.3)),
         who=[K(route=M['k11'], lit=0, tuck=1, wind=gale, gust=.5, mood=[(0, 'sad')], look=[(0, (0, 16, 1.3))], head=[(0, (6, 0, 0))], arms={}, blinks=(), seed=20), P(route=M['p11'], lit=0, mood=[(0, 'sad')], look=[(0, (.4, 9, 1.4))], arms={'R': [(0, 'heart'), (.3, 'heart'), (1.9, 'reachup'), (3.4, 'reachup'), (4.8, 'heart')], 'L': lo}, blinks=(), seed=21)])),
     # 12 the night without a moon: Lord Shiva goes up to him
     (3.6, dict(id='12', at=L_[12], set='kailasa_dark', extra='beacon', stop=5.0, cam=cam([(0, (.95, -4.7, 1.45)), (3.6, (.85, -4.2, 1.52))], [(0, (.05, 1.0, 1.50)), (3.6, (.05, 3.0, 1.56))], [(0, 35), (3.6, 35)]),
@@ -115,7 +115,8 @@ def dress(s, who):
         import bpy, devas_real as D; had = set(bpy.data.objects); D.staff(s, 'R', who == 'shiva'); s.staffo = [o for o in bpy.data.objects if o not in had]; s.staff0 = _hold(s)
     if who == 'ganesha':
         from outfit import garland; from look3 import mat
-        n0 = len(s.parts); m = mat('marigold', '#f08a12', .75); m2 = mat('marigold2', '#ffc02a', .75); garland(s, 'varmala', .235, .0165, m, .105, 1.55); garland(s, 'varmala2', .215, .0120, m2, .100, 2.6); s.varmala = s.parts[n0:]; [setattr(o, 'hide_render', True) for o in s.varmala]
+        n0 = len(s.parts); m = mat('marigold', '#f08a12', .75); m2 = mat('marigold2', '#ffc02a', .75); garland(s, 'varmala', .235, .0165, m, .105, 1.55); garland(s, 'varmala2', .215, .0120, m2, .100, 2.6); s.varmala = s.parts[n0:]; [(o.vertex_groups.clear(), o.vertex_groups.new(name='spine02').add(range(len(o.data.vertices)), 1, 'REPLACE')) for o in s.varmala]   # it hangs on the chest alone: tied to the nearest skin it stuck to his wrists in the namaste
+        [setattr(o, 'hide_render', True) for o in s.varmala]
 def after(s, who, A):
     import bpy
     if who in ('shiva', 'kartikeya', 'ganesha') and not s.b.modifiers.get('underdhoti'):
