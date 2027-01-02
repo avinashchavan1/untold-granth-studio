@@ -139,17 +139,17 @@
   ],
   "age": 0.08,
   "look": {
-   "eyeBlink": 0.36,
-   "mouthSmile": 0.44,
-   "browInnerUp": 0.12
+   "eyeBlink": 0.3,
+   "mouthSmile": 0.36,
+   "browInnerUp": 0.14
   },
   "ash": 1,
   "kajal": 1,
   "wisps": 26,
   "hl": [
-   0.087,
-   0.085,
-   0.074,
+   0.092,
+   0.088,
+   0.072,
    0.05,
    0.038,
    0.036,
@@ -177,7 +177,7 @@
   "seed": 8,
   "ldens": 110,
   "lfine": 0.0003,
-  "lsoft": 0.0035,
+  "lsoft": 0.008,
   "ljit": 0.022
  },
  "face": [

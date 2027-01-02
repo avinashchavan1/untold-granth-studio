@@ -106,9 +106,9 @@
    ]
   ],
   "brow": {
-   "arch": 1.0,
-   "tilt": 0.0015,
-   "wide": 1.1,
+   "arch": 1.1,
+   "tilt": -0.002,
+   "wide": 0.92,
    "n": 1500
   },
   "stache": null,
@@ -133,9 +133,9 @@
   ],
   "age": 0.05,
   "look": {
-   "eyeBlink": 0.22,
-   "mouthSmile": 0.38,
-   "browInnerUp": 0.18
+   "eyeBlink": 0.16,
+   "mouthSmile": 0.48,
+   "browInnerUp": 0.22
   },
   "kajal": 1,
   "cap": {

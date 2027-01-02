@@ -2,7 +2,7 @@
 Faces, bodies, colours: cast/people3d/<who>.json. python3 devas_real.py <who> face|half|full out.jpg height samples"""
 import sys, os; ASK = sys.argv[:]; sys.argv = sys.argv[:1]
 import people_real as P; from people_real import *; from sari3 import *; import functools; SPLIT.update(jata=(18, .0023, .000062, 22, .0009), hairline=(1, .0001, .000045, 8, .0005))
-import eye3
+import eye3, real
 def moon(s, c, r=.024):   # the crescent in his hair: a thin sickle that shines softly by itself
     m = mat('moon', '#f4f1e2', .25); p = m.node_tree.nodes['Principled BSDF']; p.inputs['Emission Color'].default_value = (.85, .90, 1, 1); p.inputs['Emission Strength'].default_value = .9; V, F, n, k = [], [], 48, 10; Rz = Euler((math.radians(-12), math.radians(-28), 0)).to_matrix()
     for i in range(n + 1):
@@ -12,12 +12,12 @@ def moon(s, c, r=.024):   # the crescent in his hair: a thin sickle that shines 
 def serpent(s):   # Vasuki round his neck, his raised head over the right shoulder: calm, mouth closed
     m = bpy.data.materials.new('snake'); m.use_nodes = True; nt, N, L = nodes(m); p = nt.nodes['Principled BSDF']; a = N('ShaderNodeAttribute'); a.attribute_name = 'sn'; x = N('ShaderNodeSeparateXYZ'); L(a.outputs['Vector'], x.inputs[0]); v = N('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 1; cb = N('ShaderNodeCombineXYZ'); L(math_(N, L, 'MULTIPLY', x.outputs[0], 210), cb.inputs[0]); L(math_(N, L, 'MULTIPLY', x.outputs[1], 3.2), cb.inputs[1]); L(cb.outputs[0], v.inputs['Vector']); r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = (.085, .060, .024, 1); r.color_ramp.elements[1].color = (.012, .010, .008, 1); r.color_ramp.elements[1].position = .7; L(v.outputs['Distance'], r.inputs[0]); L(r.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = .30; b = N('ShaderNodeBump'); b.inputs['Distance'].default_value = .0016; L(math_(N, L, 'SUBTRACT', 1, v.outputs['Distance']), b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
     R_ = .0150; nz_ = s.j('neck').z; ya = s.j('neck').y; sz = s.j('l-shoulder').z; Q = []   # WOUND round the neck (owner, Jan 2 2027): the tail on his left chest, a full turn, across the throat's foot, a second turn lying on the first, then the raised hood beside his right cheek
-    for g_ in range(35, 606, 12):
-        a_ = math.radians(g_); d_ = Vector((math.sin(a_), -math.cos(a_), 0)); h_, _ = s.cast(Vector((0, ya, nz_ + .030)) + d_ * .30, -d_, dist=.3); k_ = min(1, max(0, (g_ - 325) / 75)); k_ = k_ * k_ * (3 - 2 * k_)
-        rr = min(.085, (Vector((h_.x, h_.y, 0)) - Vector((0, ya, 0))).length if h_ else .07) + R_ * (.75 + .35 * k_); q_ = Vector((0, ya, 0)) + d_ * rr; v_, _ = s.cast(Vector((q_.x, q_.y, nz_ + .055)), Vector((0, 0, -1)), dist=.4); Q.append(Vector((q_.x, q_.y, (v_.z if v_ else sz + .02) + R_ * (.8 + 1.75 * k_))))
+    for g_ in range(50, 650, 12):
+        a_ = math.radians(g_); d_ = Vector((math.sin(a_), -math.cos(a_), 0)); w_ = abs((g_ + 180) % 360 - 180); k_ = min(1, max(0, (g_ - 345) / 70)); k_ = k_ * k_ * (3 - 2 * k_); z_ = nz_ + float(np.interp(w_, (0, 30, 60, 90, 120, 180), (-.057, -.049, -.027, .006, .014, .020))) + R_ * 1.85 * k_
+        h_, _ = s.cast(Vector((0, ya, z_)) + d_ * .30, -d_, dist=.3); rr = (h_ - Vector((0, ya, z_))).length if h_ else .07; Q.append(Vector((0, ya, z_)) + d_ * (min(rr, float(np.interp(w_, (0, 60, 90, 120, 180), (.078, .082, .082, .070, .055)))) + R_ * .88))
     def chest(x_, z_): c_, _ = s.cast(Vector((x_, -.5, z_)), Vector((0, 1, 0)), dist=.8); return c_ + Vector((0, -R_ * .85, 0))
     b0 = Q[0]; tail = [chest(b0.x + x_, b0.z - z_) for x_, z_ in ((.030, .200), (.018, .165), (.034, .125), (.030, .080), (.014, .038))]; e = Q[-1]
-    up = [Vector((x_, y_, e.z + z_)) for x_, y_, z_ in ((-.098, -.052, .020), (-.108, -.082, .050), (-.108, -.094, .085), (-.103, -.098, .118), (-.098, -.112, .140), (-.094, -.138, .140))]; print('snake', [tuple(round(c, 3) for c in q) for q in tail + Q[::6] + up])
+    up = [Vector((x_, y_, e.z + z_)) for x_, y_, z_ in ((-.110, -.066, .012), (-.124, -.092, .034), (-.127, -.104, .060), (-.124, -.112, .084), (-.118, -.130, .098), (-.113, -.156, .096))]; print('snake', [tuple(round(c, 3) for c in q) for q in tail + Q[::6] + up])
     pts = [Vector(q) for q in smooth(np.array([tuple(q) for q in tail + Q + up], 'f'), 420)]; K = 419; nn = 28; L_ = np.r_[0, np.cumsum([(b_ - a_).length for a_, b_ in zip(pts, pts[1:])])]; pts = [Vector([float(np.interp(w_, L_, [q[c] for q in pts])) for c in range(3)]) for w_ in np.linspace(0, L_[-1], K + 1)]; uh = 1 - .062 / L_[-1]; ue = 1 - .014 / L_[-1]
     for _ in range(10): pts = [pts[0]] + [(pts[i - 1] + pts[i] * 2 + pts[i + 1]) / 4 for i in range(1, K)] + [pts[K]]
     def rad(t): return R_ * min(1, .10 + t * 5) * (1 - .15 * min(1, max(0, (t - .8) / .1))) * (1 if t < ue else max(.02, math.sqrt(max(0, 1 - ((t - ue) / (1 - ue)) ** 2))))   # the tail thin, the head round and closed
@@ -74,7 +74,7 @@ def shiva():
     sk, dp = P.skin, P.deepen
     try: P.skin = lambda s, **k: sk(s, **{**k, 'keep': .7, 'red': .07, 'oil': .10}); os.environ['HEAD_'] = ''; s = P.person('shiva')
     finally: P.skin, P.deepen = sk, dp
-    ashes(s); s.facecfg.update(lockslong=.16, locks=330); s.hl, s.hln = (.094, .096, .088, .050, .010, .010, -.04, -.075), 3000; drop(s, 'drape', 'tail', 'fan', 'knot', 'wrap'); tiger(s); mark(s, [([(-.0002, .0265), (.0030, .0375), (0, .0505)], .0016), ([(0, .0265), (-.0030, .0375), (0, .0505)], .0016)], '#5a0c0e', k=.95, name='eye3o'); mark(s, [([(0, .029), (0, .0385), (0, .048)], .0044)], '#c22a1c', k=.75, name='eye3m'); serpent(s); top = jata(s); moon(s, Vector((.060, -.022, top + .066)), .026); seedbands(s, rudraksha()); garland(s, 'mala2', .17, .0082, rudraksha(), .11, 1.8); return s
+    ashes(s); s.facecfg.update(lockslong=.16, locks=330); real.ROOTFINE.add('h_combed'); s.hl, s.hln = (.094, .096, .088, .050, .010, .010, -.04, -.075), 3000; drop(s, 'drape', 'tail', 'fan', 'knot', 'wrap'); tiger(s); mark(s, [([(-.0002, .0265), (.0030, .0375), (0, .0505)], .0016), ([(0, .0265), (-.0030, .0375), (0, .0505)], .0016)], '#5a0c0e', k=.95, name='eye3o'); mark(s, [([(0, .029), (0, .0385), (0, .048)], .0044)], '#c22a1c', k=.75, name='eye3m'); serpent(s); top = jata(s); moon(s, Vector((.060, -.022, top + .066)), .026); seedbands(s, rudraksha()); garland(s, 'mala2', .17, .0082, rudraksha(), .11, 1.8); return s
 def jasmine(s, n=120):   # a string of fresh jasmine laid over the hair behind the crown, its ends falling beside the neck
     m = mat('jasmin', '#f6f1e2', .55); p = m.node_tree.nodes['Principled BSDF']; p.inputs['Subsurface Weight'].default_value = .5; p.inputs['Subsurface Scale'].default_value = .003; rg = np.random.default_rng(3); ez = s.j('l-eye').z; P = []
     for i in range(n):
@@ -99,6 +99,6 @@ def picture(w, views, out, h, spl):
     V_ = {'face': ((-.60, -2.35, ez + .03), (0, -.05, ez + .010), 84, .8), 'half': ((-.85, -3.5, ez - .14), (0, -.02, ez - .19), 52, .8), 'full': ((-.9, -7.6, 1.15), (0, 0, .98), 62, .6)}
     pose3(s, V_['face'][0], yaw=2 if w == 'parvati' else 6, left='belt' if w == 'kartikeya' else 'loose', **(dict(head=(3, 3, -6)) if w == 'parvati' else {}))
     if w != 'parvati': from acting import palm; s.aim('upperarm01.R', (-.42, -.10, -1)); s.aim('lowerarm01.R', (-.30, -.95, .10)); s.aim('wrist.R', (-.10, -1, .15)); palm(s, 'R', (1, 0, 0)); curl(s, 'R', 62); staff(s, 'R', w == 'shiva')
-    place(**(dict(k=.85, key=1.15, rim=.85, cards=.65, face=2.2) if w == 'parvati' else dict(k=.72, key=1.25, rim=.75, cards=.50))); print('built %.0f s' % (time.time() - T), flush=True)
+    place(**(dict(k=.80, key=1.10, rim=.80, cards=.60, face=1.7) if w == 'parvati' else dict(k=.78, key=1.25, rim=.75, cards=.55, face=1.5) if w == 'kartikeya' else dict(k=.72, key=1.25, rim=.75, cards=.50))); print('built %.0f s' % (time.time() - T), flush=True)
     for v in views.split(','): l, a, f, r = V_[v]; gaze(s, l); cm = camera(l, a, f); cm.data.dof.use_dof = v != 'full'; cm.data.dof.focus_distance = (Vector(l) - Vector((0, 0, ez))).length - .1; cm.data.dof.aperture_fstop = 10; W = int(h * r); pn = out % (os.environ['WHO_P'] + '_' + v); shoot(pn + '.png', W, h, spl); film(pn + '.png', pn + '.jpg', glowback(palace(W, h, **BACK[v]), s, ez, w), grain=.004, glow=.20 if w in ('parvati', 'shiva') else .12); print(w, v, '%.0f s' % (time.time() - T), flush=True)
 if __name__ == '__main__': picture(ASK[1], ASK[2], ASK[3], int(ASK[4]), int(ASK[5]))

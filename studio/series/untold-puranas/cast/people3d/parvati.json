@@ -93,7 +93,7 @@
    "nose/nose-point-width-decr": 0.5,
    "nose/nose-width2-decr": 0.3
   },
-  "tone": "#cc9870",
+  "tone": "#c08c64",
   "iris": [
    [
     0.012,
@@ -112,9 +112,9 @@
    ]
   ],
   "brow": {
-   "arch": 1.25,
-   "tilt": -0.0015,
-   "wide": 0.62,
+   "arch": 1.05,
+   "tilt": -0.0005,
+   "wide": 0.82,
    "n": 1250
   },
   "stache": null,
@@ -134,10 +134,10 @@
   "blouse": "#0d5a3e",
   "age": 0.03,
   "look": {
-   "eyeBlink": 0.2,
+   "eyeBlink": 0.08,
    "mouthSmile": 0.3,
-   "browInnerUp": 0.22,
-   "cheekSquint": 0.1
+   "browInnerUp": 0.14,
+   "cheekSquint": 0.0
   },
   "cap": {
    "head/head-diamond": 0.0,
