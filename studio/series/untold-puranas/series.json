@@ -126,7 +126,14 @@
    "desc": "child Ganesha: vermilion (sindoor) skin, elephant head with one tusk, gold crown, yellow dhoti, red sash, modak",
    "approved_by": "user",
    "date": "2026-12-17",
-   "reel": "P02"
+   "reel": "P02",
+   "b3d": {
+    "file": "art/b3d/ganesha_real.py",
+    "approved_by": "user",
+    "date": "2027-01-02",
+    "desc": "realistic 3D: elephant head sculpted in engine/b3d/elephant3.py, human warm Indian skin head and body (owner: \"make Ganesha human skin color\"), one tusk on his left, gold tiered crown, ash lines, yellow dhoti, red sash, modak",
+    "picture": "reels/_rich_looks/3d_ganesha_sheet.jpg"
+   }
   },
   "parvati": {
    "look": "parvati_a",
