@@ -6,7 +6,7 @@ Every machine draws small pieces of about 40 pictures; whatever is not HERE is s
 Machines are switched off when nothing is left, when this program ends for any reason, and by a watchdog of its own (--watch) if this program itself dies."""
 import sys, os, json, time, subprocess, threading, glob, re, argparse, importlib
 if not os.environ.get('RATE'): os.environ['RATE'] = '60'   # the machines draw 60 a second: count the same way here (forgotten once, Dec 27 2026)
-A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('out'); A.add_argument('work'); A.add_argument('--machines', type=int, default=4); A.add_argument('--hours', type=float, default=5); A.add_argument('--gpus', default='T4,L4,G4'); A.add_argument('--watch', type=int); A.add_argument('--lanes', type=int, default=3); A.add_argument('--dry', action='store_true'); A.add_argument('--names'); A.add_argument('--who'); A.add_argument('--plan'); A.add_argument('--first', default=''); A.add_argument('--adopt', action='store_true'); A.add_argument('--auto', action='store_true'); A.add_argument('--empty', action='store_true'); A.add_argument('--keep', action='store_true'); A.add_argument('--step', type=int, default=1)
+A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('out'); A.add_argument('work'); A.add_argument('--machines', type=int, default=4); A.add_argument('--hours', type=float, default=5); A.add_argument('--gpus', default='T4,L4,G4'); A.add_argument('--watch', type=int); A.add_argument('--lanes', type=int, default=3); A.add_argument('--dry', action='store_true'); A.add_argument('--names'); A.add_argument('--shots'); A.add_argument('--who'); A.add_argument('--plan'); A.add_argument('--first', default=''); A.add_argument('--adopt', action='store_true'); A.add_argument('--auto', action='store_true'); A.add_argument('--empty', action='store_true'); A.add_argument('--keep', action='store_true'); A.add_argument('--step', type=int, default=1)
 a = A.parse_args(); W = os.path.abspath(os.path.expanduser(a.work)); OUT = os.path.abspath(os.path.expanduser(a.out)); BEAT = W + '/beat'; names = a.names.split(',') if a.names else ['m%d' % (k + 1) for k in range(a.machines)]   # --names m2: a second leader with its own machine, its own <work folder> and its own --who (a GPU and a processor machine side by side, P05); os.makedirs(OUT, exist_ok=True)
 def colab(*q, t=60):
     try: return subprocess.run(['colab', *q], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=t)
@@ -30,7 +30,7 @@ def need():   # every picture of the film that is not here yet: {folder: [number
     for c in M.SHOTS:
         for q in c['who']: N['%s_%s' % (c['id'], q['who'])] = list(range(c['n']))
         N[c['id'] + '_set'] = [i for i in range(c['n']) if not (i % c.get('every', 1) and i != c['n'] - 1 and not any(x <= i / M.FPS <= y for x, y in c.get('dense', ())))]
-    return {d: [i for i in L if i % a.step == 0 and not os.path.exists('%s/%s/%04d.png' % (OUT, d, i))] for d, L in N.items() if not a.who or d.split('_')[1] in a.who.split(',')}   # --who krishna,set = only these
+    return {d: [i for i in L if i % a.step == 0 and not os.path.exists('%s/%s/%04d.png' % (OUT, d, i))] for d, L in N.items() if (not a.who or d.split('_')[1] in a.who.split(',')) and (not a.shots or d.split('_')[0] in a.shots.split(','))}   # --shots 01,11 = only these (each shot of a person comes whole from ONE kind of machine); --who krishna,set = only these
 RUN = time.strftime('%H%M'); PIECE = 40 if a.step == 1 else 240; given = {}   # piece -> (machine, time)
 def pieces(kind):   # the pieces still to do for 'set' or a person
     f = [(x.split(':') + ['0'])[:2] for x in a.first.split(',') if x]   # --first 07_shishupala:200,09b_shishupala = these pictures (from number 200 on) before all others
@@ -43,7 +43,7 @@ def take(kind, m):
 NODE = r'''
 import os, sys, json, glob, subprocess, re
 Q = json.loads(sys.argv[1] if len(sys.argv) > 9 else QUERY); os.chdir('/content')
-ENV = 'export B3D_HOME=/content/b3 GPU=1 RATE=60 PYTHONUNBUFFERED=1 PYTHONPATH=/content/repo/studio/engine/b3d:' + Q['art'] + '; cd /content/repo/studio; '
+ENV = 'export B3D_HOME=/content/b3 ' + ('' if Q.get('cpu') else 'GPU=1 ') + 'RATE=60 PYTHONUNBUFFERED=1 PYTHONPATH=/content/repo/studio/engine/b3d:' + Q['art'] + '; cd /content/repo/studio; '
 def bg(cmd, log): subprocess.Popen('nohup bash -c "%s" > %s 2>&1 &' % (cmd.replace('"', '\\"').replace('$', '\\$'), log), shell=True, start_new_session=True)
 if not os.path.exists('go'):
     open('go', 'w').write('1'); bg('cd /content; cat k.a? > kit.tar && cat m.a? > kit2.tar && rm -f k.a? m.a?; bash setup.sh; mkdir -p b3; tar xf kit2.tar -C b3; cp extra_* b3/; cd b3; for f in extra_*; do [ -e $f ] && mv $f ${f#extra_}; done; touch /content/ready', 'setup.log')
@@ -120,12 +120,12 @@ def work(k, n, had=False):
         say(n, 'kit uploaded')
     if a.auto:
         r = None
-        while r is None and not stopall.is_set(): r = ask(n, dict(lanes={}, jobs={}, ack=None, pack='', mod=a.mod, art=ART))
+        while r is None and not stopall.is_set(): r = ask(n, dict(lanes={}, jobs={}, ack=None, pack='', mod=a.mod, art=ART, cpu=a.gpus == 'CPU'))
         lanes = auto(r['cpu'], r['vram']); say(n, r['cpu'], 'cores, lanes', lanes)
     else: lanes = plan(k)
     room = len(lanes); jobs = {l: {} for l in lanes}; mine = {}; ack = pack = None; c = 0; bad = 0; last = time.time(); idle = 0
     while not stopall.is_set() and time.time() < END:
-        c += 1; pack = '%s%s_%d' % (n, RUN, c); r = ask(n, dict(lanes=lanes, jobs=jobs, ack=ack, pack=pack, mod=a.mod, art=ART))
+        c += 1; pack = '%s%s_%d' % (n, RUN, c); r = ask(n, dict(lanes=lanes, jobs=jobs, ack=ack, pack=pack, mod=a.mod, art=ART, cpu=a.gpus == 'CPU'))
         if r is None:
             bad += 1; say(n, 'no answer', bad)
             if bad >= 6: return
