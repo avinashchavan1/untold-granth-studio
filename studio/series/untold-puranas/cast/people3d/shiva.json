@@ -139,9 +139,9 @@
   ],
   "age": 0.08,
   "look": {
-   "eyeBlink": 0.3,
-   "mouthSmile": 0.36,
-   "browInnerUp": 0.14
+   "eyeBlink": 0.22,
+   "mouthSmile": 0.2,
+   "browInnerUp": 0.24
   },
   "ash": 1,
   "kajal": 1,
