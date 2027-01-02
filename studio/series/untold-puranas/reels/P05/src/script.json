@@ -229,11 +229,11 @@
    "tail": 0.14,
    "id": 5,
    "voice": "narrator",
-   "hi": "पर गणेश जी ने, माता-पिता को बिठाया, और सात बार, उन्हीं की परिक्रमा की।",
+   "hi": "पर गणेश जी ने, माता-पिता की पूजा की, और सात बार, उन्हीं की परिक्रमा की।",
    "units": [
-    "[warmly] पर गणेश जी ने, माता-पिता को बिठाया, और सात बार, उन्हीं की परिक्रमा की।"
+    "[warmly] पर गणेश जी ने, माता-पिता की पूजा की, और सात बार, उन्हीं की परिक्रमा की।"
    ],
-   "en": "But Ganesh ji seated his mother and father, and walked around them seven times.",
+   "en": "But Ganesh ji worshipped his mother and father, and walked around them seven times.",
    "cite": "Shiva Purana 2.4.19.23-26"
   },
   {
@@ -270,12 +270,12 @@
    "tail": 0.14,
    "id": 8,
    "voice": "narrator",
-   "hi": "आपने सुना होगा, इनाम प्रथम पूजा थी। वो पद्म पुराण की कथा है। शिव पुराण में, वो वरदान, उन्हें पहले ही मिल चुका था।",
+   "hi": "आपने सुना होगा, इनाम प्रथम पूजा थी, जैसे पद्म पुराण में। शिव पुराण में, वो वरदान उन्हें पहले ही मिल चुका था।",
    "units": [
-    "[curious] आपने सुना होगा, इनाम प्रथम पूजा थी। वो पद्म पुराण की कथा है।",
-    "[confident] शिव पुराण में, वो वरदान, उन्हें पहले ही मिल चुका था।"
+    "[curious] आपने सुना होगा, इनाम प्रथम पूजा थी, जैसे पद्म पुराण में।",
+    "[confident] शिव पुराण में, वो वरदान उन्हें पहले ही मिल चुका था।"
    ],
-   "en": "You may have heard the prize was first worship. That is the Padma Purana. In the Shiva Purana, he already had that blessing.",
+   "en": "You may have heard the prize was first worship, as in the Padma Purana. In the Shiva Purana, he already had that blessing.",
    "cite": "Padma Purana, Srishti Khanda 63.11-17; Shiva Purana 2.4.18.23"
   },
   {
@@ -284,11 +284,11 @@
    "tail": 0.14,
    "id": 9,
    "voice": "narrator",
-   "hi": "कार्तिकेय जी पूरी पृथ्वी घूमकर लौटे, तो विवाह हो चुका था!",
+   "hi": "कार्तिकेय जी लौटे, तो विवाह हो चुका था!",
    "units": [
-    "[serious] कार्तिकेय जी पूरी पृथ्वी घूमकर लौटे, तो विवाह हो चुका था!"
+    "[serious] कार्तिकेय जी लौटे, तो विवाह हो चुका था!"
    ],
-   "en": "Kartikeya ji came back from circling the earth. The wedding was already over!",
+   "en": "Kartikeya ji came back. The wedding was already over!",
    "cite": "Shiva Purana 2.4.20.9-13"
   },
   {
@@ -324,11 +324,11 @@
    "tail": 0.14,
    "id": 12,
    "voice": "narrator",
-   "hi": "पर शिव पुराण कहता है, पुत्र के प्रेम में, हर अमावस्या को भगवान शिव, और हर पूर्णिमा को माता पार्वती, उनसे मिलने जाते हैं।",
+   "hi": "पर हर अमावस्या को भगवान शिव, और हर पूर्णिमा को माता पार्वती, पुत्र के प्रेम में, उनसे मिलने जाते हैं।",
    "units": [
-    "[warmly] पर शिव पुराण कहता है, पुत्र के प्रेम में, हर अमावस्या को भगवान शिव, और हर पूर्णिमा को माता पार्वती, उनसे मिलने जाते हैं।"
+    "[warmly] पर हर अमावस्या को भगवान शिव, और हर पूर्णिमा को माता पार्वती, पुत्र के प्रेम में, उनसे मिलने जाते हैं।"
    ],
-   "en": "But the Shiva Purana says: out of love for their son, every new moon Lord Shiva, and every full moon Mata Parvati, go to meet him.",
+   "en": "But every new moon Lord Shiva, and every full moon Mata Parvati, go to meet him, out of love for their son.",
    "cite": "Shiva Purana 2.4.20.36-37",
    "reveal": true
   },
