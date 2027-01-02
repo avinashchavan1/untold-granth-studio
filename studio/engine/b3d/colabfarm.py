@@ -46,7 +46,7 @@ Q = json.loads(sys.argv[1] if len(sys.argv) > 9 else QUERY); os.chdir('/content'
 ENV = 'export B3D_HOME=/content/b3 GPU=1 RATE=60 PYTHONUNBUFFERED=1 PYTHONPATH=/content/repo/studio/engine/b3d:' + Q['art'] + '; cd /content/repo/studio; '
 def bg(cmd, log): subprocess.Popen('nohup bash -c "%s" > %s 2>&1 &' % (cmd.replace('"', '\\"').replace('$', '\\$'), log), shell=True, start_new_session=True)
 if not os.path.exists('go'):
-    open('go', 'w').write('1'); bg('cd /content; cat k.a? > kit.tar && cat m.a? > kit2.tar && rm -f k.a? m.a?; bash setup.sh; mkdir -p b3; tar xf kit2.tar -C b3; cp extra_* b3/; cd b3; for f in extra_*; do mv $f ${f#extra_}; done; touch /content/ready', 'setup.log')
+    open('go', 'w').write('1'); bg('cd /content; cat k.a? > kit.tar && cat m.a? > kit2.tar && rm -f k.a? m.a?; bash setup.sh; mkdir -p b3; tar xf kit2.tar -C b3; cp extra_* b3/; cd b3; for f in extra_*; do [ -e $f ] && mv $f ${f#extra_}; done; touch /content/ready', 'setup.log')
 if os.path.exists('ready'):
     for l, who in Q['lanes'].items():
         if os.path.exists(l): continue
@@ -88,7 +88,7 @@ def left(): return sum(len(L) for L in need().values())
 def job(p, who):
     d, x, y = p; sh = d.split('_')[0]
     if who == 'set': return "PICK='%d <= i <= %d and i %% %d == 0' /content/v/bin/python engine/b3d/cine_set.py %s /content/f %s 1280 20\n" % (x, y, a.step, a.mod, sh)
-    return "import sys\nos.environ['FRAMES'] = '%d-%d'; os.environ['PART'] = '0/%d'\nC.shoot(M, who, s, A, '/content/f', '%s', 720, 1280, 5)\n" % (x, y, a.step, sh)
+    return "import sys, importlib\nsys.modules.pop('%s', None); M = importlib.import_module('%s')\n" % (a.mod, a.mod) + "os.environ['FRAMES'] = '%d-%d'; os.environ['PART'] = '0/%d'\nC.shoot(M, who, s, A, '/content/f', '%s', 720, 1280, 5)\n" % (x, y, a.step, sh)
 def machine(k):
     n = names[k]; gp = a.gpus.split(','); g = k   # the machines ask for different kinds at the same time
     while not stopall.is_set() and left() and time.time() < END:

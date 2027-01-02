@@ -194,6 +194,24 @@
         "speed": 0.95
       },
       "f0_hz": 144
+    },
+    "ashwatthama": {
+      "engine": "elevenlabs",
+      "model": "eleven_v4",
+      "language": "hi",
+      "fx": "highpass=f=70,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=1.5",
+      "mix_gain": 1.0,
+      "chosen": "Claude's pick, Jan 1 2027 (owner: 'You just pick what seems best'), best of 4 on his own M27 line; likeness to Karna's voice .45 (Raunak .56-.60), to Shri Krishna's .20",
+      "voice_id": "8WmSvG0bwxybNvWVamWH",
+      "name": "Reyaansh - Powerful Mythology Narrator",
+      "character": "Ashwatthama: a brahmin warrior, proud and wounded; the pride is real, the hurt lies under it. Tags [proud] [hurt]; [intense] makes him shout (190 Hz)",
+      "voice_settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.4,
+        "speed": 1.0
+      },
+      "f0_hz": 145
     }
   }
 }

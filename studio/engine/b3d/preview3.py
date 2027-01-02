@@ -4,7 +4,7 @@ import sys, os, glob, subprocess, textwrap; ARG = sys.argv[1:]; sys.argv = sys.a
 import cv2, numpy as np, importlib
 from PIL import Image, ImageDraw, ImageFont
 M = importlib.import_module(ARG[0]); root, audio, out = ARG[1:4]; W, H = 540, 960
-FONT = next(f for f in ('/System/Library/Fonts/Supplemental/Arial Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') if os.path.exists(f)); F1, F2 = ImageFont.truetype(FONT, 25), ImageFont.truetype(FONT, 15)
+FONT = next(f for f in ('/System/Library/Fonts/Supplemental/Arial Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', *glob.glob('/usr/share/fonts/**/Liberation*Sans-Bold.ttf', recursive=True), *glob.glob('/usr/local/lib/python3*/*-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Bold.ttf')) if os.path.exists(f)); F1, F2 = ImageFont.truetype(FONT, 25), ImageFont.truetype(FONT, 15)
 def load(d, n):
     have = {int(os.path.basename(f)[:4]): f for f in glob.glob(d + '/[0-9][0-9][0-9][0-9].png')}
     if not have: return None, n
