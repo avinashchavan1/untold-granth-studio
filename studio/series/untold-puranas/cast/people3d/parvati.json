@@ -1,0 +1,283 @@
+{
+ "name": "Mata Parvati",
+ "kind": "person",
+ "build": "devas_real.py parvati",
+ "sheet": {
+  "m": {
+   "gender": 0.03,
+   "age": 0.47,
+   "muscle": 0.4,
+   "weight": 0.47,
+   "proportions": 0.85,
+   "height": 0.58,
+   "cupsize": 0.45,
+   "firmness": 0.6,
+   "race": {
+    "asian": 0.0,
+    "caucasian": 0.95,
+    "african": 0.05
+   }
+  },
+  "g": {
+   "faceW": [
+    124,
+    1.0
+   ],
+   "jawW": [
+    87,
+    1.0
+   ],
+   "faceH": [
+    104,
+    1.0
+   ],
+   "noseW": [
+    30,
+    0.5
+   ],
+   "noseH": [
+    45,
+    1.0
+   ],
+   "tip": [
+    16,
+    0.6
+   ],
+   "eyeW": [
+    41,
+    0.3
+   ],
+   "gap": [
+    30,
+    0.4
+   ],
+   "eyeH": [
+    12.2,
+    0.3
+   ],
+   "tilt": [
+    6,
+    0.7
+   ],
+   "mouthW": [
+    48,
+    1.0
+   ],
+   "chin": [
+    37,
+    1.0
+   ],
+   "bridge": [
+    11.5,
+    0.7
+   ],
+   "lipH": [
+    15,
+    0.8
+   ],
+   "chinF": [
+    7,
+    1.0
+   ]
+  },
+  "b": {
+   "head/head-oval": 0.6,
+   "LR:cheek/{}-cheek-volume-incr": 0.35,
+   "mouth/mouth-lowerlip-volume-incr": 0.35,
+   "mouth/mouth-upperlip-volume-incr": 0.2,
+   "chin/chin-width-decr": 0.4
+  },
+  "tone": "#bd8c68",
+  "iris": [
+   [
+    0.012,
+    0.004,
+    0.0016
+   ],
+   [
+    0.07,
+    0.024,
+    0.006
+   ],
+   [
+    0.17,
+    0.06,
+    0.015
+   ]
+  ],
+  "brow": {
+   "arch": 1.35,
+   "tilt": 0.002,
+   "wide": 0.5,
+   "n": 620
+  },
+  "stache": null,
+  "beard": null,
+  "hc": [
+   1.0,
+   0.06,
+   0.24
+  ],
+  "head": "leaf",
+  "wave": 2.0,
+  "cloth": [
+   "#b3101c",
+   "#e2ae3c",
+   "#c01420"
+  ],
+  "blouse": "#0d5a3e",
+  "age": 0.03,
+  "look": {
+   "eyeBlink": 0.18,
+   "mouthSmile": 0.4,
+   "cheekSquint": 0.06,
+   "browInnerUp": 0.16
+  }
+ },
+ "face": [
+  [
+   "LR:eyes/{}-eye-scale-incr",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-trans-out",
+   0.5
+  ],
+  [
+   "LR:eyes/{}-eye-push1-out",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-push2-out",
+   0.75
+  ],
+  [
+   "LR:eyes/{}-eye-height1-incr",
+   0.55
+  ],
+  [
+   "LR:eyes/{}-eye-height2-incr",
+   0.04
+  ],
+  [
+   "LR:eyes/{}-eye-corner1-up",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-corner2-down",
+   1.0
+  ],
+  [
+   "nose/nose-point-down",
+   0.41
+  ],
+  [
+   "nose/nose-scale-vert-decr",
+   0.22
+  ],
+  [
+   "nose/nose-trans-down",
+   0.31
+  ],
+  [
+   "nose/nose-volume-incr",
+   0.04
+  ],
+  [
+   "nose/nose-septumangle-incr",
+   0.17
+  ],
+  [
+   "nose/nose-base-up",
+   0.21
+  ],
+  [
+   "eyebrows/eyebrows-trans-forward",
+   0.45
+  ],
+  [
+   "eyebrows/eyebrows-trans-down",
+   0.03
+  ],
+  [
+   "mouth/mouth-scale-horiz-decr",
+   0.28
+  ],
+  [
+   "mouth/mouth-trans-up",
+   0.35
+  ],
+  [
+   "head/head-scale-horiz-decr",
+   0.3
+  ],
+  [
+   "head/head-invertedtriangular",
+   0.04
+  ],
+  [
+   "head/head-diamond",
+   0.35
+  ],
+  [
+   "head/head-fat-decr",
+   0.3
+  ],
+  [
+   "chin/chin-height-decr",
+   0.42
+  ],
+  [
+   "chin/chin-prominent-incr",
+   0.45
+  ],
+  [
+   "chin/chin-prognathism-incr",
+   0.34
+  ],
+  [
+   "head/head-oval",
+   0.6
+  ],
+  [
+   "LR:cheek/{}-cheek-volume-incr",
+   0.35
+  ],
+  [
+   "mouth/mouth-lowerlip-volume-incr",
+   0.35
+  ],
+  [
+   "mouth/mouth-upperlip-volume-incr",
+   0.2
+  ],
+  [
+   "chin/chin-width-decr",
+   0.4
+  ]
+ ],
+ "mm": {
+  "eyeW": 35.60107621321725,
+  "gap": 27.378078315258026,
+  "eyeH": 12.206853139212171,
+  "pupils": 60.2191149436848,
+  "tilt": 7.907697492425329,
+  "bridge": 18.3169548034668,
+  "brow": 4.97942115262174,
+  "tip": 16.00169317700616,
+  "noseH": 46.95950353841977,
+  "noseW": 30.000542024637518,
+  "nasolab": 101.08373127060038,
+  "mouthW": 48.016923243175924,
+  "faceW": 143.75888687579902,
+  "jawW": 99.3410036363749,
+  "faceH": 102.10538967882121,
+  "lipH": 16.230017319974422,
+  "chin": 38.91586882042702,
+  "chinF": 7.024478565313871
+ },
+ "films": [
+  "P05"
+ ],
+ "chosen": "draft, waiting for the owner"
+}

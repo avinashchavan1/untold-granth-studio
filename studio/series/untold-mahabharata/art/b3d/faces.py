@@ -2,7 +2,7 @@
 The people live in cast/people3d/<who>.json, not here. Looks come from the text first, then the man's homeland, then how TV versions type him (age, hair, headgear only; never an actor's face): research/M23_faces.md
 sheet: g = goals in mm for facefit (what differs from the average Indian man), b = shapes that give the head its character, m = body, then colours, hair, beard, headgear, cloth.
 python3 faces.py solve <who...>   (drafts only; a locked face refuses)      python3 faces.py part <n>   (new crowd people for all who are too alike)"""
-import sys, os, json; import castlib as C; SERIES = 'untold-mahabharata'
+import sys, os, json; import castlib as C; SERIES = os.environ.get('SERIES', 'untold-mahabharata')
 B = lambda age, muscle, weight, height, cauc=.80, afr=.20, asia=0.0, prop=.88: dict(gender=1.0, age=age, muscle=muscle, weight=weight, proportions=prop, height=height, cupsize=.5, firmness=.5, race=dict(asian=asia, caucasian=cauc, african=afr))
 BLACK, GREY, WHITE, BROWN = (1.0, .06, .24), (1.0, .05, .28, .62), (.03, .05, .30), (.86, .34, .28)
 DARK, HONEY, HAZEL = (((.010, .0036, .0015), (.060, .019, .005), (.150, .052, .013)), ((.016, .006, .002), (.120, .050, .010), (.330, .150, .030)), ((.012, .009, .004), (.085, .070, .025), (.210, .180, .070)))
