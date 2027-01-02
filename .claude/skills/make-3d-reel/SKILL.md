@@ -118,6 +118,10 @@ After every film: each new fault goes into the table below the same day, with th
 | M27: the cloud session slept while nobody spoke, the leader died, the machine switched itself off | a night | stay in the turn until the render is done; pictures already here are never lost |
 | M27: joining ran in the background of a Colab machine: "idle", switched off after half an hour, 2 shots lost | 40 minutes | `colab_join.py`: the joining runs in the foreground of plain 8-core machines, pictures come from the masters repo in a minute |
 | M27: uploading and joining while the GPU machine draws: the leader got no answers, all three crawled | 20 minutes | one thing at a time on one machine |
+| M27 (09): after giving the gem he drew his hand back so far that the forearm went behind the upper arm: a stump for the last 0.7 seconds. The poses had been measured, and the sheet of small pictures looked right | 77 pictures again (15 minutes, about half a unit) | seen from the side, a hand drawn back stays at least a forearm's length in front of the elbow (pull .12 m, not .26); look at the LAST second of every gesture enlarged, in the 5-a-second preview already |
+| M27 (09): a bent wrist showed a hard dark crease and a white spot, the hand looked stuck on | 218 pictures smoothed in 20 seconds, nothing drawn again | `wristfix.py <layers> <copy> <picture> x y`; look at every wrist enlarged when two hands meet |
+| M27 (01, 13): the sunlit edge of his beard shimmered: small white specks in other places in every picture; `calm3.py` steadied only DARK hair | two shots joined again | `rim=.15` on that person in that shot (`calm3.py`; not for a mouth seen from the side); measure the joined shot, not only the eye: mean change against both neighbours, worst spot |
+| Colab: a 300 MB upload broke off without stopping the command behind it, and the OLD pictures were joined again (M27) | 6 minutes | pictures can be changed ON the machine: send only the small script; compare the md5 before joining |
 
 ## 1. Start (a fresh machine)
 ```
@@ -243,5 +247,6 @@ Look at sheets of ALL frames, people on grey, then the joined film. Zoom in wher
 - Captions: a character's line lights up from the start of its sound file; when the file opens with a breath (Karna's "Devraj" starts 0.7 s in), start the caption at the first word (`<line>.align.json`).
 - **The full film (15 shots, 68.2 s, 60 fps, Dec 24 2026):** masters repo `3d/films/`: `M22R_full_60fps.mp4`, `M22R_words.mov` (words alone), `M22R_sound.wav`, `M22R_shots_60fps.tar` (every shot joined, to change one shot and join again).
 - **M24 (Shishupala, 15 shots, 76.9 s, 60 fps, Dec 27 2026):** `3d/films/`: `M24_shots_60fps.tar` (every shot joined; `shots_youtube/12.mp4` = the subscribe ending), `M24_words.mov`, `M24_words_youtube.mov`, `M24_sound.wav`, `M24_sound_youtube.wav`. `reel_qa.py` calls the dark curtains of the court a "dark band": look at the pictures it names, that one is scenery.
+- **M27 (Ashwatthama, 15 shots, 77.6 s, 60 fps, Jan 2 2027; waiting for the owner's OK):** `3d/films/`: `M27_full_60fps.mp4`, `M27_shots_60fps.tar`, `M27_words.mov`, `M27_sound.wav`.
 - **M22R approved by the owner Dec 25 2026 ("Looks good").** Calm version in `3d/films/`: `M22R_full_60fps_v3_calm.mp4`, `M22R_shots_60fps_v3.tar`; `M22R_words_youtube.mov`, `M22R_sound_youtube.wav`.
 - The approved-for-review scene: masters repo `3d/films/M22R_river_scene_60fps.mp4` (12.35 s, 741 pictures; five machines, about 1.5 h with one repair).

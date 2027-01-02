@@ -102,7 +102,7 @@ def frame(c, i, t, T, suf=''):
     for q in order(c):
         f = near('%s/%s_%s%s' % (a.root, c['id'], q['who'], suf), i)
         if not f: continue
-        prep = dust if q['who'] == 'brahmana' else specks; k = None if suf or not getattr(M, 'CALM', False) else calm3.calm(os.path.dirname(f), i, prep); L.append((q, (lambda p: shine(p) if q.get('orb') else p)(tidy(calm3.as16(k) if k is not None else prep(cv2.imread(f, -1))))))   # CALM = True in the film's module: the shine on hair no longer flickers (calm3.py)
+        prep = dust if q['who'] == 'brahmana' else specks; k = None if suf or not getattr(M, 'CALM', False) else calm3.calm(os.path.dirname(f), i, prep, rim=q.get('rim', 0)); L.append((q, (lambda p: shine(p) if q.get('orb') else p)(tidy(calm3.as16(k) if k is not None else prep(cv2.imread(f, -1))))))   # CALM = True in the film's module: the shine on hair no longer flickers (calm3.py)
     h, w = (L[0][1] if L else bg).shape[:2]; im = cv2.resize(bg, (w, h), interpolation=cv2.INTER_LANCZOS4 if bg.shape[0] < h else cv2.INTER_AREA); amb = cv2.GaussianBlur(im, (0, 0), h * .02)
     if c.get('halo'):   # the sun behind Surya Dev's head: a soft disc and slow rays, a real point in the same world
         l, at, lens, fo, ro = cam_at(c, t); f = np.array(at) - l; f /= np.linalg.norm(f); r_ = np.cross(f, (0, 0, 1)); r_ /= np.linalg.norm(r_); u = np.cross(r_, f); d = (np.array(c['halo']) if c['halo'] != 1 else np.array(M.SE) + (0, .25, .04)) - l; soft_ = min(1, z / 3.0) if (z := d @ f) else 1; k = lens / 24 * h; cx, cy, R0 = w / 2 + d @ r_ / z * k, h / 2 - d @ u / z * k, .30 / z * k; y_, x_ = np.mgrid[0:h, 0:w].astype('f'); rr = np.hypot(x_ - cx, y_ - cy) / R0; an = np.arctan2(y_ - cy, x_ - cx)

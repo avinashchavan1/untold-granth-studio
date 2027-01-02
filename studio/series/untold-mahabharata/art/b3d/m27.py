@@ -37,7 +37,7 @@ def shots():
     S = [
     # 1 the claim: his face, no gem, alone on the empty plain
     (4.0, dict(id='01', at=0.0, set='kuru_dusk', light='dclose', near=0, stop=2.4, cam=cam([(0, (-.50, -2.00, 1.62)), (4, (-.34, -1.62, 1.68))], [(0, (0, 0, 1.67)), (4, (0, 0, 1.72))], [(0, 37), (4, 37)], f),
-        who=[As(route=M['a1'], floor=0, mood=[(0, 'sad', .5), (2.4, 'resolve', .5)], look=[(0, (.5, -2.2, 1.05)), (1.6, (.5, -2.2, 1.05)), (2.7, (-.36, -1.75, 1.67)), (4, (-.34, -1.62, 1.68))], head=[(0, (4, 0, 0)), (1.6, (4, 0, 0)), (2.9, (0, 0, 0))], arms={'R': low, 'L': low}, blinks=(1.5,), seed=3)])),
+        who=[As(rim=.15, route=M['a1'], floor=0, mood=[(0, 'sad', .5), (2.4, 'resolve', .5)], look=[(0, (.5, -2.2, 1.05)), (1.6, (.5, -2.2, 1.05)), (2.7, (-.36, -1.75, 1.67)), (4, (-.34, -1.62, 1.68))], head=[(0, (4, 0, 0)), (1.6, (4, 0, 0)), (2.9, (0, 0, 0))], arms={'R': low, 'L': low}, blinks=(1.5,), seed=3)])),
     # 1b the stake: the curse had a number; one finger goes up
     (3.0, dict(id='01b', at=sub(1, 1), set='kuru_morning', light='close', near=0, stop=2.4, cam=cam([(0, (.34, -2.04, 1.50)), (3, (.24, -1.84, 1.52))], [(0, (-.13, 0, 1.49)), (3, (-.13, 0, 1.51))], [(0, 34), (3, 34)], (0, -.08, 1.65)),
         who=[W('krishna', route=M['k1'], floor=0, mood=[(0, 'calm'), (1.4, 'resolve', .5)], look=[(0, (.5, -2.6, 1.55))], arms={'R': [(0, 'calm'), (.2, 'calm'), (1.9, 'raised')], 'L': calm}, finger=((.6, 0), (1.9, 1)), blinks=(.9,), seed=5)])),
@@ -76,7 +76,7 @@ def shots():
     (7.0, dict(id='12', each=1, at=L_[12], set='kuru_night', extra='seven', stop=8.0, ev=.10, cam=cam([(0, (0, -6.0, 1.50)), (7, (0, -5.2, 1.60))], [(0, (0, 20, 6.2)), (7, (0, 20, 8.0))], [(0, 25), (7, 25)], (0, 20, 8)), who=[])),
     # 13 the question goes to us; loops into the hook
     (7.0, dict(id='13', at=L_[13], set='kuru_dusk', light='dclose', near=0, stop=2.4, cam=cam([(0, (-.30, -1.55, 1.68)), (7, (-.50, -2.00, 1.62))], [(0, (0, 0, 1.72)), (7, (0, 0, 1.67))], [(0, 37), (7, 37)], f),
-        who=[As(route=M['a1'], floor=0, mood=[(0, 'sad', .6), (1.6, 'knowing', .4), (5.2, 'sad', .5)], look=[(0, (.5, -2.2, 1.1)), (.5, (.5, -2.2, 1.1)), (1.6, (-.34, -1.6, 1.68)), (5.2, (-.45, -1.9, 1.63)), (6.9, (.5, -2.2, 1.05))], head=[(0, (4, 0, 0)), (.5, (4, 0, 0)), (1.8, (0, 0, 0)), (5.2, (0, 0, 0)), (6.9, (4, 0, 0))], arms={'R': low, 'L': low}, blinks=(1.1, 3.4, 5.4), seed=25)]))]
+        who=[As(rim=.15, route=M['a1'], floor=0, mood=[(0, 'sad', .6), (1.6, 'knowing', .4), (5.2, 'sad', .5)], look=[(0, (.5, -2.2, 1.1)), (.5, (.5, -2.2, 1.1)), (1.6, (-.34, -1.6, 1.68)), (5.2, (-.45, -1.9, 1.63)), (6.9, (.5, -2.2, 1.05))], head=[(0, (4, 0, 0)), (.5, (4, 0, 0)), (1.8, (0, 0, 0)), (5.2, (0, 0, 0)), (6.9, (4, 0, 0))], arms={'R': low, 'L': low}, blinks=(1.1, 3.4, 5.4), seed=25)]))]
     for (w, a), b in zip(S, S[1:] + [None]): a.setdefault('light', a['set'].split('_')[1]); a['dur'] = round((b[1]['at'] if b else TOTAL) - a['at'], 3); fit(a, w)
     return [a for _, a in S]
 # ---- people
@@ -132,7 +132,7 @@ def moment(s, who, c, q, t):
         a, b, e, f_ = [x * k for x in q['touch']]; w = sm(a, b) * (1 - sm(e, f_)); w > 0 and _two(s, 'R', w); w > 0 and _hand(s, 'R', (-.05, -.29, .02), (.155, .04, .245), (.55, .60, .58), (.10, .80, -.60), w); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), _gemat(s) + V((-.016, -.012, -.010)), w)
     if q.get('pass_') and who == 'ashwatthama':   # he lowers the stone into the open palm, then draws his hand back
         a, b = [x * k for x in q['pass_']]; H = V(frame_of(q, q['route'], t)[3](HAND)); w = 1.0; z_ = sm(b - .15 * k, b + .55 * k);   # first back, then down: the hand once fell straight through the other one
-        u = 1 - sm(a - .9 * k, a); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), H + V((0, .03 * u + .26 * z_, .022 + .075 * u + .05 * sm(a, b))), w)
+        u = 1 - sm(a - .9 * k, a); w > 0 and _reach(s, 'R', lambda: _tips(s, 'R'), H + V((0, .03 * u + .12 * z_, .022 + .075 * u + .05 * sm(a, b))), w)
     if q.get('touch') or q.get('pass_'): import look3; look3.armhair(s, s.hm)
     g = q.get('gem')
     if who == 'ashwatthama':
