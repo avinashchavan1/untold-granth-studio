@@ -54,10 +54,10 @@ def shine(p, k=2.6):   # a light that floats beside a person ('orb' in his dict)
     q = 1 - (1 - np.clip(a_, 0, 1)) ** (1 + (k - 1) * n); return p * np.where(a_ > 1e-4, q / np.maximum(a_, 1e-4), 1)[..., None]
 def disc(p, r):   # out of focus the way a lens does it: every point becomes a small disc
     k = int(math.ceil(r)); y, x = np.mgrid[-k:k + 1, -k:k + 1]; m = np.clip(r + .5 - np.hypot(x, y), 0, 1).astype('f'); return cv2.filter2D(p, -1, m / m.sum(), borderType=cv2.BORDER_REPLICATE)
-R_ = np.random.default_rng(7); PET = [dict(p=R_.uniform((-3.5, -5.5, .3), (3.5, 2.5, 3.2)), v=R_.uniform((-.5, -.9, -.32), (.1, -.3, -.10)), s=R_.uniform(.016, .028), f=R_.uniform(0, 6.28, 3), w=R_.uniform(1.5, 4, 3), c=((60, 150, 245), (70, 190, 255), (110, 60, 220))[i % 3]) for i in range(46)]
+R_ = np.random.default_rng(7); PET = [dict(p=R_.uniform((-3.5, -5.5, .3), (3.5, 2.5, 3.2)), v=R_.uniform((-.5, -.9, -.32), (.1, -.3, -.10)), s=R_.uniform(.016, .028), f=R_.uniform(0, 6.28, 3), w=R_.uniform(1.5, 4, 3), c=((60, 150, 245), (70, 190, 255), (110, 60, 220))[i % 3]) for i in range(276)]   # a shot uses 46 x its `petals` (1 = a few on the wind, 5 = a rain of flowers)
 def petals(im, c, t, T):   # a few marigold and rose petals, real points in the same world
     l, at, lens, fo, ro = cam_at(c, t); f = np.array(at) - l; f /= np.linalg.norm(f); r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); u = np.cross(r, f); h, w = im.shape[:2]; k = lens / 24 * h
-    for q in PET:
+    for q in PET[:int(46 * float(c.get('petals', 1)))]:
         p = q['p'] + q['v'] * T + .10 * np.sin(q['w'] * T + q['f']); p = (p - (-3.5, -5.5, .3)) % (7, 8, 2.9) + (-3.5, -5.5, .3); d = p - l; z = d @ f
         if z < (.55 if c.get('near', 1) else fo + .25): continue
         x, y = w / 2 + d @ r / z * k, h / 2 - d @ u / z * k; s = q['s'] / z * k; b = abs(1 / z - 1 / fo) * k * .010

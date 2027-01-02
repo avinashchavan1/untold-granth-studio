@@ -6,8 +6,8 @@ Every machine draws small pieces of about 40 pictures; whatever is not HERE is s
 Machines are switched off when nothing is left, when this program ends for any reason, and by a watchdog of its own (--watch) if this program itself dies."""
 import sys, os, json, time, subprocess, threading, glob, re, argparse, importlib
 if not os.environ.get('RATE'): os.environ['RATE'] = '60'   # the machines draw 60 a second: count the same way here (forgotten once, Dec 27 2026)
-A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('out'); A.add_argument('work'); A.add_argument('--machines', type=int, default=4); A.add_argument('--hours', type=float, default=5); A.add_argument('--gpus', default='T4,L4,G4'); A.add_argument('--watch', type=int); A.add_argument('--lanes', type=int, default=3); A.add_argument('--dry', action='store_true'); A.add_argument('--who'); A.add_argument('--plan'); A.add_argument('--first', default=''); A.add_argument('--adopt', action='store_true'); A.add_argument('--auto', action='store_true'); A.add_argument('--empty', action='store_true'); A.add_argument('--keep', action='store_true'); A.add_argument('--step', type=int, default=1)
-a = A.parse_args(); W = os.path.abspath(os.path.expanduser(a.work)); OUT = os.path.abspath(os.path.expanduser(a.out)); BEAT = W + '/beat'; names = ['m%d' % (k + 1) for k in range(a.machines)]; os.makedirs(OUT, exist_ok=True)
+A = argparse.ArgumentParser(); A.add_argument('mod'); A.add_argument('out'); A.add_argument('work'); A.add_argument('--machines', type=int, default=4); A.add_argument('--hours', type=float, default=5); A.add_argument('--gpus', default='T4,L4,G4'); A.add_argument('--watch', type=int); A.add_argument('--lanes', type=int, default=3); A.add_argument('--dry', action='store_true'); A.add_argument('--names'); A.add_argument('--who'); A.add_argument('--plan'); A.add_argument('--first', default=''); A.add_argument('--adopt', action='store_true'); A.add_argument('--auto', action='store_true'); A.add_argument('--empty', action='store_true'); A.add_argument('--keep', action='store_true'); A.add_argument('--step', type=int, default=1)
+a = A.parse_args(); W = os.path.abspath(os.path.expanduser(a.work)); OUT = os.path.abspath(os.path.expanduser(a.out)); BEAT = W + '/beat'; names = a.names.split(',') if a.names else ['m%d' % (k + 1) for k in range(a.machines)]   # --names m2: a second leader with its own machine, its own <work folder> and its own --who (a GPU and a processor machine side by side, P05); os.makedirs(OUT, exist_ok=True)
 def colab(*q, t=60):
     try: return subprocess.run(['colab', *q], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=t)
     except subprocess.TimeoutExpired: return subprocess.CompletedProcess(q, 99, '', 'timeout')
@@ -155,7 +155,7 @@ def work(k, n, had=False):
         time.sleep(4 if ack else 25)
 ST = {n: dict(got=None, pics=0, bad={}, why='') for n in names}
 if a.dry: N = need(); print({d: len(L) for d, L in N.items()}, left()); [print(names[k], plan(k)) for k in range(a.machines)]; print(take('set', 'x'), take('krishna', 'x')); sys.exit()
-open(BEAT, 'w').write(''); WD = subprocess.Popen([sys.executable, os.path.abspath(__file__), a.mod, OUT, W, '--machines', str(a.machines), '--watch', str(os.getpid())], stdout=open(W + '/watch.log', 'w'), stderr=subprocess.STDOUT, start_new_session=True)
+open(BEAT, 'w').write(''); WD = subprocess.Popen([sys.executable, os.path.abspath(__file__), a.mod, OUT, W, '--machines', str(a.machines), *(['--names', a.names] if a.names else []), '--watch', str(os.getpid())], stdout=open(W + '/watch.log', 'w'), stderr=subprocess.STDOUT, start_new_session=True)
 T = [threading.Thread(target=machine, args=(k,), daemon=True) for k in range(a.machines)]; [t.start() for t in T]; n0 = left(); t0 = time.time(); last = 0
 try:
     while left() and time.time() < END and any(t.is_alive() for t in T) and not stopall.is_set():
