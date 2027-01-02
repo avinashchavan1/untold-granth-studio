@@ -4,9 +4,9 @@ import os, math, numpy as np
 from real import *
 from eye3 import eyeballs, gaze
 H = .0026   # grid step
-EYE, ER = (.0715, -.1040, .0040), .0240   # his left eye, its radius
-TR = [(0, -.085, .000, .070), (0, -.128, -.040, .064), (0, -.163, -.088, .057), (0, -.183, -.142, .050), (.000, -.193, -.198, .0445), (.002, -.198, -.252, .0400), (.010, -.204, -.303, .0362), (.030, -.212, -.346, .0330), (.063, -.222, -.371, .0302), (.098, -.230, -.367, .0278), (.122, -.236, -.340, .0258), (.126, -.242, -.308, .0240)]   # the trunk: down, then curled to his left; x y z radius
-TUSK = [(.060, -.118, -.088), (.0705, -.160, -.126), (.0790, -.200, -.154), (.0865, -.240, -.168), (.0925, -.276, -.170)]
+EYE, ER = (.0730, -.1060, -.0020), .0285   # his left eye, its radius
+TR = [(0, -.085, -.004, .066), (0, -.130, -.042, .060), (0, -.164, -.086, .0535), (0, -.183, -.134, .0475), (.000, -.192, -.182, .0425), (.003, -.197, -.228, .0385), (.014, -.203, -.271, .0350), (.037, -.211, -.304, .0322), (.070, -.220, -.319, .0298), (.102, -.228, -.308, .0276), (.120, -.234, -.279, .0257), (.118, -.240, -.248, .0240)]   # the trunk: down, then curled to his left; x y z radius
+TUSK = [(.060, -.120, -.088), (.0705, -.156, -.121), (.0780, -.188, -.144), (.0840, -.218, -.156), (.0890, -.246, -.157)]
 EAR = [(.085, .060), (.100, .118), (.150, .165), (.215, .182), (.285, .165), (.340, .115), (.366, .040), (.362, -.045), (.335, -.130), (.290, -.205), (.240, -.240), (.205, -.222), (.178, -.160), (.150, -.100), (.110, -.060)]   # outline in x, z
 def spline(P, n):   # smooth way through points
     P = np.array(P, 'f'); Q = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]]); t = np.linspace(0, len(P) - 1, n); i = np.minimum(t.astype(int), len(P) - 2); f = (t - i)[:, None]; a, b, c, d = Q[i], Q[i + 1], Q[i + 2], Q[i + 3]
@@ -20,13 +20,13 @@ def sculpt(neck=(.040, -.250, .086)):   # neck = y, z of its lower end and its r
     X = np.arange(0, .385, H, 'f'); Y = np.arange(-.300, .190, H, 'f'); Z = np.arange(-.420, .230, H, 'f'); ax = np.arange(-.385, .385 + H / 2, H, 'f'); x, y, z = np.meshgrid(ax, Y, Z, indexing='ij', sparse=True); a = np.abs(x)
     ell = lambda c, r, xx=a: (lambda k0, k1: k0 * (k0 - 1) / (k1 + 1e-6))(np.sqrt(((xx - c[0]) / r[0]) ** 2 + ((y - c[1]) / r[1]) ** 2 + ((z - c[2]) / r[2]) ** 2), np.sqrt(((xx - c[0]) / r[0] ** 2) ** 2 + ((y - c[1]) / r[1] ** 2) ** 2 + ((z - c[2]) / r[2] ** 2) ** 2))
     def cone(p, q, r0, r1, xx=a): d = [q[i] - p[i] for i in range(3)]; L2 = sum(v * v for v in d); t = np.clip(((xx - p[0]) * d[0] + (y - p[1]) * d[1] + (z - p[2]) * d[2]) / L2, 0, 1); return np.sqrt((xx - p[0] - d[0] * t) ** 2 + (y - p[1] - d[1] * t) ** 2 + (z - p[2] - d[2] * t) ** 2) - (r0 + (r1 - r0) * t)
-    D = ell((0, .020, .045), (.134, .134, .132)); D = smin(D, ell((.050, -.018, .108), (.078, .080, .070)), .040)   # skull and its two domes
-    D = smin(D, ell((0, -.050, -.010), (.104, .082, .112)), .045); D = smin(D, ell((.076, -.046, -.064), (.060, .068, .060)), .045)   # face, full cheeks
+    D = ell((0, .016, .045), (.142, .138, .134)); D = smin(D, ell((.048, -.022, .104), (.084, .084, .070)), .045)   # skull and its two domes
+    D = smin(D, ell((0, -.050, -.010), (.104, .082, .112)), .045); D = smin(D, ell((.082, -.056, -.066), (.068, .072, .062)), .040)   # face, full cheeks
     D = smin(D, ell((.068, -.086, .050), (.040, .030, .015)), .030)   # the ridge over the eyes
     D = smin(D, cone((0, .035, -.060), (0, neck[0], neck[1]), .090, neck[2]), .050)
     J = cone((0, -.050, -.112), (0, -.118, -.158), .060, .037); J = smin(J, cone((0, -.118, -.158), (0, -.158, -.160), .035, .020), .020); D = smin(D, J, .022)   # chin and the pointed lower lip
     D = smin(D, cone((.050, -.080, -.066), (.066, -.143, -.112), .040, .0265), .026)   # where the tusks grow
-    m = cone((.020, -.160, -.128), (.056, -.116, -.128), .0060, .0060); m = np.minimum(m, cone((.056, -.116, -.128), (.098, -.070, -.094), .0060, .0035)); D = smax(D, -m, .010)   # the mouth, ending in a smile
+    m = cone((.020, -.160, -.130), (.060, -.120, -.132), .0060, .0070); m = np.minimum(m, cone((.060, -.120, -.132), (.112, -.082, -.084), .0070, .0035)); D = smax(D, -m, .010)   # the mouth, ending in a smile
     T = spline(TR, 60); d = np.full(D.shape, 9., 'f')   # trunk (not mirrored: x itself)
     for p, q in zip(T[:-1], T[1:]):
         lo = np.minimum(p[:3], q[:3]) - .12; hi = np.maximum(p[:3], q[:3]) + .12; ii = [slice(max(0, int((lo[i] - g[0]) / H)), max(0, int((hi[i] - g[0]) / H) + 1)) for i, g in enumerate((ax, Y, Z))]
@@ -38,7 +38,7 @@ def sculpt(neck=(.040, -.250, .086)):   # neck = y, z of its lower end and its r
     P = np.array([(p[0] * 2000, (p[1] + .30) * 2000) for p in spline(EAR + EAR[:1], 400)]).round().astype(np.int32); im = np.zeros((1200, 900), 'u1'); cv2.fillPoly(im, [P], 1); sd = (distance_transform_edt(im == 0) - distance_transform_edt(im == 1)) / 2000.; sd = gaussian_filter(sd, 6).astype('f')
     A, ZZ = np.meshgrid(np.abs(ax), Z, indexing='ij'); o = map_coordinates(sd, [(ZZ + .30) * 2000, A * 2000], order=1, mode='nearest').astype('f'); th = .0052 + .016 * np.clip((.175 - A) / .09, 0, 1) ** 2; fold = .030 * np.exp(-((o + .004) / .016) ** 2) * np.clip((ZZ - .06) / .07, 0, 1)   # the upper rim rolls forward
     sh = earsheet(A, ZZ) - fold; E_ = smax(np.abs(y - sh[:, None, :]) * .88 - th[:, None, :], o[:, None, :], .008); D = smin(D, E_, .030)
-    c, R = EYE, ER; D = smin(D, np.sqrt((a - c[0]) ** 2 + (y - c[1]) ** 2 + (z - c[2]) ** 2) - (R + .0068), .016); D = smax(D, -(np.sqrt((a - c[0]) ** 2 + (y - c[1]) ** 2 + (z - c[2]) ** 2) - (R + .0012)), .002); D = smax(D, -ell((c[0] + .004, c[1] - .020, c[2]), (.0288, .026, .0178)), .006)   # a seat for the eyeball and the opening of the lids
+    c, R = EYE, ER; D = smin(D, np.sqrt((a - c[0]) ** 2 + (y - c[1]) ** 2 + (z - c[2]) ** 2) - (R + .0068), .016); D = smax(D, -(np.sqrt((a - c[0]) ** 2 + (y - c[1]) ** 2 + (z - c[2]) ** 2) - (R + .0012)), .002); D = smax(D, -ell((c[0] + .004, c[1] - .020, c[2]), (.0325, .030, .0222)), .006)   # a seat for the eyeball and the opening of the lids
     tk = spline(TUSK, 24); hole = np.full(D.shape, 9., 'f')
     for p, q in zip(tk[:9], tk[1:10]): hole = np.minimum(hole, cone(p, q, .0172, .0172))
     D = smax(D, -hole, .004)
@@ -74,11 +74,11 @@ def gskin(tone, deep, pink, C=(0, 0, 0), marks=True):
     col = mix(M('MULTIPLY', M('MULTIPLY', M('SUBTRACT', .55, w1.outputs[0], clamp=True), at('tw')), 1.5, clamp=True), col, d)
     if marks:
         x = N('ShaderNodeSeparateXYZ'); L(V, x.inputs[0]); X = M('ABSOLUTE', M('SUBTRACT', x.outputs[0], C[0])); Z = M('SUBTRACT', x.outputs[2], C[2]); front = M('LESS_THAN', x.outputs[1], C[1] - .03); ash = None
-        for i in range(3): z0 = .046 + .0105 * i; li = M('MULTIPLY', M('SUBTRACT', 1.0, ss(M('ABSOLUTE', M('SUBTRACT', M('ADD', Z, M('MULTIPLY', M('MULTIPLY', X, X), 1.6)), z0)), .0021, .0032)), M('SUBTRACT', 1.0, ss(X, .040, .046))); ash = li if ash is None else M('MAXIMUM', ash, li)
+        for i in range(3): z0 = .052 + .0100 * i; li = M('MULTIPLY', M('SUBTRACT', 1.0, ss(M('ABSOLUTE', M('SUBTRACT', M('ADD', Z, M('MULTIPLY', M('MULTIPLY', X, X), 1.6)), z0)), .0021, .0032)), M('SUBTRACT', 1.0, ss(X, .040, .046))); ash = li if ash is None else M('MAXIMUM', ash, li)
         ash = M('MULTIPLY', M('MULTIPLY', ash, front), M('MULTIPLY_ADD', noise(300, 3), .5, .62), clamp=True); col = mix(ash, col, (.80, .76, .68))
-        el = M('SQRT', M('ADD', M('POWER', M('DIVIDE', X, .0068), 2.0), M('POWER', M('DIVIDE', M('SUBTRACT', Z, .0555), .0165), 2.0))); rd = M('MULTIPLY', M('SUBTRACT', 1.0, ss(el, .90, 1.05)), front); col = mix(rd, col, (.42, .010, .012))
+        el = M('SQRT', M('ADD', M('POWER', M('DIVIDE', X, .0068), 2.0), M('POWER', M('DIVIDE', M('SUBTRACT', Z, .0615), .0165), 2.0))); rd = M('MULTIPLY', M('SUBTRACT', 1.0, ss(el, .90, 1.05)), front); col = mix(rd, col, (.42, .010, .012))
     if marks:   # calm dark brows, drawn as the sculptors draw them
-        u = M('DIVIDE', M('SUBTRACT', X, .076), .036); bz = M('MULTIPLY_ADD', M('MULTIPLY', u, u), -.0125, .0475); th = M('MULTIPLY', M('SUBTRACT', 1.0, M('MULTIPLY', u, u), clamp=True), .0026); bl = M('MULTIPLY', M('SUBTRACT', 1.0, ss(M('SUBTRACT', M('ABSOLUTE', M('SUBTRACT', Z, bz)), th), -.0006, .0010)), M('MULTIPLY', front, M('LESS_THAN', M('ABSOLUTE', u), 1.0))); col = mix(M('MULTIPLY', bl, .88), col, (.030, .010, .006))
+        u = M('DIVIDE', M('SUBTRACT', X, .078), .036); bz = M('MULTIPLY_ADD', M('MULTIPLY', u, u), -.0135, .0520); th = M('MULTIPLY', M('SUBTRACT', 1.0, M('MULTIPLY', u, u), clamp=True), .0026); bl = M('MULTIPLY', M('SUBTRACT', 1.0, ss(M('SUBTRACT', M('ABSOLUTE', M('SUBTRACT', Z, bz)), th), -.0006, .0010)), M('MULTIPLY', front, M('LESS_THAN', M('ABSOLUTE', u), 1.0))); col = mix(M('MULTIPLY', bl, .88), col, (.030, .010, .006))
     L(col, p.inputs['Base Color']); p.inputs['Subsurface Weight'].default_value = .75; p.inputs['Subsurface Radius'].default_value = (1, .34, .16); p.inputs['Subsurface Scale'].default_value = .0022; p.subsurface_method = 'RANDOM_WALK_SKIN'; p.inputs['IOR'].default_value = 1.4
     L(M('MULTIPLY_ADD', noise(600, 2), .2, .42), p.inputs['Roughness']); p.inputs['Coat Weight'].default_value = .05; p.inputs['Coat Roughness'].default_value = .34; b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 1; b.inputs['Distance'].default_value = 1; L(h, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal']); return m
 def ivory():
@@ -112,7 +112,7 @@ def cavity(V, F):   # how deep a point lies in a fold: there the skin is darker
     from scipy.sparse import coo_matrix; n = len(V); e = np.vstack([F[:, :2], F[:, 1:], F[:, ::2]]); G = coo_matrix((np.ones(len(e) * 2), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(n, n)).tocsr(); G.data[:] = 1; G = G.multiply(1 / np.asarray(G.sum(1))).tocsr(); S = V.copy()
     for _ in range(14): S = G @ S
     nr = np.zeros((n, 3)); fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); [np.add.at(nr, F[:, j], fn) for j in range(3)]; nr /= np.linalg.norm(nr, axis=1, keepdims=True) + 1e-12; c = ((S - V) * nr).sum(1); return np.clip(c / .0016, 0, 1).astype('f')
-def lids3(s, up=32, dn=25, half=76, yaw=9):   # lids that really close: thin shells riding on the eyeball, they turn round its middle (lid(s, 0 open .. 1 closed))
+def lids3(s, up=36, dn=23, half=80, yaw=9):   # lids that really close: thin shells riding on the eyeball, they turn round its middle (lid(s, 0 open .. 1 closed))
     s.lid = []; K = kit(s)
     for q, S_ in ((1, 'L'), (-1, 'R')):
         c = Vector((EYE[0] * q, EYE[1], EYE[2])) * s.hs + s.C; R = ER * s.hs; Rz = Matrix.Rotation(math.radians(yaw * q), 3, 'Z')

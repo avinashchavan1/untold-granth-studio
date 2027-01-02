@@ -129,10 +129,10 @@
    "reel": "P02",
    "b3d": {
     "file": "art/b3d/ganesha_real.py",
-    "approved_by": "user",
+    "approved_by": "v1 approved; v2 waiting for the owner",
     "date": "2027-01-02",
-    "desc": "realistic 3D: elephant head sculpted in engine/b3d/elephant3.py, human warm Indian skin head and body (owner: \"make Ganesha human skin color\"), one tusk on his left, gold tiered crown, ash lines, yellow dhoti, red sash, modak",
-    "picture": "reels/_rich_looks/3d_ganesha_sheet.jpg"
+    "desc": "realistic 3D v2 (owner: \"cuter and brighter\"): baby-round cheeks, big kind eyes, lighter warm human skin, small round crown, ear ornaments, one tusk, full belly",
+    "picture": "reels/_rich_looks/3d_ganesha_face.jpg"
    }
   },
   "parvati": {

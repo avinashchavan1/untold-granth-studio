@@ -1,7 +1,7 @@
 """Lord Shiva, Mata Parvati, Kartikeya ji, realistic 3D (P05, Jan 2 2027), after the approved 2D looks (shiva_a: ash-blue, tiger skin, matted hair with the crescent, ash lines, rudraksha, serpent, trident; parvati_a: fair, red sari with gold, gold crown).
 Faces, bodies, colours: cast/people3d/<who>.json. python3 devas_real.py <who> face|half|full out.jpg height samples"""
 import sys, os; ASK = sys.argv[:]; sys.argv = sys.argv[:1]
-import people_real as P; from people_real import *; from sari3 import *; import functools
+import people_real as P; from people_real import *; from sari3 import *; import functools; SPLIT.update(jata=(18, .0023, .000062, 22, .0009), hairline=(1, .0001, .000045, 8, .0005))
 def moon(s, c, r=.024):   # the crescent in his hair: a thin sickle that shines softly by itself
     m = mat('moon', '#f4f1e2', .25); p = m.node_tree.nodes['Principled BSDF']; p.inputs['Emission Color'].default_value = (.85, .90, 1, 1); p.inputs['Emission Strength'].default_value = .9; V, F, n, k = [], [], 48, 10; Rz = Euler((math.radians(-12), math.radians(-28), 0)).to_matrix()
     for i in range(n + 1):
@@ -26,6 +26,41 @@ def tiger(s):   # the cloth becomes a tiger's skin: tawny, dark broken stripes, 
             if c.domain != 'POINT': continue
             for i, v in enumerate(o.data.vertices):
                 a = math.atan2(v.co.x, -v.co.y); z = v.co.z; w = math.sin(z * 62 + 1.9 * math.sin(a * 3 + ph[0]) + .9 * math.sin(a * 7 + z * 20 + ph[1])); k = max(0, min(1, (w - .42 + .35 * math.sin(a * 5 + z * 9 + ph[2])) / .22)); g = .9 + .12 * math.sin(a * 11 + z * 50); base = (.60 * g, .265 * g, .065 * g); c.data[i].color = (*[b * (1 - k) + d_ * k for b, d_ in zip(base, (.016, .010, .007))], 1)
+def ashes(s, blue='#3f6aa6', ash=(.60, .57, .53)):   # a yogi's skin: white ash rubbed on by hand, thin on the face, in strokes on chest and arms; only the throat is blue (he holds the poison there)
+    nt, N, L = nodes(s.skinmat); p = nt.nodes['Principled BSDF']; q = p.inputs['Base Color']; a = N('ShaderNodeAttribute'); a.attribute_name = 'rp'; V = a.outputs['Vector']; x = N('ShaderNodeSeparateXYZ'); L(V, x.inputs[0]); M = lambda op, a_, b_=None, c_=None, clamp=False: math_(N, L, op, a_, b_, c_, clamp)
+    def nz(sc, st=(1, 1, 1), det=4): mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = st; L(V, mp.inputs[0]); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = sc; n.inputs['Detail'].default_value = det; n.inputs['Roughness'].default_value = .62; L(mp.outputs[0], n.inputs['Vector']); return n.outputs[0]
+    st = lambda v, lo, hi: (lambda t_: M('MULTIPLY', M('MULTIPLY', t_, t_), M('MULTIPLY_ADD', t_, -2.0, 3.0)))(M('DIVIDE', M('SUBTRACT', v, lo), hi - lo, clamp=True))
+    ez = s.j('l-eye').z; nk = s.j('neck').z; face = st(x.outputs[2], ez - .125, ez - .085); film_ = M('MULTIPLY_ADD', st(nz(4.5, det=2), .30, .75), .14, .12); film_ = M('ADD', film_, M('MULTIPLY', st(nz(70, (1, 1, 1.6)), .45, .75), .07)); k = M('MULTIPLY', film_, M('MULTIPLY_ADD', face, -.30, 1.0))
+    grain = M('MULTIPLY_ADD', nz(140), .5, .62); ln = None; sh = s.j('l-shoulder'); el = s.j('l-elbow')
+    ax_ = (el - sh).normalized(); d_ = N('ShaderNodeVectorMath'); d_.operation = 'DOT_PRODUCT'; ab = xyz(N, L, M('ABSOLUTE', x.outputs[0]), x.outputs[1], x.outputs[2]); L(ab, d_.inputs[0]); d_.inputs[1].default_value = ax_; u = M('SUBTRACT', d_.outputs['Value'], float(Vector((abs(sh.x), sh.y, sh.z)).dot(ax_))); out_ = M('GREATER_THAN', M('ABSOLUTE', x.outputs[0]), abs(sh.x) * .92)
+    for i in range(3): q_ = M('MULTIPLY', M('SUBTRACT', 1.0, st(M('ABSOLUTE', M('SUBTRACT', u, .105 + .016 * i)), .0036, .0056)), out_); ln = q_ if ln is None else M('MAXIMUM', ln, q_)
+    for i in range(3): q_ = M('MULTIPLY', M('MULTIPLY', M('SUBTRACT', 1.0, st(M('ABSOLUTE', M('SUBTRACT', M('ADD', x.outputs[2], M('MULTIPLY', M('MULTIPLY', x.outputs[0], x.outputs[0]), 1.2)), sh.z - .185 - .016 * i)), .0036, .0056)), M('SUBTRACT', 1.0, st(M('ABSOLUTE', x.outputs[0]), .062, .072))), M('LESS_THAN', x.outputs[1], -.03)); ln = M('MAXIMUM', ln, q_)
+    zn = s.j('neck').z; val = []; chin = min(s.co[i].z for i in s.bidx if abs(s.co[i].x) < .004 and s.co[i].y < s.j('l-eye').y + .012 and s.co[i].z > ez - .14)   # the throat is found from the neck's own bones and the chin, never guessed
+    sm1 = lambda v_: (lambda u_: u_ * u_ * (3 - 2 * u_))(max(0, min(1, v_)))
+    for c_i, c_ in enumerate(s.co): i = c_i; w_ = sm1((chin + .004 - c_.z) / .018) * sm1((c_.z - zn + .078) / .045) * sm1((.085 - abs(c_.x)) / .030) * sm1((.035 - c_.y) / .045); val.append(w_ if s.isb[i] else 0)
+    s.b.data.attributes.new('throat', 'FLOAT', 'POINT').data.foreach_set('value', np.array(val, 'f')); print('throat points', sum(v > .5 for v in val), 'z', chin, zn); ta = N('ShaderNodeAttribute'); ta.attribute_name = 'throat'; th = ta.outputs['Fac']
+    c = cmix(N, L, k, q.links[0].from_socket, ash); c = cmix(N, L, M('MULTIPLY', th, .66), c, srgb(blue)); c = cmix(N, L, M('MULTIPLY', M('MULTIPLY', ln, grain, None, True), .85), c, (.78, .75, .69)); L(c, q)
+def hairline(s, hl, n=6500):   # single fine hairs of uneven length along the edge of the combed hair: no blunt tufts
+    ez = s.j('l-eye').z; rg = np.random.default_rng(6); HL = lambda t_: np.interp(t_, (0, 25, 50, 66, 78, 95, 115, 180), hl); P = []
+    for _ in range(n):
+        q = rg.choice((-1, 1)); t_ = rg.uniform(0, 92); off = rg.triangular(-.0085, .008, .010); z = ez + HL(t_) + off; l = rg.uniform(.010, .020); sw = rg.normal(0, .10) + .15; L_ = []
+        for k in range(6):
+            a = k / 5; an = math.radians(t_ + math.degrees(sw * l * a / .085)); d = Vector((q * math.sin(an), -math.cos(an), 0)); h, nn = s.cast(Vector((0, -.045, z + l * a)) + d * .3, -d, .0003 + .0022 * a, dist=.3)
+            if h is None: break
+            L_.append(h)
+        if len(L_) == 6: P.append(L_)
+    return s.strands('hairline', P, .00005, kit(s)['hairm'])
+def jata(s, r=.056):   # the high coil of matted hair: three turns, each rope wound round the last, a band of beads at its foot
+    K_ = kit(s); top = max(q.z for q in s.group('scalp')); rg = np.random.default_rng(2); P = []
+    for lev, (z, rr, w) in enumerate(((top + .020, r, .0155), (top + .046, r * .86, .0145), (top + .070, r * .64, .0130), (top + .088, r * .36, .0120))):
+        for k in range(46): ph = rg.uniform(0, math.tau); b = rg.uniform(0, math.tau); P.append([Vector((math.cos(ph + a * 4.6) * (rr + math.cos(b + a * 9) * w), .010 + math.sin(ph + a * 4.6) * (rr + math.cos(b + a * 9) * w), z + math.sin(b + a * 9) * w * .9 + .010 * a)) for a in np.linspace(0, 1, 22)])
+        s.balls('jatac', [Vector((0, .010, z))], rr, K_['hairm'], 'head', sc=(1, 1, .24), seg=32)
+    s.strands('jata', P, .0021, K_['hairm']); s.balls('jatab', [Vector((math.cos(i / 34 * math.tau) * (r + .013), .010 + math.sin(i / 34 * math.tau) * (r + .013), top + .006)) for i in range(34)], .0058, rudraksha(), 'head', seg=12); return top
+def nosering(s, c=None):   # a small gold ring through her left nostril, and the maang tikka on the parting
+    K_ = kit(s); ez = s.j('l-eye').z; h, n = None, None; z = ez - .0455
+    al = s.co[11673]; al = Vector((abs(al.x), al.y, al.z)); h, n = s.cast((al.x + .05, al.y - .03, al.z), (-1, .55, 0)); h = h if h and (h - al).length < .02 else al
+    tube(s, 'nath', [h + Vector((.0012 + .0042 * (1 - math.cos(a)) * .5, -.0008 - .0052 * (1 - math.cos(a)) * .5, math.sin(a) * .0062 - .0030 * (1 - math.cos(a)))) for a in np.linspace(0, math.tau, 40)], lambda t: .00062, K_['gold'], 'head', n=10); s.balls('nathp', [h + Vector((.0054, -.0060, -.0062))], .0019, K_['pearl'], 'head', seg=12)
+    h2, n2 = s.cast((0, -.6, ez + .046), (0, 1, 0)); s.balls('tikka', [h2 + Vector((0, -.003, 0))], .0062, K_['ruby'], 'head', sc=(1, .6, 1.3), seg=18); s.balls('tikkag', [h2 + Vector((math.cos(i / 16 * math.tau) * .0085, -.002, math.sin(i / 16 * math.tau) * .0108)) for i in range(16)], .0017, K_['gold'], 'head', seg=8)
 def staff(s, S_='R', trident=True):   # after the pose: the trident (or Kartikeya ji's spear) stands on the ground beside him, his hand round it
     K = kit(s); bpy.context.view_layer.update(); pb = s.rig.pose.bones; w = s.rig.matrix_world; a, b = w @ pb['wrist.' + S_].head, w @ pb['finger3-2.' + S_].head; t = w @ pb['finger1-3.' + S_].tail; c = a.lerp(b, .80).lerp(t, .30); top = c.z + (.72 if trident else .78); g = K['gold2'] if trident else K['gold']
     def raw(nm, V, F, m): me = bpy.data.meshes.new(nm); me.from_pydata([tuple(v) for v in V], [], F); me.update(); o = bpy.data.objects.new(nm, me); bpy.context.collection.objects.link(o); me.materials.append(m); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); return o
@@ -41,14 +76,14 @@ def staff(s, S_='R', trident=True):   # after the pose: the trident (or Kartikey
     else: rod('blade', [P_(top + .25 * i / 30) for i in range(31)], lambda t: .004 + .046 * math.sin(math.pi * min(1, t ** .75)) ** 1.1 if t < .999 else .0004, K['gold'], 24, flat=.16); rod('bladeg', [P_(top + .085 + .002 * i) + Vector((0, -.008, 0)) for i in range(3)], lambda t: .010 * math.sin(math.pi * (t * .8 + .1)), K['ruby'])
 def shiva():
     sk, dp = P.skin, P.deepen
-    try: P.skin = lambda s, **k: sk(s, **{**k, 'keep': .25, 'red': .05, 'oil': .14, 'lipc': (1.9, .62, .50)}); P.deepen = lambda s, **k: dp(s, red=(.24, .22, .36)); os.environ['HEAD_'] = ''; s = P.person('shiva')
+    try: P.skin = lambda s, **k: sk(s, **{**k, 'keep': .7, 'red': .07, 'oil': .10}); os.environ['HEAD_'] = ''; s = P.person('shiva')
     finally: P.skin, P.deepen = sk, dp
-    p = s.skinmat.node_tree.nodes['Principled BSDF']; p.inputs['Subsurface Radius'].default_value = (.62, .58, .90); drop(s, 'drape', 'tail', 'fan'); tiger(s); mark(s, [([(0, .026), (.0004, .038), (0, .050)], .0052)], '#a8141a', name='eye3m'); serpent(s); top = max(q.z for q in s.group('scalp')); moon(s, Vector((.046, -.030, top + .052))); seedbands(s, rudraksha()); return s
+    ashes(s); s.facecfg.update(lockslong=.16, locks=330); s.hl, s.hln = (.094, .096, .088, .050, .010, .010, -.04, -.075), 3000; drop(s, 'drape', 'tail', 'fan', 'knot', 'wrap'); tiger(s); mark(s, [([(-.0002, .0265), (.0030, .0375), (0, .0505)], .0016), ([(0, .0265), (-.0030, .0375), (0, .0505)], .0016)], '#5a0c0e', k=.95, name='eye3o'); mark(s, [([(0, .029), (0, .0385), (0, .048)], .0044)], '#c22a1c', k=.75, name='eye3m'); hairline(s, castlib.get('shiva')['sheet']['hl']); serpent(s); top = jata(s); moon(s, Vector((.060, -.022, top + .066)), .026); seedbands(s, rudraksha()); garland(s, 'mala2', .17, .0082, rudraksha(), .11, 1.8); return s
 def parvati():
-    d_ = castlib.get('parvati'); q, F = d_['sheet'], d_['face']; d, b, u = q['cloth']; s = Body(q['m'], F, tone=q['tone'], keep=.8, brow='eyebrow006', stubble=0.0, hair='long01'); s.browfit = {k: q['brow'][k] for k in ('arch', 'tilt', 'wide')}; s.crownz = .056; e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); seat(s); fold(s); fit(s); aperture(s); facemm(s)
-    s.facecfg = dict(brow=dict(n=q['brow']['n']), stache=None, beard=None, hair=dict(wave=2.0, long=1.15, wisps=14), haircol=q['hc'], beardcol=q['hc'], iris=dict(zip(('dark', 'mid', 'warm'), q['iris'])), look=q['look']); tuck(s)
+    d_ = castlib.get('parvati'); q, F = d_['sheet'], d_['face']; d, b, u = q['cloth']; s = Body(q['m'], F, tone=q['tone'], keep=.8, brow='eyebrow006', stubble=0.0, hair='long01'); s.browfit = {k: q['brow'][k] for k in ('arch', 'tilt', 'wide')}; s.crownz = .064; e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); seat(s); fold(s); fit(s); aperture(s); facemm(s)
+    s.facecfg = dict(brow=dict(n=q['brow']['n']), stache=None, beard=None, hair=dict(wave=1.9, long=1.5, wisps=12), lockslong=.20, locks=300, haircol=q['hc'], beardcol=q['hc'], iris=dict(zip(('dark', 'mid', 'warm'), q['iris'])), look=q['look']); tuck(s)
     skin(s, tex='young_asian_female/*diffuse*.png', tone=q['tone'], red=.12, oil=.14, lipc=(1.02, .30, .34), body=.10); detail(s, age=0, shade=.10); deepen(s); eyes(s); kit(s); kajal(s, k=.95, wide=.9); wet(s); jewels(s)
-    blouse(s, q['blouse']); dhoti(s, d, b, .03, True); flare(s); s.zw = {**getattr(s, 'zw', {}), 'fan': .03}; waist(s, d, belt=True, tails=False); drape3(s, u, w=.34, folds=8, shoulder=.55, zw=.034, on=('choli',)); bodyonly(s); rings(s, armlet=True, wrists=(.72, .80, .88, .94)); garland(s, 'chain', .045, .0045, s.kit['gold'], .07, gem=s.kit['ruby']); garland(s, 'pearls', .020, .0040, s.kit['pearl'], .06, gem=s.kit['green'])
+    blouse(s, q['blouse']); dhoti(s, d, b, .03, True); flare(s); s.zw = {**getattr(s, 'zw', {}), 'fan': .03}; waist(s, d, belt=True, tails=False); drape3(s, u, w=.34, folds=8, shoulder=.55, zw=.034, on=('choli',)); bodyonly(s); rings(s, armlet=True, wrists=(.72, .80, .88, .94)); garland(s, 'chain', .045, .0045, s.kit['gold'], .07, gem=s.kit['ruby']); garland(s, 'pearls', .020, .0040, s.kit['pearl'], .06, gem=s.kit['green']); garland(s, 'choker', -.004, .0050, s.kit['gold'], .055, gem=s.kit['ruby']); nosering(s)
     crown(s, 'leaf'); locks(s); temple(s); earrings(s); mark(s, [([(0, .0265), (0, .0266)], .0072)], '#b01218', name='bindi'); s.eyebrows.hide_render = True; return finish(s, 1.0)
 def picture(w, views, out, h, spl):
     import time; T = time.time(); clear(); s = shiva() if w == 'shiva' else parvati() if w == 'parvati' else P.person(w); face3(s); cloth3(s, **({'skip': ('snake', 'moon', 'snakeeye', *cloth3.__defaults__[2])})); goldsmith(s); ez = s.j('l-eye').z
