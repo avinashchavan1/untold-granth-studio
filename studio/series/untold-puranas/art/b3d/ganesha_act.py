@@ -21,7 +21,7 @@ def install(s):
         s.ek.append(o)
     print('Ganesh ji can move: ears, trunk, lids', flush=True)
 def E_attr(me, nm, n): a = np.empty(n, 'f'); me.attributes[nm].data.foreach_get('value', a); return a
-LIDS = dict(calm=.10, smile=.24, laugh=.42, devotion=.90, knowing=.20, surprise=-.02, give=.25, respect=.35)
+LIDS = dict(calm=.10, smile=.24, laugh=.42, devotion=1.0, knowing=.20, surprise=-.02, give=.25, respect=.35)
 def act(s, t, cam, K, life=None, lips=None, yaw=((0, 8),), head=(3, 1.5, -15), arms=None, body=None, lean=((0, 0),), shake=((0, 0),), **k):
     from ganesha_real import king, curl, gaze; from acting import track, G, palm; import speak
     away_ = [o for o in list(bpy.context.view_layer.objects) if o and o is not s.rig and not o.hide_viewport and o.type in ('MESH', 'CURVES')]; [setattr(o, 'hide_viewport', True) for o in away_]
