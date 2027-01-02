@@ -20,31 +20,31 @@
   },
   "g": {
    "faceW": [
-    150,
+    144,
     1.2
    ],
    "jawW": [
-    114,
+    112,
     1.2
    ],
    "faceH": [
-    128,
+    120,
     1.2
    ],
    "noseW": [
-    35,
+    33,
     0.5
    ],
    "noseH": [
-    57,
+    51,
     1.2
    ],
    "tip": [
-    19,
+    18,
     0.7
    ],
    "eyeW": [
-    40,
+    43,
     0.4
    ],
    "gap": [
@@ -52,7 +52,7 @@
     0.5
    ],
    "eyeH": [
-    10,
+    12.2,
     0.35
    ],
    "tilt": [
@@ -60,7 +60,7 @@
     0.7
    ],
    "mouthW": [
-    50,
+    54,
     1.2
    ],
    "chin": [
@@ -68,11 +68,11 @@
     1.2
    ],
    "bridge": [
-    19,
+    18,
     0.9
    ],
    "lipH": [
-    16,
+    15.5,
     0.8
    ],
    "chinF": [
@@ -81,13 +81,13 @@
    ]
   },
   "b": {
-   "head/head-oval": 0.8,
-   "LR:cheek/{}-cheek-bones-incr": 0.45,
-   "mouth/mouth-lowerlip-volume-incr": 0.5,
-   "mouth/mouth-upperlip-volume-incr": 0.45,
+   "head/head-oval": 0.9,
+   "LR:cheek/{}-cheek-bones-incr": 0.6,
    "mouth/mouth-cupidsbow-incr": 0.5,
+   "mouth/mouth-angles-up": 0.5,
    "nose/nose-greek-incr": 0.4,
-   "mouth/mouth-angles-up": 0.45
+   "nose/nose-point-width-decr": 0.5,
+   "chin/chin-prominent-incr": 0.3
   },
   "tone": "#93664a",
   "iris": [
@@ -108,9 +108,9 @@
    ]
   ],
   "brow": {
-   "arch": 0.95,
-   "tilt": 0.003,
-   "wide": 1.1,
+   "arch": 1.05,
+   "tilt": 0.001,
+   "wide": 0.92,
    "n": 1500
   },
   "stache": null,
@@ -139,18 +139,18 @@
   ],
   "age": 0.08,
   "look": {
-   "eyeBlink": 0.26,
-   "mouthSmile": 0.4,
-   "browInnerUp": 0.26,
-   "cheekSquint": 0.06
+   "eyeBlink": 0.0,
+   "mouthSmile": 0.34,
+   "browInnerUp": 0.16,
+   "cheekSquint": 0.0
   },
   "ash": 1,
   "kajal": 1,
   "wisps": 26,
   "hl": [
+   0.096,
    0.093,
-   0.088,
-   0.062,
+   0.079,
    0.05,
    0.038,
    0.036,
@@ -163,7 +163,7 @@
   ],
   "cap": {
    "head/head-diamond": 0.0,
-   "head/head-scale-horiz-decr": 0.15,
+   "head/head-scale-horiz-decr": 0.35,
    "head/head-fat-decr": 0.0,
    "LR:cheek/{}-cheek-bones-incr": 0.0,
    "head/head-invertedtriangular": 0.45,
@@ -172,7 +172,8 @@
    "nose/nose-hump-incr": 0.0,
    "eyebrows/eyebrows-trans-down": 0.0,
    "LR:eyes/{}-eye-push1-out": 0.45,
-   "LR:eyes/{}-eye-push2-out": 0.3
+   "LR:eyes/{}-eye-push2-out": 0.3,
+   "nose/nose-volume-incr": 0.1
   },
   "tex": "middleage_caucasian_male/*diffuse*.png",
   "seed": 8,
@@ -193,7 +194,7 @@
   ],
   [
    "LR:eyes/{}-eye-trans-out",
-   0.16
+   0.28
   ],
   [
    "LR:eyes/{}-eye-push1-out",
@@ -204,92 +205,92 @@
    0.3
   ],
   [
+   "LR:eyes/{}-eye-height1-incr",
+   0.38
+  ],
+  [
+   "LR:eyes/{}-eye-height2-incr",
+   0.4
+  ],
+  [
    "LR:eyes/{}-eye-corner1-up",
-   0.21
+   0.35
   ],
   [
    "LR:eyes/{}-eye-corner2-down",
-   0.91
-  ],
-  [
-   "nose/nose-greek-incr",
-   0.47
+   1.0
   ],
   [
    "nose/nose-width3-decr",
-   0.26
+   0.34
   ],
   [
    "nose/nose-nostrils-width-decr",
-   0.25
+   0.33
+  ],
+  [
+   "nose/nose-point-up",
+   0.56
   ],
   [
    "nose/nose-scale-depth-incr",
-   0.29
+   0.3
   ],
   [
-   "nose/nose-scale-vert-incr",
-   0.14
+   "nose/nose-scale-vert-decr",
+   0.4
   ],
   [
    "nose/nose-trans-down",
-   0.27
+   1.0
   ],
   [
    "nose/nose-volume-incr",
-   0.41
+   0.1
   ],
   [
    "nose/nose-septumangle-incr",
-   0.31
+   0.79
   ],
   [
-   "nose/nose-base-down",
+   "nose/nose-base-up",
    0.19
   ],
   [
    "mouth/mouth-scale-horiz-decr",
-   1.0
+   0.6
   ],
   [
    "mouth/mouth-trans-up",
-   0.32
+   1.0
   ],
   [
    "head/head-scale-horiz-decr",
-   0.15
+   0.35
   ],
   [
    "head/head-invertedtriangular",
-   0.45
+   0.12
   ],
   [
    "chin/chin-height-decr",
-   0.04
+   0.46
   ],
   [
    "chin/chin-prominent-incr",
-   0.29
+   0.42
   ],
   [
    "chin/chin-prognathism-incr",
-   0.22
+   0.09
   ],
   [
    "head/head-oval",
-   0.8
+   0.9
   ],
   [
    "LR:cheek/{}-cheek-bones-incr",
-   0.45
-  ],
-  [
-   "mouth/mouth-lowerlip-volume-incr",
-   0.5
-  ],
-  [
-   "mouth/mouth-upperlip-volume-incr",
-   0.45
+   0.6
   ],
   [
    "mouth/mouth-cupidsbow-incr",
@@ -297,28 +298,36 @@
   ],
   [
    "mouth/mouth-angles-up",
-   0.45
+   0.5
+  ],
+  [
+   "nose/nose-greek-incr",
+   0.4
+  ],
+  [
+   "nose/nose-point-width-decr",
+   0.5
   ]
  ],
  "mm": {
-  "eyeW": 37.631714025980706,
-  "gap": 32.87568821253399,
-  "eyeH": 10.233335298547217,
-  "pupils": 62.72538802051277,
-  "tilt": 6.410428160664056,
-  "bridge": 15.27480031086742,
-  "brow": 0.41989753649892236,
-  "tip": 18.982279994376597,
-  "noseH": 58.4651298707488,
-  "noseW": 35.006569239790984,
-  "nasolab": 101.15010190347,
-  "mouthW": 51.1416696357727,
-  "faceW": 171.18226237297057,
-  "jawW": 130.25541583061218,
-  "faceH": 126.56016960014063,
-  "lipH": 16.65199253796891,
-  "chin": 51.44304719142292,
-  "chinF": 7.022829433635906
+  "eyeW": 36.331854822225864,
+  "gap": 32.53867833959535,
+  "eyeH": 12.195862710591882,
+  "pupils": 61.4688890392866,
+  "tilt": 7.417586147306218,
+  "bridge": 15.077092062731083,
+  "brow": 0.6176057846352592,
+  "tip": 17.726277683078763,
+  "noseH": 52.46999220555995,
+  "noseW": 33.00853474970517,
+  "nasolab": 100.51846860134032,
+  "mouthW": 54.05275489354394,
+  "faceW": 166.74958418163945,
+  "jawW": 128.2331652984758,
+  "faceH": 119.3439376170279,
+  "lipH": 16.184530507930504,
+  "chin": 50.689414903537454,
+  "chinF": 7.00975621962391
  },
  "films": [
   "P05"

@@ -86,7 +86,7 @@ def kohl(s, k=.93, soft=.0030, wing=.0085, col=(.006, .004, .004)):   # kajal li
         for i in s.bidx:
             c = s.co[i]
             if c.x * q < 0 or abs(c.z - cz) > .03 or c.x * q > cx + .02 or c.y > y0 + .012: continue
-            p_ = np.array((c.x * q, c.z)); du = np.hypot(*(U - p_).T); j_ = int(du.argmin()); w_ = soft * (1 if j_ < len(x) else max(.35, 1 - .8 * (j_ - len(x) + 1) / 4)); dl = np.hypot(*(D_ - p_).T).min(); V[i] = max(math.exp(-(du[j_] / w_) ** 2), .55 * math.exp(-(dl / (soft * .55)) ** 2))
+            p_ = np.array((c.x * q, c.z)); du = np.hypot(*(U - p_).T); j_ = int(du.argmin()); w_ = soft * (1 if j_ < len(x) else max(.35, 1 - .8 * (j_ - len(x) + 1) / 4)); dl = np.hypot(*(D_ - p_).T).min(); V[i] = (.10 + .90 * min(1, max(0, (c.x * q - x[0] - .004) / .012))) * max(math.exp(-(du[j_] / w_) ** 2), .55 * math.exp(-(dl / (soft * .55)) ** 2))
     at.data.foreach_set('value', V); nt, N, L = nodes(s.skinmat); b = nt.nodes['Principled BSDF'].inputs['Base Color']; f = N('ShaderNodeAttribute'); f.attribute_name = 'kohl'; L(cmix(N, L, math_(N, L, 'MULTIPLY', f.outputs['Fac'], k, clamp=True), b.links[0].from_socket, col), b)
 
 def seedline(s, HL, m, r=.0046):   # a string of rudraksha along the hairline, from ear to ear
@@ -94,7 +94,12 @@ def seedline(s, HL, m, r=.0046):   # a string of rudraksha along the hairline, f
     for t_ in np.linspace(-98, 98, 300):
         z = ez + float(np.interp(abs(t_), (0, 25, 50, 66, 78, 95, 115, 180), HL)) - .0085; an = math.radians(t_); d = Vector((math.sin(an), -math.cos(an), 0)); h, _ = s.cast(Vector((0, -.045, z)) + d * .3, -d, r * .75, dist=.3)
         if h: P.append(h)
-    s.trim('hairseed', P, r, m, r * 1.9, 'head', False, 0.0, 12)
+    s.trim('hairseed', P, r, m, r * 1.9, 'head', False, 0.0, 12); me = s.b.data; at = me.attributes.new('underhair', 'FLOAT', 'POINT')   # above the beads the skin lies in the dark of the hair
+    for i in s.bidx:
+        c = s.co[i]
+        if c.z < ez + .01: continue
+        v = (c.z - ez - float(np.interp(abs(math.degrees(math.atan2(c.x, -(c.y + .045)))), (0, 25, 50, 66, 78, 95, 115, 180), HL)) + .0095) / .004; at.data[i].value = min(1, max(0, v))
+    nt, N, L = nodes(s.skinmat); b = nt.nodes['Principled BSDF'].inputs['Base Color']; f = N('ShaderNodeAttribute'); f.attribute_name = 'underhair'; L(cmix(N, L, f.outputs['Fac'], b.links[0].from_socket, (.010, .007, .006)), b)
 
 def heaven(W, H, ez_=.45, warm=1.0):   # the sky of Kailasa, far out of focus: deep blue above, gold low down, snow peaks, soft lights
     import cv2; rg = np.random.default_rng(5); yy, xx = np.mgrid[0:H, 0:W].astype('f'); v = yy / H; top, mid, low = (np.array(c_, 'f')[::-1] for c_ in ((.055, .125, .30), (.34, .47, .66), (1.0, .76, .46))); k = np.clip(v / .62, 0, 1)[..., None] ** 1.15; b = top * (1 - k) + mid * k; k = np.clip((v - .50) / .42, 0, 1)[..., None]; k = k * k * (3 - 2 * k) * warm; b = b * (1 - k) + low * k
@@ -122,7 +127,7 @@ def aura(s, r=.27, col=(1.0, .80, .46)):   # the glow of a goddess: a soft golde
 def parvati():
     d_ = castlib.get(s_ if (s_ := os.environ.get('WHO_P')) else 'parvati'); q, F = d_['sheet'], d_['face']; d, b, u = q['cloth']; s = Body(q['m'], list(F) + [tuple(x) for x in q.get('more', [])], tone=q['tone'], keep=.8, brow='eyebrow006', stubble=0.0, hair='long01'); s.browfit = {k: q['brow'][k] for k in ('arch', 'tilt', 'wide')}; s.crownz = .068; e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); seat(s); fold(s); fit(s); eye3.LIMB = q.get('limb', .385); aperture(s); facemm(s)
     s.facecfg = dict(brow=dict(n=q['brow']['n']), stache=None, beard=None, hair=dict(wave=1.7, long=1.5, wisps=8), lockslong=.20, locks=300, haircol=q['hc'], beardcol=q['hc'], iris=dict(zip(('dark', 'mid', 'warm'), q['iris'])), look=q['look']); tuck(s)
-    skin(s, tex=q.get('tex', 'young_caucasian_female/*diffuse*.png'), tone=q['tone'], keep=.18, red=.24, oil=.12, lipc=(.94, .27, .31), body=.06); detail(s, seed=q.get('seed', 6), age=0, shade=.03); deepen(s, red=(.48, .20, .15)); eyes(s); kit(s); kajal(s, k=.98, wide=1.7); kohl(s, soft=.0026); s.lashk = dict(nu=620, nd=150, long=1.55); eye3.WHITE = (.98, 1.03, 1.08); wet(s); jewels(s)
+    skin(s, tex=q.get('tex', 'young_caucasian_female/*diffuse*.png'), tone=q['tone'], keep=.18, red=.24, oil=.12, lipc=(.94, .27, .31), body=.06); detail(s, seed=q.get('seed', 6), age=0, shade=.03); deepen(s, dist=.006, red=(.62, .34, .27)); eyes(s); kit(s); kajal(s, k=.98, wide=1.7); kohl(s, soft=.0026); s.lashk = dict(nu=620, nd=150, long=1.55); eye3.WHITE = (.98, 1.03, 1.08); wet(s); jewels(s)
     blouse(s, q['blouse']); dhoti(s, d, b, .03, True); flare(s); s.zw = {**getattr(s, 'zw', {}), 'fan': .03}; waist(s, d, belt=True, tails=False); drape3(s, u, w=.30, folds=8, shoulder=.55, zw=.034, on=('choli',)); bodyonly(s); rings(s, armlet=True, wrists=(.72, .80, .88, .94))
     garland(s, 'choker', -.006, .0042, s.kit['pearl'], .052); garland(s, 'choker2', .006, .0048, s.kit['gold'], .058, gem=s.kit['ruby']); garland(s, 'chain', .050, .0042, s.kit['gold'], .072, gem=s.kit['green'])
     crown(s, 'leaf'); locks(s); temple(s); earrings(s); nosering(s); mark(s, [([(0, .0255), (0, .0256)], .0088)], '#a30f16', name='bindi'); s.eyebrows.hide_render = True; return finish(s, 1.0)
