@@ -1,0 +1,386 @@
+{
+ "reel": "P05",
+ "title": "Ganesh Ji's Race Was for a Wedding",
+ "series": "untold-puranas",
+ "fps": 30,
+ "palette": "devotion",
+ "look": "3d",
+ "idea": "shiv-ganesha-race-marriage",
+ "status": "REALISTIC 3D film (owner, Jan 2 2027: 'i want it to be a 3d'). Script waiting for the owner's OK; no voice recorded, no picture made.",
+ "source": "Shiva Purana, Rudra Samhita, Kumara Khanda 18-20 (vulgate); Padma Purana, Srishti Khanda 63",
+ "source_card": {
+  "title": [
+   "THE",
+   "SHIVA PURANA"
+  ],
+  "sub": "KUMARA KHANDA 19-20",
+  "edition": "SANSKRIT TEXT"
+ },
+ "hook_broad": "Ganesh ji's walk around his parents, known in every home, and the belief everyone holds: it won him first worship",
+ "hook_shape": "flat claim + stake (STYLE_GUIDE 3a)",
+ "hook_options": [
+  {
+   "hi": "शिव पुराण में, गणेश जी की परिक्रमा, प्रथम पूजा के लिए नहीं थी! दाँव पर था, उनका अपना विवाह।",
+   "en": "In the Shiva Purana, Ganesh ji's parikrama was not for first worship! The prize was his own wedding.",
+   "card": "THE PRIZE WAS / A WEDDING"
+  },
+  {
+   "hi": "गणेश जी की परिक्रमा के बाद, उनके भाई घर छोड़कर चले गए थे! शिव पुराण में, दौड़ विवाह की थी।",
+   "en": "After Ganesh ji's parikrama, his brother left home! In the Shiva Purana, the race was for a wedding.",
+   "card": "HIS BROTHER / LEFT HOME"
+  },
+  {
+   "hi": "कार्तिकेय जी ने पूरी पृथ्वी नापी, और लौटे तो भाई का विवाह हो चुका था!",
+   "en": "Kartikeya ji went round the whole earth, and came back to find his brother already married!",
+   "card": "HE CAME BACK / TOO LATE"
+  }
+ ],
+ "claims": [
+  {
+   "claim": "The race decides whose wedding is held first",
+   "ref": "Shiva Purana 2.4.19.16-18",
+   "quote_sa": "यश्चैव पृथिवीं सर्वां क्रांत्वा पूर्वमुपाव्रजेत् । तस्यैव प्रथमं कार्यो विवाहश्शुभलक्षणः",
+   "verified": true,
+   "sources": [
+    "sa.wikisource शिवपुराणम्/संहिता २/खण्डः ४/अध्यायः १९, read whole Jan 2 2027"
+   ]
+  },
+  {
+   "claim": "In the Padma Purana the same walk round the parents wins the modak and first worship",
+   "ref": "Padma Purana, Srishti Khanda 63.11-17",
+   "quote_sa": "",
+   "verified": true,
+   "sources": [
+    "N.A. Deshpande translation, wisdomlib doc364186, read Jan 2 2027"
+   ]
+  },
+  {
+   "claim": "The first-worship blessing comes one chapter before the race: 'He shall be worshipped first'",
+   "ref": "Shiva Purana 2.4.18.23",
+   "quote_sa": "",
+   "verified": true,
+   "sources": [
+    "J.L. Shastri translation, wisdomlib doc226138, read Jan 2 2027"
+   ]
+  },
+  {
+   "claim": "The brothers argued every day: I will marry first, I will",
+   "ref": "Shiva Purana 2.4.19.12",
+   "quote_sa": "परस्परं च नित्यं वै विवादे तत्परावुभौ",
+   "verified": true,
+   "sources": [
+    "sa.wikisource शिवपुराणम्/संहिता २/खण्डः ४/अध्यायः १९, read whole Jan 2 2027"
+   ]
+  },
+  {
+   "claim": "Kartikeya left at once; Ganesha stayed and thought",
+   "ref": "Shiva Purana 2.4.19.19-22",
+   "quote_sa": "जगाम मन्दिरात्तूर्णं पृथिवीक्रमणाय वै",
+   "verified": true,
+   "sources": [
+    "sa.wikisource शिवपुराणम्/संहिता २/खण्डः ४/अध्यायः १९, read whole Jan 2 2027"
+   ]
+  },
+  {
+   "claim": "He seated, worshipped and circled his parents seven times",
+   "ref": "Shiva Purana 2.4.19.23-26",
+   "quote_sa": "एवं च कृतवान् सप्त प्रणामास्तु तथैव सः",
+   "verified": true,
+   "sources": [
+    "sa.wikisource शिवपुराणम्/संहिता २/खण्डः ४/अध्यायः १९, read whole Jan 2 2027"
+   ]
+  },
+  {
+   "claim": "He says: I have gone round the earth seven times",
+   "ref": "Shiva Purana 2.4.19.33",
+   "quote_sa": "मया तु पृथिवी क्रांता सप्तवारं पुनः पुनः",
+   "verified": true,
+   "sources": [
+    "sa.wikisource शिवपुराणम्/संहिता २/खण्डः ४/अध्यायः १९, read whole Jan 2 2027"
+   ]
+  },
+  {
+   "claim": "Whoever worships and circles his parents surely earns the fruit of going round the earth",
+   "ref": "Shiva Purana 2.4.19.39",
+   "quote_sa": "पित्रोश्च पूजनं कृत्वा प्रक्रांतिं च करोति यः । तस्य वै पृथिवीजन्यफलं भवति निश्चितम्",
+   "verified": true,
+   "sources": [
+    "sa.wikisource शिवपुराणम्/संहिता २/खण्डः ४/अध्यायः १९, read whole Jan 2 2027"
+   ]
+  },
+  {
+   "claim": "Married to Siddhi and Buddhi, daughters of Vishvarupa Prajapati",
+   "ref": "Shiva Purana 2.4.20.2-3",
+   "quote_sa": "सिद्धिबुद्धिरिति ख्याते शुभे सर्वांगशोभने",
+   "verified": true,
+   "sources": [
+    "sa.wikisource शिवपुराणम्/संहिता २/खण्डः ४/अध्यायः २०, read whole Jan 2 2027"
+   ]
+  },
+  {
+   "claim": "Kartikeya returns; Narada tells him",
+   "ref": "Shiva Purana 2.4.20.9-13",
+   "quote_sa": "आजगाम द्वितीयश्च क्रांत्वा पृथ्वीं सुतस्तदा",
+   "verified": true,
+   "sources": [
+    "sa.wikisource शिवपुराणम्/संहिता २/खण्डः ४/अध्यायः २०, read whole Jan 2 2027"
+   ]
+  },
+  {
+   "claim": "He goes to Mount Krauncha though his parents held him back: 'I must not stay here even a moment; this was done to me by deceit'",
+   "ref": "Shiva Purana 2.4.20.23-25",
+   "quote_sa": "न स्थातव्यं मया तातौ क्षणमप्यत्र किंचन । यद्येवं कपटं प्रीतिमपहाय कृतं मयि",
+   "verified": true,
+   "sources": [
+    "sa.wikisource शिवपुराणम्/संहिता २/खण्डः ४/अध्यायः २०, read whole Jan 2 2027"
+   ]
+  },
+  {
+   "claim": "Shiva goes to see him on the new moon, Parvati on the full moon",
+   "ref": "Shiva Purana 2.4.20.36-37",
+   "quote_sa": "अमावास्यादिने शंभुः स्वयं गच्छति तत्र ह । पूर्णमासी दिने तत्र पार्वती गच्छति ध्रुवम्",
+   "verified": true,
+   "sources": [
+    "sa.wikisource शिवपुराणम्/संहिता २/खण्डः ४/अध्यायः २०, read whole Jan 2 2027"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 1,
+   "voice": "narrator",
+   "hi": "शिव पुराण में, गणेश जी की परिक्रमा, प्रथम पूजा के लिए नहीं थी! दाँव पर था, उनका अपना विवाह।",
+   "units": [
+    "[dramatically] शिव पुराण में, गणेश जी की परिक्रमा, प्रथम पूजा के लिए नहीं थी!",
+    "[intense] दाँव पर था, उनका अपना विवाह।"
+   ],
+   "en": "In the Shiva Purana, Ganesh ji's parikrama was not for first worship! The prize was his own wedding.",
+   "cite": "Shiva Purana 2.4.19.16-18",
+   "reveal": true,
+   "card": [
+    [
+     "THE PRIZE WAS",
+     "#ffffff"
+    ],
+    [
+     "A WEDDING",
+     "#f6c244"
+    ]
+   ],
+   "min": 3.0
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 2,
+   "voice": "narrator",
+   "hi": "जो कथा सबने सुनी है, वो पद्म पुराण की है। वहाँ इनाम था मोदक, और प्रथम पूजा।",
+   "units": [
+    "[storytelling] जो कथा सबने सुनी है, वो पद्म पुराण की है। वहाँ इनाम था मोदक, और प्रथम पूजा।"
+   ],
+   "en": "The story we all know is from the Padma Purana. There the prize was a modak, and first worship.",
+   "cite": "Padma Purana, Srishti Khanda 63.11-17"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 3,
+   "voice": "narrator",
+   "hi": "पर यहाँ, वो वरदान उन्हें पहले ही मिल चुका था। दोनों भाइयों में झगड़ा था, पहले विवाह किसका होगा?",
+   "units": [
+    "[engaged] पर यहाँ, वो वरदान उन्हें पहले ही मिल चुका था।",
+    "[curious] दोनों भाइयों में झगड़ा था, पहले विवाह किसका होगा?"
+   ],
+   "en": "But here, he already had that blessing. The quarrel was: which brother marries first?",
+   "cite": "Shiva Purana 2.4.18.23; 2.4.19.12"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 4,
+   "voice": "shiva",
+   "hi": "जो पूरी पृथ्वी घूमकर पहले लौटेगा, उसी का विवाह पहले होगा।",
+   "units": [
+    "[calm] [confident] जो पूरी पृथ्वी घूमकर पहले लौटेगा, उसी का विवाह पहले होगा।"
+   ],
+   "en": "Whoever goes round the whole earth and returns first will marry first.",
+   "cite": "Shiva Purana 2.4.19.18",
+   "reveal": true,
+   "quote": {
+    "source": "THE SHIVA PURANA",
+    "ref": "SHIVA PURANA 2.4.19.18",
+    "lines": [
+     "यश्चैव पृथिवीं सर्वां क्रांत्वा पूर्वमुपाव्रजेत्।",
+     "तस्यैव प्रथमं कार्यो विवाहश्शुभलक्षणः॥"
+    ],
+    "translit": "yaś caiva pṛthivīṃ sarvāṃ krāntvā pūrvam upāvrajet, tasyaiva prathamaṃ kāryo vivāhaḥ śubhalakṣaṇaḥ",
+    "en": "“Whoever goes round the whole earth and comes back first, his wedding shall be held first.”",
+    "band": "तस्यैव प्रथमं कार्यो विवाहश्शुभलक्षणः"
+   }
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 5,
+   "voice": "narrator",
+   "hi": "कार्तिकेय जी, उसी पल निकल पड़े। गणेश जी वहीं रुके।",
+   "units": [
+    "[intense] कार्तिकेय जी, उसी पल निकल पड़े। गणेश जी वहीं रुके।"
+   ],
+   "en": "Kartikeya ji set off that very moment. Ganesh ji stayed right there.",
+   "cite": "Shiva Purana 2.4.19.19-22"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 6,
+   "voice": "narrator",
+   "hi": "उन्होंने माता-पिता को बिठाया, पूजा की, और सात बार उनकी परिक्रमा की।",
+   "units": [
+    "[warmly] उन्होंने माता-पिता को बिठाया, पूजा की, और सात बार उनकी परिक्रमा की।"
+   ],
+   "en": "He seated his mother and father, worshipped them, and went round them seven times.",
+   "cite": "Shiva Purana 2.4.19.23-26"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 7,
+   "voice": "ganesha",
+   "hi": "माँ, पिताजी, मैंने सात बार पृथ्वी की परिक्रमा कर ली! अब मेरा विवाह कीजिए।",
+   "units": [
+    "[playful] [confident] माँ, पिताजी, मैंने सात बार पृथ्वी की परिक्रमा कर ली! अब मेरा विवाह कीजिए।"
+   ],
+   "en": "Mother, Father, I have gone round the earth seven times! Now please arrange my wedding.",
+   "cite": "Shiva Purana 2.4.19.33, 19.45",
+   "reveal": true
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 8,
+   "voice": "narrator",
+   "hi": "यानी, माता-पिता की परिक्रमा, पूरी पृथ्वी की परिक्रमा के बराबर है। और गणेश जी का विवाह हो गया!",
+   "units": [
+    "[confident] यानी, माता-पिता की परिक्रमा, पूरी पृथ्वी की परिक्रमा के बराबर है।",
+    "[excited] और गणेश जी का विवाह हो गया!"
+   ],
+   "en": "That means: going round your parents equals going round the whole earth. And Ganesh ji was married!",
+   "cite": "Shiva Purana 2.4.19.39; 2.4.20.2-3"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 9,
+   "voice": "narrator",
+   "hi": "कार्तिकेय जी लौटे, तो नारद जी ने बताया, विवाह तो हो चुका है।",
+   "units": [
+    "[serious] कार्तिकेय जी लौटे, तो नारद जी ने बताया, विवाह तो हो चुका है।"
+   ],
+   "en": "Kartikeya ji came back, and Narada ji told him: the wedding is already over.",
+   "cite": "Shiva Purana 2.4.20.9-13"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 10,
+   "voice": "kartikeya",
+   "hi": "मेरे साथ कपट हुआ है। अब मैं यहाँ, एक पल भी नहीं रुकूँगा।",
+   "units": [
+    "[hurt] [proud] मेरे साथ कपट हुआ है। अब मैं यहाँ, एक पल भी नहीं रुकूँगा।"
+   ],
+   "en": "I have been deceived. I will not stay here, not even for a moment.",
+   "cite": "Shiva Purana 2.4.20.25",
+   "reveal": true
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 11,
+   "voice": "narrator",
+   "hi": "माता-पिता ने रोका, पर वो क्रौंच पर्वत चले गए।",
+   "units": [
+    "[serious] माता-पिता ने रोका, पर वो क्रौंच पर्वत चले गए।"
+   ],
+   "en": "His mother and father asked him to stay. But he went away to Mount Krauncha.",
+   "cite": "Shiva Purana 2.4.20.23-24"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 12,
+   "voice": "narrator",
+   "hi": "पर शिव पुराण कहता है, हर अमावस्या को भगवान शिव, और हर पूर्णिमा को माता पार्वती, उनसे मिलने जाते हैं।",
+   "units": [
+    "[warmly] पर शिव पुराण कहता है, हर अमावस्या को भगवान शिव, और हर पूर्णिमा को माता पार्वती, उनसे मिलने जाते हैं।"
+   ],
+   "en": "But the Shiva Purana says: every new moon Lord Shiva, and every full moon Mata Parvati, go to meet him.",
+   "cite": "Shiva Purana 2.4.20.36-37",
+   "reveal": true
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 13,
+   "voice": "narrator",
+   "hi": "तो क्या ये, कार्तिकेय जी के साथ न्याय था? हाँ या ना, लिखिए। ऐसे सच के लिए, फ़ॉलो करें।",
+   "units": [
+    "[curious] तो क्या ये, कार्तिकेय जी के साथ न्याय था? हाँ या ना, लिखिए।",
+    "[warmly] ऐसे सच के लिए, फ़ॉलो करें।"
+   ],
+   "en": "So was it fair to Kartikeya ji? Write yes or no. Follow for more such truths.",
+   "cta": true,
+   "hi_youtube": "तो क्या ये, कार्तिकेय जी के साथ न्याय था? हाँ या ना, लिखिए। ऐसे सच के लिए, सब्सक्राइब करें।"
+  }
+ ],
+ "engage": {
+  "prompt": "debate",
+  "hi": "तो क्या ये, कार्तिकेय जी के साथ न्याय था? हाँ या ना, लिखिए।",
+  "en": "Was it fair to Kartikeya ji? Yes or no? 👇"
+ },
+ "comment_prompt": "Was it fair to Kartikeya ji? Yes or no? 👇",
+ "avoid": [
+  "saying the first-worship version is false or not in scripture: it is the Padma Purana's (Srishti 63)",
+  "saying 'never': always 'in the Shiva Purana'",
+  "calling Lord Shiva and Mata Parvati cheats: 'deceit' is Kartikeya ji's own word, after Narada's",
+  "the two sons Kshema and Labha and Narada's harsh words (20.19-20): not needed"
+ ],
+ "verify_note": "Shiva Purana 2.4.19 and 2.4.20 read whole in Sanskrit; 2.4.18 and Padma Srishti 63 in published English translation only (find the Sanskrit of 18.23 before posting). Jan 2 2027.",
+ "hashtags": [
+  "#UntoldGranth",
+  "#Ganesha",
+  "#Kartikeya",
+  "#ShivaPurana",
+  "#Shiva",
+  "#Shorts"
+ ],
+ "youtube_title": "Ganesh Ji's Race Was NOT for First Worship | Shiva Purana",
+ "thumbnail": {
+  "hook": "Why did Ganesh ji race his brother?",
+  "stamp": "For a wedding",
+  "line": "One brother left home.",
+  "badge": "Shiva Purana · 2.4.19-20"
+ },
+ "score": {
+  "engine": "library",
+  "style": "devotional_glow",
+  "gain": 2.3,
+  "duck": 0.6
+ },
+ "caption": "Why did Ganesh ji walk around his parents? In the Shiva Purana the prize was not first worship. He and Kartikeya ji were arguing about who would marry first, and their parents said: whoever goes round the whole earth and returns first, his wedding will be first (2.4.19.18).\n\nKartikeya ji left at once. Ganesh ji worshipped Lord Shiva and Mata Parvati and went round them seven times: whoever circles his parents earns the fruit of going round the earth (2.4.19.39). He was married to Siddhi and Buddhi (2.4.20.2-3).\n\nKartikeya ji came back, felt deceived, and left for Mount Krauncha though his parents asked him to stay (2.4.20.23-25). The text says Lord Shiva goes to see him every new moon and Mata Parvati every full moon (2.4.20.37).\n\nThe version with the modak and first worship is told in the Padma Purana (Srishti Khanda 63). Both are told with devotion."
+}
