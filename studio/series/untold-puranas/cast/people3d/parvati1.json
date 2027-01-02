@@ -1,0 +1,336 @@
+{
+ "name": "Mata Parvati",
+ "kind": "person",
+ "build": "devas_real.py parvati",
+ "sheet": {
+  "m": {
+   "gender": 0.03,
+   "age": 0.42,
+   "muscle": 0.3,
+   "weight": 0.44,
+   "proportions": 0.85,
+   "height": 0.55,
+   "cupsize": 0.45,
+   "firmness": 0.6,
+   "race": {
+    "asian": 0.0,
+    "caucasian": 0.95,
+    "african": 0.05
+   }
+  },
+  "g": {
+   "faceW": [
+    120,
+    1.2
+   ],
+   "jawW": [
+    80,
+    1.2
+   ],
+   "faceH": [
+    103,
+    1.2
+   ],
+   "noseW": [
+    25.5,
+    0.5
+   ],
+   "noseH": [
+    41,
+    1.2
+   ],
+   "tip": [
+    14,
+    0.7
+   ],
+   "eyeW": [
+    46,
+    0.4
+   ],
+   "gap": [
+    31.5,
+    0.5
+   ],
+   "eyeH": [
+    15.4,
+    0.35
+   ],
+   "tilt": [
+    6,
+    0.7
+   ],
+   "mouthW": [
+    42,
+    1.2
+   ],
+   "chin": [
+    36,
+    1.2
+   ],
+   "bridge": [
+    14,
+    0.9
+   ],
+   "lipH": [
+    15.5,
+    0.8
+   ],
+   "chinF": [
+    7,
+    1.2
+   ]
+  },
+  "b": {
+   "head/head-oval": 0.8,
+   "head/head-round": 0.2,
+   "LR:cheek/{}-cheek-volume-incr": 0.35,
+   "LR:cheek/{}-cheek-bones-incr": 0.1,
+   "mouth/mouth-lowerlip-volume-incr": 0.5,
+   "mouth/mouth-upperlip-volume-incr": 0.4,
+   "mouth/mouth-cupidsbow-incr": 0.7,
+   "mouth/mouth-angles-up": 0.7,
+   "chin/chin-width-decr": 0.9,
+   "neck/neck-scale-horiz-decr": 0.6,
+   "nose/nose-point-width-decr": 1.0,
+   "nose/nose-width2-decr": 0.7,
+   "nose/nose-width1-decr": 0.3
+  },
+  "tone": "#c08c64",
+  "iris": [
+   [
+    0.012,
+    0.004,
+    0.0016
+   ],
+   [
+    0.07,
+    0.024,
+    0.006
+   ],
+   [
+    0.17,
+    0.06,
+    0.015
+   ]
+  ],
+  "brow": {
+   "arch": 1.15,
+   "tilt": 0,
+   "wide": 0.72,
+   "n": 1250
+  },
+  "stache": null,
+  "beard": null,
+  "hc": [
+   1.0,
+   0.06,
+   0.24
+  ],
+  "head": "leaf",
+  "wave": 2.0,
+  "cloth": [
+   "#b3101c",
+   "#e2ae3c",
+   "#c01420"
+  ],
+  "blouse": "#0d5a3e",
+  "age": 0.03,
+  "look": {
+   "eyeBlink": 0.1,
+   "mouthSmile": 0.26,
+   "browInnerUp": 0.12,
+   "cheekSquint": 0.04
+  },
+  "cap": {
+   "head/head-diamond": 0.0,
+   "head/head-scale-horiz-decr": 0.5,
+   "head/head-fat-decr": 0.0,
+   "LR:cheek/{}-cheek-bones-incr": 0.0,
+   "head/head-invertedtriangular": 0.0,
+   "eyebrows/eyebrows-trans-forward": 0.0,
+   "nose/nose-point-down": 0.0,
+   "nose/nose-hump-incr": 0.0,
+   "eyebrows/eyebrows-trans-down": 0.0,
+   "nose/nose-volume-incr": 0.0
+  },
+  "tex": "young_caucasian_female/*diffuse*.png",
+  "seed": 6,
+  "more": [
+   [
+    "torso/measure-shoulder-dist-decr",
+    0.45
+   ],
+   [
+    "torso/measure-waist-circ-decr",
+    0.4
+   ]
+  ],
+  "limb": 0.47
+ },
+ "face": [
+  [
+   "LR:eyes/{}-eye-scale-incr",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-trans-out",
+   0.5
+  ],
+  [
+   "LR:eyes/{}-eye-push1-out",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-push2-out",
+   0.75
+  ],
+  [
+   "LR:eyes/{}-eye-height1-incr",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-height2-incr",
+   0.79
+  ],
+  [
+   "LR:eyes/{}-eye-corner1-up",
+   1.0
+  ],
+  [
+   "LR:eyes/{}-eye-corner2-down",
+   1.0
+  ],
+  [
+   "nose/nose-width3-decr",
+   0.36
+  ],
+  [
+   "nose/nose-nostrils-width-decr",
+   0.35
+  ],
+  [
+   "nose/nose-scale-vert-decr",
+   0.13
+  ],
+  [
+   "nose/nose-trans-up",
+   0.58
+  ],
+  [
+   "nose/nose-trans-down",
+   0.8
+  ],
+  [
+   "nose/nose-septumangle-incr",
+   1.0
+  ],
+  [
+   "nose/nose-base-up",
+   1.0
+  ],
+  [
+   "nose/nose-base-down",
+   0.95
+  ],
+  [
+   "mouth/mouth-scale-horiz-decr",
+   0.75
+  ],
+  [
+   "mouth/mouth-trans-up",
+   0.37
+  ],
+  [
+   "head/head-scale-horiz-decr",
+   0.31
+  ],
+  [
+   "chin/chin-height-decr",
+   0.22
+  ],
+  [
+   "chin/chin-prominent-incr",
+   0.43
+  ],
+  [
+   "chin/chin-prognathism-incr",
+   0.33
+  ],
+  [
+   "head/head-oval",
+   0.8
+  ],
+  [
+   "head/head-round",
+   0.2
+  ],
+  [
+   "LR:cheek/{}-cheek-volume-incr",
+   0.35
+  ],
+  [
+   "LR:cheek/{}-cheek-bones-incr",
+   0.1
+  ],
+  [
+   "mouth/mouth-lowerlip-volume-incr",
+   0.5
+  ],
+  [
+   "mouth/mouth-upperlip-volume-incr",
+   0.4
+  ],
+  [
+   "mouth/mouth-cupidsbow-incr",
+   0.7
+  ],
+  [
+   "mouth/mouth-angles-up",
+   0.7
+  ],
+  [
+   "chin/chin-width-decr",
+   0.9
+  ],
+  [
+   "neck/neck-scale-horiz-decr",
+   0.6
+  ],
+  [
+   "nose/nose-point-width-decr",
+   1.0
+  ],
+  [
+   "nose/nose-width2-decr",
+   0.7
+  ],
+  [
+   "nose/nose-width1-decr",
+   0.3
+  ]
+ ],
+ "mm": {
+  "eyeW": 34.85461832067811,
+  "gap": 26.46711545365601,
+  "eyeH": 15.453796023291261,
+  "pupils": 58.179951433468794,
+  "tilt": 8.090613221453461,
+  "bridge": 17.740309667587283,
+  "brow": 0.27817487716674805,
+  "tip": 13.423406300481503,
+  "noseH": 44.32101891230354,
+  "noseW": 25.50905304043941,
+  "nasolab": 104.00334419137072,
+  "mouthW": 42.06589887556501,
+  "faceW": 147.92437821660315,
+  "jawW": 94.17056319169848,
+  "faceH": 99.96116092670218,
+  "lipH": 16.585001780229277,
+  "chin": 39.05514023416936,
+  "chinF": 7.033504667401985
+ },
+ "films": [
+  "P05"
+ ],
+ "chosen": "draft, waiting for the owner"
+}

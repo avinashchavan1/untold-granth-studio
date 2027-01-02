@@ -192,7 +192,7 @@ def drop(s, *n):   # take pieces off the figure, everywhere they are remembered
 def face3(s, **k):   # the real eyes, lashes, brows, moustache, long hair, beard and fuzz, built on the resting face; each part takes its own settings (s.facecfg = {brow, stache, beard, hair, iris})
     K = {**getattr(s, 'facecfg', {}), **k}; g = lambda n: K.get(n, {}); brow = K.get('brow')
     reset(s); expr(s, eyeBlink=0, eyeSquint=0, mouthSmile=0, cheekSquint=0); s.sub.levels = 1; s.eye3 = None; s.ap = None; fit(s); aperture(s); drop(s, 'eyeshell', 'eyeiris', 'eyecorner', 'rlashu', 'rlashd', 'caruncle', 'tear3', 'mane', 'wisp', 'locks', 'rstache', 'rtemple', 'stub', 'fuzz', *(('rbrow',) if brow is not None else ())); eyeballs(s, **g('iris')); corners(s); lids(s); FL = FN + ('lidArcLeft', 'lidArcRight')
-    for o in lashes(s): ride(s, o, FL); s.faceobjs.append(o)
+    for o in lashes(s, **getattr(s, 'lashk', {})): ride(s, o, FL); s.faceobjs.append(o)
     for o in ([moustache3(s, **g('stache'))] if K.get('stache', 1) is not None else []) + ([brows3(s, **brow)] if brow is not None else []): follow(s, o, FN); s.faceobjs.append(o)
     if getattr(s, 'blind', 0): [setattr(o, 'hide_render', True) for o in s.faceobjs if o.name.split('.')[0] in ('rlashu', 'rlashd', 'rbrow')]   # under the cloth nothing pricks through
     s.tear.hide_render = True; bald = K.get('hair', 1) is None; None if bald else (locks(s, n=K.get('locks', 230), wave=K.get('lockwave', 1.0), long=K.get('lockslong', 0.0), sink=K.get('hair', {}).get('sink', 0)), mane(s, **g('hair'))); s.hm = hairmat(*K.get('haircol', (.97, .18, .3))); scalp(s, s.hm); rest_to_head(s, ([beard3(s, s.hm, **g('beard'))] if K.get('beard', 1) is not None else []) + [fuzz(s)])

@@ -128,11 +128,10 @@
    "date": "2026-12-17",
    "reel": "P02",
    "b3d": {
-    "file": "art/b3d/ganesha_real.py",
-    "approved_by": "v1 approved; v2 waiting for the owner",
-    "date": "2027-01-02",
-    "desc": "realistic 3D v2 (owner: \"cuter and brighter\"): baby-round cheeks, big kind eyes, lighter warm human skin, small round crown, ear ornaments, one tusk, full belly",
-    "picture": "reels/_rich_looks/3d_ganesha_face.jpg"
+    "build": "ganesha_real.py (LOCKED: do not change the head, eyes or colours)",
+    "still": "reels/_rich_looks/3d_ganesha_face.jpg",
+    "approved_by": "user",
+    "date": "Jan 2 2027"
    }
   },
   "parvati": {
@@ -142,6 +141,14 @@
    "approved_by": "user",
    "date": "2026-12-17",
    "reel": "P02"
+  },
+  "kartikeya": {
+   "b3d": {
+    "build": "people_real.py / devas_real.py kartikeya",
+    "still": "reels/_rich_looks/3d_kartikeya_face.jpg",
+    "approved_by": "user",
+    "date": "Jan 2 2027"
+   }
   }
  },
  "experiments": {},
