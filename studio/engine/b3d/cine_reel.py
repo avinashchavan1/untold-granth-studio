@@ -67,6 +67,14 @@ def petals(im, c, t, T):   # a few marigold and rose petals, real points in the 
         if X1 <= X0 or Y1 <= Y0: continue
         m = g[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, None] * .92; im[Y0:Y1, X0:X1] = im[Y0:Y1, X0:X1] * (1 - m) + np.array(q['c'], 'f') / 255 * m
     return im
+_S = np.random.default_rng(23); SNOW = dict(p=_S.uniform((-10, -7, 0), (10, 15, 7), (900, 3)), v=_S.uniform((-.28, -.16, -.62), (.10, .10, -.34), (900, 3)), s=_S.uniform(.0055, .0125, 900), f=_S.uniform(0, 6.28, (900, 3)), w=_S.uniform(.5, 1.4, (900, 3)))
+def snowfall(im, c, t, T):   # quiet snow, real points in the same world, soft by their distance; c['snow'] = how much of it (1 = all)
+    l, at, lens, fo, ro = cam_at(c, t); f = np.array(at) - l; f /= np.linalg.norm(f); r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); u = np.cross(r, f); h, w = im.shape[:2]; k = lens / 24 * h; n = int(900 * min(1, c['snow'])); lo, sz = np.array((-10, -7, 0)), np.array((20, 22, 7.0)); q = {a: b[:n] for a, b in SNOW.items()}
+    p = (q['p'] + q['v'] * T + .16 * np.sin(q['w'] * T + q['f']) - lo) % sz + lo; d = p - l; z = d @ f; ok = z > (1.1 if c.get('near', 1) else fo + .25); d, z, s = d[ok], z[ok], q['s'][ok]; x, y = w / 2 + d @ r / z * k, h / 2 - d @ u / z * k; G = np.zeros((h, w), 'f')
+    for X, Y, R, b in zip(x, y, s / z * k, np.abs(1 / z - 1 / fo) * k * .007):
+        if not (-20 < X < w + 20 and -20 < Y < h + 20): continue
+        rr = max(.55, R) + b; e = min(.85, (max(.55, R) / rr) ** 2 * 1.25 * min(1, R / .55)); cv2.circle(G, (int(X * 16), int(Y * 16)), int(rr * 16), float(max(e, G[min(h - 1, max(0, int(Y))), min(w - 1, max(0, int(X)))])), -1, cv2.LINE_AA, 4)
+    G = cv2.GaussianBlur(G, (0, 0), 1.0)[..., None]; col = np.array(c.get('snowcol', (1.0, .98, .96)), 'f'); return im * (1 - G * .8) + col * G * .8
 @functools.lru_cache(maxsize=1)
 def puffs():   # eight soft pieces of cloud, lit from above: (colour BGR, thickness)
     R = np.random.default_rng(11); n = 256; y, x = np.mgrid[0:n, 0:n].astype('f') / n * 2 - 1; o = []
@@ -107,6 +115,7 @@ def frame(c, i, t, T, suf=''):
     if c.get('halo'):   # the sun behind Surya Dev's head: a soft disc and slow rays, a real point in the same world
         l, at, lens, fo, ro = cam_at(c, t); f = np.array(at) - l; f /= np.linalg.norm(f); r_ = np.cross(f, (0, 0, 1)); r_ /= np.linalg.norm(r_); u = np.cross(r_, f); d = (np.array(c['halo']) if c['halo'] != 1 else np.array(M.SE) + (0, .25, .04)) - l; soft_ = min(1, z / 3.0) if (z := d @ f) else 1; k = lens / 24 * h; cx, cy, R0 = w / 2 + d @ r_ / z * k, h / 2 - d @ u / z * k, .30 / z * k; y_, x_ = np.mgrid[0:h, 0:w].astype('f'); rr = np.hypot(x_ - cx, y_ - cy) / R0; an = np.arctan2(y_ - cy, x_ - cx)
         g = .85 / (1 + np.exp((rr - 1) * 14)) + .55 * np.exp(-rr / 1.5) + .26 * np.exp(-rr / 2.6) * (.5 + .5 * np.sin(an * 22 + T * .5) * np.sin(an * 9 - T * .3)); im = 1 - (1 - im) * (1 - np.clip(g * (.42 + .50 * soft_), 0, 1)[..., None] * np.array([.62, .86, 1.0], 'f'))
+    im = snowfall(im, c, t, T) if c.get('snow') else im
     im = petals(im, c, t, T) if c.get('petals', c['set'] == 'ghat') else im   # always behind the people: a soft petal in front of a face looks like a smudge on the skin
     if 'bed' in c: im = cloudbed(np.ascontiguousarray(im, 'f'), c, t, T, False)
     for q, p in L:

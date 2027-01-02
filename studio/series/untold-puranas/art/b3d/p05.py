@@ -47,7 +47,7 @@ def shots():
     cam = lambda loc, at, lens, focus=None: dict(loc=loc, at=at, lens=lens, flow=1, **({'focus': focus} if focus else {})); c_ = [(0, 'calm')]; lo = [(0, 'low')]; y1 = lambda t: float(M['k1'].place(t)[0][1]); y9 = lambda t: float(M['k9'].place(t)[0][1])
     L = [
     # 1 the hook: he walks toward us, hurt; behind him his mother holds out her hand
-    (5.0, dict(id='01', at=0.0, set='kailasa_eve', stop=3.2, cam=cam([(t, (-.34, y1(t) - 3.15, 1.56)) for t in (0, 2.5, 5)], [(t, (.06, y1(t), 1.50)) for t in (0, 2.5, 5)], [(0, 42), (5, 44)]),
+    (5.0, dict(id='01', at=0.0, set='kailasa_eve', stop=3.2, cam=cam([(t, (-.34, y1(t) - 3.15, 1.56)) for t in (0, 2.5, 5)], [(t, (.06, y1(t), 1.45)) for t in (0, 2.5, 5)], [(0, 46), (5, 48)]),
         who=[P(route=M['p1'], mood=[(0, 'sad', .6), (2, 'sad', .9)], look=[(0, (.1, -4, 1.5)), (5, (.1, -8, 1.5))], arms={'R': [(0, 'heart'), (.3, 'heart'), (1.7, 'reachup')], 'L': [(0, 'heart')]}, blinks=(2.3,), seed=2), K(route=M['k1'], wind=gale, gust=.5, mood=[(0, 'sad', .7), (2.6, 'resolve', .5), (4.2, 'sad', .7)], look=[(0, (.4, -9, 1.25)), (2.4, (.4, -9, 1.25)), (3.4, (-.1, -12, 1.55))], head=[(0, (5, 0, 0)), (2.4, (5, 0, 0)), (3.4, (0, 0, 0))], arms={}, blinks=(1.1, 2.9), seed=3)])),
     # 2 the two brothers, back to back: each wants to be first
     (3.4, dict(id='02', at=L_[2], set='kailasa_day', stop=4.0, cam=cam([(0, (.10, -5.3, 1.42)), (3.4, (.02, -4.9, 1.42))], [(0, (.02, 0, 1.22)), (3.4, (.02, 0, 1.24))], [(0, 38), (3.4, 38)], (0, -.1, 1.3)),
@@ -97,6 +97,7 @@ def shots():
     # 13 the question goes to us; he turns away: into the hook
     (7.6, dict(id='13', at=L_[13], set='kailasa_eve', stop=3.6, cam=cam([(0, (0, -4.7, 1.46)), (7.6, (.05, -5.3, 1.44))], [(0, (.02, 0, 1.28)), (7.6, (.02, 0, 1.24))], [(0, 38), (7.6, 38)], (0, -.1, 1.4)),
         who=[G(route=M['g13'], mood=[(0, 'calm'), (4, 'smile')], look=[(0, (.5, -2.0, 1.65)), (1.4, (.5, -2.0, 1.65)), (2.5, (-.1, -5, 1.45)), (7.6, (0, -5, 1.45))], arms={'R': [(0, 'belly')], 'L': [(0, 'belly')]}, life=.15, blinks=(1.8, 4.4, 6.3), seed=25), K(route=M['k13'], mood=[(0, 'calm'), (2.4, 'knowing', .5), (6.0, 'sad', .5)], look=[(0, (-.6, -2.0, 1.25)), (1.1, (-.6, -2.0, 1.25)), (2.2, (.1, -5, 1.45)), (5.9, (.1, -5.2, 1.45)), (7.4, (3.4, -3.2, 1.4))], arms={'R': [(0, 'fold')], 'L': [(0, 'fold')]}, life=.15, blinks=(1.3, 3.7, 5.8), seed=26)]))]
+    for _, a in L: a['snow'] = dict(day=.45, eve=.8, glow=.5, dark=.7, full=.8)[a['set'].split('_')[1]]; a['snowcol'] = dict(day=(1, 1, 1), eve=(.80, .90, 1.0), glow=(.62, .82, 1.0), dark=(.62, .52, .44), full=(.95, .84, .74))[a['set'].split('_')[1]]   # blue, green, red
     for (w, a), b in zip(L, L[1:] + [None]): a.setdefault('light', a['set'].split('_')[1]); a['dur'] = round((b[1]['at'] if b else TOTAL) - a['at'], 3); fit(a, w)
     return [a for _, a in L]
 # ---- people
@@ -110,6 +111,8 @@ def before(cast_, who):
             from look3 import cloth3, goldsmith, reset; print('cloth', cloth3(s)); print('gold', goldsmith(s)); reset(s); s.faceobjs = getattr(s, 'faceobjs', []); ganesha_act.install(s)
         speak.ready = ready; moods.prepare = lambda s: None; moods.creases = lambda s: None; moods.act = ganesha_act.act
 def dress(s, who):
+    if who in ('shiva', 'kartikeya'):   # the trident, the spear: made while the gold is still there (look3.goldsmith takes unused metals away), then it follows the hand (moment)
+        import bpy, devas_real as D; had = set(bpy.data.objects); D.staff(s, 'R', who == 'shiva'); s.staffo = [o for o in bpy.data.objects if o not in had]; s.staff0 = _hold(s)
     if who == 'ganesha':
         from outfit import garland; from look3 import mat
         n0 = len(s.parts); m = mat('marigold', '#f08a12', .75); m2 = mat('marigold2', '#ffc02a', .75); garland(s, 'varmala', .235, .0165, m, .105, 1.55); garland(s, 'varmala2', .215, .0120, m2, .100, 2.6); s.varmala = s.parts[n0:]; [setattr(o, 'hide_render', True) for o in s.varmala]
@@ -126,9 +129,6 @@ def moment(s, who, c, q, t):
     bpy.context.view_layer.update(); [_together(s, S_, .35 if q.get('finger') and S_ == 'R' else 1) for S_ in 'RL']; q.get('finger') and _finger(s, track(q['finger'], t)); bpy.context.view_layer.update()
     st = q.get('staff')
     if who in ('shiva', 'kartikeya'):
-        import devas_real as D
-        if st and not getattr(s, 'staffo', None):
-            had = set(bpy.data.objects); D.staff(s, 'R', who == 'shiva'); s.staffo = [o for o in bpy.data.objects if o not in had]; s.staff0 = _hold(s)
         if getattr(s, 'staffo', None):
             [setattr(o, 'hide_render', not st) for o in s.staffo]
             if st: d = _hold(s) - s.staff0; d.z = 0 if st == 'stand' else max(.02, d.z + .05); [setattr(o, 'matrix_world', X.Translation(d)) for o in s.staffo]

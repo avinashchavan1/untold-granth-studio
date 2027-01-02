@@ -379,8 +379,46 @@
  "score": {
   "engine": "library",
   "style": "devotional_glow",
+  "cues": [
+   {
+    "shot": 1,
+    "style": "night_mystery"
+   },
+   {
+    "shot": 2,
+    "style": "royal_court"
+   },
+   {
+    "shot": 4,
+    "style": "epic_pulse"
+   },
+   {
+    "shot": 5,
+    "style": "devotional_glow"
+   },
+   {
+    "shot": 8,
+    "style": "royal_court"
+   },
+   {
+    "shot": 9,
+    "style": "tender_sorrow"
+   },
+   {
+    "shot": 12,
+    "style": "devotional_glow"
+   }
+  ],
+  "file": "audio/score.mp3",
   "gain": 2.3,
-  "duck": 0.6
+  "duck": 0.6,
+  "take": "0-5 s night_mystery/night_mystery_01 · 5-18 s royal_court/a18_alt · 18-21 s epic_pulse/epic_pulse_01 · 21-40 s devotional_glow/devotional_glow_01 · 40-48 s royal_court/a18_alt · 48-61 s tender_sorrow/tender_sorrow_01 · 61-77 s devotional_glow/devotional_glow_01",
+  "previous": {
+   "engine": "library",
+   "style": "devotional_glow",
+   "gain": 2.3,
+   "duck": 0.6
+  }
  },
  "caption": "Why did Ganesh ji walk around his parents? In the Shiva Purana the prize was not first worship. He and Kartikeya ji were arguing about who would marry first, and their parents said: whoever goes round the whole earth and returns first, his wedding will be first (2.4.19.18).\n\nKartikeya ji left at once. Ganesh ji worshipped Lord Shiva and Mata Parvati and went round them seven times: whoever circles his parents earns the fruit of going round the earth (2.4.19.39). He was married to Siddhi and Buddhi (2.4.20.2-3).\n\nKartikeya ji came back, felt deceived, and left for Mount Krauncha though his parents asked him to stay (2.4.20.23-25). The text says Lord Shiva goes to see him every new moon and Mata Parvati every full moon (2.4.20.37).\n\nThe version with the modak and first worship is told in the Padma Purana (Srishti Khanda 63). Both are told with devotion."
 }
