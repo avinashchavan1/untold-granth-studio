@@ -14,7 +14,8 @@
 
 ## The first-worship blessing comes BEFORE the race (English translation, J.L. Shastri, wisdomlib doc226138)
 - 18.8 Mata Parvati: "You will receive worship before all the gods." 18.23: "He shall be worshipped first and we shall be worshipped afterwards."
-- TO DO: the Sanskrit of 18.23.
+- Sanskrit read Jan 2 2027: 18.21 तथायं गणनाथश्च सकलैः प्रतिपूज्यताम्; 18.23 एतत्पूजां पुरा कृत्वा पश्चात्पूज्या वयं नरैः ("after worshipping him first, men shall worship us").
+- 20.36: पुत्रस्नेहातुरौ तौ वै शिवौ पर्वणि पर्वणि: restless with love for their son, both go to see him.
 
 ## The popular version IS in a Purana: Padma Purana, Srishti Khanda 63 (Deshpande translation, wisdomlib doc364186)
 - 63.6-13: Mata Parvati offers a modak; Skanda visits all holy places on his peacock; Ganesha circles his parents.

@@ -124,12 +124,34 @@ def jasmine(s, n=120):   # a string of fresh jasmine laid over the hair behind t
 def aura(s, r=.27, col=(1.0, .80, .46)):   # the glow of a goddess: a soft golden light behind her head, brightest near the hair
     C = Vector((0, .16, s.j('l-eye').z + .035)); m = bpy.data.materials.new('aura'); m.use_nodes = True; nt, N, L = nodes(m); nt.nodes.clear(); a = N('ShaderNodeAttribute'); a.attribute_name = 'rr'; f = math_(N, L, 'POWER', math_(N, L, 'SUBTRACT', 1, a.outputs['Fac'], clamp=True), 1.7); e = N('ShaderNodeEmission'); e.inputs[0].default_value = (*col, 1); L(math_(N, L, 'MULTIPLY', f, 3.0), e.inputs[1]); tr = N('ShaderNodeBsdfTransparent'); mx = N('ShaderNodeMixShader'); L(math_(N, L, 'MULTIPLY', f, 1.1, clamp=True), mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(e.outputs[0], mx.inputs[2]); L(mx.outputs[0], N('ShaderNodeOutputMaterial').inputs[0])
     n, k = 96, 14; V = [C + Vector((math.sin(i / n * math.tau) * r * j / k, 0, math.cos(i / n * math.tau) * r * j / k)) for j in range(1, k + 1) for i in range(n)]; F = [[(j) * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i] for j in range(k - 1) for i in range(n)]; o = s.add('aura', V, F, m, 'head'); o.data.attributes.new('rr', 'FLOAT', 'POINT').data.foreach_set('value', np.repeat(np.arange(1, k + 1) / k, n).astype('f')); o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
+def necklaces(s):   # a goddess's jewellery, the same left and right (owner, Jan 2 2027: "jewellery is messed up"): a fitted choker of four rows with drops, and one necklace with a jewel in the middle. Laid on skin and blouse BEFORE the sari, so the sari falls over it
+    K_ = s.kit; nz = s.j('neck').z; ya = s.j('neck').y; neck = s.bvh(lambda i: s.isb[i] and abs(s.co[i].x) < .16)
+    def row(dz, out):
+        P = []
+        for a in np.linspace(0, math.tau, 160, endpoint=False):
+            w_ = abs((math.degrees(a) + 180) % 360 - 180); d = Vector((math.sin(a), -math.cos(a), 0)); z = nz + float(np.interp(w_, (0, 40, 80, 120, 180), (-.016, -.011, .004, .016, .020))) + dz; h, _ = s.cast(Vector((0, ya, z)) + d * .25, -d, dist=.25, tree=neck); rr = (h - Vector((0, ya, z))).length if h else .06; P.append(Vector((0, ya, z)) + d * (min(rr, float(np.interp(w_, (0, 60, 90, 130, 180), (.085, .080, .074, .060, .055)))) + out))
+        for _ in range(4): P = [(P[k - 1] + P[k] * 2 + P[(k + 1) % len(P)]) / 4 for k in range(len(P))]
+        return P
+    for nm, dz, r, m in (('ck1', .0125, .0027, 'pearl'), ('ck2', .0068, .0032, 'gold'), ('ck3', .0, .0040, 'gold'), ('ck4', -.0068, .0030, 'pearl')): s.trim(nm, row(dz, r * .8), r, K_[m], r * 1.95, 'near', True, 0.0, 12)
+    Q = row(0, .0036); F_ = [q for q in Q if q.y < ya - .02]; F_.sort(key=lambda q: q.x); L_ = [0]
+    for a, b in zip(F_, F_[1:]): L_.append(L_[-1] + (b - a).length)
+    at = lambda u: Vector([float(np.interp(u * L_[-1], L_, [q[c] for q in F_])) for c in range(3)])
+    for k, u in enumerate(np.linspace(.04, .96, 13)):   # stones in the band, drops below it
+        c = at(u); n_ = Vector((c.x, c.y - ya, 0)).normalized(); s.balls('ckst', [c + n_ * .0022], .0046 if k != 6 else .0066, K_['ruby' if k % 2 == 0 else 'green'], 'near', sc=(1, .8, 1.15), seg=18); z_ = c - Vector((0, 0, .0148 if k != 6 else .0175)); h, nn = neck.ray_cast(z_ + n_ * .1, -n_, .2)[:2]; z_ = (h + n_ * .0034) if h else z_; s.balls('ckdr', [z_], .0032, K_['gold'], 'near', sc=(1, 1, 1.5), seg=12)
+    over, s.over = getattr(s, 'over', None), None
+    for nm, drop, r, m, gem in (('haar1', .036, .0038, 'gold', None), ('haar2', .050, .0044, 'gold', 'ruby')):
+        P = neckpath(s, drop, r + .0042, .082, .045)
+        for _ in range(6): P = [(P[k - 1] + P[k] * 2 + P[(k + 1) % len(P)]) / 4 for k in range(len(P))]
+        P = [(q + Vector((-P[-k].x, P[-k].y, P[-k].z))) / 2 for k, q in enumerate(P)]   # exactly the same left and right
+        s.trim(nm, P, r, K_[m], r * 1.92, 'near', True, 0.0, 12)
+        if gem: p_ = min(P, key=lambda q: q.y + abs(q.x) * 3 + q.z); s.balls(nm + 'g', [p_ + Vector((0, -.005, -.010))], .0098, K_[gem], 'near', sc=(1, .6, 1.25), seg=24); s.balls(nm + 'p', [p_ + Vector((math.sin(a) * .0122, -.0035, -.010 + math.cos(a) * .0148)) for a in np.linspace(0, math.tau, 16, endpoint=False)], .0021, K_['gold'], 'near', seg=10); s.balls(nm + 'd', [p_ + Vector((0, -.004, -.0295))], .0042, K_['pearl'], 'near', sc=(1, 1, 1.3), seg=14)
+    s.over = over
+
 def parvati():
     d_ = castlib.get(s_ if (s_ := os.environ.get('WHO_P')) else 'parvati'); q, F = d_['sheet'], d_['face']; d, b, u = q['cloth']; s = Body(q['m'], list(F) + [tuple(x) for x in q.get('more', [])], tone=q['tone'], keep=.8, brow='eyebrow006', stubble=0.0, hair='long01'); s.browfit = {k: q['brow'][k] for k in ('arch', 'tilt', 'wide')}; s.crownz = .068; e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); seat(s); fold(s); fit(s); eye3.LIMB = q.get('limb', .385); aperture(s); facemm(s)
     s.facecfg = dict(brow=dict(n=q['brow']['n']), stache=None, beard=None, hair=dict(wave=1.7, long=1.5, wisps=8), lockslong=.20, locks=300, haircol=q['hc'], beardcol=q['hc'], iris=dict(zip(('dark', 'mid', 'warm'), q['iris'])), look=q['look']); tuck(s)
     skin(s, tex=q.get('tex', 'young_caucasian_female/*diffuse*.png'), tone=q['tone'], keep=.18, red=.24, oil=.12, lipc=(.94, .27, .31), body=.06); detail(s, seed=q.get('seed', 6), age=0, shade=.03); deepen(s, dist=.006, red=(.62, .34, .27)); eyes(s); kit(s); kajal(s, k=.98, wide=1.7); kohl(s, soft=.0026); s.lashk = dict(nu=620, nd=150, long=1.55); eye3.WHITE = (.98, 1.03, 1.08); wet(s); jewels(s)
-    blouse(s, q['blouse']); dhoti(s, d, b, .03, True); flare(s); s.zw = {**getattr(s, 'zw', {}), 'fan': .03}; waist(s, d, belt=True, tails=False); drape3(s, u, w=.30, folds=8, shoulder=.55, zw=.034, on=('choli',)); bodyonly(s); rings(s, armlet=True, wrists=(.72, .80, .88, .94))
-    garland(s, 'choker', -.006, .0042, s.kit['pearl'], .052); garland(s, 'choker2', .006, .0048, s.kit['gold'], .058, gem=s.kit['ruby']); garland(s, 'chain', .050, .0042, s.kit['gold'], .072, gem=s.kit['green'])
+    blouse(s, q['blouse']); necklaces(s); dhoti(s, d, b, .03, True); flare(s); s.zw = {**getattr(s, 'zw', {}), 'fan': .03}; waist(s, d, belt=True, tails=False); drape3(s, u, w=.30, folds=8, shoulder=.55, zw=.034, on=('choli',)); bodyonly(s); rings(s, armlet=True, wrists=(.72, .80, .88, .94))
     crown(s, 'leaf'); locks(s); temple(s); earrings(s); nosering(s); mark(s, [([(0, .0255), (0, .0256)], .0088)], '#a30f16', name='bindi'); s.eyebrows.hide_render = True; return finish(s, 1.0)
 def glowback(b, s, ez, w):   # the soft golden light behind the head of a god, laid into the background
     if w == 'kartikeya': return b

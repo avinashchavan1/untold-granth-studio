@@ -284,11 +284,11 @@
    "tail": 0.14,
    "id": 9,
    "voice": "narrator",
-   "hi": "उधर कार्तिकेय जी, पूरी पृथ्वी घूमकर लौटे, और पता चला, विवाह तो हो चुका है!",
+   "hi": "कार्तिकेय जी पूरी पृथ्वी घूमकर लौटे, तो विवाह हो चुका था!",
    "units": [
-    "[serious] उधर कार्तिकेय जी, पूरी पृथ्वी घूमकर लौटे, और पता चला, विवाह तो हो चुका है!"
+    "[serious] कार्तिकेय जी पूरी पृथ्वी घूमकर लौटे, तो विवाह हो चुका था!"
    ],
-   "en": "Kartikeya ji came back after circling the whole earth, and learned: the wedding was already over!",
+   "en": "Kartikeya ji came back from circling the earth. The wedding was already over!",
    "cite": "Shiva Purana 2.4.20.9-13"
   },
   {
@@ -324,11 +324,11 @@
    "tail": 0.14,
    "id": 12,
    "voice": "narrator",
-   "hi": "पर शिव पुराण कहता है, हर अमावस्या को भगवान शिव, और हर पूर्णिमा को माता पार्वती, उनसे मिलने जाते हैं।",
+   "hi": "पर शिव पुराण कहता है, पुत्र के प्रेम में, हर अमावस्या को भगवान शिव, और हर पूर्णिमा को माता पार्वती, उनसे मिलने जाते हैं।",
    "units": [
-    "[warmly] पर शिव पुराण कहता है, हर अमावस्या को भगवान शिव, और हर पूर्णिमा को माता पार्वती, उनसे मिलने जाते हैं।"
+    "[warmly] पर शिव पुराण कहता है, पुत्र के प्रेम में, हर अमावस्या को भगवान शिव, और हर पूर्णिमा को माता पार्वती, उनसे मिलने जाते हैं।"
    ],
-   "en": "But the Shiva Purana says: every new moon Lord Shiva, and every full moon Mata Parvati, go to meet him.",
+   "en": "But the Shiva Purana says: out of love for their son, every new moon Lord Shiva, and every full moon Mata Parvati, go to meet him.",
    "cite": "Shiva Purana 2.4.20.36-37",
    "reveal": true
   },
@@ -360,7 +360,7 @@
   "calling Lord Shiva and Mata Parvati cheats: 'deceit' is Kartikeya ji's own word, after Narada's",
   "the two sons Kshema and Labha and Narada's harsh words (20.19-20): not needed"
  ],
- "verify_note": "Shiva Purana 2.4.19 and 2.4.20 read whole in Sanskrit; 2.4.18 and Padma Srishti 63 in published English translation only (find the Sanskrit of 18.23 before posting). Jan 2 2027.",
+ "verify_note": "Shiva Purana 2.4.18.20-24, 2.4.19 and 2.4.20 read in Sanskrit (sa.wikisource); Padma Srishti 63 in published English translation. Jan 2 2027.",
  "hashtags": [
   "#UntoldGranth",
   "#Ganesha",
