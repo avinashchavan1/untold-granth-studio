@@ -65,6 +65,10 @@ known (Sugriva's year at the cave 177, seven trees 686, the spear at Lakshmana 7
    explaining it: "और धरती ने, उसी पल गवाही दी।". Card = the figure + the turn ("YUDHISHTHIRA / LIED ONCE"). When no quality can be turned
    (e.g. a myth about a birth or a name), keep the flat claim of rule 1 and still add the stake line. Never a Sanskrit phrase as the hook:
    viewers who don't know it scroll at 1 s (M15's first hook, "naro va kunjaro va", was dropped for this).
+6. **FIRST CHOICE SINCE JAN 2 2027 (owner: "we should aim for better hooks ... tried and tested"): the WHY or HOW of a strange true event** that happened to somebody everybody
+   loves (a brother leaves home, the weak beats the mighty): "गणेश जी की शादी के बाद, उनके सगे भाई ने घर क्यों छोड़ दिया?". On other channels this type breaks out about 4x as often as yes/no
+   questions; "Did X really ...?" stays out. **The hook is 15 seconds long:** after line 1 go straight into the story; the source, the popular version and the correction wait until
+   the middle (we lose half our viewers from 5 to 15 s). Evidence, all types and the mould: `studio/HOOKS.md` (read it before every script).
 4. Short: ~6-12 spoken words; card 5 words or fewer. Respect and accuracy rules still win: never mock the popular telling, no claim the text can't carry.
 `make_reel.py check` prints 🪝 lines when a hook breaks 1, 2 or 4 (a warning; posted reels keep their hooks). Compare on the Dashboard after 48 h.
 

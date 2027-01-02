@@ -110,6 +110,8 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   says who + which belief; `make_reel.py check` prints 🪝 warnings. Details: STYLE_GUIDE 3a.
   **Default hook shape (owner, Dec 18 2026, liked M15):** line 1 turns the figure's best-known quality into a flat surprise ("धर्मराज युधिष्ठिर ने भी,
   एक बार झूठ बोला था!"), line 2 adds a strange stake the story pays off ("और धरती ने, उसी पल गवाही दी।"). Never a Sanskrit phrase as the hook. STYLE_GUIDE 3a rule 5.
+  **BETTER HOOKS (owner, Jan 2 2027: "our hook is not at all good ... learn tried and tested methods"): read `studio/HOOKS.md` before every script.** Line 1 = the WHY/HOW of a strange TRUE event about somebody everybody loves
+  ("गणेश जी की शादी के बाद, उनके सगे भाई ने घर क्यों छोड़ दिया?"); then 4-15 s straight story, a character speaks by ~10 s; source, popular version and correction only in the middle; the answer in the last third. The first picture shows the event happening.
 - **SAFE ZONE + BUILD-UP MUSIC (owner, Dec 17 2026, from a creator's retention video; approved after a NOW vs PROPOSED test on P02):** the verse
   band moved up out of Instagram's username/caption zone (it sat under them), just above the captions; captions lifted to 1450 and kept clear
   of the like/comment rail; the band's reference always names the text once + the verse number (A107 had shipped without numbers: fixed).

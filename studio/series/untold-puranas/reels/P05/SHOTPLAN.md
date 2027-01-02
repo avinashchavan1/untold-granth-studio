@@ -1,3 +1,5 @@
+**NEW OPENING (Jan 2 2027, `studio/HOOKS.md`): line numbers below are the OLD ones.** Old 1 is replaced: shot 01 = Kartikeya ji already walking away from Kailasa, Mata Parvati's hand reaching after him; then the brothers' quarrel, then Lord Shiva's condition by ~10 s. Old lines 2+3 became line 8 (after the wedding). Rework this table before the preview.
+
 # P05: Ganesh ji's race was for a wedding (realistic 3D film, ~75 s, 14 shots, one slow camera move each)
 
 PLAN (Jan 2 2027): waiting for the owner's OK on the script. Then, in this order: (1) the four new faces and figures, each shown to the owner as pictures; (2) voices; (3) rough moving preview at 5 pictures a second; (4) one finished 10 s scene; (5) the film.

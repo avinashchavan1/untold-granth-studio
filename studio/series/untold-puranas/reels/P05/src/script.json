@@ -16,23 +16,23 @@
   "sub": "KUMARA KHANDA 19-20",
   "edition": "SANSKRIT TEXT"
  },
- "hook_broad": "Ganesh ji's walk around his parents, known in every home, and the belief everyone holds: it won him first worship",
- "hook_shape": "flat claim + stake (STYLE_GUIDE 3a)",
+ "hook_broad": "Ganesh ji and his brother, known in every home; the belief everyone holds: the race is only a sweet story with a happy end",
+ "hook_shape": "WHY of a strange true event + hurt in a family everybody loves (studio/HOOKS.md)",
  "hook_options": [
   {
-   "hi": "शिव पुराण में, गणेश जी की परिक्रमा, प्रथम पूजा के लिए नहीं थी! दाँव पर था, उनका अपना विवाह।",
-   "en": "In the Shiva Purana, Ganesh ji's parikrama was not for first worship! The prize was his own wedding.",
-   "card": "THE PRIZE WAS / A WEDDING"
+   "hi": "गणेश जी की शादी के बाद, उनके सगे भाई ने घर क्यों छोड़ दिया?",
+   "en": "After Ganesh ji's wedding, why did his own brother leave home?",
+   "card": "HIS OWN BROTHER / LEFT HOME. WHY?"
   },
   {
-   "hi": "गणेश जी की परिक्रमा के बाद, उनके भाई घर छोड़कर चले गए थे! शिव पुराण में, दौड़ विवाह की थी।",
-   "en": "After Ganesh ji's parikrama, his brother left home! In the Shiva Purana, the race was for a wedding.",
-   "card": "HIS BROTHER / LEFT HOME"
+   "hi": "भगवान शिव के अपने बेटे ने, घर छोड़ दिया था! और वजह थी, गणेश जी की वही मशहूर परिक्रमा।",
+   "en": "Lord Shiva's own son left home! And the reason was Ganesh ji's famous parikrama.",
+   "card": "SHIVA'S SON / LEFT HOME"
   },
   {
-   "hi": "कार्तिकेय जी ने पूरी पृथ्वी नापी, और लौटे तो भाई का विवाह हो चुका था!",
-   "en": "Kartikeya ji went round the whole earth, and came back to find his brother already married!",
-   "card": "HE CAME BACK / TOO LATE"
+   "hi": "जो पूरी पृथ्वी घूम आया, वो हार गया। जो घर से निकला ही नहीं, वो जीत गया। कैसे?",
+   "en": "He who went round the whole earth lost. He who never left home won. How?",
+   "card": "HE NEVER LEFT HOME / AND WON"
   }
  ],
  "claims": [
@@ -152,21 +152,20 @@
    "tail": 0.14,
    "id": 1,
    "voice": "narrator",
-   "hi": "शिव पुराण में, गणेश जी की परिक्रमा, प्रथम पूजा के लिए नहीं थी! दाँव पर था, उनका अपना विवाह।",
+   "hi": "गणेश जी की शादी के बाद, उनके सगे भाई ने घर क्यों छोड़ दिया?",
    "units": [
-    "[dramatically] शिव पुराण में, गणेश जी की परिक्रमा, प्रथम पूजा के लिए नहीं थी!",
-    "[intense] दाँव पर था, उनका अपना विवाह।"
+    "[dramatically] गणेश जी की शादी के बाद, उनके सगे भाई ने घर क्यों छोड़ दिया?"
    ],
-   "en": "In the Shiva Purana, Ganesh ji's parikrama was not for first worship! The prize was his own wedding.",
-   "cite": "Shiva Purana 2.4.19.16-18",
+   "en": "After Ganesh ji's wedding, why did his own brother leave home?",
+   "cite": "Shiva Purana 2.4.20.23-25",
    "reveal": true,
    "card": [
     [
-     "THE PRIZE WAS",
+     "HIS OWN BROTHER",
      "#ffffff"
     ],
     [
-     "A WEDDING",
+     "LEFT HOME. WHY?",
      "#f6c244"
     ]
    ],
@@ -178,32 +177,19 @@
    "tail": 0.14,
    "id": 2,
    "voice": "narrator",
-   "hi": "जो कथा सबने सुनी है, वो पद्म पुराण की है। वहाँ इनाम था मोदक, और प्रथम पूजा।",
+   "hi": "दोनों भाइयों में रोज़ झगड़ा होता था, पहले विवाह किसका होगा? तब पिता, भगवान शिव ने, एक शर्त रख दी।",
    "units": [
-    "[storytelling] जो कथा सबने सुनी है, वो पद्म पुराण की है। वहाँ इनाम था मोदक, और प्रथम पूजा।"
+    "[storytelling] दोनों भाइयों में रोज़ झगड़ा होता था, पहले विवाह किसका होगा?",
+    "[intense] तब पिता, भगवान शिव ने, एक शर्त रख दी।"
    ],
-   "en": "The story we all know is from the Padma Purana. There the prize was a modak, and first worship.",
-   "cite": "Padma Purana, Srishti Khanda 63.11-17"
+   "en": "The two brothers argued every day: who will marry first? So their father, Lord Shiva, set a condition.",
+   "cite": "Shiva Purana 2.4.19.9-18"
   },
   {
    "unit_gap": 0.08,
    "lead": 0.1,
    "tail": 0.14,
    "id": 3,
-   "voice": "narrator",
-   "hi": "पर यहाँ, वो वरदान उन्हें पहले ही मिल चुका था। दोनों भाइयों में झगड़ा था, पहले विवाह किसका होगा?",
-   "units": [
-    "[engaged] पर यहाँ, वो वरदान उन्हें पहले ही मिल चुका था।",
-    "[curious] दोनों भाइयों में झगड़ा था, पहले विवाह किसका होगा?"
-   ],
-   "en": "But here, he already had that blessing. The quarrel was: which brother marries first?",
-   "cite": "Shiva Purana 2.4.18.23; 2.4.19.12"
-  },
-  {
-   "unit_gap": 0.08,
-   "lead": 0.1,
-   "tail": 0.14,
-   "id": 4,
    "voice": "shiva",
    "hi": "जो पूरी पृथ्वी घूमकर पहले लौटेगा, उसी का विवाह पहले होगा।",
    "units": [
@@ -228,7 +214,7 @@
    "unit_gap": 0.08,
    "lead": 0.1,
    "tail": 0.14,
-   "id": 5,
+   "id": 4,
    "voice": "narrator",
    "hi": "कार्तिकेय जी, उसी पल निकल पड़े। गणेश जी वहीं रुके।",
    "units": [
@@ -241,7 +227,7 @@
    "unit_gap": 0.08,
    "lead": 0.1,
    "tail": 0.14,
-   "id": 6,
+   "id": 5,
    "voice": "narrator",
    "hi": "उन्होंने माता-पिता को बिठाया, पूजा की, और सात बार उनकी परिक्रमा की।",
    "units": [
@@ -254,7 +240,7 @@
    "unit_gap": 0.08,
    "lead": 0.1,
    "tail": 0.14,
-   "id": 7,
+   "id": 6,
    "voice": "ganesha",
    "hi": "माँ, पिताजी, मैंने सात बार पृथ्वी की परिक्रमा कर ली! अब मेरा विवाह कीजिए।",
    "units": [
@@ -268,7 +254,7 @@
    "unit_gap": 0.08,
    "lead": 0.1,
    "tail": 0.14,
-   "id": 8,
+   "id": 7,
    "voice": "narrator",
    "hi": "यानी, माता-पिता की परिक्रमा, पूरी पृथ्वी की परिक्रमा के बराबर है। और गणेश जी का विवाह हो गया!",
    "units": [
@@ -277,6 +263,20 @@
    ],
    "en": "That means: going round your parents equals going round the whole earth. And Ganesh ji was married!",
    "cite": "Shiva Purana 2.4.19.39; 2.4.20.2-3"
+  },
+  {
+   "unit_gap": 0.08,
+   "lead": 0.1,
+   "tail": 0.14,
+   "id": 8,
+   "voice": "narrator",
+   "hi": "आपने सुना होगा, इस दौड़ का इनाम था, प्रथम पूजा। वो कथा पद्म पुराण की है। शिव पुराण में, वो वरदान उन्हें दौड़ से पहले ही मिल चुका था।",
+   "units": [
+    "[curious] आपने सुना होगा, इस दौड़ का इनाम था, प्रथम पूजा। वो कथा पद्म पुराण की है।",
+    "[confident] शिव पुराण में, वो वरदान उन्हें दौड़ से पहले ही मिल चुका था।"
+   ],
+   "en": "You may have heard the prize was first worship. That story is from the Padma Purana. In the Shiva Purana, he had that blessing before the race.",
+   "cite": "Padma Purana, Srishti Khanda 63.11-17; Shiva Purana 2.4.18.23"
   },
   {
    "unit_gap": 0.08,
@@ -369,11 +369,11 @@
   "#Shiva",
   "#Shorts"
  ],
- "youtube_title": "Ganesh Ji's Race Was NOT for First Worship | Shiva Purana",
+ "youtube_title": "Why Did Ganesh Ji's Brother Leave Home? | Shiva Purana",
  "thumbnail": {
-  "hook": "Why did Ganesh ji race his brother?",
-  "stamp": "For a wedding",
-  "line": "One brother left home.",
+  "hook": "Why did his own brother leave home?",
+  "stamp": "After Ganesh ji's wedding",
+  "line": "The ending nobody tells.",
   "badge": "Shiva Purana · 2.4.19-20"
  },
  "score": {
