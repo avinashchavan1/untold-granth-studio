@@ -177,12 +177,12 @@
    "tail": 0.14,
    "id": 2,
    "voice": "narrator",
-   "hi": "दोनों भाइयों में रोज़ झगड़ा होता था, पहले विवाह किसका होगा? तब पिता, भगवान शिव ने, एक शर्त रख दी।",
+   "hi": "दोनों में झगड़ा था, पहले विवाह किसका होगा? पिता, भगवान शिव ने, एक शर्त रखी।",
    "units": [
-    "[storytelling] दोनों भाइयों में रोज़ झगड़ा होता था, पहले विवाह किसका होगा?",
-    "[intense] तब पिता, भगवान शिव ने, एक शर्त रख दी।"
+    "[storytelling] दोनों में झगड़ा था, पहले विवाह किसका होगा?",
+    "[intense] पिता, भगवान शिव ने, एक शर्त रखी।"
    ],
-   "en": "The two brothers argued every day: who will marry first? So their father, Lord Shiva, set a condition.",
+   "en": "They argued: who will marry first? Their father, Lord Shiva, set a condition.",
    "cite": "Shiva Purana 2.4.19.9-18"
   },
   {
@@ -216,11 +216,11 @@
    "tail": 0.14,
    "id": 4,
    "voice": "narrator",
-   "hi": "कार्तिकेय जी, उसी पल निकल पड़े। गणेश जी वहीं रुके।",
+   "hi": "भाई कार्तिकेय जी, उसी पल निकल पड़े।",
    "units": [
-    "[intense] कार्तिकेय जी, उसी पल निकल पड़े। गणेश जी वहीं रुके।"
+    "[intense] भाई कार्तिकेय जी, उसी पल निकल पड़े।"
    ],
-   "en": "Kartikeya ji set off that very moment. Ganesh ji stayed right there.",
+   "en": "His brother, Kartikeya ji, set off that very moment.",
    "cite": "Shiva Purana 2.4.19.19-22"
   },
   {
@@ -229,11 +229,11 @@
    "tail": 0.14,
    "id": 5,
    "voice": "narrator",
-   "hi": "उन्होंने माता-पिता को बिठाया, पूजा की, और सात बार उनकी परिक्रमा की।",
+   "hi": "पर गणेश जी ने, माता-पिता को बिठाया, और सात बार, उन्हीं की परिक्रमा की।",
    "units": [
-    "[warmly] उन्होंने माता-पिता को बिठाया, पूजा की, और सात बार उनकी परिक्रमा की।"
+    "[warmly] पर गणेश जी ने, माता-पिता को बिठाया, और सात बार, उन्हीं की परिक्रमा की।"
    ],
-   "en": "He seated his mother and father, worshipped them, and went round them seven times.",
+   "en": "But Ganesh ji seated his mother and father, and walked around them seven times.",
    "cite": "Shiva Purana 2.4.19.23-26"
   },
   {
@@ -242,11 +242,11 @@
    "tail": 0.14,
    "id": 6,
    "voice": "ganesha",
-   "hi": "माँ, पिताजी, मैंने सात बार पृथ्वी की परिक्रमा कर ली! अब मेरा विवाह कीजिए।",
+   "hi": "मैंने सात बार, पृथ्वी की परिक्रमा कर ली! अब मेरा विवाह कीजिए।",
    "units": [
-    "[playful] [confident] माँ, पिताजी, मैंने सात बार पृथ्वी की परिक्रमा कर ली! अब मेरा विवाह कीजिए।"
+    "[playful] [confident] मैंने सात बार, पृथ्वी की परिक्रमा कर ली! अब मेरा विवाह कीजिए।"
    ],
-   "en": "Mother, Father, I have gone round the earth seven times! Now please arrange my wedding.",
+   "en": "I have gone round the earth seven times! Now please arrange my wedding.",
    "cite": "Shiva Purana 2.4.19.33, 19.45",
    "reveal": true
   },
@@ -256,12 +256,12 @@
    "tail": 0.14,
    "id": 7,
    "voice": "narrator",
-   "hi": "यानी, माता-पिता की परिक्रमा, पूरी पृथ्वी की परिक्रमा के बराबर है। और गणेश जी का विवाह हो गया!",
+   "hi": "क्योंकि माता-पिता की परिक्रमा, पूरी पृथ्वी की परिक्रमा के बराबर है। और गणेश जी का विवाह हो गया!",
    "units": [
-    "[confident] यानी, माता-पिता की परिक्रमा, पूरी पृथ्वी की परिक्रमा के बराबर है।",
+    "[confident] क्योंकि माता-पिता की परिक्रमा, पूरी पृथ्वी की परिक्रमा के बराबर है।",
     "[excited] और गणेश जी का विवाह हो गया!"
    ],
-   "en": "That means: going round your parents equals going round the whole earth. And Ganesh ji was married!",
+   "en": "Because going round your parents equals going round the whole earth. And Ganesh ji was married!",
    "cite": "Shiva Purana 2.4.19.39; 2.4.20.2-3"
   },
   {
@@ -270,12 +270,12 @@
    "tail": 0.14,
    "id": 8,
    "voice": "narrator",
-   "hi": "आपने सुना होगा, इस दौड़ का इनाम था, प्रथम पूजा। वो कथा पद्म पुराण की है। शिव पुराण में, वो वरदान उन्हें दौड़ से पहले ही मिल चुका था।",
+   "hi": "आपने सुना होगा, इनाम प्रथम पूजा थी। वो पद्म पुराण की कथा है। शिव पुराण में, वो वरदान, उन्हें पहले ही मिल चुका था।",
    "units": [
-    "[curious] आपने सुना होगा, इस दौड़ का इनाम था, प्रथम पूजा। वो कथा पद्म पुराण की है।",
-    "[confident] शिव पुराण में, वो वरदान उन्हें दौड़ से पहले ही मिल चुका था।"
+    "[curious] आपने सुना होगा, इनाम प्रथम पूजा थी। वो पद्म पुराण की कथा है।",
+    "[confident] शिव पुराण में, वो वरदान, उन्हें पहले ही मिल चुका था।"
    ],
-   "en": "You may have heard the prize was first worship. That story is from the Padma Purana. In the Shiva Purana, he had that blessing before the race.",
+   "en": "You may have heard the prize was first worship. That is the Padma Purana. In the Shiva Purana, he already had that blessing.",
    "cite": "Padma Purana, Srishti Khanda 63.11-17; Shiva Purana 2.4.18.23"
   },
   {
@@ -284,11 +284,11 @@
    "tail": 0.14,
    "id": 9,
    "voice": "narrator",
-   "hi": "कार्तिकेय जी लौटे, तो नारद जी ने बताया, विवाह तो हो चुका है।",
+   "hi": "उधर कार्तिकेय जी, पूरी पृथ्वी घूमकर लौटे, और पता चला, विवाह तो हो चुका है!",
    "units": [
-    "[serious] कार्तिकेय जी लौटे, तो नारद जी ने बताया, विवाह तो हो चुका है।"
+    "[serious] उधर कार्तिकेय जी, पूरी पृथ्वी घूमकर लौटे, और पता चला, विवाह तो हो चुका है!"
    ],
-   "en": "Kartikeya ji came back, and Narada ji told him: the wedding is already over.",
+   "en": "Kartikeya ji came back after circling the whole earth, and learned: the wedding was already over!",
    "cite": "Shiva Purana 2.4.20.9-13"
   },
   {
@@ -297,9 +297,9 @@
    "tail": 0.14,
    "id": 10,
    "voice": "kartikeya",
-   "hi": "मेरे साथ कपट हुआ है। अब मैं यहाँ, एक पल भी नहीं रुकूँगा।",
+   "hi": "मेरे साथ कपट हुआ है। मैं यहाँ, एक पल भी नहीं रुकूँगा।",
    "units": [
-    "[hurt] [proud] मेरे साथ कपट हुआ है। अब मैं यहाँ, एक पल भी नहीं रुकूँगा।"
+    "[hurt] [proud] मेरे साथ कपट हुआ है। मैं यहाँ, एक पल भी नहीं रुकूँगा।"
    ],
    "en": "I have been deceived. I will not stay here, not even for a moment.",
    "cite": "Shiva Purana 2.4.20.25",
@@ -311,11 +311,11 @@
    "tail": 0.14,
    "id": 11,
    "voice": "narrator",
-   "hi": "माता-पिता ने रोका, पर वो क्रौंच पर्वत चले गए।",
+   "hi": "माता-पिता ने रोका। पर वो घर छोड़कर, क्रौंच पर्वत चले गए।",
    "units": [
-    "[serious] माता-पिता ने रोका, पर वो क्रौंच पर्वत चले गए।"
+    "[serious] माता-पिता ने रोका। पर वो घर छोड़कर, क्रौंच पर्वत चले गए।"
    ],
-   "en": "His mother and father asked him to stay. But he went away to Mount Krauncha.",
+   "en": "His mother and father tried to stop him. But he left home and went to Mount Krauncha.",
    "cite": "Shiva Purana 2.4.20.23-24"
   },
   {
@@ -338,19 +338,19 @@
    "tail": 0.14,
    "id": 13,
    "voice": "narrator",
-   "hi": "तो क्या ये, कार्तिकेय जी के साथ न्याय था? हाँ या ना, लिखिए। ऐसे सच के लिए, फ़ॉलो करें।",
+   "hi": "क्या ये, कार्तिकेय जी के साथ न्याय था? हाँ या ना, लिखिए। ऐसे सच के लिए, फ़ॉलो करें।",
    "units": [
-    "[curious] तो क्या ये, कार्तिकेय जी के साथ न्याय था? हाँ या ना, लिखिए।",
+    "[curious] क्या ये, कार्तिकेय जी के साथ न्याय था? हाँ या ना, लिखिए।",
     "[warmly] ऐसे सच के लिए, फ़ॉलो करें।"
    ],
-   "en": "So was it fair to Kartikeya ji? Write yes or no. Follow for more such truths.",
+   "en": "Was it fair to Kartikeya ji? Write yes or no. Follow for more such truths.",
    "cta": true,
-   "hi_youtube": "तो क्या ये, कार्तिकेय जी के साथ न्याय था? हाँ या ना, लिखिए। ऐसे सच के लिए, सब्सक्राइब करें।"
+   "hi_youtube": "क्या ये, कार्तिकेय जी के साथ न्याय था? हाँ या ना, लिखिए। ऐसे सच के लिए, सब्सक्राइब करें।"
   }
  ],
  "engage": {
   "prompt": "debate",
-  "hi": "तो क्या ये, कार्तिकेय जी के साथ न्याय था? हाँ या ना, लिखिए।",
+  "hi": "क्या ये, कार्तिकेय जी के साथ न्याय था? हाँ या ना, लिखिए।",
   "en": "Was it fair to Kartikeya ji? Yes or no? 👇"
  },
  "comment_prompt": "Was it fair to Kartikeya ji? Yes or no? 👇",
