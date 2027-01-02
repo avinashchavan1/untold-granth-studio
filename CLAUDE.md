@@ -137,6 +137,7 @@ The owner reviews and posts from the app: https://untoldgranth.avinashchavan.com
   Dashboard ("Śloka format test": avg % viewed, watching at 0:05 / 0:20). Every other reel keeps the opening śloka until the owner decides.
 - **Length follows the information:** 60–90 s is typical, up to ~120 s is fine when the evidence needs it. Never cut a quote,
   a citation or a step of the story just to be shorter.
+- **Scripts: never ask for approval (owner, Jan 2 2027: "dont ask me about script from next time"), 2D and 3D alike.** Claude writes the script, checks it against the text and every rule here, and goes straight on; the owner sees it in the finished film (or the rough preview). Ask only if the text contradicts the idea the owner picked.
 - **Voices: Claude picks, no auditions (owner, Dec 23 2026: "You just pick what's seems best to you so you keep moving forward").** Choose the best-fitting ElevenLabs voice for every character, major or minor,
   record it in `cast.json` and say which one was picked; never wait for a voice choice.
 - **Ask before choosing the LOOK of a MAJOR character.** Major = `series.json → major_characters`

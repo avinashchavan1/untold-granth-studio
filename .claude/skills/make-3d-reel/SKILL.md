@@ -183,7 +183,7 @@ Before building anything new, look here. A character, place or prop that is list
 Characters so far: Karna (approved), Surya Dev, Shri Krishna, Arjuna (drafts the owner called good), the old brahmin. A NEW major character: solve the face with `facefit.py` from real Indian measurements, its own person every time, show the owner stills BEFORE a film uses it. Voices: Claude picks.
 
 ## 3. Making a film
-1. Script and voices as in `make-reel`. Characters speak their own lines. `speak.py` needs the letter timings (`<wav>.align.json`, made from the recording itself).
+1. Script and voices as in `make-reel`. No script approval from the owner (Jan 2 2027); new major LOOKS are still shown first. Characters speak their own lines. `speak.py` needs the letter timings (`<wav>.align.json`, made from the recording itself).
 2. Copy `m22g.py`. Fill `LINES`, `LIGHT`, `SHOTS` (time, place, camera path, who: route, mood per phrase, gaze, arms, head, blinks, wind) and `SOUND`. About one shot per 5 s (14-15 in ~68 s), ONE slow gentle camera move each, simple front and side angles; bodies from recorded movement (section 6).
 3. Test cheaply, in a FRESH folder: `AT=0.3,1.2 python3 engine/b3d/cine3.py <film> <who> <folder> <shots>` (small pictures, 2-4 moments per shot, starts after ~5 min of building). Places: `AT=... cine_set.py <film> <folder> <shots>`. Look at every shot this way before the full render.
 4. Pass the GATE (section 0). Full render, 720x1280, 60 fps from the start: `PART=0/5 LANES="karna;karna;brahmana surya set karna" bash studio/engine/b3d/share.sh <film> <folder>`. Finished pictures are kept; run the same command again after a restart. `PART=k/N` splits it over machines (helper sessions only when the owner agrees).
