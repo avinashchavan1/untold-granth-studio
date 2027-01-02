@@ -112,9 +112,9 @@
    ]
   ],
   "brow": {
-   "arch": 0.95,
-   "tilt": 0.001,
-   "wide": 0.8,
+   "arch": 1.25,
+   "tilt": -0.0015,
+   "wide": 0.62,
    "n": 1250
   },
   "stache": null,
@@ -135,9 +135,9 @@
   "age": 0.03,
   "look": {
    "eyeBlink": 0.2,
-   "mouthSmile": 0.36,
-   "browInnerUp": 0.1,
-   "cheekSquint": 0.04
+   "mouthSmile": 0.3,
+   "browInnerUp": 0.22,
+   "cheekSquint": 0.1
   },
   "cap": {
    "head/head-diamond": 0.0,
@@ -161,7 +161,8 @@
     "torso/measure-waist-circ-decr",
     0.4
    ]
-  ]
+  ],
+  "limb": 0.45
  },
  "face": [
   [

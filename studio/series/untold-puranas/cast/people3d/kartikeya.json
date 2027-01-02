@@ -106,9 +106,9 @@
    ]
   ],
   "brow": {
-   "arch": 0.7,
-   "tilt": 0.007,
-   "wide": 1.35,
+   "arch": 1.0,
+   "tilt": 0.0015,
+   "wide": 1.1,
    "n": 1500
   },
   "stache": null,
@@ -133,9 +133,9 @@
   ],
   "age": 0.05,
   "look": {
-   "eyeBlink": 0.08,
-   "mouthSmile": 0.22,
-   "browInnerUp": 0.05
+   "eyeBlink": 0.22,
+   "mouthSmile": 0.38,
+   "browInnerUp": 0.18
   },
   "kajal": 1,
   "cap": {
@@ -153,7 +153,8 @@
    "LR:eyes/{}-eye-trans-out": 0.2
   },
   "tex": "young_caucasian_male/*diffuse*.png",
-  "seed": 5
+  "seed": 5,
+  "keep": 0.45
  },
  "face": [
   [

@@ -105,12 +105,12 @@ def gandiva3(s, back=.080, bone='spine01', bow=True):
             for k in range(9): b_ = k / 8; hgt = .0165 * math.sin(math.pi * min(.96, .10 + b_ * .82)) ** .7; z = -.010 - .088 * b_; Fv += [e + d * z + o * .002, e + d * (z + .010) + o * (hgt * .55), e + d * (z + .020) + o * hgt]; cc = tuple(x + (y_ - x) * (.15 if int(b_ * 5) % 2 else .80) for x, y_ in zip(w0, w1)); Fc += [cc, cc, cc]
             Ff += [[k0 + 3 * k + e_, k0 + 3 * k + e_ + 1, k0 + 3 * k + e_ + 4, k0 + 3 * k + e_ + 3] for k in range(8) for e_ in (0, 1)]
     s.strands('arrow', A, .0026, mat('shaft', '#c79a58', .45), bone); s.add('fletch', Fv, Ff, petalmat(), bone, solid=0, cols=Fc)
-def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.075), n=2300, seed=3, dens=4, fine=.0016, at=(0, .006, .72), only=False, soft=.004):   # soft = how slowly the hair thins out toward the forehead (m)
+def elder3(s, r=.025, long=.17, hl=(.086, .092, .084, .046, .008, .010, -.04, -.075), n=2300, seed=3, dens=4, fine=.0016, at=(0, .006, .72), only=False, soft=.004, jit=.011):   # soft = how slowly the hair thins out toward the forehead (m)
     """an old sage: thin white hair combed back from a high, receding hairline into a small knot; a beard that is short beside the ears, long at the chin, and falls to a soft point on the chest"""
     from hair3 import beardmask, mid_, fine_, mouth
     g = kit(s); m = g['hairm']; s.hl, s.hln = (s.hl, s.hln) if only and hasattr(s, "hl") else (hl, 9000); ez = g['eye'].z; C = Vector((0, -.045, ez + .03)); HL = lambda t: np.interp(t, (0, 25, 50, 66, 78, 95, 115, 180), hl); rg = np.random.default_rng(seed); S_ = s.group('scalp'); top = max(p.z for p in S_); K = Vector((at[0], at[1], top + r * at[2])); P = []; stray = 0; s.eyebrows.hide_render = True
     for p in [] if only else S_ * dens:
-        p = p + Vector(rg.uniform(-.011, .011, 3)); t = abs(math.degrees(math.atan2(p.x, -(p.y + .045))))
+        p = p + Vector(rg.uniform(-jit, jit, 3)); t = abs(math.degrees(math.atan2(p.x, -(p.y + .045))))
         if p.z < ez + HL(t) + rg.exponential(soft): continue
         a = (p - C).normalized(); b = (K - C).normalized(); hh = rg.uniform(.0006, .0046); L = []
         for k in range(12): d = a.lerp(b, (k / 11) ** 1.1).normalized(); h, _ = s.cast(C + d * .5, -d, .0005 + hh * min(1, k / 3)); L.append(h if h else C + d * .12)

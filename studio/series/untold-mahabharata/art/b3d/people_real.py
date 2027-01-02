@@ -20,7 +20,7 @@ def person(w):
     e = s.co[13360]; soften(s, [(e.x + .004, e.y, e.z - .011), (e.x + .012, e.y, e.z - .014)], r=.008); ((muscles(s, B_['lines']) if B_['lines'] else None) if B_ else muscles(s, 1.5) if strong and not armed else None); seat(s); fold(s, **(dict(hang=.0018, down=.0020) if q['age'] > 1.1 else {})); fit(s); aperture(s); facemm(s)
     s.evencloth = q.get('evencloth', 0)
     s.facecfg = dict(brow=dict(n=q['brow']['n']), stache=q['stache'], beard=q['beard'], hair=dict(wave=q.get('wave', 1.8), long=q.get('hairlong', .85), wisps=q.get('wisps', 12), **(dict(sink=.016, back=q.get('hairback', 0)) if loose else {})) if maned else None, haircol=q['hc'], beardcol=q['hc'], iris=dict(zip(('dark', 'mid', 'warm'), q['iris'])), look=q['look'])
-    tuck(s) if maned else None; skin(s, tone=q['tone'], red=.07, oil=.22, lipc=(.76, .49, .48), **({'tex': q['tex']} if q.get('tex') else {})); detail(s, seed=q.get('seed', 1), age=q['age'], shade=.35 + .3 * min(1, q['age'])); deepen(s); eyes(s); kit(s, **(dict(hair='#e8e2d6') if q['hc'] == (.03, .05, .30) else {})); (kajal(s) if king or w.startswith('arjuna') or q.get('kajal') else None); wet(s); jewels(s); d, b, u = q.get('cloth', ('#f2ead8', '#c9a86a', '#f4ecdc'))
+    tuck(s) if maned else None; skin(s, tone=q['tone'], red=.07, oil=.22, lipc=(.76, .49, .48), **{k: q[k] for k in ('tex', 'keep') if q.get(k)}); detail(s, seed=q.get('seed', 1), age=q['age'], shade=.35 + .3 * min(1, q['age'])); deepen(s); eyes(s); kit(s, **(dict(hair='#e8e2d6') if q['hc'] == (.03, .05, .30) else {})); (kajal(s) if king or w.startswith('arjuna') or q.get('kajal') else None); wet(s); jewels(s); d, b, u = q.get('cloth', ('#f2ead8', '#c9a86a', '#f4ecdc'))
     if not os.environ.get('HEAD'):
         if armed: kavacha(s, '#7a1c0c', None, 'scroll'); under(s)
         dhoti(s, d, b, .12, king); waist(s, u, belt=king, tails=False); s.zw = {} if king else {'fan': 0, 'tail': 0}
@@ -33,7 +33,7 @@ def person(w):
     if loose: hidebeads(s)
     if crowned: crown(s, hd); locks(s); temple(s)
     if loose: s.crownz = .078; s.zb = s.j('l-eye').z + s.crownz; half = q.get('half') and not os.environ.get('OPEN'); s.parted = 0 if half else 1; s.facecfg['lockwave'] = q.get('lockwave', 1.0); locks(s); temple(s)   # long open hair, no crown: parted in the middle, or half of it tied up in a knot (Ashwatthama)
-    if loose and half: elder3(s, r=q.get('knot', .028), long=0, dens=q.get('ldens', 16), fine=q.get('lfine', .0009), soft=.011, hl=q.get('hl', (.061, .066, .060, .046, .036, .036, .040, .046)), at=(0, *(q['swept'] if 'swept' in q and not os.environ.get('KNOT') else (.026, .10)))); s.hl, s.hln = (.086, .092, .084, .046, .008, .010, -.04, -.075), 9000; s.knotted = 1   # knotted: no second hair on top (real.tophair) in a film's moment()
+    if loose and half: elder3(s, r=q.get('knot', .028), long=0, dens=q.get('ldens', 16), fine=q.get('lfine', .0009), soft=q.get('lsoft', .011), jit=q.get('ljit', .011), hl=q.get('hl', (.061, .066, .060, .046, .036, .036, .040, .046)), at=(0, *(q['swept'] if 'swept' in q and not os.environ.get('KNOT') else (.026, .10)))); s.hl, s.hln = (.086, .092, .084, .046, .008, .010, -.04, -.075), 9000; s.knotted = 1   # knotted: no second hair on top (real.tophair) in a film's moment()
     if q.get('gem') and not os.environ.get('NOGEM'): mani3(s, **q['gem'])
     if q.get('longbeard'): elder3(s, long=q['longbeard'], n=2600, only=True)   # Bhishma: a crown and a long white beard
     if hd in ('turban',): turban3(s, q['turban'], knot=-1 if w in ('shakuni', 'virata') else 1)

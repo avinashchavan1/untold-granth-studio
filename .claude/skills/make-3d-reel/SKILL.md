@@ -128,6 +128,8 @@ After every film: each new fault goes into the table below the same day, with th
 | P05: `colab exec` lost its connection in every command that stayed silent for more than ~2 minutes, and sometimes never started the work | 15 minutes | start the work detached on the machine (`setsid nohup`), ask for news in short calls |
 | P05: a new shape key made by our own code stood at full strength from the start (Blender 5.3): Ganesh ji's eyes were half shut in two test pictures | 10 minutes | after every `shape_key_add` set `.value` yourself |
 | Colab: a 300 MB upload broke off without stopping the command behind it, and the OLD pictures were joined again (M27) | 6 minutes | pictures can be changed ON the machine: send only the small script; compare the md5 before joining |
+| P05: Lord Shiva's snake hung on his chest like a garland (owner, Jan 2 2027: "had a snake around his neck. You didn't put it correctly") | the owner saw it | every god's sign exactly as devotees know it: Vasuki is WOUND round the neck (`devas_real.serpent`), hood raised beside the face; before sending, go through his signs one by one: third eye, crescent, jata, blue throat, snake, rudraksha, ash lines, trident + damru, tiger skin |
+| P05: a blunt fringe on Shiva's forehead that three changes did not cure: it was my own extra strand layer | 40 minutes | paint each strand object a flat colour in one small picture first; it shows at once which piece it is |
 
 ## 1. Start (a fresh machine)
 ```
