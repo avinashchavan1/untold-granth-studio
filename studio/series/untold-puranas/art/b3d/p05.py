@@ -25,7 +25,7 @@ def motions():
     wait = lambda a, amp=.45: [dict(clip='137_41', a=a, at=-1.5, rate=.8, hold=True, amp=amp)]; talk = lambda a, rate=.45: [dict(clip='18_08', a=a, at=-1.5, rate=rate, hold=True, amp=.6)]
     m = lambda w, p, h, takes, **q: Motion(takes, anchor=(1.0, *p, h), T=(-2, 12), leg=LEG[w], **q); walk = lambda w, p, h, rate, a=11.9, **q: Motion([dict(clip='142_13', a=a, at=-.6, rate=rate)], anchor=(0, *p, h), T=(-1.5, 9), track=.07, leg=LEG[w], **q)
     k9 = Motion([dict(clip='16_33', a=.1, at=-1.0, rate=.74, stride=.9), dict(clip='137_41', a=2.0, at=2.2, rate=.8, hold=True, amp=.35)], anchor=(2.4, 0, 0, 0), T=(-2, 9), track=.07, over=-.02, leg=LEG['kartikeya'])   # the recorded slow walk that really stops: both feet together
-    return dict(k1=walk('kartikeya', (0, 0), 0, .78), p1=m('parvati', (1.02, 2.6), -14, wait(2.4, .4)), g2=m('ganesha', (-.40, 0), -42, wait(4.0)), k2=m('kartikeya', (.42, .04), 38, wait(2.4, .4)), s2=m('shiva', (0, 0), 0, wait(4.0, .35)), s3=m('shiva', (0, 0), -6, wait(5.6, .35)), k4=walk('kartikeya', (.05, -.3), 180, .92),
+    return dict(k1=walk('kartikeya', (0, 0), 0, .78), p1=m('parvati', (1.06, 2.6), -14, wait(2.4, .4)), g2=m('ganesha', (-.40, 0), -42, wait(4.0)), k2=m('kartikeya', (.42, .04), 38, wait(2.4, .4)), s2=m('shiva', (0, 0), 0, wait(4.0, .35)), s3=m('shiva', (0, 0), -6, wait(5.6, .35)), k4=walk('kartikeya', (.05, -.3), 180, .92),
         s5=m('shiva', (-.44, .55), 6, wait(4.0, .35)), p5=m('parvati', (.40, .50), -6, wait(2.4, .4)), g5=Bent(Motion([dict(clip='142_13', a=11.9, at=-.6, rate=.90, stride=.82)], anchor=(0, 0, 0, 0), T=(-1.5, 9), track=.07, leg=LEG['ganesha']), (0, .42), 1.12, 4, -1), g6=m('ganesha', (0, 0), 4, wait(4.0)), s7=m('shiva', (-.33, 0), 10, wait(2.4, .35)), p7=m('parvati', (.33, -.06), -14, wait(4.0, .4)), g7=m('ganesha', (0, 0), 0, wait(2.4)), g8=m('ganesha', (0, 0), -6, wait(5.6)), k9=k9, k10=m('kartikeya', (0, 0), 4, wait(4.0, .35)),
         k11=walk('kartikeya', (.34, .9), 180, .78), p11=m('parvati', (-.13, -.95), 176, wait(2.4, .35)), s12=walk('shiva', (0, .2), 180, .70), p12=m('parvati', (-.33, 0), 84, wait(4.0, .35)), k12=m('kartikeya', (.33, 0), -84, wait(2.4, .35)), g13=m('ganesha', (-.40, 0), -4, wait(4.0)), k13=m('kartikeya', (.42, .04), 2, wait(2.4, .4)))
 def fit(c, was):   # planned seconds -> real seconds
@@ -44,10 +44,12 @@ def shots():
         bless=((.38, -.34, -.88), (.10, -.72, .70), (.04, -.20, 1), (0, -1, .10), 7), lotus=((.30, -.30, -.95), (-.40, -.90, .24), (-.50, -.80, .25), (.1, .2, 1), 14), cheek=((.14, -.95, -.10), (-.02, -.78, .62), (0, -.55, .84), (-1, -.15, .0), 10), teach=((.34, -.22, -.95), (-.22, -.92, .32), (-.15, -.95, .25), (0, .1, 1), 12), warn=((.38, -.46, -.80), (-.10, -.92, .46), (-.06, -.80, .62), (-.55, -.6, .1), 30))
     M = motions(); import numpy as np; wind = ((0, (-.06, .05)), (2.5, (.05, .08)), (6, (-.05, .05))); gale = ((0, (-.14, .24)), (2, (.02, .34)), (5, (-.12, .24)))
     W = lambda who, **k: {**dict(who=who, wind=wind, gust=.18, wide=.03, curl=20), **k}; G, K, S, P = (lambda n: lambda **k: W(n, **k))('ganesha'), (lambda n: lambda **k: W(n, **k))('kartikeya'), (lambda n: lambda **k: W(n, **k))('shiva'), (lambda n: lambda **k: W(n, **k))('parvati')
-    cam = lambda loc, at, lens, focus=None: dict(loc=loc, at=at, lens=lens, flow=1, **({'focus': focus} if focus else {})); c_ = [(0, 'calm')]; lo = [(0, 'low')]; y1 = lambda t: float(M['k1'].place(t)[0][1]); y9 = lambda t: float(M['k9'].place(t)[0][1])
+    cam = lambda loc, at, lens, focus=None: dict(loc=loc, at=at, lens=lens, flow=1, **({'focus': focus} if focus else {})); c_ = [(0, 'calm')]; lo = [(0, 'low')]; y1 = lambda t: float(M['k1'].place(t)[0][1]); x1 = lambda t: .9 * float(np.mean([M['k1'].place(t + d)[0][0] for d in (-.5, -.25, 0, .25, .5)])); y9 = lambda t: float(M['k9'].place(t)[0][1])
+    def ahead_(t): q, h, _ = M['g5'].place(t); h = math.radians(float(np.mean([M['g5'].place(t + d)[1] for d in (-.6, -.3, 0, .3, .6)])) - 13); return (float(q[0]) + 2.6 * math.sin(h), float(q[1]) - 2.6 * math.cos(h), 1.18)
+    ahead = [(t, ahead_(t)) for t in np.arange(0, 6.9, .6).round(2).tolist()]   # round his parents he looks along his way, a little toward them (eyes that reach far to the side show only white)
     L = [
     # 1 the hook: he walks toward us, hurt; behind him his mother holds out her hand
-    (5.0, dict(id='01', at=0.0, set='kailasa_eve', stop=3.2, cam=cam([(t, (-.34, y1(t) - 3.15, 1.56)) for t in (0, 2.5, 5)], [(t, (.06, y1(t), 1.45)) for t in (0, 2.5, 5)], [(0, 46), (5, 48)]),
+    (5.0, dict(id='01', at=0.0, set='kailasa_eve', stop=3.2, cam=cam([(t, (-.36 + .082 * t + x1(t), y1(t) - 3.15, 1.56)) for t in (0, 1.25, 2.5, 3.75, 5)], [(t, (.11 + x1(t), y1(t), 1.45)) for t in (0, 1.25, 2.5, 3.75, 5)], [(0, 46), (5, 48)]),
         who=[P(route=M['p1'], mood=[(0, 'sad', .6), (2, 'sad', .9)], look=[(0, (.1, -4, 1.5)), (5, (.1, -8, 1.5))], arms={'R': [(0, 'heart'), (.3, 'heart'), (1.7, 'reachup')], 'L': [(0, 'heart')]}, blinks=(2.3,), seed=2), K(route=M['k1'], wind=gale, gust=.5, mood=[(0, 'sad', .7), (2.6, 'resolve', .5), (4.2, 'sad', .7)], look=[(0, (.4, -9, 1.25)), (2.4, (.4, -9, 1.25)), (3.4, (-.1, -12, 1.55))], head=[(0, (5, 0, 0)), (2.4, (5, 0, 0)), (3.4, (0, 0, 0))], arms={}, blinks=(1.1, 2.9), seed=3)])),
     # 2 the two brothers, back to back: each wants to be first
     (3.4, dict(id='02', at=L_[2], set='kailasa_day', stop=4.0, cam=cam([(0, (.08, -5.15, 1.42)), (3.4, (.0, -4.85, 1.42))], [(0, (-.01, 0, 1.22)), (3.4, (-.01, 0, 1.24))], [(0, 38), (3.4, 38)], (0, -.1, 1.3)),
@@ -64,7 +66,7 @@ def shots():
     # 5 Ganesh ji goes round his parents
     (6.2, dict(id='05', at=L_[5], set='kailasa_day', stop=4.5, cam=cam([(0, (.55, -6.1, 1.50)), (6.2, (-.35, -5.7, 1.50))], [(0, (.34, .3, 1.16)), (2, (.20, .3, 1.16)), (4.2, (-.10, .3, 1.17)), (6.2, (-.42, .3, 1.18))], [(0, 31), (6.2, 32)], (0, -.3, 1.3)),
         who=[S(route=M['s5'], mood=[(0, 'calm'), (1.5, 'smile', .7)], look=[(0, (1.2, -1.6, 1.3)), (1, (1.2, -1.6, 1.3)), (3, (0, -2.4, 1.2)), (6.2, (-1.6, -1.2, 1.25))], arms={'R': lo, 'L': lo}, blinks=(1.2, 3.9), seed=9), P(route=M['p5'], mood=[(0, 'smile', .5), (2.4, 'smile', .9)], look=[(0, (1.3, -1.4, 1.2)), (1, (1.2, -1.6, 1.2)), (3, (0, -2.4, 1.15)), (6.2, (-1.7, -1.2, 1.2))], arms={'R': [(0, 'heart')], 'L': [(0, 'lotus')]}, life=.2, blinks=(2.2, 4.9), seed=10),
-            G(route=M['g5'], mood=[(0, 'devotion'), (.1, 'respect')], look=[(0, (0, .4, 1.6))], neck=34, lean=((0, 7),), arms={}, namaste=(-1, -.5), blinks=(1.6, 4.2), seed=11)])),
+            G(route=M['g5'], mood=[(0, 'devotion'), (.1, 'respect')], look=ahead, neck=20, lean=((0, 5),), arms={}, namaste=(-1, -.5), blinks=(1.6, 4.2), seed=11)])),
     # 6 his clever answer
     (5.4, dict(id='06', at=L_[6], set='kailasa_day', near=0, stop=2.6, cam=cam([(0, (.52, -3.05, 1.22)), (5.4, (.38, -2.65, 1.24))], [(0, (.02, 0, 1.13)), (5.4, (.02, 0, 1.15))], [(0, 33), (5.4, 33)], (0, -.18, 1.25)),
         who=[G(route=M['g6'], floor=0, lips=(5, L_[6]), mood=[(0, 'calm'), (2.0, 'smile'), (4.2, 'knowing')], look=[(0, (.45, -3, 1.75)), (2.6, (.45, -3, 1.75)), (3.3, (-.5, -3, 1.55)), (4.4, (.40, -2.7, 1.3))], head=[(0, (0, 0, 0)), (2.8, (0, 3, 0)), (4.2, (0, -4, 0))], arms={'R': [(0, 'belly'), (.3, 'belly'), (1.3, 'raised'), (2.9, 'raised'), (4.0, 'open_')], 'L': [(0, 'belly'), (2.9, 'belly'), (4.0, 'open_')]}, finger=((.5, 0), (1.3, 1), (2.9, 1), (3.6, 0)), blinks=(.9, 2.9, 4.9), seed=12)])),
@@ -114,11 +116,19 @@ def dress(s, who):
     if who in ('shiva', 'kartikeya'):   # the trident, the spear: made while the gold is still there (look3.goldsmith takes unused metals away), then it follows the hand (moment)
         import bpy, devas_real as D; had = set(bpy.data.objects); D.staff(s, 'R', who == 'shiva'); s.staffo = [o for o in bpy.data.objects if o not in had]; s.staff0 = _hold(s)
     if who == 'ganesha':
-        from outfit import garland; from look3 import mat
-        n0 = len(s.parts); m = mat('marigold', '#f08a12', .75); m2 = mat('marigold2', '#ffc02a', .75); garland(s, 'varmala', .235, .0165, m, .105, 1.55); garland(s, 'varmala2', .215, .0120, m2, .100, 2.6); s.varmala = s.parts[n0:]; [(o.vertex_groups.clear(), o.vertex_groups.new(name='spine02').add(range(len(o.data.vertices)), 1, 'REPLACE')) for o in s.varmala]   # it hangs on the chest alone: tied to the nearest skin it stuck to his wrists in the namaste
+        from outfit import kit; from look3 import mat; from mathutils import Vector as V
+        n0 = len(s.parts); g = kit(s); sh = g['sh']; tree = s.bvh(lambda i: s.isb[i] and g['arm'](i) < .25 and s.co[i].z < sh.z + .10); m = mat('marigold', '#f08a12', .75); m2 = mat('marigold2', '#ffc42e', .75)
+        def lay(name, side, drop, rr, mt, step):   # from the front, straight onto his chest and belly: round the neck path it slipped over his upper arms (a child's chest is narrow)
+            P = []
+            for i in range(121):
+                u = i / 120 * 2 - 1; x = side * math.copysign(abs(u) ** .62, u); z = sh.z + .035 - (drop + .035) * (1 - abs(u) ** 2.1) ** .9; h, nn = s.cast(V((x, -1, z)), V((0, 1, 0)), tree=tree)
+                if h: P.append(h + V((0, -rr * .80, 0)))
+            s.trim(name, P, rr, mt, rr * step, 'near', False, 0.0, 12)
+        lay('varmala', .088, .215, .0185, m, 1.45); lay('varmala2', .080, .185, .0110, m2, 2.9); s.varmala = s.parts[n0:]; [(o.vertex_groups.clear(), o.vertex_groups.new(name='spine02').add(range(len(o.data.vertices)), 1, 'REPLACE')) for o in s.varmala]   # it hangs on the chest alone: tied to the nearest skin it stuck to his wrists in the namaste
         [setattr(o, 'hide_render', True) for o in s.varmala]
 def after(s, who, A):
     import bpy
+    if who == 'shiva': import devas_real as D; D.tigerfine(s)
     if who in ('shiva', 'kartikeya', 'ganesha') and not s.b.modifiers.get('underdhoti'):
         top = next((max(v.co.z for v in o.data.vertices) for o in s.parts if o.name.split('.')[0] == 'dhoti'), 1.0); g_ = s.b.vertex_groups.new(name='underdhoti'); k = .38 * top / 1.0; g_.add([i for i, p in enumerate(s.co) if k < p.z < top - .10 and s.isb[i] and abs(p.x) < .30 and s.kit['arm'](i) < .05], 1, 'REPLACE'); m_ = s.b.modifiers.new('underdhoti', 'MASK'); m_.vertex_group = 'underdhoti'; m_.invert_vertex_group = True; s.b.modifiers.move(len(s.b.modifiers) - 1, 0)
 def _hold(s, S_='R'):   # the middle of the closed hand

@@ -27,6 +27,21 @@ def tiger(s):   # the cloth becomes a tiger's skin: tawny, dark broken stripes, 
             if c.domain != 'POINT': continue
             for i, v in enumerate(o.data.vertices):
                 a = math.atan2(v.co.x, -v.co.y); z = v.co.z; w = math.sin(z * 62 + 1.9 * math.sin(a * 3 + ph[0]) + .9 * math.sin(a * 7 + z * 20 + ph[1])); k = max(0, min(1, (w - .42 + .35 * math.sin(a * 5 + z * 9 + ph[2])) / .22)); g = .9 + .12 * math.sin(a * 11 + z * 50); base = (.60 * g, .265 * g, .065 * g); c.data[i].color = (*[b * (1 - k) + d_ * k for b, d_ in zip(base, (.016, .010, .007))], 1)
+def tigerfine(s):   # after cloth3: the coarse colours of the cloth's corners (2.5 cm apart, they looked like pixels) become a true fine fur pattern, fixed to the cloth itself
+    import bpy; D = ('dhoti', 'fan', 'red', 'sash0', 'sash1', 'sash2', 'sash3', 'waist', 'sash'); done = set()
+    for o in s.parts:
+        n_ = o.name.split('.')[0]
+        if n_ not in D or o.type != 'MESH': continue
+        me = o.data; at_ = me.attributes.get('tg') or me.attributes.new('tg', 'FLOAT_VECTOR', 'POINT'); at_.data.foreach_set('vector', [c for v in me.vertices for c in v.co])
+        for m in me.materials:
+            if m is None or m.name in done: continue
+            done.add(m.name); nt = m.node_tree; N, L = nt.nodes.new, nt.links.new; col = [x for x in nt.nodes if x.type in ('VERTEX_COLOR', 'ATTRIBUTE') and x.outputs['Color'].links and not (x.type == 'ATTRIBUTE' and x.attribute_name == 'tg')]
+            A_ = N('ShaderNodeAttribute'); A_.attribute_name = 'tg'; V = A_.outputs['Vector']; w = N('ShaderNodeTexWave'); w.bands_direction = 'Z'; w.inputs['Scale'].default_value = 2.7; w.inputs['Distortion'].default_value = 7.5; w.inputs['Detail'].default_value = 3; w.inputs['Detail Scale'].default_value = 1.5; w.inputs['Detail Roughness'].default_value = .62; L(V, w.inputs['Vector'])
+            b = N('ShaderNodeTexNoise'); b.inputs['Scale'].default_value = 9; b.inputs['Detail'].default_value = 3; L(V, b.inputs['Vector']); k = N('ShaderNodeMath'); k.operation = 'MULTIPLY_ADD'; L(b.outputs[0], k.inputs[0]); k.inputs[1].default_value = .55; L(w.outputs[1], k.inputs[2]); r = N('ShaderNodeValToRGB'); e = r.color_ramp.elements; e[0].position = .50; e[0].color = (.014, .009, .007, 1); e[1].position = .60; e[1].color = (.56, .235, .055, 1); q = e.new(.92); q.color = (.66, .32, .095, 1); L(k.outputs[0], r.inputs[0])
+            mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, .16); L(V, mp.inputs[0]); f = N('ShaderNodeTexNoise'); f.inputs['Scale'].default_value = 420; f.inputs['Detail'].default_value = 2; L(mp.outputs[0], f.inputs['Vector']); g = N('ShaderNodeMapRange'); g.inputs['To Min'].default_value = .68; g.inputs['To Max'].default_value = 1.28; L(f.outputs[0], g.inputs[0]); x = N('ShaderNodeVectorMath'); x.operation = 'SCALE'; L(r.outputs[0], x.inputs[0]); L(g.outputs[0], x.inputs['Scale']); out = x.outputs[0]
+            for c in col: [L(out, l.to_socket) for l in list(c.outputs['Color'].links)]
+            if not col: L(out, next(x_ for x_ in nt.nodes if x_.type == 'BSDF_PRINCIPLED').inputs['Base Color'])
+            print('tiger skin', m.name, len(col))
 srgb_ = lambda h: [c_ / .36 for c_ in srgb(h)]
 def ashes(s, blue='#1f489a', ash=(.42, .62, .90), skin='#3380d6', tint=.86):   # tint = how blue the whole skin is (owner: 'a little bit blue'), lips and eyes keep a breath of their own warmth
     #   # a yogi's skin: white ash rubbed on by hand, thin on the face, in strokes on chest and arms; only the throat is blue (he holds the poison there)
